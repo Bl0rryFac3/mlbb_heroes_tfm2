@@ -1,4 +1,4 @@
-MLBB Heroes v3.2.0 contains 32 heroes and uses Windows x64 build 1.1.204, playtested on Teamfight Manager 2 0.7.4. Install with mlbb_heroes_v3.2.0.zip.
+MLBB Heroes v3.3.0 Windows playtest candidate 1.1.206 contains 33 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_1.1.206_windows_vexana_guard_candidate.zip.
 
 The Rust crate is in sdk/candidate and the matching stable SDK is in sdk/mod-api-stable. Run cargo test --locked --manifest-path sdk/candidate/Cargo.toml.
 
@@ -6,4 +6,6 @@ Minotaur's original sprites, voice takes, skill icons, and source hashes are und
 
 The compact bank keeps a single recording per retained cue. Run python tools/compact_voice_bank.py to audit the WAVs and sound event routes. If rebuilding other heroes from original media, reapply the compact bank before packaging.
 
-Release notes and the build report are in docs/release/v3.2.0.
+Vexana notes are in docs/release/v3.3.0. See VEXANA_GUARD_1206_PLAYTEST.md for the Guard follow-up.
+
+Original Vexana character and VFX sheets are in source/vexana/visuals. Rebuild with python tools/compile_vexana_visuals.py. Original English voice cues are in source/vexana/audio.

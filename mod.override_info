@@ -2038,5 +2038,45 @@
   "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_minotaur_voice_fury": {
     "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_minotaur_voice_fury",
     "type": "override"
+  },
+  "asset/base/aseprite_resources/champions/mlbb_vexana_guard#anim": {
+    "remapping": "asset/mlbb_heroes/champions/mlbb_vexana_guard#anim",
+    "type": "override"
+  },
+  "asset/base/aseprite_resources/champions/mlbb_vexana_guard#sheet": {
+    "remapping": "asset/mlbb_heroes/champions/mlbb_vexana_guard#sheet",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_vexana_voice_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_vexana_voice_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_vexana_voice_s1": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_vexana_voice_s1",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_s1": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_s1",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_vexana_voice_s2": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_vexana_voice_s2",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_s2": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_s2",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_vexana_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_vexana_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_vexana_voice_ult",
+    "type": "override"
   }
 }

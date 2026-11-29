@@ -38,6 +38,7 @@ mod obsidia;
 mod sun;
 mod uranus;
 mod xborg;
+mod vexana;
 mod zhask;
 
 pub mod maps;
@@ -1856,6 +1857,7 @@ fn init(host: &StableHost) -> StableMod {
     hanabi::register(&mut module);
     uranus::register(&mut module);
     chou::register(&mut module);
+    vexana::register(&mut module);
     zhask::register(&mut module);
     gord::register(&mut module);
     belerick::register(&mut module);

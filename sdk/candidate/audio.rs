@@ -294,6 +294,10 @@ pub(crate) const VOICE_CUES: &[(&str, &str, bool, bool)] = &[
     ("minotaur_stomp", "mlbb_minotaur_voice_stomp", true, true),
     ("minotaur_roar", "mlbb_minotaur_voice_roar", true, true),
     ("minotaur_fury", "mlbb_minotaur_voice_fury", true, true),
+    ("vexana_basic", "mlbb_vexana_voice_basic", false, false),
+    ("vexana_s1", "mlbb_vexana_voice_s1", true, true),
+    ("vexana_s2", "mlbb_vexana_voice_s2", true, true),
+    ("vexana_ult", "mlbb_vexana_voice_ult", true, true),
     // SUN_CUES_BEGIN
     ("sun_select", "mlbb_sun_voice_select", false, false),
     ("sun_move01", "mlbb_sun_voice_move01", false, false),
@@ -1175,6 +1179,10 @@ pub(crate) fn voice_lock_ticks(line: &str) -> usize {
         "mlbb_minotaur_voice_stomp" => 67,
         "mlbb_minotaur_voice_roar" => 57,
         "mlbb_minotaur_voice_fury" => 180,
+        "mlbb_vexana_voice_basic" => 28,
+        "mlbb_vexana_voice_s1" => 44,
+        "mlbb_vexana_voice_s2" => 107,
+        "mlbb_vexana_voice_ult" => 95,
         // The compact bank shares one recording across the numbered cues.
         "mlbb_johnson_voice_move01"
         | "mlbb_johnson_voice_move02"

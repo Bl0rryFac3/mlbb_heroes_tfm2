@@ -1,0 +1,223 @@
+{
+  "id": "mlbb_vexana",
+  "category": "Magician",
+  "tags": [
+    "AP",
+    "Range",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/champions/mlbb_vexana",
+  "anim_prefix": "",
+  "stat": {
+    "attack": 82,
+    "magic_power": 40,
+    "hp": 900,
+    "defence": 20,
+    "magic_resistance": 20,
+    "move_speed": 900,
+    "hp_regen": 6
+  },
+  "growth": {
+    "attack": 6,
+    "magic_power": 18,
+    "hp": 100,
+    "defence": 7,
+    "magic_resistance": 4,
+    "move_speed": 9,
+    "hp_regen": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_vexana.attack",
+    "duration": 26,
+    "cooltime": 90,
+    "start_timing": 10,
+    "cancelable": true,
+    "range": 60000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "can_use_with_move": false,
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:vexana_basic"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_vexana.skill",
+    "duration": 27,
+    "cooltime": 720,
+    "start_timing": 12,
+    "cancelable": false,
+    "range": 75000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "can_use_with_move": false,
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:vexana_claw"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_vexana.skill2",
+    "duration": 24,
+    "cooltime": 480,
+    "start_timing": 15,
+    "cancelable": false,
+    "range": 76000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "can_use_with_move": false,
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:vexana_warning"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_vexana.ult",
+    "duration": 36,
+    "cooltime": 3120,
+    "start_timing": 20,
+    "cancelable": false,
+    "range": 70000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "can_use_with_move": false,
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:vexana_summon"
+    }
+  },
+  "passive": {
+    "passive_ref": "mlbb_heroes:vexana_nether_touch",
+    "params": {}
+  },
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "mlbb_vexana_basic_shot",
+      "anim": "asset/mlbb_heroes/effects/vexana_basic_shot",
+      "tag": "play",
+      "repeat": true,
+      "z": 1
+    }
+  ],
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_vexana_curse_visual",
+      "anim": "asset/mlbb_heroes/effects/vexana_curse_visual",
+      "tag": "play",
+      "z": 1
+    }
+  ],
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "vexana_curse_burst",
+      "anim": "asset/mlbb_heroes/effects/vexana_curse_burst",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_burst",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_burst",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_blast_warning",
+      "anim": "asset/mlbb_heroes/effects/vexana_blast_warning",
+      "tag": "play",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_blast_impact",
+      "anim": "asset/mlbb_heroes/effects/vexana_blast_impact",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_0",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_0",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_1",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_1",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_2",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_2",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_3",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_3",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_4",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_4",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_5",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_5",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_6",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_6",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "vexana_claw_7",
+      "anim": "asset/mlbb_heroes/effects/vexana_claw_7",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    }
+  ],
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_vexana_skill",
+    "asset/mlbb_heroes/icons/mlbb_vexana_skill2",
+    "asset/mlbb_heroes/icons/mlbb_vexana_ult"
+  ]
+}

@@ -1,16 +1,16 @@
 {
- "mod_id": "mlbb_heroes",
- "name": "MLBB Heroes",
- "author": "Bl0rryFac3",
- "version": "1.1.204",
- "mod_type": "native",
- "contains_code": true,
- "last_updated": "2026-11-27",
- "description": "Adds 32 Mobile Legends heroes to Teamfight Manager 2. Minotaur joins as a tank support with Despair Stomp, Motivation Roar, and Minoan Fury.",
- "dependencies": [
-  {
-   "mod_id": "base",
-   "version": ">=0.7.3"
-  }
- ]
+  "mod_id": "mlbb_heroes",
+  "name": "MLBB Heroes",
+  "author": "Bl0rryFac3",
+  "version": "1.1.206",
+  "mod_type": "native",
+  "contains_code": true,
+  "last_updated": "2026-11-29",
+  "description": "Adds 33 Mobile Legends heroes to Teamfight Manager 2. Vexana joins with Eternal Guard, alongside an eight-language roster update.",
+  "dependencies": [
+    {
+      "mod_id": "base",
+      "version": ">=0.7.3"
+    }
+  ]
 }

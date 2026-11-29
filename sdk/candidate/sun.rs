@@ -158,7 +158,7 @@ fn input(p: Point) -> InputTargetV1 {
     InputTargetV1::pos(crate::world_u64(p.0), crate::world_u64(p.1))
 }
 
-fn clear(grid: &Grid, p: Point) -> bool {
+pub(super) fn clear(grid: &Grid, p: Point) -> bool {
     [
         (0., 0.),
         (4_000., 0.),
@@ -170,7 +170,7 @@ fn clear(grid: &Grid, p: Point) -> bool {
     .all(|d| !grid.solid(p.0 + d.0, p.1 + d.1))
 }
 
-fn approach(grid: &Grid, start: Point, end: Point, max_step: f64) -> Point {
+pub(super) fn approach(grid: &Grid, start: Point, end: Point, max_step: f64) -> Point {
     let Some(aim) = direction(start, end) else {
         return start;
     };
@@ -207,7 +207,7 @@ fn structure(kind: EntityKindV1) -> bool {
     kind == EntityKindV1::Tower || kind == EntityKindV1::Nexus
 }
 
-fn blocked(sim: &StableSim<'_>, id: usize, moving: bool) -> bool {
+pub(super) fn blocked(sim: &StableSim<'_>, id: usize, moving: bool) -> bool {
     sim.get_entity(id).is_none_or(|e| {
         (0..e.cc_count()).filter_map(|i| e.cc_at(i)).any(|cc| {
             cc.tick > 0
@@ -228,7 +228,7 @@ fn blocked(sim: &StableSim<'_>, id: usize, moving: bool) -> bool {
     })
 }
 
-fn animate(sim: &mut StableSim<'_>, id: usize, tag: &str, ticks: u64) {
+pub(super) fn animate(sim: &mut StableSim<'_>, id: usize, tag: &str, ticks: u64) {
     let mut cc = CcV1::of_kind(CcKindV1::Animation, ticks);
     cc.set_name(tag);
     sim.apply_cc(id, &cc);

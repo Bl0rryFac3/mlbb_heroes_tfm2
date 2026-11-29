@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 32 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 33 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.2.0 — Minotaur.** Minotaur is a tank support with a landing shockwave, a healing roar, and a three-hit ultimate. Minoan Fury triggers 12 seconds of Enraged. His champion-select idle, combat animations, official ability icons, and four English voice cues are included.
+**New in v3.3.0 — Vexana.** A ranged mage with a traveling claw, a delayed ground blast, and a summon that prioritizes nearby visible enemy champions. Vexana includes animated sprites, official ability icons, and four English voice cues.
 
-The compact voice bank keeps one recording per retained cue and preserves combat sound effects. The Windows package was playtested on Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.204**.
+All 33 heroes have localized names, skill titles, and descriptions in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows package targets Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.206**.
 
 ---
 
@@ -44,6 +44,7 @@ The compact voice bank keeps one recording per retained cue and preserves combat
 | **Sun** *(Monkey King)* | `mlbb_sun` | Melee Fighter | Data + native Rust | **Simian God** reduces Defense. **Endless Variety / Swift Exchange** and **Clone Techniques** each summon a clone. **Instantaneous Move** brings all three together. |
 | **X.Borg** *(Firaga Armor)* | `mlbb_xborg` | Melee Fighter | Data + native Rust | A separate Firaga reserve controls armor. **Fire Missiles** builds heat while moving, **Fire Stake** pulls targets, and **Last Insanity** has a stronger blast against overheated enemies. |
 | **Minotaur** *(Son of Minos)* | `mlbb_minotaur` | Tank / Support | Data + native Rust | **Despair Stomp** leaps and empowers two basics. **Motivation Roar** heals allies. **Minoan Fury** lands three slams and triggers Enraged. |
+| **Vexana** *(Shimmer of Hope)* | `mlbb_vexana` | Magician | Data + native Rust | **Nether Touch** curses enemies and bursts on death. **Deathly Grasp** pushes and fears. **Eternal Guard** summons a sword fighter that prioritizes enemy champions. |
 
 ---
 
@@ -382,14 +383,24 @@ The compact voice bank keeps one recording per retained cue and preserves combat
 - **Motivation Roar.** Heals Minotaur and the nearby ally with the lowest HP percentage for 220 + 60% Magic Power. Minotaur also recovers 8% of his missing HP. While Enraged, the heal reaches every nearby allied champion.
 - **Minoan Fury.** Slams three times. The first two hits each deal 65 + 40% Attack physical damage and slow. The final blow deals 100 + 55% Attack true damage and knocks enemies airborne. Enraged lasts 12 seconds.
 
+---
+
+### Vexana — Shimmer of Hope (`mlbb_vexana`)
+
+- **Basic attack.** Fires a homing projectile for 100% Attack as physical damage. Reach 60,000. Attack interval 1.5 seconds.
+- **Nether Touch.** Eligible hits curse champions, minions, and regular jungle monsters for 5 seconds. When a cursed enemy dies, it bursts for 35 + 30% Magic Power in a 17,000 radius.
+- **Deathly Grasp.** The claw deals 55 + 35% Magic Power as it pierces ordinary enemies. It stops and pushes back the first enemy champion it hits. After 0.2 seconds, the impact erupts for 40 + 25% Magic Power and fears champions for 0.65 seconds. Cooldown 12 seconds.
+- **Cursed Blast.** Marks a fixed point, then detonates after 0.8 seconds for 125 + 85% Magic Power in a 22,000 radius. Cooldown 8 seconds.
+- **Eternal Guard.** Lands for 100 + 55% Magic Power and knocks up champions for 0.6 seconds. The Guard lasts up to 10 seconds and can swing every 1.2 seconds. It prioritizes visible enemy champions near its own position, pursues them within its tether, and returns to Vexana when it has no reachable target. Its swing splashes for 32 + 22% Magic Power + 1.5% target max HP. The max-HP bonus is capped at 25 against monsters. Cooldown 52 seconds.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_v3.2.0.zip`) from the release assets and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_1.1.206_windows_vexana_guard_candidate.zip`) from the release assets and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.204**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.206**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -407,7 +418,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 32 hero definitions
+│   └── …                            # 33 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -422,6 +433,12 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.3.0
+
+- Vexana joins as hero 33 with Nether Touch, Deathly Grasp, Cursed Blast, and Eternal Guard.
+- Eternal Guard prioritizes visible enemy champions near its position and can take short detours around terrain.
+- Filled missing names, ability titles, and tooltips and corrected translated skill text across eight languages.
 
 ## v3.2.0
 
