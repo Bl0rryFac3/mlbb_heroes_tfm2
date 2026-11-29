@@ -14,6 +14,9 @@ const RING_RADIUS: f64 = 30_000.;
 const CHARGE_RANGE: f64 = 45_000.;
 const ULT_RANGE: f64 = 50_000.;
 const ULT_STEP: f64 = 5_000.;
+const ULT_WINDUP: usize = 8;
+const ULT_APPROACH_LIMIT: usize = 14;
+const ULT_STANDOFF: f64 = 13_000.;
 const CUTS: [usize; 3] = [0, 15, 32];
 const SWEEP_HOLD: u64 = 40;
 const EMPOWER: &str = "mlbb_saber_empowered";
@@ -53,7 +56,21 @@ struct Charge {
 struct Ultimate {
     start: usize,
     target: usize,
+    traveled: f64,
+    first_cut: Option<usize>,
     next_cut: usize,
+}
+
+impl Ultimate {
+    fn new(start: usize, target: usize) -> Self {
+        Self {
+            start,
+            target,
+            traveled: 0.,
+            first_cut: None,
+            next_cut: 0,
+        }
+    }
 }
 
 #[derive(Default)]
@@ -158,7 +175,11 @@ fn attack(sim: &StableSim<'_>, owner: usize) -> usize {
 }
 
 fn orbit_damage(ad: usize) -> usize {
-    26 + ad * 18 / 100
+    18 + ad * 14 / 100
+}
+
+fn launched_damage(ad: usize) -> usize {
+    18 + ad * 18 / 100
 }
 
 fn charge_damage(ad: usize) -> usize {
@@ -305,7 +326,7 @@ fn launch(sim: &mut StableSim<'_>, state: &mut State, owner: usize, target: usiz
         start: now,
         target,
         position,
-        damage: 22 + attack(sim, owner) * 22 / 100,
+        damage: launched_damage(attack(sim, owner)),
         splash: BTreeSet::new(),
     });
 }
@@ -576,10 +597,10 @@ fn ultimate_tick(
     state: &mut State,
     owner: usize,
     ult: &mut Ultimate,
-    here: Point,
 ) -> bool {
     let target = ult.target;
-    let age = sim.tick().saturating_sub(ult.start);
+    let now = sim.tick();
+    let age = now.saturating_sub(ult.start);
     if sun::blocked(sim, owner, false)
         || sun::blocked(sim, owner, true)
         || target_kind(sim, owner, target) != Some(EntityKindV1::Champion)
@@ -590,33 +611,60 @@ fn ultimate_tick(
     let Some(at) = pos(sim, target) else {
         return false;
     };
-    if age <= 8 && distance(here, at) > 13_000. {
-        let ground = grid(sim, state);
-        let travel = (distance(here, at) - 13_000.).min(ULT_STEP);
-        let next = sun::approach(&ground, here, at, travel);
-        if !near_enemy_tower(sim, owner, here, next) {
-            step(sim, owner, &ground, here, next, travel);
-        }
-    }
-    if age < 8 + CUTS[ult.next_cut] {
-        return true;
-    }
     let Some(current) = pos(sim, owner) else {
         return false;
     };
     let ground = grid(sim, state);
-    if distance(current, at) > BASIC_RANGE
-        || distance(sun::approach(&ground, current, at, BASIC_RANGE), at) > 5_000.
+    let mut current = current;
+    if ult.first_cut.is_none() {
+        if age > ULT_APPROACH_LIMIT {
+            sun::animate(sim, owner, "saber_recover", 2);
+            return false;
+        }
+        let budget = (ULT_RANGE - ult.traveled).max(0.);
+        let travel = (distance(current, at) - ULT_STANDOFF)
+            .clamp(0., ULT_STEP)
+            .min(budget);
+        if travel > 1. {
+            let next = sun::approach(&ground, current, at, travel);
+            if !near_enemy_tower(sim, owner, current, next) {
+                let arrived = step(sim, owner, &ground, current, next, travel);
+                ult.traveled += distance(current, arrived);
+                current = arrived;
+            }
+        }
+        if age < ULT_WINDUP {
+            return true;
+        }
+    }
+
+    // Once the first cut connects, base later strikes on that tick rather than
+    // on the original cast. Never write hit animations before true contact.
+    if ult
+        .first_cut
+        .is_some_and(|first| now < first + CUTS[ult.next_cut])
     {
+        return true;
+    }
+    let contact = distance(current, at) <= BASIC_RANGE
+        && distance(sun::approach(&ground, current, at, BASIC_RANGE), at) <= 5_000.;
+    if !contact {
+        if ult.first_cut.is_none() && age < ULT_APPROACH_LIMIT && ult.traveled < ULT_RANGE {
+            if age == ULT_WINDUP {
+                sun::animate(sim, owner, "ult", (ULT_APPROACH_LIMIT - ULT_WINDUP) as u64);
+            }
+            return true;
+        }
         sun::animate(sim, owner, "saber_recover", 2);
         return false;
     }
+    ult.first_cut.get_or_insert(now);
     let (tag, ticks) = [("ult_hit1", 15), ("ult_hit2", 17), ("ult_hit3", 18)][ult.next_cut];
     sun::animate(sim, owner, tag, ticks);
     let raw = sweep_damage(attack(sim, owner), ult.next_cut == 2);
     if physical(sim, owner, target, raw, AttackTypeV1::Skill) {
         if ult.next_cut == 0 && pos(sim, target).is_some() {
-            crate::franco::apply_suppression(sim, target, SWEEP_HOLD);
+            sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, SWEEP_HOLD));
         }
         launch(sim, state, owner, target, at);
     }
@@ -667,7 +715,7 @@ impl StablePassive for Passive {
             }
         }
         if let Some(mut ult) = state.ultimate.take() {
-            if ultimate_tick(sim, &mut state, owner, &mut ult, here) {
+            if ultimate_tick(sim, &mut state, owner, &mut ult) {
                 state.ultimate = Some(ult);
             }
         }
@@ -783,7 +831,11 @@ impl StableEffectType for Move {
                     }
                 }
             }
-            Self::DashLand if state.charge.is_none() && !sun::blocked(sim, owner, true) => {
+            Self::DashLand
+                if state.charge.is_none()
+                    && state.ultimate.is_none()
+                    && !sun::blocked(sim, owner, true) =>
+            {
                 sun::animate(sim, owner, "dash_land", 5);
             }
             Self::Ultimate
@@ -794,11 +846,9 @@ impl StableEffectType for Move {
                     && target_kind(sim, owner, target) == Some(EntityKindV1::Champion)
                     && in_range(sim, owner, target, ULT_RANGE) =>
             {
-                state.ultimate = Some(Ultimate {
-                    start: now,
-                    target,
-                    next_cut: 0,
-                });
+                state.basic = None;
+                state.charge = None;
+                state.ultimate = Some(Ultimate::new(now, target));
                 if viewing {
                     audio::play_priority_voice(sim, owner, "mlbb_saber_voice_ult");
                 }

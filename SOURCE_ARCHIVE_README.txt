@@ -1,6 +1,6 @@
-MLBB Heroes v3.4.0 contains 34 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_tfm2_v3.4.0.zip. The Mods menu shows 1.1.208.
+MLBB Heroes v3.4.0 contains 34 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_1.1.209_windows_saber_hotfix.zip. The Mods menu shows 1.1.209.
 
-Saber's supplied sheets and source media are in source/saber. Rebuild with python tools/compile_saber.py using Pillow and FFmpeg. See docs/release/v3.4.0/BUILD_v3.4.0.md for the final values and verification.
+Saber's supplied sheets and source media are in source/saber. Rebuild with python tools/compile_saber.py using Pillow and FFmpeg. See docs/SABER_1209_PLAYTEST.md for the Saber hotfix and docs/release/v3.4.0/BUILD_v3.4.0.md for the published baseline.
 
 The Rust crate is in sdk/candidate and the matching stable SDK is in sdk/mod-api-stable. Run cargo test --locked --manifest-path sdk/candidate/Cargo.toml.
 

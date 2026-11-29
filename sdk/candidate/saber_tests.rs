@@ -314,7 +314,7 @@ fn the_wider_orbit_hits_at_its_render_position_and_misses_inside_the_ring() {
         .push(Unit::new((92_000, 72_000), EntityKindV1::Champion));
     let mut ring = Orbit::new(0);
     h.sim(|sim| assert!(tick_orbit(sim, 0, &mut ring, (72_000., 72_000.))));
-    assert_eq!(h.damage, [(0, 1, 43)]);
+    assert_eq!(h.damage, [(0, 1, 31)]);
     assert_eq!(ring.contacts.get(&1), Some(&1));
     assert!(!ring.contacts.contains_key(&2));
 }
@@ -374,7 +374,7 @@ fn launched_sword_refunds_only_for_confirmed_primary_and_never_from_orbit() {
     assert_eq!(
         h.damage
             .iter()
-            .filter(|(_, id, raw)| *id == 2 && *raw == 21)
+            .filter(|(_, id, raw)| *id == 2 && *raw == 17)
             .count(),
         1
     );
@@ -396,18 +396,11 @@ fn ultimate_clips_and_damage_share_ticks_and_interruption_cancels_both() {
     for stop in [None, Some(20), Some(36)] {
         let mut h = Host::new();
         let mut state = field();
-        let mut ult = Ultimate {
-            start: 0,
-            target: 1,
-            next_cut: 0,
-        };
+        let mut ult = Ultimate::new(0, 1);
         for t in 1..45 {
             h.now = t;
             h.block = stop == Some(t);
-            let here = h.units[0].pos;
-            if !h.sim(|sim| {
-                ultimate_tick(sim, &mut state, 0, &mut ult, (here.0 as f64, here.1 as f64))
-            }) {
+            if !h.sim(|sim| ultimate_tick(sim, &mut state, 0, &mut ult)) {
                 break;
             }
         }
@@ -417,13 +410,7 @@ fn ultimate_clips_and_damage_share_ticks_and_interruption_cancels_both() {
             _ => 2,
         };
         assert_eq!(h.damage, [(8, 1, 64), (23, 1, 64), (40, 1, 125)][..count]);
-        assert_eq!(
-            h.control,
-            [
-                (8, 1, CcKindV1::Stun.code(), 40),
-                (8, 1, CcKindV1::Bind.code(), 40)
-            ]
-        );
+        assert_eq!(h.control, [(8, 1, CcKindV1::Airborne.code(), 40)]);
         assert_eq!(
             h.clips
                 .iter()
@@ -439,22 +426,10 @@ fn ultimate_clips_and_damage_share_ticks_and_interruption_cancels_both() {
 fn an_unconfirmed_first_cut_does_not_apply_the_hold() {
     let mut h = Host::new();
     let mut state = field();
-    let mut ult = Ultimate {
-        start: 0,
-        target: 1,
-        next_cut: 0,
-    };
+    let mut ult = Ultimate::new(0, 1);
     h.now = 8;
     h.immune = true;
-    h.sim(|sim| {
-        assert!(ultimate_tick(
-            sim,
-            &mut state,
-            0,
-            &mut ult,
-            (72_000., 72_000.)
-        ))
-    });
+    h.sim(|sim| assert!(ultimate_tick(sim, &mut state, 0, &mut ult)));
     assert!(h.control.is_empty());
 }
 
@@ -541,4 +516,95 @@ fn shared_audio_gate_drops_basic_overlap_and_never_queues_headless_priority() {
         assert_eq!(h.sounds.len(), 1);
         assert_eq!(h.queued.len(), 1);
     }
+}
+
+#[test]
+fn triple_sweep_waits_for_a_retreating_target_at_the_cast_range_edge() {
+    let mut h = Host::new();
+    h.units[1].pos = (122_000, 72_000);
+    let mut state = field();
+    let mut ult = Ultimate::new(0, 1);
+    for t in 1..50 {
+        h.now = t;
+        if h.control.is_empty() {
+            h.units[1].pos.0 += 1_800;
+        }
+        if !h.sim(|sim| ultimate_tick(sim, &mut state, 0, &mut ult)) {
+            break;
+        }
+        if t == 8 {
+            assert!(h.damage.is_empty());
+            assert!(h.control.is_empty());
+        }
+    }
+    assert_eq!(h.damage, [(9, 1, 64), (24, 1, 64), (41, 1, 125)]);
+    assert_eq!(h.control, [(9, 1, CcKindV1::Airborne.code(), 40)]);
+    assert_eq!(
+        h.clips
+            .iter()
+            .filter(|(_, tag)| tag.starts_with("ult_hit"))
+            .map(|(t, _)| *t)
+            .collect::<Vec<_>>(),
+        [9, 24, 41]
+    );
+    assert!(ult.traveled <= ULT_RANGE);
+}
+
+#[test]
+fn triple_sweep_times_out_without_a_hit_through_a_wall() {
+    let mut h = Host::new();
+    h.units[0].pos = (52_000, 48_000);
+    h.units[1].pos = (101_000, 48_000);
+    let mut state = State {
+        grid: Some(Arc::new(Grid::from_rows(&[".....", "..#..", "....."]))),
+        ..State::default()
+    };
+    let mut ult = Ultimate::new(0, 1);
+    for t in 1..=ULT_APPROACH_LIMIT {
+        h.now = t;
+        let active = h.sim(|sim| ultimate_tick(sim, &mut state, 0, &mut ult));
+        assert_eq!(active, t != ULT_APPROACH_LIMIT);
+    }
+    assert!(h.units[0].pos.0 < 64_000);
+    assert!(h.damage.is_empty());
+    assert!(h.control.is_empty());
+    assert!(h.clips.iter().all(|(_, tag)| !tag.starts_with("ult_hit")));
+}
+
+#[test]
+fn orbit_and_launched_sword_have_the_lower_damage_budget() {
+    for (ad, orbit, launched, total) in [(96, 31, 35, 237), (173, 42, 49, 329)] {
+        assert_eq!(orbit_damage(ad), orbit);
+        assert_eq!(launched_damage(ad), launched);
+        assert_eq!(2 * orbit_damage(ad) + 5 * launched_damage(ad), total);
+    }
+}
+
+#[test]
+fn native_triple_sweep_cancels_if_its_original_target_disappears_after_contact() {
+    let mut h = Host::new();
+    h.units
+        .push(Unit::new((92_000, 72_000), EntityKindV1::Champion));
+    let mut saber = Passive;
+    h.sim(|sim| {
+        saber.on_spawn(sim, 0, 0);
+        let key = entity_key_ro(sim, 0);
+        let mut state = take(key);
+        state.grid = field().grid;
+        save(key, state);
+        Move::Ultimate.apply(sim, 0, 0, InputTargetV1::target(1));
+    });
+    for t in 1..=45 {
+        h.now = t;
+        if t == 12 {
+            h.units[1].visible = false;
+        }
+        h.sim(|sim| saber.on_update(sim, 0, 0, 0));
+    }
+    assert_eq!(h.damage, [(8, 1, 64)]);
+    assert_eq!(h.control, [(8, 1, CcKindV1::Airborne.code(), 40)]);
+    assert!(h
+        .clips
+        .iter()
+        .all(|(_, tag)| !matches!(tag.as_str(), "ult_hit2" | "ult_hit3")));
 }
