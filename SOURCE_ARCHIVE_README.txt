@@ -1,4 +1,6 @@
-MLBB Heroes v3.3.0 Windows playtest candidate 1.1.206 contains 33 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_v3.3.0.zip.
+MLBB Heroes v3.4.0 contains 34 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_tfm2_v3.4.0.zip. The Mods menu shows 1.1.208.
+
+Saber's supplied sheets and source media are in source/saber. Rebuild with python tools/compile_saber.py using Pillow and FFmpeg. See docs/release/v3.4.0/BUILD_v3.4.0.md for the final values and verification.
 
 The Rust crate is in sdk/candidate and the matching stable SDK is in sdk/mod-api-stable. Run cargo test --locked --manifest-path sdk/candidate/Cargo.toml.
 

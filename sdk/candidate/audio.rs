@@ -290,6 +290,8 @@ impl StableExtension for VoicePathExtension {
 }
 
 pub(crate) const VOICE_CUES: &[(&str, &str, bool, bool)] = &[
+    ("saber_basic", "mlbb_saber_voice_basic", false, false),
+    ("saber_ult", "mlbb_saber_voice_ult", true, true),
     ("minotaur_basic", "mlbb_minotaur_voice_basic", false, false),
     ("minotaur_stomp", "mlbb_minotaur_voice_stomp", true, true),
     ("minotaur_roar", "mlbb_minotaur_voice_roar", true, true),
@@ -1175,6 +1177,8 @@ fn global_voice_remaining(sim: &StableSim<'_>) -> Option<usize> {
 /// plus any sequential delays in their .sound_info files.
 pub(crate) fn voice_lock_ticks(line: &str) -> usize {
     match line {
+        "mlbb_saber_voice_basic" => 41,
+        "mlbb_saber_voice_ult" => 133,
         "mlbb_minotaur_voice_basic" => 61,
         "mlbb_minotaur_voice_stomp" => 67,
         "mlbb_minotaur_voice_roar" => 57,
@@ -1588,6 +1592,9 @@ fn queue_priority_voice(sim: &mut StableSim<'_>, entity_id: usize, line: &str) -
 }
 
 pub(crate) fn play_priority_voice(sim: &mut StableSim<'_>, entity_id: usize, line: &str) -> bool {
+    if !voice_sim_is_audible(sim) {
+        return false;
+    }
     if is_path_voice(line) {
         return play_voice_with_actor_gate(sim, entity_id, line, false);
     }
@@ -1637,6 +1644,9 @@ fn voice_retry_slot(sim: &mut StableSim<'_>, entity_id: usize, suffix: &str) -> 
 
 impl StableEffectType for VoiceCue {
     fn apply(&self, sim: &mut StableSim<'_>, _seed: u64, caster_id: usize, _input: InputTargetV1) {
+        if !voice_sim_is_audible(sim) {
+            return;
+        }
         if is_path_voice(self.line) {
             let _ = play_voice_with_actor_gate(sim, caster_id, self.line, !self.bypass_actor_gate);
             return;

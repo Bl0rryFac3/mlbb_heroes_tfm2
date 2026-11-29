@@ -3,19 +3,19 @@
     "description": {
       "mlbb_minotaur": {
         "name": "Minotaur",
-        "attack": "Swings his hammer for <#ff9028ff>100% Attack<> physical damage. The first two landed basics after Despair Stomp within <#ffb900ff>2s<> deal <#ff9028ff>10 + 2% max HP<> extra physical damage. Hits on structures deal the regular damage and preserve charges.",
-        "passive": "<#5ad0e6ff>Rage Incarnate<>. Skill releases grant <#ffb900ff>Motivation for 3s<>. Recover <#76df9cff>5% + 1% per level, capped at 12%<> of HP lost to enemy champions. Enraged doubles recovery.",
-        "skill": "<#5ad0e6ff>Despair Stomp<>. Leaps to the target area and deals <#ff9028ff>55 + 45% Attack<> physical damage, <#ef5350ff>knocking up for 0.4s and slowing by 40% for 1.4s<>. Enraged widens the stomp and adds <#ff9028ff>10 + 2% max HP<> damage. Cooldown <#ffb900ff>7.5s<>.",
-        "skill2": "<#5ad0e6ff>Motivation Roar<>. Heals Minotaur and the lowest-percentage-HP nearby allied champion for <#76df9cff>220 + 60% Magic Power<>. Minotaur gains an additional <#76df9cff>8% of his missing HP<>. Enraged heals every nearby allied champion. Cooldown <#ffb900ff>9s<>.",
-        "ult": "<#e64a6aff>Minoan Fury<>. Enters <#ffb900ff>Enraged for 12s<> and slams three times while control-immune. The first two hits each deal <#ff9028ff>65 + 40% Attack<> physical damage and <#ef5350ff>slow by 45% for 0.65s<>. The last deals <#ef5350ff>100 + 55% Attack true damage<> and knocks enemies airborne for <#ef5350ff>0.7s<>. Cooldown <#ffb900ff>58s<>."
+        "attack": "Swings for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage. After Despair Stomp, his first <#ffb900ff>2<> landed basics within <#ffb900ff>2s<> deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10 + 2% max HP<> bonus physical damage. Structure hits preserve the charges.",
+        "passive": "<#5ad0e6ff>Rage Incarnate<> — Casting grants Motivation for <#ffb900ff>3s<>. While motivated, heals for <#76df9cff>5% + 1% per level<> of HP lost to enemy champions, up to <#76df9cff>12%<>. Enraged doubles the healing.",
+        "skill": "<#5ad0e6ff>Despair Stomp<> — Leaps and slams the ground for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>55 + 45% AD<> physical damage, knocking up enemies for <#ef5350ff>0.4s<> and slowing them by <#ef5350ff>40%<> for <#ffb900ff>1.4s<>. Enraged widens the slam and adds <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10 + 2% max HP<> damage. Cooldown <#ffb900ff>7.5s<>.",
+        "skill2": "<#5ad0e6ff>Motivation Roar<> — Heals Minotaur and the nearby allied champion with the lowest HP percentage for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>220 + 60% AP<>. Minotaur also restores <#76df9cff>8%<> of his missing HP. Enraged heals all nearby allied champions. Cooldown <#ffb900ff>9s<>.",
+        "ult": "<#e64a6aff>Minoan Fury<> — Enrages for <#ffb900ff>12s<> and slams three times while immune to crowd control. The first two slams each deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>65 + 40% AD<> physical damage and slow by <#ef5350ff>45%<> for <#ffb900ff>0.65s<>. The last deals <#ef5350ff>100 + 55% AD<> true damage and knocks enemies up for <#ef5350ff>0.7s<>. Cooldown <#ffb900ff>58s<>."
       },
       "mlbb_xborg": {
         "name": "X.Borg",
-        "attack": "Armored melee or armorless ember for <#ff9028ff>100% Attack<> physical damage. Basic hits add <#ffb900ff>one heat stack<> to champions and monsters.",
-        "passive": "<#5ad0e6ff>Firaga Guard<>. While armored, take <#ffb900ff>20% less damage<> until Firaga reserve runs out. At <#ffb900ff>four heat stacks<>, later skills deal <#ef5350ff>true damage<> to that target. Hot champions and regular camps can drop supplies for <#76df9cff>12% reserve or 12 recharge energy<>.",
-        "skill": "<#5ad0e6ff>Fire Missiles<>. Spray a moving cone for <#ffb900ff>1.5s<>, hitting each enemy unit up to six times. Heal for <#76df9cff>10% of champion HP damage or 5% of monster HP damage<>, up to 12 HP per pulse. Also restore <#76df9cff>up to 6 Firaga reserve or 3 recharge energy<> per pulse. Armorless fire is narrower and longer at <#ff9028ff>60% damage<>. Cooldown <#ffb900ff>5s<>.",
-        "skill2": "<#5ad0e6ff>Fire Stake<>. Throw five stakes and recall them after <#ffb900ff>1.2s<>. Returning stakes damage and pull each enemy once, <#ffb900ff>add one heat stack<> to champions and monsters, and collect supplies. Armorless stakes reach farther. Cooldown <#ffb900ff>10s<>.",
-        "ult": "<#5ad0e6ff>Last Insanity<>. Charge and spin while armored, hitting up to <#ffb900ff>six times over 3s<>. Detonate for <#ef5350ff>100 + 6% target max HP true damage<>, increased by <#ef5350ff>50% against overheated targets<>. Epic blast damage is capped at 150. Armor break forces a half-strength blast. Cooldown <#ffb900ff>44s<>."
+        "attack": "Deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage. Strikes in melee with armor or fires an ember without it. Hits add a heat stack to champions and monsters.",
+        "passive": "<#5ad0e6ff>Firaga Guard<> — Takes <#ffb900ff>20%<> less damage while armored. At <#ffb900ff>4<> heat stacks, skills deal <#ef5350ff>true damage<> to that enemy. Hot champions and regular camps can drop supplies for <#76df9cff>12% Firaga reserve<> or <#76df9cff>12 recharge energy<>.",
+        "skill": "<#5ad0e6ff>Fire Missiles<> — Sprays fire for <#ffb900ff>1.5s<> while moving, hitting each enemy up to <#ffb900ff>6<> times. Each pulse heals for <#76df9cff>10%<> of champion HP damage or <#76df9cff>5%<> of monster HP damage, up to <#76df9cff>12 HP<>, and restores up to <#76df9cff>6 Firaga reserve<> or <#76df9cff>3 recharge energy<>. Armorless fire is narrower, reaches farther and deals <#ffb900ff>60%<> damage. Cooldown <#ffb900ff>5s<>.",
+        "skill2": "<#5ad0e6ff>Fire Stake<> — Throws <#ffb900ff>5<> stakes and recalls them after <#ffb900ff>1.2s<>. Returning stakes damage and pull each enemy once, add heat to champions and monsters, and collect supplies. Armorless stakes reach farther. Cooldown <#ffb900ff>10s<>.",
+        "ult": "<#5ad0e6ff>Last Insanity<> — Charges and spins in armor for <#ffb900ff>3s<>, hitting up to <#ffb900ff>6<> times. Explodes for <#ef5350ff>100 + 6% target max HP<> true damage, increased by <#ef5350ff>50%<> against overheated enemies. Epic monsters take at most <#ffb900ff>150<> from the blast. Armor break triggers a half-strength blast. Cooldown <#ffb900ff>44s<>."
       },
       "mlbb_sun": {
         "name": "Sun",
@@ -259,11 +259,19 @@
       },
       "mlbb_vexana": {
         "name": "Vexana",
-        "attack": "Fires a bolt for <#ff9028ff>100% Attack<> physical damage.",
-        "passive": "<#5ad0e6ff>Nether Touch<>. Hits from Vexana and her Guard curse eligible enemies for <#ffb900ff>5s<>. A cursed champion, minion or regular jungle monster that dies bursts in <#ffb900ff>17,000<> range for <#5ad0e6ff>35 + 30% Magic Power<> magic damage. The burst does not apply the curse.",
-        "skill": "<#5ad0e6ff>Deathly Grasp<>. Launches a claw that pierces lesser enemies for <#5ad0e6ff>55 + 35% Magic Power<> magic damage and stops on its first enemy champion, pushing them back. After <#ffb900ff>0.2s<>, the impact point erupts for <#5ad0e6ff>40 + 25% Magic Power<> magic damage in <#ffb900ff>19,000<> range and fears champions once for <#ffb900ff>0.65s<>. Reach <#ffb900ff>75,000<>. Cooldown <#ffb900ff>12s<>.",
-        "skill2": "<#5ad0e6ff>Cursed Blast<>. Marks the chosen spot. After <#ffb900ff>0.8s<>, the mark erupts for <#5ad0e6ff>125 + 85% Magic Power<> magic damage in <#ffb900ff>22,000<> range. Cast range <#ffb900ff>76,000<>. Cooldown <#ffb900ff>8s<>.",
-        "ult": "<#e64a6aff>Eternal Guard<>. Summons a Guard for <#ffb900ff>10s<>. It lands for <#5ad0e6ff>100 + 55% Magic Power<> magic damage within <#ffb900ff>25,000<> and knocks up enemy champions for <#ffb900ff>0.6s<>. It stays near Vexana within <#ffb900ff>35,000<> and swings every <#ffb900ff>1.2s<> for <#5ad0e6ff>32 + 22% Magic Power + 1.5% target max HP<> magic damage in an area. Max HP bonus is capped at <#ffb900ff>25<> against monsters. Cast range <#ffb900ff>70,000<>. Cooldown <#ffb900ff>52s<>."
+        "attack": "Fires a bolt for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Nether Touch<> — Vexana and her Guard curse champions, minions and regular jungle monsters for <#ffb900ff>5s<>. Cursed enemies explode on death for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>35 + 30% AP<> magic damage within <#ffb900ff>17,000<>. The blast cannot curse.",
+        "skill": "<#5ad0e6ff>Deathly Grasp<> — Sends a claw through enemies for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>55 + 35% AP<> magic damage. It stops at the first enemy champion and pushes them back. After <#ffb900ff>0.2s<>, the impact bursts for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>40 + 25% AP<> magic damage within <#ffb900ff>19,000<> and fears champions for <#ef5350ff>0.65s<>. Reach <#ffb900ff>75,000<>. Cooldown <#ffb900ff>12s<>.",
+        "skill2": "<#5ad0e6ff>Cursed Blast<> — Marks the ground. After <#ffb900ff>0.8s<>, it bursts for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>125 + 85% AP<> magic damage within <#ffb900ff>22,000<>. Cast range <#ffb900ff>76,000<>. Cooldown <#ffb900ff>8s<>.",
+        "ult": "<#e64a6aff>Eternal Guard<> — Summons a Guard for <#ffb900ff>10s<>. It lands for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 55% AP<> magic damage within <#ffb900ff>25,000<> and knocks up champions for <#ef5350ff>0.6s<>. It hunts visible enemies within <#ffb900ff>35,000<> of itself, favoring champions, and returns to Vexana if it finds none. Its swings deal <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>32 + 22% AP + 1.5% target max HP<> area magic damage every <#ffb900ff>1.2s<>. The max-HP bonus is capped at <#ffb900ff>25<> against monsters. Cast range <#ffb900ff>70,000<>. Cooldown <#ffb900ff>52s<>."
+      },
+      "mlbb_saber": {
+        "name": "Saber",
+        "attack": "Slashes for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Enemy’s Bane<> — Damaging champions, minions or jungle monsters reduces their Defense by <#ffb900ff>2<> for <#ffb900ff>5s<>. Stacks up to <#ffb900ff>5<> times and refreshes on hit.",
+        "skill": "<#5ad0e6ff>Orbiting Swords<> — Summons <#ffb900ff>5<> swords for <#ffb900ff>4s<>. Each can cut an enemy for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 18% AD<> physical damage, up to <#ffb900ff>2<> orbit hits per target. A basic or Triple Sweep hit launches a sword for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 22% AD<> physical damage, halved for minions and enemies along its path. Hitting the main target cuts S1 cooldown by <#ffb900ff>0.25s<> and S2 by <#ffb900ff>0.5s<>. Cooldown <#ffb900ff>5s<>.",
+        "skill2": "<#5ad0e6ff>Charge<> — Dashes forward, dealing <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% AD<> physical damage to enemies in his path. His next basic within <#ffb900ff>3s<> lunges, deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% AD<> physical damage and slows by <#ef5350ff>30%<> for <#ffb900ff>0.7s<>. Cooldown <#ffb900ff>4s<>.",
+        "ult": "<#e64a6aff>Triple Sweep<> — Dashes to an enemy champion and strikes three times. The first cut stuns and roots for <#ef5350ff>0.67s<>. The first two cuts deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% AD<> each. The last deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% AD<>. All three deal physical damage. Ends early if Saber is interrupted. Cooldown <#ffb900ff>22s<>."
       }
     },
     "skill_name": {
@@ -464,6 +472,12 @@
         "skill1": "Deathly Grasp",
         "skill2": "Cursed Blast",
         "ult": "Eternal Guard"
+      },
+      "mlbb_saber": {
+        "passive": "Enemy’s Bane",
+        "skill1": "Orbiting Swords",
+        "skill2": "Charge",
+        "ult": "Triple Sweep"
       }
     }
   },
@@ -731,7 +745,15 @@
         "passive": "<#5ad0e6ff>冥界之触<>. 薇克莎娜与守卫的命中会诅咒符合条件的敌人，持续 <#ffb900ff>5秒<>。受诅咒的英雄、小兵或普通野怪死亡时爆炸，在 <#ffb900ff>17,000<> 范围内造成 <#5ad0e6ff>35 + 30% 法术强度<> 的魔法伤害。爆炸不会施加诅咒。",
         "skill": "<#5ad0e6ff>死亡之握<>. 放出利爪，穿过普通敌人并造成 <#5ad0e6ff>55 + 35% 法术强度<> 的魔法伤害，命中首名敌方英雄时停止并将其击退。<#ffb900ff>0.2秒<> 后，命中点爆发，在 <#ffb900ff>19,000<> 范围内造成 <#5ad0e6ff>40 + 25% 法术强度<> 的魔法伤害，并使英雄恐惧一次，持续 <#ffb900ff>0.65秒<>。射程 <#ffb900ff>75,000<>。冷却 <#ffb900ff>12秒<>。",
         "skill2": "<#5ad0e6ff>诅咒爆破<>. 标记选定位置。<#ffb900ff>0.8秒<> 后，标记爆发，在 <#ffb900ff>22,000<> 范围内造成 <#5ad0e6ff>125 + 85% 法术强度<> 的魔法伤害。施法距离 <#ffb900ff>76,000<>。冷却 <#ffb900ff>8秒<>。",
-        "ult": "<#e64a6aff>永恒守卫<>. 召唤守卫，持续 <#ffb900ff>10秒<>。守卫落地时在 <#ffb900ff>25,000<> 范围内造成 <#5ad0e6ff>100 + 55% 法术强度<> 的魔法伤害，并击飞敌方英雄 <#ffb900ff>0.6秒<>。守卫在薇克莎娜周围 <#ffb900ff>35,000<> 范围内行动，每 <#ffb900ff>1.2秒<> 挥击一次，造成 <#5ad0e6ff>32 + 22% 法术强度 + 1.5% 目标最大生命值<> 的范围魔法伤害。对野怪的最大生命值附加伤害上限为 <#ffb900ff>25<>。施法距离 <#ffb900ff>70,000<>。冷却 <#ffb900ff>52秒<>。"
+        "ult": "<#e64a6aff>永恒守卫<> — 召唤守卫，持续 <#ffb900ff>10秒<>。守卫落地时在 <#ffb900ff>25,000<> 范围内造成 <#5ad0e6ff>100 + 55% 法术强度<> 的魔法伤害，并击飞敌方英雄 <#ffb900ff>0.6秒<>。守卫会追击自身周围 <#ffb900ff>35,000<> 范围内可见的敌人，优先攻击英雄。无目标时返回薇克莎娜身边。守卫每 <#ffb900ff>1.2秒<> 挥击一次，造成 <#5ad0e6ff>32 + 22% 法术强度 + 1.5% 目标最大生命值<> 的范围魔法伤害。对野怪的最大生命值附加伤害上限为 <#ffb900ff>25<>。施法距离 <#ffb900ff>70,000<>。冷却 <#ffb900ff>52秒<>。"
+      },
+      "mlbb_saber": {
+        "name": "萨贝尔",
+        "attack": "挥剑造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<>的物理伤害。",
+        "passive": "<#5ad0e6ff>破甲<> — 对英雄、小兵或野怪造成伤害时，使其物理防御降低<#ffb900ff>2<>点，持续<#ffb900ff>5秒<>。最多叠加<#ffb900ff>5层<>，再次命中刷新持续时间。",
+        "skill": "<#5ad0e6ff>环刃<> — 召出<#ffb900ff>5把剑<>环绕自身<#ffb900ff>4秒<>。每次环刃命中造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 18%攻击力<>的物理伤害，每个敌人最多受到<#ffb900ff>2次<>环刃伤害。普攻或三连斩命中时射出一把剑，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 22%攻击力<>的物理伤害，对小兵和沿途敌人的伤害减半。命中主要目标使一技能冷却缩短<#ffb900ff>0.25秒<>，二技能缩短<#ffb900ff>0.5秒<>。 冷却 <#ffb900ff>5秒<>。",
+        "skill2": "<#5ad0e6ff>突进<> — 向前突进，对沿途敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40%攻击力<>的物理伤害。<#ffb900ff>3秒<>内的下次普攻会突向目标，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145%攻击力<>的物理伤害，并使其<#ef5350ff>减速30%<>，持续<#ffb900ff>0.7秒<>。 冷却 <#ffb900ff>4秒<>。",
+        "ult": "<#e64a6aff>三连斩<> — 突向一名敌方英雄并连斩三次。首斩眩晕并定身<#ef5350ff>0.67秒<>。前两斩各造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28%攻击力<>的物理伤害，末斩造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56%攻击力<>的物理伤害。萨贝尔被打断时，取消剩余斩击。 冷却 <#ffb900ff>22秒<>。"
       }
     },
     "skill_name": {
@@ -932,6 +954,12 @@
         "skill1": "死亡之握",
         "skill2": "诅咒爆破",
         "ult": "永恒守卫"
+      },
+      "mlbb_saber": {
+        "passive": "破甲",
+        "skill1": "环刃",
+        "skill2": "突进",
+        "ult": "三连斩"
       }
     }
   },
@@ -1199,7 +1227,15 @@
         "passive": "<#5ad0e6ff>冥界之觸<>. 薇克莎娜與守衛的命中會詛咒符合條件的敵人，持續 <#ffb900ff>5秒<>。受詛咒的英雄、小兵或普通野怪死亡時爆炸，在 <#ffb900ff>17,000<> 範圍內造成 <#5ad0e6ff>35 + 30% 法術強度<> 的魔法傷害。爆炸不會施加詛咒。",
         "skill": "<#5ad0e6ff>死亡之握<>. 放出利爪，穿過普通敵人並造成 <#5ad0e6ff>55 + 35% 法術強度<> 的魔法傷害，命中首名敵方英雄時停止並將其擊退。<#ffb900ff>0.2秒<> 後，命中點爆發，在 <#ffb900ff>19,000<> 範圍內造成 <#5ad0e6ff>40 + 25% 法術強度<> 的魔法傷害，並使英雄恐懼一次，持續 <#ffb900ff>0.65秒<>。射程 <#ffb900ff>75,000<>。冷卻 <#ffb900ff>12秒<>。",
         "skill2": "<#5ad0e6ff>詛咒爆破<>. 標記指定位置。<#ffb900ff>0.8秒<> 後，標記爆發，在 <#ffb900ff>22,000<> 範圍內造成 <#5ad0e6ff>125 + 85% 法術強度<> 的魔法傷害。施法距離 <#ffb900ff>76,000<>。冷卻 <#ffb900ff>8秒<>。",
-        "ult": "<#e64a6aff>永恆守衛<>. 召喚守衛，持續 <#ffb900ff>10秒<>。守衛落地時在 <#ffb900ff>25,000<> 範圍內造成 <#5ad0e6ff>100 + 55% 法術強度<> 的魔法傷害，並擊飛敵方英雄 <#ffb900ff>0.6秒<>。守衛在薇克莎娜周圍 <#ffb900ff>35,000<> 範圍內行動，每 <#ffb900ff>1.2秒<> 揮擊一次，造成 <#5ad0e6ff>32 + 22% 法術強度 + 1.5% 目標最大生命值<> 的範圍魔法傷害。對野怪的最大生命值附加傷害上限為 <#ffb900ff>25<>。施法距離 <#ffb900ff>70,000<>。冷卻 <#ffb900ff>52秒<>。"
+        "ult": "<#e64a6aff>永恆守衛<> — 召喚守衛，持續 <#ffb900ff>10秒<>。守衛落地時在 <#ffb900ff>25,000<> 範圍內造成 <#5ad0e6ff>100 + 55% 法術強度<> 的魔法傷害，並擊飛敵方英雄 <#ffb900ff>0.6秒<>。守衛會追擊自身周圍 <#ffb900ff>35,000<> 範圍內可見的敵人，優先攻擊英雄。無目標時返回薇克莎娜身邊。守衛每 <#ffb900ff>1.2秒<> 揮擊一次，造成 <#5ad0e6ff>32 + 22% 法術強度 + 1.5% 目標最大生命值<> 的範圍魔法傷害。對野怪的最大生命值附加傷害上限為 <#ffb900ff>25<>。施法距離 <#ffb900ff>70,000<>。冷卻 <#ffb900ff>52秒<>。"
+      },
+      "mlbb_saber": {
+        "name": "薩貝爾",
+        "attack": "揮劍造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<>的物理傷害。",
+        "passive": "<#5ad0e6ff>破甲<> — 對英雄、小兵或野怪造成傷害時，使其物理防禦降低<#ffb900ff>2<>點，持續<#ffb900ff>5秒<>。最多疊加<#ffb900ff>5層<>，再次命中刷新持續時間。",
+        "skill": "<#5ad0e6ff>環刃<> — 召出<#ffb900ff>5把劍<>環繞自身<#ffb900ff>4秒<>。每次環刃命中造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 18%攻擊力<>的物理傷害，每個敵人最多受到<#ffb900ff>2次<>環刃傷害。普攻或三連斬命中時射出一把劍，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 22%攻擊力<>的物理傷害，對小兵和沿途敵人的傷害減半。命中主要目標使一技能冷卻縮短<#ffb900ff>0.25秒<>，二技能縮短<#ffb900ff>0.5秒<>。 冷卻 <#ffb900ff>5秒<>。",
+        "skill2": "<#5ad0e6ff>突進<> — 向前突進，對沿途敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40%攻擊力<>的物理傷害。<#ffb900ff>3秒<>內的下次普攻會突向目標，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145%攻擊力<>的物理傷害，並使其<#ef5350ff>緩速30%<>，持續<#ffb900ff>0.7秒<>。 冷卻 <#ffb900ff>4秒<>。",
+        "ult": "<#e64a6aff>三連斬<> — 突向一名敵方英雄並連斬三次。首斬暈眩並定身<#ef5350ff>0.67秒<>。前兩斬各造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28%攻擊力<>的物理傷害，末斬造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56%攻擊力<>的物理傷害。薩貝爾被打斷時，取消剩餘斬擊。 冷卻 <#ffb900ff>22秒<>。"
       }
     },
     "skill_name": {
@@ -1400,6 +1436,12 @@
         "skill1": "死亡之握",
         "skill2": "詛咒爆破",
         "ult": "永恆守衛"
+      },
+      "mlbb_saber": {
+        "passive": "破甲",
+        "skill1": "環刃",
+        "skill2": "突進",
+        "ult": "三連斬"
       }
     }
   },
@@ -1667,7 +1709,15 @@
         "passive": "<#5ad0e6ff>명계의 손길<>. 벡사나와 수호자의 공격이 대상에게 <#ffb900ff>5초<> 동안 저주를 겁니다. 저주에 걸린 적 챔피언, 미니언 또는 일반 정글 몬스터가 죽으면 <#ffb900ff>17,000<> 범위에 <#5ad0e6ff>35 + 30% 마법 공격력<>의 마법 피해를 줍니다. 폭발은 저주를 옮기지 않습니다.",
         "skill": "<#5ad0e6ff>죽음의 손아귀<>. 발톱이 일반 적을 관통하며 <#5ad0e6ff>55 + 35% 마법 공격력<>의 마법 피해를 주고, 처음 맞은 적 챔피언 앞에서 멈추며 대상을 밀쳐 냅니다. <#ffb900ff>0.2초<> 후 충돌 지점이 폭발해 <#ffb900ff>19,000<> 범위에 <#5ad0e6ff>40 + 25% 마법 공격력<>의 마법 피해를 주고 챔피언에게 한 번 <#ffb900ff>0.65초<> 동안 공포를 겁니다. 사거리 <#ffb900ff>75,000<>. 재사용 대기시간 <#ffb900ff>12초<>.",
         "skill2": "<#5ad0e6ff>저주의 폭발<>. 지정한 지점을 표시합니다. <#ffb900ff>0.8초<> 후 그 지점이 폭발해 <#ffb900ff>22,000<> 범위에 <#5ad0e6ff>125 + 85% 마법 공격력<>의 마법 피해를 줍니다. 시전 거리 <#ffb900ff>76,000<>. 재사용 대기시간 <#ffb900ff>8초<>.",
-        "ult": "<#e64a6aff>영원한 수호자<>. <#ffb900ff>10초<> 동안 수호자를 소환합니다. 착지 시 <#ffb900ff>25,000<> 범위에 <#5ad0e6ff>100 + 55% 마법 공격력<>의 마법 피해를 주고 적 챔피언을 <#ffb900ff>0.6초<> 동안 띄웁니다. 수호자는 벡사나 주변 <#ffb900ff>35,000<> 범위에서 움직이며 <#ffb900ff>1.2초<>마다 휘둘러 주변에 <#5ad0e6ff>32 + 22% 마법 공격력 + 1.5% 대상 최대 체력<>의 마법 피해를 줍니다. 몬스터에 대한 최대 체력 비례 추가 피해는 최대 <#ffb900ff>25<>입니다. 시전 거리 <#ffb900ff>70,000<>. 재사용 대기시간 <#ffb900ff>52초<>."
+        "ult": "<#e64a6aff>영원한 수호자<> — <#ffb900ff>10초<> 동안 수호자를 소환합니다. 착지 시 <#ffb900ff>25,000<> 범위에 <#5ad0e6ff>100 + 55% 마법 공격력<>의 마법 피해를 주고 적 챔피언을 <#ffb900ff>0.6초<> 동안 띄웁니다. 수호자는 자신을 중심으로 <#ffb900ff>35,000<> 이내의 보이는 적을 추격하며 챔피언을 우선합니다. 대상이 없으면 벡사나에게 돌아갑니다. <#ffb900ff>1.2초<>마다 휘둘러 주변에 <#5ad0e6ff>32 + 22% 마법 공격력 + 1.5% 대상 최대 체력<>의 마법 피해를 줍니다. 몬스터에 대한 최대 체력 비례 추가 피해는 최대 <#ffb900ff>25<>입니다. 시전 거리 <#ffb900ff>70,000<>. 재사용 대기시간 <#ffb900ff>52초<>."
+      },
+      "mlbb_saber": {
+        "name": "세이버",
+        "attack": "검을 휘둘러 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<>만큼 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>적의 재앙<> — 챔피언, 미니언, 정글 몬스터에게 피해를 주면 <#ffb900ff>5초<> 동안 방어력이 <#ffb900ff>2<> 감소합니다. 최대 <#ffb900ff>5회<> 중첩되며 다시 피해를 주면 지속시간이 갱신됩니다.",
+        "skill": "<#5ad0e6ff>회전 검<> — 검 <#ffb900ff>5자루<>를 <#ffb900ff>4초<> 동안 회전시킵니다. 같은 적에게 최대 <#ffb900ff>2회<>, 매번 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 공격력의 18%<>의 물리 피해를 줍니다. 기본 공격이나 삼연격이 적중하면 검을 날려 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 공격력의 22%<>의 물리 피해를 줍니다. 미니언과 경로상의 적은 절반의 피해를 받습니다. 주 대상에 적중하면 회전 검과 돌진의 재사용 대기시간이 각각 <#ffb900ff>0.25초<>, <#ffb900ff>0.5초<> 줄어듭니다. 재사용 대기시간 <#ffb900ff>5초<>.",
+        "skill2": "<#5ad0e6ff>돌진<> — 전방으로 돌진해 경로상의 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 공격력의 40%<>의 물리 피해를 줍니다. <#ffb900ff>3초<> 안에 쓰는 다음 기본 공격은 적에게 파고들어 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 공격력의 145%<>의 물리 피해를 주고 <#ffb900ff>0.7초<> 동안 <#ef5350ff>30%<> 둔화시킵니다. 재사용 대기시간 <#ffb900ff>4초<>.",
+        "ult": "<#e64a6aff>삼연격<> — 적 챔피언에게 돌진해 세 번 벱니다. 첫 타격은 대상을 <#ef5350ff>0.67초<> 동안 기절시키고 속박합니다. 앞의 두 타격은 각각 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 공격력의 28%<>, 마지막 타격은 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 공격력의 56%<>의 물리 피해를 줍니다. 세이버가 방해를 받으면 남은 공격이 취소됩니다. 재사용 대기시간 <#ffb900ff>22초<>."
       }
     },
     "skill_name": {
@@ -1868,6 +1918,12 @@
         "skill1": "죽음의 손아귀",
         "skill2": "저주의 폭발",
         "ult": "영원한 수호자"
+      },
+      "mlbb_saber": {
+        "passive": "적의 재앙",
+        "skill1": "회전 검",
+        "skill2": "돌진",
+        "ult": "삼연격"
       }
     }
   },
@@ -2135,7 +2191,15 @@
         "passive": "<#5ad0e6ff>冥界の接触<>. ヴェクサナと守護者の命中で対象に<#ffb900ff>5秒<>間の呪いをかける。呪われた敵チャンピオン、ミニオン、通常のジャングルモンスターが倒れると、<#ffb900ff>17,000<>の範囲に<#5ad0e6ff>35 + 30% 魔力<>の魔法ダメージを与える。爆発では呪いを付与しない。",
         "skill": "<#5ad0e6ff>死の掌握<>. 爪を放つ。一般の敵を貫いて<#5ad0e6ff>55 + 35% 魔力<>の魔法ダメージを与え、最初に命中した敵チャンピオンを押し戻して止まる。<#ffb900ff>0.2秒<>後、着弾地点が爆発し、範囲<#ffb900ff>19,000<>に<#5ad0e6ff>40 + 25% 魔力<>の魔法ダメージを与え、チャンピオンを一度だけ<#ffb900ff>0.65秒<>間恐怖状態にする。射程<#ffb900ff>75,000<>。クールダウン<#ffb900ff>12秒<>。",
         "skill2": "<#5ad0e6ff>呪いの爆発<>. 指定地点をマークする。<#ffb900ff>0.8秒<>後、その地点が爆発し、範囲<#ffb900ff>22,000<>に<#5ad0e6ff>125 + 85% 魔力<>の魔法ダメージを与える。発動射程<#ffb900ff>76,000<>。クールダウン<#ffb900ff>8秒<>。",
-        "ult": "<#e64a6aff>永遠の守護者<>. 守護者を<#ffb900ff>10秒<>間召喚する。着地時、範囲<#ffb900ff>25,000<>に<#5ad0e6ff>100 + 55% 魔力<>の魔法ダメージを与え、敵チャンピオンを<#ffb900ff>0.6秒<>間打ち上げる。守護者はヴェクサナから<#ffb900ff>35,000<>以内で戦い、<#ffb900ff>1.2秒<>ごとに剣を振って<#5ad0e6ff>32 + 22% 魔力 + 1.5% 対象の最大HP<>の範囲魔法ダメージを与える。モンスターへの最大HP比例追加ダメージは<#ffb900ff>25<>が上限。発動射程<#ffb900ff>70,000<>。クールダウン<#ffb900ff>52秒<>。"
+        "ult": "<#e64a6aff>永遠の守護者<> — 守護者を<#ffb900ff>10秒<>間召喚する。着地時、範囲<#ffb900ff>25,000<>に<#5ad0e6ff>100 + 55% 魔力<>の魔法ダメージを与え、敵チャンピオンを<#ffb900ff>0.6秒<>間打ち上げる。守護者は自身の周囲<#ffb900ff>35,000<>以内で視認できる敵を追い、チャンピオンを優先する。敵がいなければヴェクサナの元に戻る。<#ffb900ff>1.2秒<>ごとに剣を振って<#5ad0e6ff>32 + 22% 魔力 + 1.5% 対象の最大HP<>の範囲魔法ダメージを与える。モンスターへの最大HP比例追加ダメージは<#ffb900ff>25<>が上限。発動射程<#ffb900ff>70,000<>。クールダウン<#ffb900ff>52秒<>。"
+      },
+      "mlbb_saber": {
+        "name": "セイバー",
+        "attack": "剣で斬りつけ、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>破甲の刃<> — チャンピオン、ミニオン、ジャングルモンスターにダメージを与えると、<#ffb900ff>5秒間<>物理防御を<#ffb900ff>2<>下げる。最大<#ffb900ff>5スタック<>。再び当てると効果時間が更新される。",
+        "skill": "<#5ad0e6ff>旋回剣<> — <#ffb900ff>5本の剣<>を<#ffb900ff>4秒間<>旋回させる。同じ敵に最大<#ffb900ff>2回<>、毎回<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 攻撃力の18%<>の物理ダメージを与える。通常攻撃か三連斬が当たると剣を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 攻撃力の22%<>の物理ダメージを与える。ミニオンと軌道上の敵へのダメージは半減する。主対象への命中で旋回剣は<#ffb900ff>0.25秒<>、突進は<#ffb900ff>0.5秒<>クールダウンが縮まる。 クールダウン <#ffb900ff>5秒<>。",
+        "skill2": "<#5ad0e6ff>突進<> — 前方へ突進し、通過した敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 攻撃力の40%<>の物理ダメージを与える。<#ffb900ff>3秒以内<>の次の通常攻撃は敵に踏み込み、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 攻撃力の145%<>の物理ダメージを与え、<#ffb900ff>0.7秒間<><#ef5350ff>30%<>スロウをかける。 クールダウン <#ffb900ff>4秒<>。",
+        "ult": "<#e64a6aff>三連斬<> — 敵チャンピオンに接近して三連撃を放つ。初撃で<#ef5350ff>0.67秒間<>スタンと移動不能を与える。前の二撃はそれぞれ<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 攻撃力の28%<>、最後は<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 攻撃力の56%<>の物理ダメージ。セイバーが妨害されると残りの攻撃は中断される。 クールダウン <#ffb900ff>22秒<>。"
       }
     },
     "skill_name": {
@@ -2336,6 +2400,12 @@
         "skill1": "死の掌握",
         "skill2": "呪いの爆発",
         "ult": "永遠の守護者"
+      },
+      "mlbb_saber": {
+        "passive": "破甲の刃",
+        "skill1": "旋回剣",
+        "skill2": "突進",
+        "ult": "三連斬"
       }
     }
   },
@@ -2603,7 +2673,15 @@
         "passive": "<#5ad0e6ff>Toucher du néant<>. Les coups de Vexana et de son Garde maudissent les ennemis éligibles pendant <#ffb900ff>5 s<>. Un champion, un sbire ou un monstre ordinaire de la jungle maudit explose en mourant et inflige <#5ad0e6ff>35 + 30% Puissance magique<> de dégâts magiques dans un rayon de <#ffb900ff>17,000<>. Cette explosion ne propage pas la malédiction.",
         "skill": "<#5ad0e6ff>Étreinte mortelle<>. Lance une griffe qui traverse les ennemis ordinaires en infligeant <#5ad0e6ff>55 + 35% Puissance magique<> de dégâts magiques. Elle s’arrête sur le premier champion ennemi et le repousse. Après <#ffb900ff>0.2 s<>, le point d’impact explose et inflige <#5ad0e6ff>40 + 25% Puissance magique<> de dégâts magiques dans un rayon de <#ffb900ff>19,000<>. Les champions subissent une seule fois la peur pendant <#ffb900ff>0.65 s<>. Portée <#ffb900ff>75,000<>. Recharge <#ffb900ff>12 s<>.",
         "skill2": "<#5ad0e6ff>Explosion maudite<>. Marque le point choisi. Après <#ffb900ff>0.8 s<>, il explose et inflige <#5ad0e6ff>125 + 85% Puissance magique<> de dégâts magiques dans un rayon de <#ffb900ff>22,000<>. Portée <#ffb900ff>76,000<>. Recharge <#ffb900ff>8 s<>.",
-        "ult": "<#e64a6aff>Garde éternel<>. Invoque un Garde pendant <#ffb900ff>10 s<>. À l’atterrissage, il inflige <#5ad0e6ff>100 + 55% Puissance magique<> de dégâts magiques dans un rayon de <#ffb900ff>25,000<> et projette les champions ennemis en l’air pendant <#ffb900ff>0.6 s<>. Le Garde reste à moins de <#ffb900ff>35,000<> de Vexana et frappe toutes les <#ffb900ff>1.2 s<>, infligeant <#5ad0e6ff>32 + 22% Puissance magique + 1.5% PV max de la cible<> de dégâts magiques de zone. Le bonus basé sur les PV max est limité à <#ffb900ff>25<> contre les monstres. Portée <#ffb900ff>70,000<>. Recharge <#ffb900ff>52 s<>."
+        "ult": "<#e64a6aff>Garde éternel<> — Invoque un Garde pendant <#ffb900ff>10 s<>. À l’atterrissage, il inflige <#5ad0e6ff>100 + 55% Puissance magique<> de dégâts magiques dans un rayon de <#ffb900ff>25,000<> et projette les champions ennemis en l’air pendant <#ffb900ff>0.6 s<>. Le Garde poursuit les ennemis visibles à moins de <#ffb900ff>35 000<> de lui, en priorité les champions, et revient à Vexana sans cible. Il frappe toutes les <#ffb900ff>1.2 s<>, infligeant <#5ad0e6ff>32 + 22% Puissance magique + 1.5% PV max de la cible<> de dégâts magiques de zone. Le bonus basé sur les PV max est limité à <#ffb900ff>25<> contre les monstres. Portée <#ffb900ff>70,000<>. Recharge <#ffb900ff>52 s<>."
+      },
+      "mlbb_saber": {
+        "name": "Saber",
+        "attack": "Frappe à l’épée et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100 % de l’attaque<> en dégâts physiques.",
+        "passive": "<#5ad0e6ff>Fléau des ennemis<> — Infliger des dégâts à un champion, un sbire ou un monstre de la jungle lui retire <#ffb900ff>2<> points de défense pendant <#ffb900ff>5 s<>. Se cumule jusqu’à <#ffb900ff>5 fois<>. Chaque touche renouvelle la durée.",
+        "skill": "<#5ad0e6ff>Lames en orbite<> — Fait tourner <#ffb900ff>5 lames<> pendant <#ffb900ff>4 s<>. Elles infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 18 % de l’attaque<> en dégâts physiques, jusqu’à <#ffb900ff>2 touches<> par ennemi. Une attaque de base ou Triple entaille projette une lame à l’impact pour <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 22 % de l’attaque<>. Les sbires et les ennemis sur son trajet subissent la moitié des dégâts. Toucher la cible principale réduit la recharge de Lames en orbite de <#ffb900ff>0,25 s<> et celle de Charge de <#ffb900ff>0,5 s<>. Recharge <#ffb900ff>5 s<>.",
+        "skill2": "<#5ad0e6ff>Charge<> — Fonce et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40 % de l’attaque<> en dégâts physiques aux ennemis traversés. Dans les <#ffb900ff>3 s<>, sa prochaine attaque de base lui fait bondir sur sa cible, lui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145 % de l’attaque<> en dégâts physiques et la ralentit de <#ef5350ff>30 %<> pendant <#ffb900ff>0,7 s<>. Recharge <#ffb900ff>4 s<>.",
+        "ult": "<#e64a6aff>Triple entaille<> — Se précipite sur un champion ennemi et le frappe trois fois. Le premier coup étourdit et immobilise pendant <#ef5350ff>0,67 s<>. Les deux premiers infligent chacun <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28 % de l’attaque<>. Le dernier inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56 % de l’attaque<>. Tous les coups infligent des dégâts physiques. Une interruption annule les coups restants. Recharge <#ffb900ff>22 s<>."
       }
     },
     "skill_name": {
@@ -2804,6 +2882,12 @@
         "skill1": "Étreinte mortelle",
         "skill2": "Explosion maudite",
         "ult": "Garde éternel"
+      },
+      "mlbb_saber": {
+        "passive": "Fléau des ennemis",
+        "skill1": "Lames en orbite",
+        "skill2": "Charge",
+        "ult": "Triple entaille"
       }
     }
   },
@@ -3071,7 +3155,15 @@
         "passive": "<#5ad0e6ff>Прикосновение Пустоты<>. Попадания Вексаны и стража проклинают подходящих врагов на <#ffb900ff>5 с<>. Если проклятый чемпион, миньон или обычный лесной монстр погибает, он взрывается и наносит <#5ad0e6ff>35 + 30% силы магии<> магического урона в радиусе <#ffb900ff>17,000<>. Взрыв не накладывает проклятие.",
         "skill": "<#5ad0e6ff>Смертельная хватка<>. Выпускает коготь, который проходит сквозь обычных врагов, нанося <#5ad0e6ff>55 + 35% силы магии<> магического урона, и останавливается на первом вражеском чемпионе, отталкивая его. Через <#ffb900ff>0.2 с<> происходит взрыв, наносящий <#5ad0e6ff>40 + 25% силы магии<> магического урона в радиусе <#ffb900ff>19,000<> и один раз пугающий чемпионов на <#ffb900ff>0.65 с<>. Дальность <#ffb900ff>75,000<>. Перезарядка <#ffb900ff>12 с<>.",
         "skill2": "<#5ad0e6ff>Проклятый взрыв<>. Отмечает выбранную точку. Через <#ffb900ff>0.8 с<> она взрывается и наносит <#5ad0e6ff>125 + 85% силы магии<> магического урона в радиусе <#ffb900ff>22,000<>. Дальность применения <#ffb900ff>76,000<>. Перезарядка <#ffb900ff>8 с<>.",
-        "ult": "<#e64a6aff>Вечный страж<>. Призывает стража на <#ffb900ff>10 с<>. Приземление наносит <#5ad0e6ff>100 + 55% силы магии<> магического урона в радиусе <#ffb900ff>25,000<> и подбрасывает вражеских чемпионов на <#ffb900ff>0.6 с<>. Страж держится в пределах <#ffb900ff>35,000<> от Вексаны и раз в <#ffb900ff>1.2 с<> наносит <#5ad0e6ff>32 + 22% силы магии + 1.5% макс. здоровья цели<> магического урона по области. Бонус от максимального здоровья против монстров ограничен <#ffb900ff>25<>. Дальность применения <#ffb900ff>70,000<>. Перезарядка <#ffb900ff>52 с<>."
+        "ult": "<#e64a6aff>Вечный страж<> — Призывает стража на <#ffb900ff>10 с<>. Приземление наносит <#5ad0e6ff>100 + 55% силы магии<> магического урона в радиусе <#ffb900ff>25,000<> и подбрасывает вражеских чемпионов на <#ffb900ff>0.6 с<>. Страж преследует видимых врагов в радиусе <#ffb900ff>35 000<> от себя, в первую очередь чемпионов. Без цели он возвращается к Вексане. Раз в <#ffb900ff>1.2 с<> наносит <#5ad0e6ff>32 + 22% силы магии + 1.5% макс. здоровья цели<> магического урона по области. Бонус от максимального здоровья против монстров ограничен <#ffb900ff>25<>. Дальность применения <#ffb900ff>70,000<>. Перезарядка <#ffb900ff>52 с<>."
+      },
+      "mlbb_saber": {
+        "name": "Сэйбер",
+        "attack": "Бьёт мечом и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% силы атаки<> физического урона.",
+        "passive": "<#5ad0e6ff>Погибель врагов<> — Урон по чемпионам, миньонам и лесным монстрам снижает их защиту на <#ffb900ff>2<> на <#ffb900ff>5 сек.<> Суммируется до <#ffb900ff>5 раз<>. Новое попадание обновляет длительность.",
+        "skill": "<#5ad0e6ff>Вращающиеся клинки<> — Призывает <#ffb900ff>5 клинков<> на <#ffb900ff>4 сек.<> Они наносят <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 18% силы атаки<> физического урона за касание, до <#ffb900ff>2 раз<> по одной цели. Попадание автоатакой или Тройным ударом выпускает клинок на <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 22% силы атаки<> физического урона. Миньоны и враги на пути получают половину урона. Попадание по основной цели сокращает перезарядку Вращающихся клинков на <#ffb900ff>0,25 сек.<>, а Рывка на <#ffb900ff>0,5 сек.<> Перезарядка <#ffb900ff>5 сек.<>.",
+        "skill2": "<#5ad0e6ff>Рывок<> — Делает рывок и наносит врагам на пути <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% силы атаки<> физического урона. Следующая автоатака в течение <#ffb900ff>3 сек.<> сближает с целью, наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% силы атаки<> физического урона и замедляет на <#ef5350ff>30%<> на <#ffb900ff>0,7 сек.<> Перезарядка <#ffb900ff>4 сек.<>.",
+        "ult": "<#e64a6aff>Тройной удар<> — Бросается к вражескому чемпиону и бьёт три раза. Первый удар оглушает и обездвиживает на <#ef5350ff>0,67 сек.<> Первые два удара наносят по <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% силы атаки<> физического урона, последний наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% силы атаки<>. Если Сэйбера прерывают, остальные удары отменяются. Перезарядка <#ffb900ff>22 сек.<>."
       }
     },
     "skill_name": {
@@ -3272,6 +3364,12 @@
         "skill1": "Смертельная хватка",
         "skill2": "Проклятый взрыв",
         "ult": "Вечный страж"
+      },
+      "mlbb_saber": {
+        "passive": "Погибель врагов",
+        "skill1": "Вращающиеся клинки",
+        "skill2": "Рывок",
+        "ult": "Тройной удар"
       }
     }
   },
@@ -3539,7 +3637,15 @@
         "passive": "<#5ad0e6ff>Chạm Tới Cõi Âm<>. Đòn đánh trúng của Vexana và Hộ Vệ nguyền rủa kẻ địch hợp lệ trong <#ffb900ff>5 giây<>. Tướng, lính hoặc quái rừng thường bị nguyền rủa sẽ phát nổ khi chết, gây <#5ad0e6ff>35 + 30% Sức mạnh phép<> sát thương phép trong bán kính <#ffb900ff>17,000<>. Vụ nổ không truyền lời nguyền.",
         "skill": "<#5ad0e6ff>Bàn Tay Tử Thần<>. Phóng móng vuốt xuyên qua địch thường, gây <#5ad0e6ff>55 + 35% Sức mạnh phép<> sát thương phép, dừng lại ở tướng địch đầu tiên và đẩy lùi mục tiêu. Sau <#ffb900ff>0.2 giây<>, điểm va chạm phát nổ, gây <#5ad0e6ff>40 + 25% Sức mạnh phép<> sát thương phép trong bán kính <#ffb900ff>19,000<> và khiến tướng hoảng sợ một lần trong <#ffb900ff>0.65 giây<>. Tầm <#ffb900ff>75,000<>. Hồi chiêu <#ffb900ff>12 giây<>.",
         "skill2": "<#5ad0e6ff>Vụ Nổ Nguyền Rủa<>. Đánh dấu vị trí đã chọn. Sau <#ffb900ff>0.8 giây<>, vị trí đó phát nổ, gây <#5ad0e6ff>125 + 85% Sức mạnh phép<> sát thương phép trong bán kính <#ffb900ff>22,000<>. Tầm dùng <#ffb900ff>76,000<>. Hồi chiêu <#ffb900ff>8 giây<>.",
-        "ult": "<#e64a6aff>Hộ Vệ Vĩnh Cửu<>. Triệu hồi Hộ Vệ trong <#ffb900ff>10 giây<>. Khi đáp xuống, Hộ Vệ gây <#5ad0e6ff>100 + 55% Sức mạnh phép<> sát thương phép trong bán kính <#ffb900ff>25,000<> và hất tung tướng địch trong <#ffb900ff>0.6 giây<>. Hộ Vệ ở trong phạm vi <#ffb900ff>35,000<> quanh Vexana và vung kiếm mỗi <#ffb900ff>1.2 giây<>, gây <#5ad0e6ff>32 + 22% Sức mạnh phép + 1.5% Máu tối đa mục tiêu<> sát thương phép diện rộng. Phần sát thương cộng thêm theo Máu tối đa lên quái bị giới hạn ở <#ffb900ff>25<>. Tầm dùng <#ffb900ff>70,000<>. Hồi chiêu <#ffb900ff>52 giây<>."
+        "ult": "<#e64a6aff>Hộ Vệ Vĩnh Cửu<> — Triệu hồi Hộ Vệ trong <#ffb900ff>10 giây<>. Khi đáp xuống, Hộ Vệ gây <#5ad0e6ff>100 + 55% Sức mạnh phép<> sát thương phép trong bán kính <#ffb900ff>25,000<> và hất tung tướng địch trong <#ffb900ff>0.6 giây<>. Hộ Vệ đuổi theo địch nhìn thấy trong phạm vi <#ffb900ff>35.000<> quanh mình, ưu tiên tướng, rồi quay về Vexana khi mất mục tiêu. Hộ Vệ vung kiếm mỗi <#ffb900ff>1.2 giây<>, gây <#5ad0e6ff>32 + 22% Sức mạnh phép + 1.5% Máu tối đa mục tiêu<> sát thương phép diện rộng. Phần sát thương cộng thêm theo Máu tối đa lên quái bị giới hạn ở <#ffb900ff>25<>. Tầm dùng <#ffb900ff>70,000<>. Hồi chiêu <#ffb900ff>52 giây<>."
+      },
+      "mlbb_saber": {
+        "name": "Saber",
+        "attack": "Chém bằng kiếm, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Sát Khí<> — Gây sát thương lên tướng, lính hoặc quái rừng làm giảm <#ffb900ff>2 Giáp<> trong <#ffb900ff>5 giây<>. Cộng dồn tối đa <#ffb900ff>5 lần<>. Mỗi lần trúng đòn làm mới thời gian hiệu lực.",
+        "skill": "<#5ad0e6ff>Kiếm Xoay<> — Gọi <#ffb900ff>5 lưỡi kiếm<> xoay quanh mình trong <#ffb900ff>4 giây<>. Mỗi lần chạm gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>26 + 18% Công Vật Lý<> sát thương vật lý, tối đa <#ffb900ff>2 lần<> mỗi mục tiêu. Đòn đánh thường hoặc Tam Liên Trảm trúng địch sẽ phóng một kiếm gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>22 + 22% Công Vật Lý<> sát thương vật lý. Lính và địch trên đường bay chịu nửa sát thương. Trúng mục tiêu chính giảm hồi Kiếm Xoay <#ffb900ff>0,25 giây<> và Lao Tới <#ffb900ff>0,5 giây<>. Hồi chiêu <#ffb900ff>5 giây<>.",
+        "skill2": "<#5ad0e6ff>Lao Tới<> — Lao tới, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% Công Vật Lý<> sát thương vật lý lên địch trên đường lướt. Đòn đánh thường kế tiếp trong <#ffb900ff>3 giây<> áp sát mục tiêu, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% Công Vật Lý<> sát thương vật lý và làm chậm <#ef5350ff>30%<> trong <#ffb900ff>0,7 giây<>. Hồi chiêu <#ffb900ff>4 giây<>.",
+        "ult": "<#e64a6aff>Tam Liên Trảm<> — Áp sát một tướng địch rồi chém ba nhát. Nhát đầu làm choáng và trói chân <#ef5350ff>0,67 giây<>. Hai nhát đầu mỗi nhát gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% Công Vật Lý<> sát thương vật lý. Nhát cuối gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% Công Vật Lý<> sát thương vật lý. Nếu Saber bị ngắt chiêu, các nhát còn lại bị hủy. Hồi chiêu <#ffb900ff>22 giây<>."
       }
     },
     "skill_name": {
@@ -3740,6 +3846,12 @@
         "skill1": "Bàn Tay Tử Thần",
         "skill2": "Vụ Nổ Nguyền Rủa",
         "ult": "Hộ Vệ Vĩnh Cửu"
+      },
+      "mlbb_saber": {
+        "passive": "Sát Khí",
+        "skill1": "Kiếm Xoay",
+        "skill2": "Lao Tới",
+        "ult": "Tam Liên Trảm"
       }
     }
   }

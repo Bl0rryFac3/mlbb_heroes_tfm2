@@ -658,6 +658,13 @@ impl StableEffectType for FrancoFuryShock {
 // This effect runs ONCE and does three things: apply the suppression, plant the
 // grip on the victim, open the channel on Franco. The passive walks the strikes.
 
+/// Grounded suppression as used by Bloody Hunt. The stable API exposes
+/// Stun and Bind individually, with the host's usual control rules.
+pub(super) fn apply_suppression(sim: &mut StableSim<'_>, target: usize, ticks: u64) {
+    sim.apply_cc(target, &CcV1::stun(ticks));
+    sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Bind, ticks));
+}
+
 #[derive(Clone, Copy, Default)]
 struct FrancoUltHunt;
 
@@ -678,21 +685,7 @@ impl StableEffectType for FrancoUltHunt {
             return;
         }
 
-        // Canon calls this a suppression: it blocks movement, basic attacks AND
-        // skills, and cannot be removed. This engine's CC vocabulary has no
-        // `Suppress` discriminant (Airborne, Stun, Bind, BlockAttack, BlockSkill,
-        // BlockMoveSkill, ForceMove, Taunt, Fear, Charm, Animation), so it is
-        // expressed as Stun + Bind applied together. That is the honest closest
-        // mapping, and it is weaker than true suppression — noted as a known
-        // divergence rather than papered over.
-        // `Bind` is "cannot move", `Stun` is "cannot act". Together they are the
-        // closest the vocabulary gets to a suppression, and both are applied so
-        // they always expire together.
-        sim.apply_cc(target, &CcV1::stun(ULT_SUPPRESS_TICKS as u64));
-        sim.apply_cc(
-            target,
-            &CcV1::of_kind(CcKindV1::Bind, ULT_SUPPRESS_TICKS as u64),
-        );
+        apply_suppression(sim, target, ULT_SUPPRESS_TICKS as u64);
 
         refresh_timed(sim, target, GRIP_BUFF, ULT_DURATION_TICKS);
         refresh_timed(sim, caster, ULT_CHANNEL_BUFF, ULT_DURATION_TICKS);

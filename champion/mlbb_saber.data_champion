@@ -1,0 +1,391 @@
+{
+  "id": "mlbb_saber",
+  "category": "Assassin",
+  "tags": [
+    "AD",
+    "Melee",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/saber",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 810,
+    "attack": 96,
+    "magic_power": 0,
+    "defence": 25,
+    "magic_resistance": 22,
+    "move_speed": 1100,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 100,
+    "attack": 7,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 5,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "passive": {
+    "passive_ref": "mlbb_heroes:saber_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_impact",
+      "anim": "asset/mlbb_heroes/effects/saber_impact",
+      "tag": "play",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_0",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_0",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_0",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_0",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_1",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_1",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_1",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_1",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_2",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_2",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_2",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_2",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_3",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_3",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_3",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_3",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_4",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_4",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_4",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_4",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_5",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_5",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_5",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_5",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_6",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_6",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_6",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_6",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_front_7",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_7",
+      "is_follow": false,
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_orbit_back_7",
+      "anim": "asset/mlbb_heroes/effects/saber_orbit",
+      "tag": "blade_7",
+      "is_follow": false,
+      "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_0",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_0",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_1",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_1",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_2",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_2",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_3",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_3",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_4",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_4",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_5",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_5",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_6",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_6",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_shot_7",
+      "anim": "asset/mlbb_heroes/effects/saber_shot",
+      "tag": "dir_7",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_0",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_0",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_1",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_1",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_2",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_2",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_3",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_3",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_4",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_4",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_5",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_5",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_6",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_6",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_wake_7",
+      "anim": "asset/mlbb_heroes/effects/saber_wake",
+      "tag": "dir_7",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_crescent_0",
+      "anim": "asset/mlbb_heroes/effects/saber_crescent",
+      "tag": "dir_0",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_saber_crescent_1",
+      "anim": "asset/mlbb_heroes/effects/saber_crescent",
+      "tag": "dir_1",
+      "is_follow": false,
+      "z": 1
+    }
+  ],
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_saber_skill",
+    "asset/mlbb_heroes/icons/mlbb_saber_skill2",
+    "asset/mlbb_heroes/icons/mlbb_saber_ult"
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_saber.attack",
+    "duration": 20,
+    "cooltime": 60,
+    "start_timing": 0,
+    "cancelable": true,
+    "range": 23000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:saber_basic"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_saber.skill",
+    "duration": 23,
+    "cooltime": 300,
+    "start_timing": 0,
+    "cancelable": false,
+    "range": 38000,
+    "casting_type": "None",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:saber_orbit"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_saber.skill2",
+    "duration": 21,
+    "cooltime": 240,
+    "start_timing": 0,
+    "cancelable": false,
+    "range": 45000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:saber_charge"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_saber.ult",
+    "duration": 58,
+    "cooltime": 1320,
+    "start_timing": 0,
+    "cancelable": false,
+    "range": 50000,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyChampion",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:saber_ultimate"
+    }
+  }
+}

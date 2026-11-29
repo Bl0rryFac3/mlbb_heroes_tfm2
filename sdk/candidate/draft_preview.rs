@@ -19,6 +19,7 @@ pub(crate) enum Hero {
     YuZhong,
     Xborg,
     Minotaur,
+    Saber,
 }
 
 impl Hero {
@@ -31,6 +32,7 @@ impl Hero {
             "Yu Zhong" | "mlbb_yu_zhong" => Some(Self::YuZhong),
             "X.Borg" | "mlbb_xborg" => Some(Self::Xborg),
             "Minotaur" | "mlbb_minotaur" => Some(Self::Minotaur),
+            "Saber" | "mlbb_saber" | "萨贝尔" | "薩貝爾" | "세이버" | "セイバー" | "Сэйбер" => Some(Self::Saber),
             _ => None,
         }
     }
@@ -46,6 +48,7 @@ impl Hero {
             Self::YuZhong => ("yu_zhong_draft_idle", frame, 1.),
             Self::Xborg => ("xborg_draft_idle", frame, 96. / 80.),
             Self::Minotaur => ("minotaur_draft_idle", frame, 96. / 88.),
+            Self::Saber => ("saber_draft_idle", frame, 96. / 80.),
         };
         (format!("asset/mlbb_heroes/icons/{name}_{frame}"), aspect)
     }
