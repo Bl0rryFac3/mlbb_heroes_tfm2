@@ -78,7 +78,7 @@ def body_atlas(audit):
 
 
 def effect_atlases(audit):
-    effects, buffs = [], []
+    effects, buffs, projectiles = [], [], []
 
     def effect(name, asset, tag='play', z=1):
         effects.append(dict(type='Animation', name=f'{ID}_{name}', anim=asset,
@@ -87,29 +87,33 @@ def effect_atlases(audit):
     def read(name, count, cell=(48, 48)):
         return read_frames(name, cell, count, audit)
 
-    for name, sheet, angles in (
-        ('primary', 'basic arrow', range(0, 360, 45)),
-        ('shadow', 'Passive shadow arrow', range(0, 360, 45)),
-        ('split', 'S1 secondary arrow', range(0, 360, 45)),
-        ('shard', 'S2 radial shard', range(0, 360, 60)),
+    for name, sheet in (
+        ('primary', 'basic arrow'),
+        ('shadow', 'Passive shadow arrow'),
+        ('split', 'S1 secondary arrow'),
     ):
         frames = read(sheet, 5)
-        clips = {}
-        for direction, degrees in enumerate(angles):
-            for index, frame in enumerate(frames):
-                rotated = frame.rotate(-degrees, resample=Image.Resampling.NEAREST, center=(24, 24))
-                clips[f'{direction}_{index}'] = ([rotated], [1])
-        asset = pack('effects', f'miya_{name}', clips, (24, 24))
-        for tag in clips:
-            effect(f'{name}_{tag}', asset, tag)
+        asset = pack('effects', f'miya_{name}', {'flight': (frames, [2] * 5)}, (24, 24))
+        projectiles.append(dict(type='Animated', name=f'{ID}_{name}_arrow', anim=asset,
+                                tag='flight', z=1, repeat=True))
+
+    shards = read('S2 radial shard', 5)
+    clips = {}
+    for direction, degrees in enumerate(range(0, 360, 60)):
+        for index, frame in enumerate(shards):
+            rotated = frame.rotate(-degrees, resample=Image.Resampling.NEAREST, center=(24, 24))
+            clips[f'{direction}_{index}'] = ([rotated], [1])
+    asset = pack('effects', 'miya_shard', clips, (24, 24))
+    for tag in clips:
+        effect(f'shard_{tag}', asset, tag)
 
     echo = read('miya-Passive — Moonlight Shadow', 8, (72, 72))[1:6]
     echo[1].paste((0, 0, 0, 0), (54, 26, 72, 43))
     for frame in echo:
-        frame.putalpha(frame.getchannel('A').point(lambda value: round(value * .72)))
-    effect('echo_right', pack('effects', 'miya_echo_right', {'play': (echo, [1, 2, 2, 2, 2])}, (35, 58)))
+        frame.putalpha(frame.getchannel('A').point(lambda value: round(value * .88)))
+    effect('echo_right', pack('effects', 'miya_echo_right', {'play': (echo, [3, 3, 3, 4, 5])}, (35, 58)))
     left = [frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for frame in echo]
-    effect('echo_left', pack('effects', 'miya_echo_left', {'play': (left, [1, 2, 2, 2, 2])}, (36, 58)))
+    effect('echo_left', pack('effects', 'miya_echo_left', {'play': (left, [3, 3, 3, 4, 5])}, (36, 58)))
 
     eclipse = read('S2 descending strike and impact', 8, (72, 72))
     eclipse_clips = {f'fall_{i}': ([frame], [1]) for i, frame in enumerate(eclipse[:4])}
@@ -145,7 +149,7 @@ def effect_atlases(audit):
         asset = pack('effects', name, {'play': ([marker], [60])}, (12, 12))
         buffs.append(dict(type='Animated', name=f'mlbb_{name}', anim=asset, tag='play', z=1))
 
-    return effects, buffs
+    return effects, buffs, projectiles
 
 
 def media(clips, audit):
@@ -192,13 +196,13 @@ def media(clips, audit):
     write(routes_path, routes)
 
 
-def champion(sprite, effects, buffs):
+def champion(sprite, effects, buffs, projectiles):
     stat_keys = 'hp attack magic_power defence magic_resistance move_speed hp_regen stack crit_chance'.split()
     data = dict(id=ID, category='Range', tags=['AD', 'Range', 'CC'], sprite=sprite, anim_prefix='',
-                stat=dict(zip(stat_keys, [720, 94, 0, 19, 19, 1090, 6, 0, 0])),
+                stat=dict(zip(stat_keys, [900, 94, 0, 19, 19, 1090, 6, 0, 0])),
                 growth=dict(zip(stat_keys, [92, 5, 0, 3, 2, 4, 0, 0, 0])),
                 passive=dict(passive_ref=f'mlbb_heroes:{ID}_passive'),
-                view_effects=effects, view_buffs=buffs,
+                view_effects=effects, view_buffs=buffs, view_projectiles=projectiles,
                 skill_icons=[f'asset/mlbb_heroes/icons/{ID}_{slot}' for slot in ('skill', 'skill2', 'ult')])
     for slot, duration, cooldown, distance, casting, target, moving in (
         ('attack', 20, 56, 74000, 'Targeting', 'Enemy', False),
@@ -217,9 +221,9 @@ def champion(sprite, effects, buffs):
 def main():
     audit = {'sheets': {}, 'media': {}, 'supplied_art': 'Owner-provided Miya animation and VFX sheets'}
     sprite, clips = body_atlas(audit)
-    effects, buffs = effect_atlases(audit)
+    effects, buffs, projectiles = effect_atlases(audit)
     media(clips, audit)
-    champion(sprite, effects, buffs)
+    champion(sprite, effects, buffs, projectiles)
     write(SOURCE / 'frame_map.json', audit)
 
 

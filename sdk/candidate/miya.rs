@@ -1,5 +1,5 @@
-//! Miya uses stock ranged action selection. Native events own the arrows
-//! and the damage so every visual follows a single simulation event.
+//! Miya uses stock ranged action selection and host-owned homing arrows.
+//! Native hit effects resolve the damage and passive after projectile contact.
 use crate::{audio, distance, entity_key, entity_key_ro, world_u64, EntityKey};
 use mod_api_stable::*;
 use std::collections::{BTreeSet, HashMap};
@@ -11,7 +11,8 @@ const SPLIT_RANGE: f64 = 28_000.;
 const ECLIPSE_RANGE: f64 = 86_000.;
 const ECLIPSE_RADIUS: f64 = 18_000.;
 const SHARD_RANGE: f64 = 32_000.;
-const ARROW_SPEED: f64 = 9_000.;
+const ARROW_SPEED: u64 = 9_000;
+const ARROW_RECEIPT_TICKS: usize = 90;
 const WINDOW: usize = 240;
 const CONCEAL: &str = "mlbb_miya_conceal";
 const ROOT: &str = "mlbb_miya_root";
@@ -24,19 +25,29 @@ enum Windup {
     Eclipse(Point, usize),
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 enum ArrowKind {
-    Primary { bonus: usize },
+    Primary,
     Split,
     Shadow,
 }
 
 impl ArrowKind {
-    fn visual(self) -> &'static str {
+    fn names(self) -> (&'static str, &'static str) {
         match self {
-            Self::Primary { .. } => "primary",
-            Self::Split => "split",
-            Self::Shadow => "shadow",
+            Self::Primary => (
+                "mlbb_miya_primary_arrow",
+                "mlbb_heroes:mlbb_miya_primary_hit",
+            ),
+            Self::Split => ("mlbb_miya_split_arrow", "mlbb_heroes:mlbb_miya_split_hit"),
+            Self::Shadow => ("mlbb_miya_shadow_arrow", "mlbb_heroes:mlbb_miya_shadow_hit"),
+        }
+    }
+
+    fn attack_type(self) -> AttackTypeV1 {
+        match self {
+            Self::Primary => AttackTypeV1::BaseAttack,
+            Self::Split | Self::Shadow => AttackTypeV1::Skill,
         }
     }
 }
@@ -44,10 +55,8 @@ impl ArrowKind {
 struct Arrow {
     kind: ArrowKind,
     target: EntityKey,
-    from: Point,
-    position: Point,
     attack: usize,
-    release: usize,
+    raw: usize,
     expiry: usize,
 }
 
@@ -164,9 +173,17 @@ fn enemy(
     .and_then(|(kind, p)| kind.map(|kind| (kind, p)))
 }
 
+fn projectile_target(sim: &StableSim<'_>, team: usize, id: usize) -> Option<(EntityKindV1, Point)> {
+    let entity = sim.get_entity(id)?;
+    let kind = entity.kind()?;
+    // The host chooses and filters projectile contacts. Its generic
+    // targetability query is not the committed-action check for structures.
+    (entity.is_alive() && entity.team() != team).then(|| (kind, position(&entity)))
+}
+
 fn valid_aim(sim: &StableSim<'_>, team: usize, target: EntityKey) -> Option<(EntityKindV1, Point)> {
     (entity_key_ro(sim, target.entity_id) == target)
-        .then(|| enemy(sim, team, target.entity_id, false))
+        .then(|| projectile_target(sim, team, target.entity_id))
         .flatten()
 }
 
@@ -252,16 +269,68 @@ fn cleanse(sim: &mut StableSim<'_>, owner: usize) {
     }
 }
 
-fn arrow_at(kind: ArrowKind, target: EntityKey, from: Point, attack: usize, now: usize) -> Arrow {
-    Arrow {
-        kind,
-        target,
-        from,
-        position: from,
-        attack,
-        release: now,
-        expiry: now + 18,
+fn fire_arrow(
+    sim: &mut StableSim<'_>,
+    state: &mut State,
+    owner: usize,
+    from: Point,
+    target: usize,
+    kind: ArrowKind,
+    attack: usize,
+    raw: usize,
+) -> bool {
+    let Some(team) = sim.get_entity(owner).map(|entity| entity.team()) else {
+        return false;
+    };
+    let Some((_, to)) = projectile_target(sim, team, target) else {
+        return false;
+    };
+    // Read back the identity marker because some host entities, including
+    // structures, may decline stat buffs. A valid target can still be shot.
+    entity_key(sim, target);
+    let tracked = entity_key_ro(sim, target);
+    let span = distance(from, to);
+    let muzzle_fraction = (6_500. / span.max(1.)).min(0.5);
+    let muzzle = (
+        from.0 + (to.0 - from.0) * muzzle_fraction,
+        from.1 + (to.1 - from.1) * muzzle_fraction,
+    );
+    let (name, effect) = kind.names();
+    let speed = if kind == ArrowKind::Shadow {
+        (span / 5.).clamp(6_000., 26_000.).round() as u64
+    } else {
+        ARROW_SPEED
+    };
+    if !sim.spawn_projectile(
+        name,
+        effect,
+        &ProjectileSpawnV1 {
+            caster_id: owner,
+            team,
+            x: world_u64(muzzle.0),
+            y: world_u64(muzzle.1),
+            radius: 6_000,
+            speed,
+            move_kind: ProjectileMoveKindV1::Target.code(),
+            target_id: target,
+            target_x: world_u64(to.0),
+            target_y: world_u64(to.1),
+            penetrate: false,
+            attack_type: kind.attack_type().code(),
+            casting_type: CastingTypeV1::Targeting.code(),
+            casting_target: CastingTargetV1::Enemy.code(),
+        },
+    ) {
+        return false;
     }
+    state.arrows.push(Arrow {
+        kind,
+        target: tracked,
+        attack,
+        raw,
+        expiry: sim.tick() + ARROW_RECEIPT_TICKS,
+    });
+    true
 }
 
 fn choose_splits(
@@ -289,65 +358,45 @@ fn choose_splits(
     choices.into_iter().take(2).map(|(_, id)| id).collect()
 }
 
-fn octant(from: Point, to: Point) -> i32 {
-    (((to.1 - from.1).atan2(to.0 - from.0) / std::f64::consts::FRAC_PI_4).round() as i32)
-        .rem_euclid(8)
-}
-
-fn show_arrow(sim: &mut StableSim<'_>, owner: usize, arrow: &Arrow, to: Point) {
-    let age = sim.tick().saturating_sub(arrow.release);
-    let direction = octant(arrow.position, to);
-    let facing = if to.0 < arrow.from.0 { -1. } else { 1. };
-    let nock_offset = (distance(arrow.from, arrow.position) / 18_000.).min(1.);
-    let point = (
-        arrow.position.0 + facing * 13_000. * (1. - nock_offset),
-        arrow.position.1 - 21_000.,
-    );
-    view(
-        sim,
-        owner,
-        &format!("{}_{direction}_{}", arrow.kind.visual(), age % 5),
-        point,
-    );
-}
-
-fn launch_basic(sim: &mut StableSim<'_>, state: &mut State, owner: usize, target: EntityKey) {
+fn launch_basic(sim: &mut StableSim<'_>, state: &mut State, owner: usize, target: usize) -> bool {
     let Some(entity) = sim.get_entity(owner) else {
-        return;
+        return false;
     };
     let (from, team, attack) = (position(&entity), entity.team(), entity.stat().attack);
-    let Some((_, to)) =
-        valid_aim(sim, team, target).filter(|_| sim.is_visible(team, target.entity_id))
-    else {
-        return;
+    let Some((_, to)) = projectile_target(sim, team, target) else {
+        return false;
     };
-    if distance(from, to) > RANGE {
-        return;
-    }
-
-    let now = sim.tick();
-    let empowered = now < state.moon_arrow_until;
-    let primary = arrow_at(
-        ArrowKind::Primary {
-            bonus: if empowered { 6 } else { 0 },
-        },
-        target,
+    // The host already validated selection and called the committed release.
+    // Center distance and visibility here can differ from its cast validation.
+    let empowered = sim.tick() < state.moon_arrow_until;
+    let raw = attack + if empowered { 6 } else { 0 };
+    if !fire_arrow(
+        sim,
+        state,
+        owner,
         from,
+        target,
+        ArrowKind::Primary,
         attack,
-        now,
-    );
-    show_arrow(sim, owner, &primary, to);
-    state.arrows.push(primary);
+        raw,
+    ) {
+        return false;
+    }
     if empowered {
-        for id in choose_splits(sim, team, from, target.entity_id, to) {
-            let split = arrow_at(ArrowKind::Split, entity_key(sim, id), from, attack, now);
-            if let Some((_, at)) = valid_aim(sim, team, split.target) {
-                show_arrow(sim, owner, &split, at);
-                state.arrows.push(split);
-            }
+        for id in choose_splits(sim, team, from, target, to) {
+            fire_arrow(
+                sim,
+                state,
+                owner,
+                from,
+                id,
+                ArrowKind::Split,
+                attack,
+                raw * 30 / 100,
+            );
         }
     }
-    voice(sim, owner, "mlbb_miya_voice_basic", false);
+    true
 }
 
 fn moon_blessing(
@@ -356,85 +405,77 @@ fn moon_blessing(
     owner: usize,
     arrow: &Arrow,
     from: Point,
+    impact: Point,
 ) {
+    if state.stacks > 0 && sim.tick() >= state.blessing_until {
+        set_stacks(sim, state, owner, 0);
+    }
     let had_full_stacks = state.stacks == 5;
     set_stacks(sim, state, owner, (state.stacks + 1).min(5));
     if !had_full_stacks {
         return;
     }
-    let Some(target) = sim
-        .get_entity(arrow.target.entity_id)
-        .filter(|e| e.is_alive())
-    else {
-        return;
-    };
-    let to = position(&target);
-    let facing = if to.0 < from.0 { -1. } else { 1. };
-    let staged = (from.0 - facing * 9_000., from.1 + 2_000.);
-    let echo = if facing < 0. {
-        "echo_left"
-    } else {
-        "echo_right"
-    };
-    view(sim, owner, echo, staged);
-    let release = sim.tick() + 1;
-    let mut shadow = arrow_at(
-        ArrowKind::Shadow,
-        arrow.target,
+    let facing = if impact.0 < from.0 { -1. } else { 1. };
+    let staged = (from.0 - facing * 14_000., from.1 + 3_000.);
+    view(
+        sim,
+        owner,
+        if facing < 0. {
+            "echo_left"
+        } else {
+            "echo_right"
+        },
         staged,
-        arrow.attack,
-        release,
     );
-    shadow.expiry = release + 8;
-    state.arrows.push(shadow);
+    // The echo still plays on a lethal primary hit. The host needs a living
+    // target for the follow-up projectile, and it cannot change targets.
+    fire_arrow(
+        sim,
+        state,
+        owner,
+        staged,
+        arrow.target.entity_id,
+        ArrowKind::Shadow,
+        arrow.attack,
+        14 + arrow.attack * 15 / 100,
+    );
 }
 
-fn update_arrows(
-    sim: &mut StableSim<'_>,
-    state: &mut State,
-    owner: usize,
-    from: Point,
-    team: usize,
-) {
-    let now = sim.tick();
-    for mut arrow in std::mem::take(&mut state.arrows) {
-        let Some((kind, to)) = valid_aim(sim, team, arrow.target) else {
-            continue;
-        };
-        if now >= arrow.expiry {
-            continue;
+impl StableEffectType for ArrowKind {
+    fn apply(&self, sim: &mut StableSim<'_>, _: u64, owner: usize, input: InputTargetV1) {
+        if input.kind != InputTargetKindV1::Target.code() {
+            return;
         }
-        if now <= arrow.release {
-            if matches!(arrow.kind, ArrowKind::Shadow) && now == arrow.release {
-                show_arrow(sim, owner, &arrow, to);
-            }
-            state.arrows.push(arrow);
-            continue;
-        }
-        let remaining = distance(arrow.position, to);
-        let speed = if matches!(arrow.kind, ArrowKind::Shadow) {
-            (distance(arrow.from, to) / 5.).clamp(6_000., 26_000.)
-        } else {
-            ARROW_SPEED
+        let Some(entity) = sim.get_entity(owner).filter(|entity| entity.is_alive()) else {
+            return;
         };
-        if remaining > speed {
-            arrow.position.0 += (to.0 - arrow.position.0) * speed / remaining;
-            arrow.position.1 += (to.1 - arrow.position.1) * speed / remaining;
-            show_arrow(sim, owner, &arrow, to);
-            state.arrows.push(arrow);
-            continue;
-        }
-        let (raw, attack_type) = match arrow.kind {
-            ArrowKind::Primary { bonus } => (arrow.attack + bonus, AttackTypeV1::BaseAttack),
-            ArrowKind::Split => ((arrow.attack + 6) * 30 / 100, AttackTypeV1::Skill),
-            ArrowKind::Shadow => (14 + arrow.attack * 15 / 100, AttackTypeV1::Skill),
-        };
-        if damage(sim, owner, arrow.target.entity_id, raw, attack_type) {
-            view(sim, owner, "spark", (to.0, to.1 - 21_000.));
-            if matches!(arrow.kind, ArrowKind::Primary { .. }) && in_combat(kind) {
-                moon_blessing(sim, state, owner, &arrow, from);
+        let (from, team) = (position(&entity), entity.team());
+        let key = entity_key_ro(sim, owner);
+        let mut state = take(key);
+        let now = sim.tick();
+        if let Some(index) = state.arrows.iter().position(|arrow| {
+            arrow.kind == *self && arrow.target.entity_id == input.target_id && now < arrow.expiry
+        }) {
+            let arrow = state.arrows.remove(index);
+            if let Some((kind, at)) = valid_aim(sim, team, arrow.target) {
+                if damage(sim, owner, input.target_id, arrow.raw, self.attack_type()) {
+                    view(sim, owner, "spark", (at.0, at.1 - 21_000.));
+                    if *self == Self::Primary && (in_combat(kind) || kind == EntityKindV1::Tower) {
+                        moon_blessing(sim, &mut state, owner, &arrow, from, at);
+                    }
+                }
             }
         }
+        save(key, state);
+    }
+
+    fn expected_damage(&self, stat: &StatV1) -> (usize, usize) {
+        let raw = match self {
+            Self::Primary => stat.attack,
+            Self::Split => (stat.attack + 6) * 30 / 100,
+            Self::Shadow => 14 + stat.attack * 15 / 100,
+        };
+        (raw, 0)
     }
 }
 
@@ -674,7 +715,7 @@ impl StablePassive for Passive {
             view(sim, owner, "reveal", (from.0, from.1 - 20_000.));
         }
         tick_windup(sim, &mut state, owner);
-        update_arrows(sim, &mut state, owner, from, team);
+        state.arrows.retain(|arrow| now < arrow.expiry);
         update_eclipse(sim, &mut state, owner, team);
         state.roots.retain(|&(target, until)| {
             let id = target.entity_id;
@@ -724,17 +765,12 @@ impl StableEffectType for Action {
             Self::Basic if input.kind == InputTargetKindV1::Target.code() => {
                 // The host calls this effect at the committed release, after
                 // the stock six-tick windup and its cancellation checks.
-                let Some((_, point)) = enemy(sim, team, input.target_id, true) else {
-                    return;
-                };
-                if distance(from, point) > RANGE {
-                    return;
-                }
                 let key = entity_key(sim, owner);
-                let target = entity_key(sim, input.target_id);
                 let mut state = take(key);
-                exit_conceal(sim, &mut state, owner, 2);
-                launch_basic(sim, &mut state, owner, target);
+                if launch_basic(sim, &mut state, owner, input.target_id) {
+                    exit_conceal(sim, &mut state, owner, 2);
+                    voice(sim, owner, "mlbb_miya_voice_basic", false);
+                }
                 save(key, state);
                 return;
             }
@@ -795,6 +831,9 @@ impl StableEffectType for Action {
 
 pub(crate) fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:mlbb_miya_passive", Passive);
+    for arrow in [ArrowKind::Primary, ArrowKind::Split, ArrowKind::Shadow] {
+        module.add_native_effect(arrow.names().1, arrow);
+    }
     for (slot, action) in [
         ("attack", Action::Basic),
         ("skill", Action::MoonArrow),

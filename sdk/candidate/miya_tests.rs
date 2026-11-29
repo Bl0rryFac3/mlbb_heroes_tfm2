@@ -6,6 +6,8 @@ struct Unit {
     hp: usize,
     kind: EntityKindV1,
     hidden: bool,
+    accepts_buffs: bool,
+    immune: bool,
     buffs: Vec<BuffV1>,
     cc: Vec<CcV1>,
 }
@@ -17,6 +19,8 @@ impl Unit {
             hp: 5_000,
             kind: EntityKindV1::Champion,
             hidden: false,
+            accepts_buffs: true,
+            immune: false,
             buffs: vec![],
             cc: vec![],
         }
@@ -25,6 +29,12 @@ impl Unit {
     fn buff(&self, name: &str) -> Option<BuffV1> {
         self.buffs.iter().find(|b| b.name() == name).copied()
     }
+}
+
+struct Flying {
+    spec: ProjectileSpawnV1,
+    kind: ArrowKind,
+    at: Point,
 }
 
 struct Host {
@@ -38,6 +48,8 @@ struct Host {
     audio: Vec<String>,
     queued: Vec<String>,
     invisible: Vec<(usize, usize)>,
+    arrows: Vec<Flying>,
+    spawned: Vec<(String, ProjectileSpawnV1)>,
 }
 
 impl Host {
@@ -56,6 +68,8 @@ impl Host {
             audio: vec![],
             queued: vec![],
             invisible: vec![],
+            arrows: vec![],
+            spawned: vec![],
         }
     }
 
@@ -88,6 +102,7 @@ impl Host {
         table.queue_effect = Some(queue);
         table.play_view_effect = Some(view_effect);
         table.entity_set_invisible = Some(invisibility);
+        table.spawn_projectile = Some(spawn_projectile);
         let mut context = SimCtxV1 {
             size: size_of::<SimCtxV1>(),
             state: ptr::from_mut(self).cast(),
@@ -105,6 +120,27 @@ impl Host {
         while self.now < to {
             self.now += 1;
             self.sim(|sim| Passive.on_update(sim, 0, 0, 0));
+            for mut arrow in std::mem::take(&mut self.arrows) {
+                let target = arrow.spec.target_id;
+                let at = self.units[target].at;
+                let point = (at.0 as f64, at.1 as f64);
+                let distance = distance(arrow.at, point);
+                let speed = arrow.spec.speed as f64;
+                if distance <= speed + arrow.spec.radius as f64 {
+                    self.sim(|sim| {
+                        arrow.kind.apply(
+                            sim,
+                            0,
+                            arrow.spec.caster_id,
+                            InputTargetV1::target(target),
+                        )
+                    });
+                } else {
+                    arrow.at.0 += (point.0 - arrow.at.0) * speed / distance;
+                    arrow.at.1 += (point.1 - arrow.at.1) * speed / distance;
+                    self.arrows.push(arrow);
+                }
+            }
         }
     }
 
@@ -207,7 +243,10 @@ unsafe extern "C" fn visible(p: *const c_void, _: usize, id: usize) -> bool {
     !read(p).units[id].hidden
 }
 unsafe extern "C" fn add_buff(p: *mut c_void, id: usize, buff: *const BuffV1) {
-    edit(p).units[id].buffs.push(*buff);
+    let unit = &mut edit(p).units[id];
+    if unit.accepts_buffs {
+        unit.buffs.push(*buff);
+    }
 }
 unsafe extern "C" fn remove_buff(
     p: *mut c_void,
@@ -223,8 +262,10 @@ unsafe extern "C" fn remove_buff(
 }
 unsafe extern "C" fn hurt(p: *mut c_void, _: usize, id: usize, amount: usize, _: usize, kind: u32) {
     let host = edit(p);
-    host.units[id].hp = host.units[id].hp.saturating_sub(amount);
-    host.hits.push((host.now, id, amount, kind));
+    if !host.units[id].immune {
+        host.units[id].hp = host.units[id].hp.saturating_sub(amount);
+        host.hits.push((host.now, id, amount, kind));
+    }
 }
 unsafe extern "C" fn origin(p: *const c_void, out: *mut SimOriginV1) -> bool {
     *out = SimOriginV1 {
@@ -277,6 +318,33 @@ unsafe extern "C" fn invisibility(p: *mut c_void, h: EntityHandleV1, ticks: usiz
     let host = edit(p);
     assert_eq!(h.id(), Some(0));
     host.invisible.push((host.now, ticks));
+    true
+}
+
+unsafe extern "C" fn spawn_projectile(
+    p: *mut c_void,
+    projectile: *const u8,
+    projectile_len: usize,
+    effect: *const u8,
+    effect_len: usize,
+    spec: *const ProjectileSpawnV1,
+) -> bool {
+    let host = edit(p);
+    let projectile = name(projectile, projectile_len);
+    let effect = name(effect, effect_len);
+    let kind = [ArrowKind::Primary, ArrowKind::Split, ArrowKind::Shadow]
+        .into_iter()
+        .find(|kind| kind.names() == (projectile.as_str(), effect.as_str()))
+        .unwrap();
+    let spec = *spec;
+    assert_eq!(spec.move_kind, ProjectileMoveKindV1::Target.code());
+    assert_eq!(spec.casting_target, CastingTargetV1::Enemy.code());
+    host.arrows.push(Flying {
+        spec,
+        kind,
+        at: (spec.x as f64, spec.y as f64),
+    });
+    host.spawned.push((projectile, spec));
     true
 }
 
@@ -345,11 +413,10 @@ fn an_arrow_does_not_damage_a_new_unit_that_reuses_the_target_id() {
     h.advance(20);
     assert!(h.hits.is_empty());
     assert!(h.units[0].buff("mlbb_miya_stacks_1").is_none());
-    h.units[1].kind = EntityKindV1::Tower;
     h.basic(1);
     h.advance(40);
     assert_eq!(h.hits.len(), 1);
-    assert!(h.units[0].buff("mlbb_miya_stacks_1").is_none());
+    assert!(h.units[0].buff("mlbb_miya_stacks_1").is_some());
 }
 
 #[test]
@@ -462,4 +529,102 @@ fn eclipse_warning_and_damage_stop_if_owner_dies_during_the_descent() {
     h.advance(50);
     assert_eq!(h.view.len(), effects);
     assert!(h.hits.is_empty());
+}
+
+#[test]
+fn near_and_max_range_basics_use_the_same_homing_projectile_and_hit_once() {
+    for (offset, range) in [3_000, 74_000, 74_100].into_iter().enumerate() {
+        let mut host = Host::new(201 + offset as u64);
+        host.units[1].at = (72_000 + range, 72_000);
+        host.basic(1);
+        assert!(host.hits.is_empty());
+        assert_eq!(host.spawned.len(), 1);
+        assert_eq!(host.spawned[0].0, "mlbb_miya_primary_arrow");
+        assert_eq!(host.spawned[0].1.target_id, 1);
+        for tick in 1..=5 {
+            host.units[1].at.0 += 2_000;
+            host.advance(tick);
+        }
+        host.advance(30);
+        assert_eq!(host.hits.len(), 1);
+        assert_eq!(host.hits[0].2, 94);
+        assert_eq!(host.hits[0].3, AttackTypeV1::BaseAttack.code());
+        host.sim(|sim| ArrowKind::Primary.apply(sim, 0, 0, InputTargetV1::target(1)));
+        assert_eq!(host.hits.len(), 1);
+    }
+}
+
+#[test]
+fn every_requested_target_builds_stacks_and_shows_a_full_stack_shadow() {
+    for (offset, kind) in [
+        EntityKindV1::Champion,
+        EntityKindV1::Minion,
+        EntityKindV1::Jungle,
+        EntityKindV1::Epic,
+        EntityKindV1::Serpen,
+        EntityKindV1::Tower,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut host = Host::new(210 + offset as u64);
+        host.units[1].at = (146_000, 72_000);
+        host.units[1].kind = kind;
+        host.units[1].accepts_buffs = kind != EntityKindV1::Tower;
+        for stack in 1..=5 {
+            host.basic(1);
+            host.advance(host.now + 20);
+            assert_eq!(host.hits.len(), stack);
+            assert!(host.units[0]
+                .buff(&format!("mlbb_miya_stacks_{stack}"))
+                .is_some());
+        }
+        assert_eq!(host.spawned.len(), 5);
+        assert!(!host
+            .view
+            .iter()
+            .any(|(_, name, _)| name.starts_with("mlbb_miya_echo_")));
+        host.basic(1);
+        host.advance(host.now + 30);
+        assert_eq!(host.spawned.len(), 7);
+        assert_eq!(host.spawned[6].0, "mlbb_miya_shadow_arrow");
+        assert_eq!(host.spawned[6].1.target_id, 1);
+        assert_eq!(host.hits.len(), 7);
+        assert_eq!(host.hits[6].2, 28);
+        assert_eq!(
+            host.view
+                .iter()
+                .filter(|(_, name, _)| name.starts_with("mlbb_miya_echo_"))
+                .count(),
+            1
+        );
+    }
+}
+
+#[test]
+fn immune_impact_adds_no_stack_and_a_lethal_full_stack_hit_still_shows_the_echo() {
+    let mut host = Host::new(230);
+    host.units[1].immune = true;
+    host.basic(1);
+    host.advance(20);
+    assert!(host.units[0].buff("mlbb_miya_stacks_1").is_none());
+    host.units[1].immune = false;
+    for _ in 0..5 {
+        host.basic(1);
+        host.advance(host.now + 20);
+    }
+    host.units[1].hp = 20;
+    host.basic(1);
+    host.advance(host.now + 20);
+    assert_eq!(
+        host.view
+            .iter()
+            .filter(|(_, name, _)| name.starts_with("mlbb_miya_echo_"))
+            .count(),
+        1
+    );
+    assert!(!host
+        .spawned
+        .iter()
+        .any(|(name, _)| name == "mlbb_miya_shadow_arrow"));
 }
