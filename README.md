@@ -2,9 +2,9 @@
 
 Adds 35 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**Updated in playtest 1.1.213 — Miya (Hero 35).** A ranged marksman with 900 base HP. Her five visible Moon Blessing boxes track attack speed from landed basics against enemy champions, minions, jungle monsters, and towers. With full stacks, eligible hits summon a Moonlight Shadow and send a follow-up arrow. Moon Arrow splits attacks, Arrow of Eclipse controls a ground area, and Hidden Moonlight provides a short escape.
+**New in v3.5.0 — Miya, Hero 35.** Miya is a ranged marksman with 900 base HP. Her main arrow builds attack speed against champions, minions, jungle monsters, and enemy towers. Once her Moon Blessing stacks are full, further hits summon a Moonlight Shadow that fires at the same target.
 
-The 35-hero roster has names, skill titles, and tooltips in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows candidate targets Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.213**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.213**.
 
 ---
 
@@ -402,9 +402,16 @@ The 35-hero roster has names, skill titles, and tooltips in English, Simplified 
 - **Charge.** Dashes forward for 42 + 40% AD physical damage along the path. His next basic within three seconds lunges, hits for 30 + 145% AD, and slows by 30% for 0.7 seconds. Cooldown 4 seconds.
 - **Triple Sweep.** Closes on one enemy champion and strikes three times. The approach can continue for up to 14 ticks against a retreating target. The opening hit knocks the target airborne for 0.67 seconds. The first two cuts each deal 38 + 28% AD, and the last deals 72 + 56% AD. The sequence ends early if Saber is interrupted. Cooldown 22 seconds.
 
+### Miya — Moonlight Archer (`mlbb_miya`)
+
+- **Moon Blessing.** Each hit with her main arrow adds 4% attack speed for four seconds, up to 20%. Further hits at full stacks summon a separate archer whose follow-up deals 14 + 15% AD physical damage.
+- **Moon Arrow.** For four seconds, her main arrow deals 6 bonus physical damage and each basic attack fires up to two extra arrows at different nearby enemies. Each extra arrow deals 30% of the main arrow’s boosted damage. Cooldown 11 seconds.
+- **Arrow of Eclipse.** After a short delay, a volley deals 85 + 45% AD physical damage and roots enemies in the target area for 0.8 seconds. Six shards fan out. Each deals 18 + 16% AD physical damage to the first enemy it hits and slows them by 25% for 1.2 seconds. Each enemy can take one shard hit per cast. Cooldown 9 seconds.
+- **Hidden Moonlight.** Clears removable crowd control and hides Miya for up to 1.5 seconds, giving her 35% more movement speed. A basic attack or another skill reveals her early. She gains full Moon Blessing stacks when she reappears. Cooldown 30 seconds.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_1.1.213_windows_miya_candidate.zip`) and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from the Windows ZIP into the **Teamfight Manager 2** `mods/` directory. [Download mlbb_heroes_tfm2_v3.5.0.zip](https://github.com/Bl0rryFac3/mlbb_heroes_tfm2/releases/download/v3.5.0/mlbb_heroes_tfm2_v3.5.0.zip)
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
@@ -427,7 +434,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 33 hero definitions
+│   └── …                            # 35 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -442,6 +449,11 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.5.0
+
+- Added Miya, Hero 35, with a separate Moonlight Shadow archer, animated skill effects, skill icons, and English combat voice clips.
+- Updated Saber’s Triple Sweep timing and reduced Orbiting Swords damage. Saber now uses the standard draft card.
 
 ## v3.4.0
 

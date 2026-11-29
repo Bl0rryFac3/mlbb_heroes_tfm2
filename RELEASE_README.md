@@ -1,12 +1,12 @@
-# MLBB Heroes — Miya Windows playtest 1.1.213
+# MLBB Heroes v3.5.0 — Miya
 
-Miya’s primary hits now build Moon Blessing when Teamfight Manager 2 confirms damage. Five visible boxes above her track the attack-speed bonus. Her Moonlight Shadow appears beside her and releases a separate arrow on its bow-release frame. Miya has 900 base HP and uses the game’s homing projectiles.
+Miya joins as Hero 35. She is a ranged marksman with 900 base HP and a shadow archer that fires alongside her at full Moon Blessing stacks.
 
-- **Moon Blessing** builds from confirmed primary hits against enemy champions, minions, jungle monsters, and towers. The fifth hit completes the stacks. Further eligible hits show a Moonlight Shadow and fire one follow-up at the same target if it survives.
-- **Moon Arrow** strengthens the primary shot and hits up to two nearby enemies with extra arrows. Extra arrows and the shadow do not build stacks or summon another shadow.
-- **Arrow of Eclipse** roots at a fixed point, then launches six slowing shards.
-- **Hidden Moonlight** clears supported crowd control and briefly conceals Miya. She gains full Moon Blessing stacks on reveal.
+- **Moon Blessing** builds attack speed when her main arrow damages a champion, minion, jungle monster, or enemy tower. The fifth hit fills the stacks. Further hits summon a Moonlight Shadow that fires at the same target.
+- **Moon Arrow** strengthens her main arrow and adds up to two extra arrows per basic attack for four seconds. Cooldown 11 seconds.
+- **Arrow of Eclipse** roots enemies where her volley lands, then sends out six slowing shards. Cooldown 9 seconds.
+- **Hidden Moonlight** clears removable crowd control, briefly hides Miya, and gives her a burst of movement speed. She reappears with full Moon Blessing stacks. Cooldown 30 seconds.
 
-This build carries the 1.1.209 Saber combat update and the standard Saber draft card from 1.1.211. The roster includes 35 heroes and eight languages.
+Saber’s Triple Sweep now times its slashes from the first hit. Orbiting Swords deals less damage, and Saber uses the standard draft card. The mod supports eight languages.
 
-Use `mlbb_heroes_1.1.213_windows_miya_candidate.zip` with Teamfight Manager 2 **0.7.4**. Move any older copy out of `mods` before extracting the `mlbb_heroes` folder. Enable it in Mods and check for build **1.1.213**.
+Use `mlbb_heroes_tfm2_v3.5.0.zip` with Teamfight Manager 2 **0.7.4** on Windows. Move any older copy out of `mods` before extracting the `mlbb_heroes` folder. Enable MLBB Heroes in Mods and check for build **1.1.213**.

@@ -6,7 +6,7 @@
   "mod_type": "native",
   "contains_code": true,
   "last_updated": "2026-11-30",
-  "description": "Adds 35 Mobile Legends heroes to Teamfight Manager 2. Miya Moonlight Shadow playtest with the Saber 1.1.209 combat updates.",
+  "description": "Adds 35 Mobile Legends heroes to Teamfight Manager 2, including Miya the Moonlight Archer.",
   "dependencies": [
     {
       "mod_id": "base",
