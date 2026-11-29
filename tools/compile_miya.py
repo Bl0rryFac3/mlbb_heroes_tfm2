@@ -140,14 +140,20 @@ def effect_atlases(audit):
     read('Ultimate crescent', 9)
 
     for stacks in range(1, 6):
-        marker = Image.new('RGBA', (24, 12))
+        marker = Image.new('RGBA', (38, 68))
         draw = ImageDraw.Draw(marker)
-        for index in range(stacks):
-            x = 12 - 2 * (stacks - 1) + index * 4
-            draw.rectangle((x-1, 2, x+1, 3), fill=(111, 212, 254, 235))
+        for index in range(5):
+            x = 3 + index * 7
+            fill = (127, 232, 255, 255) if index < stacks else (34, 52, 80, 255)
+            draw.rectangle((x, 4, x+4, 9), fill=fill, outline=(16, 22, 42, 255))
         name = f'miya_stacks_{stacks}'
-        asset = pack('effects', name, {'play': ([marker], [60])}, (12, 12))
+        asset = pack('effects', name, {'play': ([marker], [240])}, (19, 64))
         buffs.append(dict(type='Animated', name=f'mlbb_{name}', anim=asset, tag='play', z=1))
+    audit['moon_blessing'] = {
+        'marker_cell': [38, 68], 'marker_pivot': [19, 64], 'stack_window_ticks': 240,
+        'shadow_body_ticks': [3, 3, 3, 4, 5], 'shadow_release_offset_ticks': 3,
+        'shadow_horizontal_offset': 28000,
+    }
 
     return effects, buffs, projectiles
 

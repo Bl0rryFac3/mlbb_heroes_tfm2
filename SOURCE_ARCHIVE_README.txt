@@ -1,6 +1,6 @@
-MLBB Heroes Windows playtest 1.1.212 contains 35 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_1.1.212_windows_miya_candidate.zip. The Mods menu shows 1.1.212.
+MLBB Heroes Windows playtest 1.1.213 contains 35 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_1.1.213_windows_miya_candidate.zip. The Mods menu shows 1.1.213.
 
-Miya's original sheets and media are in source/miya. Run python tools/compile_miya.py with Pillow and FFmpeg to regenerate her runtime assets. The source frame map records the timings, inputs, and voice sources. See docs/MIYA_1212_PLAYTEST.md for the Windows checks.
+Miya's original sheets and media are in source/miya. Run python tools/compile_miya.py with Pillow and FFmpeg to regenerate her runtime assets. The source frame map records the timings, inputs, and voice sources. See docs/MIYA_1213_PLAYTEST.md for the passive fix and Windows checks.
 
 Saber's supplied sheets and source media are in source/saber. Rebuild with python tools/compile_saber.py using Pillow and FFmpeg. See docs/SABER_1209_PLAYTEST.md for the inherited 1.1.209 combat update.
 

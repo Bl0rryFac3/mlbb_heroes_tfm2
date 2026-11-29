@@ -2,9 +2,9 @@
 
 Adds 35 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in playtest 1.1.212 — Miya (Hero 35).** A ranged marksman with 900 base HP. Landed basics build attack speed against enemy champions, minions, jungle monsters, and towers. With full stacks, eligible hits summon a Moonlight Shadow and send a follow-up arrow. Moon Arrow splits attacks, Arrow of Eclipse controls a ground area, and Hidden Moonlight provides a short escape.
+**Updated in playtest 1.1.213 — Miya (Hero 35).** A ranged marksman with 900 base HP. Her five visible Moon Blessing boxes track attack speed from landed basics against enemy champions, minions, jungle monsters, and towers. With full stacks, eligible hits summon a Moonlight Shadow and send a follow-up arrow. Moon Arrow splits attacks, Arrow of Eclipse controls a ground area, and Hidden Moonlight provides a short escape.
 
-The 35-hero roster has names, skill titles, and tooltips in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows candidate targets Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.212**.
+The 35-hero roster has names, skill titles, and tooltips in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows candidate targets Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.213**.
 
 ---
 
@@ -404,12 +404,12 @@ The 35-hero roster has names, skill titles, and tooltips in English, Simplified 
 
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_1.1.212_windows_miya_candidate.zip`) and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_1.1.213_windows_miya_candidate.zip`) and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.212**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.213**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---

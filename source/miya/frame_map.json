@@ -1134,5 +1134,25 @@
         1
       ]
     }
+  },
+  "moon_blessing": {
+    "marker_cell": [
+      38,
+      68
+    ],
+    "marker_pivot": [
+      19,
+      64
+    ],
+    "stack_window_ticks": 240,
+    "shadow_body_ticks": [
+      3,
+      3,
+      3,
+      4,
+      5
+    ],
+    "shadow_release_offset_ticks": 3,
+    "shadow_horizontal_offset": 28000
   }
 }

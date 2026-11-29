@@ -4,6 +4,7 @@ use std::{ffi::c_void, mem::size_of, ptr};
 struct Unit {
     at: (u64, u64),
     hp: usize,
+    shield: usize,
     kind: EntityKindV1,
     hidden: bool,
     accepts_buffs: bool,
@@ -17,6 +18,7 @@ impl Unit {
         Self {
             at: (x, y),
             hp: 5_000,
+            shield: 0,
             kind: EntityKindV1::Champion,
             hidden: false,
             accepts_buffs: true,
@@ -37,6 +39,13 @@ struct Flying {
     at: Point,
 }
 
+struct DamagePacket {
+    caster: usize,
+    target: usize,
+    amount: usize,
+    kind: u32,
+}
+
 struct Host {
     id: u64,
     now: usize,
@@ -44,6 +53,7 @@ struct Host {
     attack: usize,
     origin: SimOriginKindV1,
     hits: Vec<(usize, usize, usize, u32)>,
+    damage_queue: Vec<DamagePacket>,
     view: Vec<(usize, String, InputTargetV1)>,
     audio: Vec<String>,
     queued: Vec<String>,
@@ -64,6 +74,7 @@ impl Host {
             attack: 94,
             origin: SimOriginKindV1::ClientMatchView,
             hits: vec![],
+            damage_queue: vec![],
             view: vec![],
             audio: vec![],
             queued: vec![],
@@ -86,6 +97,7 @@ impl Host {
         table.entity_pos = Some(position);
         table.entity_kind = Some(kind);
         table.entity_hp = Some(health);
+        table.entity_shield = Some(shield);
         table.entity_stat = Some(stat);
         table.entity_buff_count = Some(buff_count);
         table.entity_buff_at = Some(buff_at);
@@ -119,6 +131,7 @@ impl Host {
     fn advance(&mut self, to: usize) {
         while self.now < to {
             self.now += 1;
+            self.resolve_damage();
             self.sim(|sim| Passive.on_update(sim, 0, 0, 0));
             for mut arrow in std::mem::take(&mut self.arrows) {
                 let target = arrow.spec.target_id;
@@ -140,6 +153,27 @@ impl Host {
                     arrow.at.1 += (point.1 - arrow.at.1) * speed / distance;
                     self.arrows.push(arrow);
                 }
+            }
+        }
+    }
+
+    fn resolve_damage(&mut self) {
+        for hit in std::mem::take(&mut self.damage_queue) {
+            if self.units[hit.target].hp == 0 {
+                continue;
+            }
+            let mut amount = if self.units[hit.target].immune {
+                0
+            } else {
+                hit.amount
+            };
+            self.sim(|sim| Passive.on_attack(sim, 0, hit.caster, hit.target, &mut amount));
+            if amount > 0 {
+                let unit = &mut self.units[hit.target];
+                let absorbed = unit.shield.min(amount);
+                unit.shield -= absorbed;
+                unit.hp = unit.hp.saturating_sub(amount - absorbed);
+                self.hits.push((self.now, hit.target, amount, hit.kind));
             }
         }
     }
@@ -260,12 +294,23 @@ unsafe extern "C" fn remove_buff(
     buffs.retain(|buff| buff.name().as_bytes() != name);
     length - buffs.len()
 }
-unsafe extern "C" fn hurt(p: *mut c_void, _: usize, id: usize, amount: usize, _: usize, kind: u32) {
-    let host = edit(p);
-    if !host.units[id].immune {
-        host.units[id].hp = host.units[id].hp.saturating_sub(amount);
-        host.hits.push((host.now, id, amount, kind));
-    }
+unsafe extern "C" fn shield(p: *const c_void, h: EntityHandleV1) -> usize {
+    read(p).units[h.id().unwrap()].shield
+}
+unsafe extern "C" fn hurt(
+    p: *mut c_void,
+    caster: usize,
+    target: usize,
+    amount: usize,
+    _: usize,
+    kind: u32,
+) {
+    edit(p).damage_queue.push(DamagePacket {
+        caster,
+        target,
+        amount,
+        kind,
+    });
 }
 unsafe extern "C" fn origin(p: *const c_void, out: *mut SimOriginV1) -> bool {
     *out = SimOriginV1 {
@@ -364,6 +409,15 @@ fn fifth_primary_gives_maximum_stacks_and_the_sixth_fires_one_shadow() {
         20
     );
     h.basic(1);
+    h.advance(103);
+    assert!(h
+        .view
+        .iter()
+        .any(|(tick, name, _)| *tick == 103 && name == "mlbb_miya_echo_right"));
+    h.advance(105);
+    assert_eq!(h.spawned.len(), 6);
+    h.advance(106);
+    assert_eq!(h.spawned[6].0, "mlbb_miya_shadow_arrow");
     h.advance(120);
     assert_eq!(
         h.hits[5..]
@@ -377,6 +431,50 @@ fn fifth_primary_gives_maximum_stacks_and_the_sixth_fires_one_shadow() {
     );
     h.advance(345);
     assert!(h.units[0].buff("mlbb_miya_stacks_5").is_none());
+}
+
+#[test]
+fn deferred_primary_impact_builds_a_stack_after_a_shield_only_hit() {
+    let mut host = Host::new(231);
+    host.units[1].shield = 200;
+    host.basic(1);
+    host.advance(2);
+    assert_eq!(host.damage_queue.len(), 1);
+    assert!(host.units[0].buff("mlbb_miya_stacks_1").is_none());
+    host.advance(3);
+    assert_eq!(host.units[1].hp, 5_000);
+    assert_eq!(host.units[1].shield, 106);
+    assert_eq!(
+        host.units[0]
+            .buff("mlbb_miya_stacks_1")
+            .unwrap()
+            .attack_speed_mult,
+        4
+    );
+    host.sim(|sim| Passive.on_attack(sim, 0, 0, 1, &mut 94));
+    assert!(host.units[0].buff("mlbb_miya_stacks_2").is_none());
+}
+
+#[test]
+fn eclipse_and_primary_on_the_same_target_yield_one_stack() {
+    let mut host = Host::new(232);
+    host.basic(1);
+    host.advance(1);
+    host.now += 1;
+    host.sim(|sim| {
+        let key = entity_key_ro(sim, 0);
+        let mut state = take(key);
+        eclipse_damage(sim, &mut state, 0, 1, 127);
+        save(key, state);
+        ArrowKind::Primary.apply(sim, 0, 0, InputTargetV1::target(1));
+    });
+    host.advance(3);
+    assert_eq!(
+        host.hits.iter().map(|hit| hit.2).collect::<Vec<_>>(),
+        [127, 94]
+    );
+    assert!(host.units[0].buff("mlbb_miya_stacks_1").is_some());
+    assert!(host.units[0].buff("mlbb_miya_stacks_2").is_none());
 }
 
 #[test]
@@ -429,10 +527,12 @@ fn eclipse_locks_ground_snapshots_attack_and_separates_impact_from_shards() {
     h.units[1].at = (99_000, 102_000);
     h.attack = 200;
     h.advance(32);
-    assert_eq!(h.hits, [(32, 2, 127, AttackTypeV1::Skill.code())]);
+    assert!(h.hits.is_empty());
     assert_eq!(h.units[2].cc[0].kind, CcKindV1::Bind.code());
     assert_eq!(h.units[2].cc[0].tick, 48);
     assert_eq!(h.units[2].buff(ROOT).unwrap().duration_tick, 48);
+    h.advance(33);
+    assert_eq!(h.hits, [(33, 2, 127, AttackTypeV1::Skill.code())]);
     h.units[2].cc.clear();
     h.advance(45);
     assert!(h.units[2].buff(ROOT).is_none());
@@ -495,6 +595,7 @@ fn match_spectate_and_replay_emit_one_basic_voice_for_a_full_volley() {
         SimOriginKindV1::ClientMatchView,
         SimOriginKindV1::ClientSpectate,
         SimOriginKindV1::ClientReplay,
+        SimOriginKindV1::Unknown,
     ]
     .into_iter()
     .enumerate()
@@ -513,7 +614,18 @@ fn match_spectate_and_replay_emit_one_basic_voice_for_a_full_volley() {
         h.basic(1);
         h.advance(24);
         assert_eq!(h.hits.len(), 4);
-        assert_eq!(h.audio, ["mlbb_miya_voice_basic"]);
+        assert_eq!(
+            h.view
+                .iter()
+                .filter(|(_, name, _)| name.starts_with("mlbb_miya_echo_"))
+                .count(),
+            1
+        );
+        if origin == SimOriginKindV1::Unknown {
+            assert!(h.audio.is_empty());
+        } else {
+            assert_eq!(h.audio, ["mlbb_miya_voice_basic"]);
+        }
         assert!(h.queued.is_empty());
     }
 }

@@ -13,6 +13,9 @@ const ECLIPSE_RADIUS: f64 = 18_000.;
 const SHARD_RANGE: f64 = 32_000.;
 const ARROW_SPEED: u64 = 9_000;
 const ARROW_RECEIPT_TICKS: usize = 90;
+const DAMAGE_RECEIPT_TICKS: usize = 1;
+const SHADOW_RELEASE_TICKS: usize = 3;
+const SHADOW_OFFSET: f64 = 28_000.;
 const WINDOW: usize = 240;
 const CONCEAL: &str = "mlbb_miya_conceal";
 const ROOT: &str = "mlbb_miya_root";
@@ -60,6 +63,25 @@ struct Arrow {
     expiry: usize,
 }
 
+struct DamageImpact {
+    tick: usize,
+    target: EntityKey,
+    arrow: Option<Arrow>,
+}
+
+impl DamageImpact {
+    fn is_pending(&self, now: usize) -> bool {
+        (self.tick..=self.tick.saturating_add(DAMAGE_RECEIPT_TICKS)).contains(&now)
+    }
+}
+
+struct ShadowShot {
+    release: usize,
+    from: Point,
+    target: EntityKey,
+    attack: usize,
+}
+
 struct Eclipse {
     point: Point,
     release: usize,
@@ -79,6 +101,8 @@ struct State {
     reveal_at: Option<usize>,
     windup: Option<(usize, Windup)>,
     arrows: Vec<Arrow>,
+    impacts: Vec<DamageImpact>,
+    shadows: Vec<ShadowShot>,
     eclipse: Option<Eclipse>,
     roots: Vec<(EntityKey, usize)>,
 }
@@ -96,6 +120,8 @@ fn take(key: EntityKey) -> State {
 fn save(key: EntityKey, state: State) {
     if state.windup.is_some()
         || !state.arrows.is_empty()
+        || !state.impacts.is_empty()
+        || !state.shadows.is_empty()
         || state.eclipse.is_some()
         || !state.roots.is_empty()
         || state.stacks > 0
@@ -187,20 +213,22 @@ fn valid_aim(sim: &StableSim<'_>, team: usize, target: EntityKey) -> Option<(Ent
         .flatten()
 }
 
-fn damage(
+fn eclipse_damage(
     sim: &mut StableSim<'_>,
+    state: &mut State,
     owner: usize,
     target: usize,
     raw: usize,
-    kind: AttackTypeV1,
-) -> bool {
-    let health = |s: &StableSim<'_>| {
-        s.get_entity(target)
-            .map_or(0, |e| e.hp().0.saturating_add(e.shield()))
-    };
-    let before = health(sim);
-    sim.deal_damage(owner, target, raw, 0, kind);
-    health(sim) < before
+) {
+    // Eclipse shares the untyped damage hook with arrows. Record its packets
+    // so an Eclipse hit cannot claim a primary arrow's receipt.
+    entity_key(sim, target);
+    state.impacts.push(DamageImpact {
+        tick: sim.tick(),
+        target: entity_key_ro(sim, target),
+        arrow: None,
+    });
+    sim.deal_damage(owner, target, raw, 0, AttackTypeV1::Skill);
 }
 
 fn stamp_buff(sim: &mut StableSim<'_>, id: usize, buff: &BuffV1) {
@@ -416,29 +444,46 @@ fn moon_blessing(
         return;
     }
     let facing = if impact.0 < from.0 { -1. } else { 1. };
-    let staged = (from.0 - facing * 14_000., from.1 + 3_000.);
-    view(
-        sim,
-        owner,
+    let staged = (from.0 - facing * SHADOW_OFFSET, from.1 + 3_000.);
+    // Lane Test records view events with an unknown simulation origin. Leave
+    // the voice gate on audio and let the host record the visual for replay.
+    sim.play_view_effect(
         if facing < 0. {
-            "echo_left"
+            "mlbb_miya_echo_left"
         } else {
-            "echo_right"
+            "mlbb_miya_echo_right"
         },
-        staged,
-    );
-    // The echo still plays on a lethal primary hit. The host needs a living
-    // target for the follow-up projectile, and it cannot change targets.
-    fire_arrow(
-        sim,
-        state,
         owner,
-        staged,
-        arrow.target.entity_id,
-        ArrowKind::Shadow,
-        arrow.attack,
-        14 + arrow.attack * 15 / 100,
+        &input_point(staged),
+        0,
+        0,
+        0,
     );
+    state.shadows.push(ShadowShot {
+        release: sim.tick() + SHADOW_RELEASE_TICKS,
+        from: staged,
+        target: arrow.target,
+        attack: arrow.attack,
+    });
+}
+
+fn release_shadows(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize) {
+    for shot in std::mem::take(&mut state.shadows) {
+        if sim.tick() < shot.release {
+            state.shadows.push(shot);
+        } else if valid_aim(sim, team, shot.target).is_some() {
+            fire_arrow(
+                sim,
+                state,
+                owner,
+                shot.from,
+                shot.target.entity_id,
+                ArrowKind::Shadow,
+                shot.attack,
+                14 + shot.attack * 15 / 100,
+            );
+        }
+    }
 }
 
 impl StableEffectType for ArrowKind {
@@ -449,21 +494,29 @@ impl StableEffectType for ArrowKind {
         let Some(entity) = sim.get_entity(owner).filter(|entity| entity.is_alive()) else {
             return;
         };
-        let (from, team) = (position(&entity), entity.team());
+        let team = entity.team();
         let key = entity_key_ro(sim, owner);
         let mut state = take(key);
         let now = sim.tick();
-        if let Some(index) = state.arrows.iter().position(|arrow| {
-            arrow.kind == *self && arrow.target.entity_id == input.target_id && now < arrow.expiry
-        }) {
+        let target = entity_key_ro(sim, input.target_id);
+        if let Some(index) = state
+            .arrows
+            .iter()
+            .position(|arrow| arrow.kind == *self && arrow.target == target && now < arrow.expiry)
+        {
             let arrow = state.arrows.remove(index);
-            if let Some((kind, at)) = valid_aim(sim, team, arrow.target) {
-                if damage(sim, owner, input.target_id, arrow.raw, self.attack_type()) {
-                    view(sim, owner, "spark", (at.0, at.1 - 21_000.));
-                    if *self == Self::Primary && (in_combat(kind) || kind == EntityKindV1::Tower) {
-                        moon_blessing(sim, &mut state, owner, &arrow, from, at);
-                    }
-                }
+            if projectile_target(sim, team, input.target_id).is_some() {
+                let raw = arrow.raw;
+                state.impacts.push(DamageImpact {
+                    tick: now,
+                    target,
+                    arrow: Some(arrow),
+                });
+                save(key, state);
+                // TFM2 resolves this packet after the projectile callback.
+                // The owner's damage hook confirms the result.
+                sim.deal_damage(owner, input.target_id, raw, 0, self.attack_type());
+                return;
             }
         }
         save(key, state);
@@ -527,13 +580,7 @@ fn update_eclipse(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
         view(sim, owner, "impact", cast.point);
         for (id, _) in enemies_in_area(sim, team, cast.point, ECLIPSE_RADIUS) {
             // Control can still land against a shield or a zero-damage receipt.
-            damage(
-                sim,
-                owner,
-                id,
-                85 + cast.attack * 45 / 100,
-                AttackTypeV1::Skill,
-            );
+            eclipse_damage(sim, state, owner, id, 85 + cast.attack * 45 / 100);
             if sim.get_entity(id).is_some_and(|entity| entity.is_alive()) {
                 sim.apply_cc(id, &CcV1::of_kind(CcKindV1::Bind, 48));
                 if is_rooted(sim, id) {
@@ -581,13 +628,7 @@ fn update_eclipse(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
             if cast.shard_hits.insert(id)
                 && sim.get_entity(id).is_some_and(|entity| entity.is_alive())
             {
-                damage(
-                    sim,
-                    owner,
-                    id,
-                    18 + cast.attack * 16 / 100,
-                    AttackTypeV1::Skill,
-                );
+                eclipse_damage(sim, state, owner, id, 18 + cast.attack * 16 / 100);
                 let mut slow = BuffV1::timed(SLOW, 72);
                 slow.move_speed_mult = -25;
                 if sim.get_entity(id).is_some_and(|entity| entity.is_alive()) {
@@ -670,6 +711,41 @@ impl StablePassive for Passive {
         take(entity_key(sim, owner));
     }
 
+    fn on_attack(
+        &mut self,
+        sim: &mut StableSim<'_>,
+        _: usize,
+        owner: usize,
+        target: usize,
+        damage: &mut usize,
+    ) {
+        let key = entity_key_ro(sim, owner);
+        let target_key = entity_key_ro(sim, target);
+        let now = sim.tick();
+        let mut state = take(key);
+        if let Some(index) = state
+            .impacts
+            .iter()
+            .position(|impact| impact.target == target_key && impact.is_pending(now))
+        {
+            let impact = state.impacts.remove(index);
+            if let Some(arrow) = impact.arrow.filter(|_| *damage > 0) {
+                if let Some(entity) = sim.get_entity(owner).filter(|entity| entity.is_alive()) {
+                    let from = position(&entity);
+                    if let Some((kind, at)) = projectile_target(sim, entity.team(), target) {
+                        view(sim, owner, "spark", (at.0, at.1 - 21_000.));
+                        if arrow.kind == ArrowKind::Primary
+                            && (in_combat(kind) || kind == EntityKindV1::Tower)
+                        {
+                            moon_blessing(sim, &mut state, owner, &arrow, from, at);
+                        }
+                    }
+                }
+            }
+        }
+        save(key, state);
+    }
+
     fn on_dead(&mut self, sim: &mut StableSim<'_>, player: usize) {
         if let Some(id) = sim
             .player_at(player)
@@ -716,6 +792,8 @@ impl StablePassive for Passive {
         }
         tick_windup(sim, &mut state, owner);
         state.arrows.retain(|arrow| now < arrow.expiry);
+        state.impacts.retain(|impact| impact.is_pending(now));
+        release_shadows(sim, &mut state, owner, team);
         update_eclipse(sim, &mut state, owner, team);
         state.roots.retain(|&(target, until)| {
             let id = target.entity_id;

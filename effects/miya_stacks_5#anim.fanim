@@ -1,16 +1,16 @@
 {
   "anchor_x": 0.5,
-  "anchor_y": 1.0,
+  "anchor_y": 0.9411764705882353,
   "anims": {
     "play": {
       "frames": [
         {
-          "duration": 1.0,
+          "duration": 4.0,
           "data": {
             "x": 0,
             "y": 0,
-            "w": 24,
-            "h": 12
+            "w": 38,
+            "h": 68
           }
         }
       ]
