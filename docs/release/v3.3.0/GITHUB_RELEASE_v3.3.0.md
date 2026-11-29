@@ -26,5 +26,5 @@ The full 33-hero roster has localized names, basic and passive descriptions, and
 ## Install on Windows
 
 1. Close the game and move the existing `mlbb_heroes` folder out of `mods`.
-2. Unzip `mlbb_heroes_1.1.206_windows_vexana_guard_candidate.zip` and copy the bundled `mlbb_heroes` folder into `mods`.
+2. Unzip `mlbb_heroes_v3.3.0.zip` and copy the bundled `mlbb_heroes` folder into `mods`.
 3. Enable MLBB Heroes and check that the Mods menu shows build `1.1.206`.

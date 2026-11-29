@@ -1,4 +1,4 @@
-MLBB Heroes v3.3.0 Windows playtest candidate 1.1.206 contains 33 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_1.1.206_windows_vexana_guard_candidate.zip.
+MLBB Heroes v3.3.0 Windows playtest candidate 1.1.206 contains 33 heroes and targets Teamfight Manager 2 0.7.4. Install with mlbb_heroes_v3.3.0.zip.
 
 The Rust crate is in sdk/candidate and the matching stable SDK is in sdk/mod-api-stable. Run cargo test --locked --manifest-path sdk/candidate/Cargo.toml.
 

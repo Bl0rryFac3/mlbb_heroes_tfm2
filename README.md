@@ -395,7 +395,7 @@ All 33 heroes have localized names, skill titles, and descriptions in English, S
 
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_1.1.206_windows_vexana_guard_candidate.zip`) from the release assets and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_v3.3.0.zip`) from the release assets and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
