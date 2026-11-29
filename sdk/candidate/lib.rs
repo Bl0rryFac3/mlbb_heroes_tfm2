@@ -14,6 +14,7 @@ mod granger;
 mod lesley;
 mod minotaur;
 mod saber;
+mod miya;
 mod valir;
 mod hanzo;
 mod atlas;
@@ -1822,6 +1823,7 @@ fn init(host: &StableHost) -> StableMod {
     xborg::register(&mut module);
     minotaur::register(&mut module);
     saber::register(&mut module);
+    miya::register(&mut module);
     module.set_extension(hanzo::Extension);
     franco::register(&mut module);
     balmond::register(&mut module);

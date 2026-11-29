@@ -290,6 +290,10 @@ impl StableExtension for VoicePathExtension {
 }
 
 pub(crate) const VOICE_CUES: &[(&str, &str, bool, bool)] = &[
+    ("miya_basic", "mlbb_miya_voice_basic", false, false),
+    ("miya_skill", "mlbb_miya_voice_skill", false, false),
+    ("miya_skill2", "mlbb_miya_voice_skill2", false, false),
+    ("miya_ult", "mlbb_miya_voice_ult", true, true),
     ("saber_basic", "mlbb_saber_voice_basic", false, false),
     ("saber_ult", "mlbb_saber_voice_ult", true, true),
     ("minotaur_basic", "mlbb_minotaur_voice_basic", false, false),
@@ -1177,6 +1181,9 @@ fn global_voice_remaining(sim: &StableSim<'_>) -> Option<usize> {
 /// plus any sequential delays in their .sound_info files.
 pub(crate) fn voice_lock_ticks(line: &str) -> usize {
     match line {
+        "mlbb_miya_voice_basic" | "mlbb_miya_voice_skill" => 34,
+        "mlbb_miya_voice_skill2" => 35,
+        "mlbb_miya_voice_ult" => 105,
         "mlbb_saber_voice_basic" => 41,
         "mlbb_saber_voice_ult" => 133,
         "mlbb_minotaur_voice_basic" => 61,

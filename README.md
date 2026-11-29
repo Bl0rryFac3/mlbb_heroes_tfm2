@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 34 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 35 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.4.0 — Saber (Hero 34).** A melee assassin with five orbiting swords, a dash that empowers his next basic, and a three-hit ultimate that pins the target on the first cut.
+**New in playtest 1.1.211 — Miya (Hero 35).** A ranged marksman who gains attack speed on landed basics. At full stacks, eligible hits send a shadow arrow. Moon Arrow splits attacks, Arrow of Eclipse controls a ground area, and Hidden Moonlight provides a short escape.
 
-The 34-hero roster has names, skill titles, and tooltips in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows package targets Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.208**.
+The 35-hero roster has names, skill titles, and tooltips in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows candidate targets Teamfight Manager 2 0.7.4. The Mods menu shows build **1.1.211**.
 
 ---
 
@@ -45,7 +45,8 @@ The 34-hero roster has names, skill titles, and tooltips in English, Simplified 
 | **X.Borg** *(Firaga Armor)* | `mlbb_xborg` | Melee Fighter | Data + native Rust | A separate Firaga reserve controls armor. **Fire Missiles** builds heat while moving, **Fire Stake** pulls targets, and **Last Insanity** has a stronger blast against overheated enemies. |
 | **Minotaur** *(Son of Minos)* | `mlbb_minotaur` | Tank / Support | Data + native Rust | **Despair Stomp** leaps and empowers two basics. **Motivation Roar** heals allies. **Minoan Fury** lands three slams and triggers Enraged. |
 | **Vexana** *(Shimmer of Hope)* | `mlbb_vexana` | Magician | Data + native Rust | **Nether Touch** curses enemies and bursts on death. **Deathly Grasp** pushes and fears. **Eternal Guard** summons a sword fighter that prioritizes enemy champions. |
-| **Saber** *(Wandering Sword)* | `mlbb_saber` | Assassin | Data + native Rust | **Enemy’s Bane** shreds Defense, **Orbiting Swords** launches from five slots, **Charge** empowers a basic, and **Triple Sweep** pins one champion and strikes three times. |
+| **Saber** *(Wandering Sword)* | `mlbb_saber` | Assassin | Data + native Rust | **Enemy’s Bane** shreds Defense, **Orbiting Swords** launches from five slots, **Charge** empowers a basic, and **Triple Sweep** knocks one champion airborne and strikes three times. |
+| **Miya** *(Moonlight Archer)* | `mlbb_miya` | Range | Data + native Rust | **Moon Blessing** adds attack speed and a shadow arrow. **Moon Arrow** splits shots, **Arrow of Eclipse** roots an area, and **Hidden Moonlight** lets her reposition. |
 
 ---
 
@@ -397,18 +398,18 @@ The 34-hero roster has names, skill titles, and tooltips in English, Simplified 
 ### Saber — Wandering Sword (`mlbb_saber`)
 
 - **Enemy’s Bane.** Damage to champions, minions, and jungle monsters removes 2 Defense for five seconds. The effect stacks up to five times and refreshes on hit.
-- **Orbiting Swords.** Five swords orbit at 30,000 range for four seconds. Each enemy can take two orbit hits for 26 + 18% AD each. A landed basic or Triple Sweep cut launches a sword for 22 + 22% AD. A hit on the main target cuts S1 cooldown by 0.25 seconds and S2 by 0.5 seconds. Cooldown 5 seconds.
+- **Orbiting Swords.** Five swords orbit at 30,000 range for four seconds. Each enemy can take two orbit hits for 18 + 14% AD each. A landed basic or Triple Sweep cut launches a sword for 18 + 18% AD. A hit on the main target cuts S1 cooldown by 0.25 seconds and S2 by 0.5 seconds. Cooldown 5 seconds.
 - **Charge.** Dashes forward for 42 + 40% AD physical damage along the path. His next basic within three seconds lunges, hits for 30 + 145% AD, and slows by 30% for 0.7 seconds. Cooldown 4 seconds.
-- **Triple Sweep.** Closes on one enemy champion and strikes three times. The first hit stuns and roots for 0.67 seconds. The first two cuts each deal 38 + 28% AD, and the last deals 72 + 56% AD. The sequence ends early if Saber is interrupted. Cooldown 22 seconds.
+- **Triple Sweep.** Closes on one enemy champion and strikes three times. The approach can continue for up to 14 ticks against a retreating target. The opening hit knocks the target airborne for 0.67 seconds. The first two cuts each deal 38 + 28% AD, and the last deals 72 + 56% AD. The sequence ends early if Saber is interrupted. Cooldown 22 seconds.
 
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_tfm2_v3.4.0.zip`) and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/`, then download the Windows ZIP (`mlbb_heroes_1.1.211_windows_miya_saber_candidate.zip`) and extract the `mlbb_heroes` folder into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.208**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.211**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---

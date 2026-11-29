@@ -272,6 +272,14 @@
         "skill": "<#5ad0e6ff>Orbiting Swords<> — Summons <#ffb900ff>5<> swords for <#ffb900ff>4s<>. Each can cut an enemy for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 14% AD<> physical damage, up to <#ffb900ff>2<> orbit hits per target. A basic or Triple Sweep hit launches a sword for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 18% AD<> physical damage, halved for minions and enemies along its path. Hitting the main target cuts S1 cooldown by <#ffb900ff>0.25s<> and S2 by <#ffb900ff>0.5s<>. Cooldown <#ffb900ff>5s<>.",
         "skill2": "<#5ad0e6ff>Charge<> — Dashes forward, dealing <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% AD<> physical damage to enemies in his path. His next basic within <#ffb900ff>3s<> lunges, deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% AD<> physical damage and slows by <#ef5350ff>30%<> for <#ffb900ff>0.7s<>. Cooldown <#ffb900ff>4s<>.",
         "ult": "<#e64a6aff>Triple Sweep<> — Dashes to an enemy champion and strikes three times. The first cut knocks the target airborne for <#ef5350ff>0.67s<>. The first two cuts deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% AD<> each. The last deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% AD<>. All three deal physical damage. Ends early if Saber is interrupted. Cooldown <#ffb900ff>22s<>."
+      },
+      "mlbb_miya": {
+        "name": "Miya",
+        "attack": "Fires an arrow for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Moon Blessing<> — A landed primary attack against a champion, minion, or monster grants <#ffb900ff>+4%<> Attack Speed for <#ffb900ff>4s<>. New stacks refresh the duration, up to <#ffb900ff>5 stacks<> and <#ffb900ff>+20%<>. After reaching full stacks, each further eligible hit sends one shadow arrow at the same target for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 15% AD<> physical damage.",
+        "skill": "<#5ad0e6ff>Moon Arrow<> — For <#ffb900ff>4s<>, each basic deals <#ffb900ff>6<> bonus physical damage to its primary target and fires up to <#ffb900ff>2<> extra arrows at different nearby enemies. Each extra arrow deals <#ffb900ff>30%<> of the empowered primary damage. Cooldown <#ffb900ff>11s<>.",
+        "skill2": "<#5ad0e6ff>Arrow of Eclipse<> — Strikes the selected area after a short delay for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45% AD<> physical damage and roots enemies for <#ffb900ff>0.8s<>. Sends <#ffb900ff>6<> shards outward. Each shard hits its first enemy for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16% AD<> physical damage and slows by <#ffb900ff>25%<> for <#ffb900ff>1.2s<>. Each enemy can take one shard hit. Cooldown <#ffb900ff>9s<>.",
+        "ult": "<#e64a6aff>Hidden Moonlight<> — Clears supported crowd control and conceals Miya with <#ffb900ff>+35%<> Move Speed for up to <#ffb900ff>1.5s<>. Releasing a basic attack or using another skill reveals her early. She gains full Moon Blessing stacks when she reappears. Cooldown <#ffb900ff>30s<>."
       }
     },
     "skill_name": {
@@ -478,6 +486,12 @@
         "skill1": "Orbiting Swords",
         "skill2": "Charge",
         "ult": "Triple Sweep"
+      },
+      "mlbb_miya": {
+        "passive": "Moon Blessing",
+        "skill1": "Moon Arrow",
+        "skill2": "Arrow of Eclipse",
+        "ult": "Hidden Moonlight"
       }
     }
   },
@@ -754,6 +768,14 @@
         "skill": "<#5ad0e6ff>环刃<> — 召出<#ffb900ff>5把剑<>环绕自身<#ffb900ff>4秒<>。每次环刃命中造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 14%攻击力<>的物理伤害，每个敌人最多受到<#ffb900ff>2次<>环刃伤害。普攻或三连斩命中时射出一把剑，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 18%攻击力<>的物理伤害，对小兵和沿途敌人的伤害减半。命中主要目标使一技能冷却缩短<#ffb900ff>0.25秒<>，二技能缩短<#ffb900ff>0.5秒<>。 冷却 <#ffb900ff>5秒<>。",
         "skill2": "<#5ad0e6ff>突进<> — 向前突进，对沿途敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40%攻击力<>的物理伤害。<#ffb900ff>3秒<>内的下次普攻会突向目标，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145%攻击力<>的物理伤害，并使其<#ef5350ff>减速30%<>，持续<#ffb900ff>0.7秒<>。 冷却 <#ffb900ff>4秒<>。",
         "ult": "<#e64a6aff>三连斩<> — 突向一名敌方英雄并连斩三次。首斩击飞目标<#ef5350ff>0.67秒<>。前两斩各造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28%攻击力<>的物理伤害，末斩造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56%攻击力<>的物理伤害。萨贝尔被打断时，取消剩余斩击。 冷却 <#ffb900ff>22秒<>。"
+      },
+      "mlbb_miya": {
+        "name": "弥亚",
+        "attack": "射出一支箭，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<>的物理伤害。",
+        "passive": "<#5ad0e6ff>月之祝福<> — 普攻命中敌方英雄、小兵或野怪时，获得<#ffb900ff>4%<>攻击速度，持续<#ffb900ff>4秒<>。叠加时刷新持续时间，最多<#ffb900ff>5层<>（<#ffb900ff>20%<>）。达到满层后，每次符合条件的普攻命中都会向同一目标发射一支影箭，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 15%攻击力<>的物理伤害。",
+        "skill": "<#5ad0e6ff>月之箭<> — 在<#ffb900ff>4秒<>内，普攻对主要目标额外造成<#ffb900ff>6<>点物理伤害，并向附近不同敌人发射最多<#ffb900ff>2支<>额外箭矢。额外箭矢各造成强化普攻主要伤害的<#ffb900ff>30%<>。冷却<#ffb900ff>11秒<>。",
+        "skill2": "<#5ad0e6ff>月蚀之箭<> — 短暂延迟后命中指定区域，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45%攻击力<>的物理伤害并禁锢敌人<#ffb900ff>0.8秒<>。随后向外射出<#ffb900ff>6支<>碎箭，各对首个命中的敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16%攻击力<>的物理伤害，并使其减速<#ffb900ff>25%<>，持续<#ffb900ff>1.2秒<>。同一敌人最多受到一次碎箭伤害。冷却<#ffb900ff>9秒<>。",
+        "ult": "<#e64a6aff>隐月<> — 解除可净化的控制，使弥亚进入隐蔽并提高<#ffb900ff>35%<>移速，最多持续<#ffb900ff>1.5秒<>。射出普攻或施放其他技能会提前显形。显形时获得满层月之祝福。冷却<#ffb900ff>30秒<>。"
       }
     },
     "skill_name": {
@@ -960,6 +982,12 @@
         "skill1": "环刃",
         "skill2": "突进",
         "ult": "三连斩"
+      },
+      "mlbb_miya": {
+        "passive": "月之祝福",
+        "skill1": "月之箭",
+        "skill2": "月蚀之箭",
+        "ult": "隐月"
       }
     }
   },
@@ -1236,6 +1264,14 @@
         "skill": "<#5ad0e6ff>環刃<> — 召出<#ffb900ff>5把劍<>環繞自身<#ffb900ff>4秒<>。每次環刃命中造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 14%攻擊力<>的物理傷害，每個敵人最多受到<#ffb900ff>2次<>環刃傷害。普攻或三連斬命中時射出一把劍，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 18%攻擊力<>的物理傷害，對小兵和沿途敵人的傷害減半。命中主要目標使一技能冷卻縮短<#ffb900ff>0.25秒<>，二技能縮短<#ffb900ff>0.5秒<>。 冷卻 <#ffb900ff>5秒<>。",
         "skill2": "<#5ad0e6ff>突進<> — 向前突進，對沿途敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40%攻擊力<>的物理傷害。<#ffb900ff>3秒<>內的下次普攻會突向目標，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145%攻擊力<>的物理傷害，並使其<#ef5350ff>緩速30%<>，持續<#ffb900ff>0.7秒<>。 冷卻 <#ffb900ff>4秒<>。",
         "ult": "<#e64a6aff>三連斬<> — 突向一名敵方英雄並連斬三次。首斬擊飛目標<#ef5350ff>0.67秒<>。前兩斬各造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28%攻擊力<>的物理傷害，末斬造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56%攻擊力<>的物理傷害。薩貝爾被打斷時，取消剩餘斬擊。 冷卻 <#ffb900ff>22秒<>。"
+      },
+      "mlbb_miya": {
+        "name": "彌亞",
+        "attack": "射出一支箭，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<>的物理傷害。",
+        "passive": "<#5ad0e6ff>月之祝福<> — 普攻命中敵方英雄、小兵或野怪時，獲得<#ffb900ff>4%<>攻擊速度，持續<#ffb900ff>4秒<>。疊加時刷新持續時間，最多<#ffb900ff>5層<>（<#ffb900ff>20%<>）。達到滿層後，每次符合條件的普攻命中都會向同一目標射出一支影箭，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 15%攻擊力<>的物理傷害。",
+        "skill": "<#5ad0e6ff>月之箭<> — 在<#ffb900ff>4秒<>內，普攻對主要目標額外造成<#ffb900ff>6<>點物理傷害，並向附近不同敵人射出最多<#ffb900ff>2支<>額外箭矢。額外箭矢各造成強化普攻主要傷害的<#ffb900ff>30%<>。冷卻<#ffb900ff>11秒<>。",
+        "skill2": "<#5ad0e6ff>月蝕之箭<> — 短暫延遲後命中指定區域，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45%攻擊力<>的物理傷害並禁錮敵人<#ffb900ff>0.8秒<>。隨後向外射出<#ffb900ff>6支<>碎箭，各對首個命中的敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16%攻擊力<>的物理傷害，並使其緩速<#ffb900ff>25%<>，持續<#ffb900ff>1.2秒<>。同一敵人最多受到一次碎箭傷害。冷卻<#ffb900ff>9秒<>。",
+        "ult": "<#e64a6aff>隱月<> — 解除可淨化的控制，使彌亞進入隱蔽並提高<#ffb900ff>35%<>移速，最多持續<#ffb900ff>1.5秒<>。射出普攻或施放其他技能會提前現形。現形時獲得滿層月之祝福。冷卻<#ffb900ff>30秒<>。"
       }
     },
     "skill_name": {
@@ -1442,6 +1478,12 @@
         "skill1": "環刃",
         "skill2": "突進",
         "ult": "三連斬"
+      },
+      "mlbb_miya": {
+        "passive": "月之祝福",
+        "skill1": "月之箭",
+        "skill2": "月蝕之箭",
+        "ult": "隱月"
       }
     }
   },
@@ -1718,6 +1760,14 @@
         "skill": "<#5ad0e6ff>회전 검<> — 검 <#ffb900ff>5자루<>를 <#ffb900ff>4초<> 동안 회전시킵니다. 같은 적에게 최대 <#ffb900ff>2회<>, 매번 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 공격력의 14%<>의 물리 피해를 줍니다. 기본 공격이나 삼연격이 적중하면 검을 날려 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 공격력의 18%<>의 물리 피해를 줍니다. 미니언과 경로상의 적은 절반의 피해를 받습니다. 주 대상에 적중하면 회전 검과 돌진의 재사용 대기시간이 각각 <#ffb900ff>0.25초<>, <#ffb900ff>0.5초<> 줄어듭니다. 재사용 대기시간 <#ffb900ff>5초<>.",
         "skill2": "<#5ad0e6ff>돌진<> — 전방으로 돌진해 경로상의 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 공격력의 40%<>의 물리 피해를 줍니다. <#ffb900ff>3초<> 안에 쓰는 다음 기본 공격은 적에게 파고들어 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 공격력의 145%<>의 물리 피해를 주고 <#ffb900ff>0.7초<> 동안 <#ef5350ff>30%<> 둔화시킵니다. 재사용 대기시간 <#ffb900ff>4초<>.",
         "ult": "<#e64a6aff>삼연격<> — 적 챔피언에게 돌진해 세 번 벱니다. 첫 타격은 대상을 <#ef5350ff>0.67초<> 동안 공중에 띄웁니다. 앞의 두 타격은 각각 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 공격력의 28%<>, 마지막 타격은 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 공격력의 56%<>의 물리 피해를 줍니다. 세이버가 방해를 받으면 남은 공격이 취소됩니다. 재사용 대기시간 <#ffb900ff>22초<>."
+      },
+      "mlbb_miya": {
+        "name": "미야",
+        "attack": "화살을 쏴 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<>에 해당하는 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>달의 축복<> — 기본 공격이 적 챔피언, 미니언 또는 정글 몬스터에게 적중하면 <#ffb900ff>4초<> 동안 공격 속도가 <#ffb900ff>4%<> 증가합니다. 중첩을 얻으면 지속 시간이 갱신되며 최대 <#ffb900ff>5중첩<>(<#ffb900ff>20%<>)까지 쌓입니다. 최대 중첩 이후 같은 조건으로 적중할 때마다 같은 대상에게 그림자 화살을 한 발 쏴 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 공격력의 15%<>의 물리 피해를 줍니다.",
+        "skill": "<#5ad0e6ff>달빛 화살<> — <#ffb900ff>4초<> 동안 기본 공격이 주 대상에게 <#ffb900ff>6<>의 추가 물리 피해를 주고 주변의 서로 다른 적에게 화살을 최대 <#ffb900ff>2발<> 더 쏩니다. 추가 화살은 각각 강화된 주 대상 피해의 <#ffb900ff>30%<>를 줍니다. 재사용 대기시간 <#ffb900ff>11초<>.",
+        "skill2": "<#5ad0e6ff>월식의 화살<> — 잠시 후 지정 범위의 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 공격력의 45%<>의 물리 피해를 주고 <#ffb900ff>0.8초<> 동안 이동을 막습니다. 이어서 파편 <#ffb900ff>6개<>가 퍼져 나갑니다. 각 파편은 처음 맞힌 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 공격력의 16%<>의 물리 피해를 주고 <#ffb900ff>1.2초<> 동안 <#ffb900ff>25%<> 둔화시킵니다. 적 하나당 파편은 한 번만 적중합니다. 재사용 대기시간 <#ffb900ff>9초<>.",
+        "ult": "<#e64a6aff>숨은 달빛<> — 해제 가능한 군중 제어를 제거하고 최대 <#ffb900ff>1.5초<> 동안 은폐하며 이동 속도가 <#ffb900ff>35%<> 증가합니다. 기본 공격을 발사하거나 다른 스킬을 사용하면 은폐가 일찍 끝납니다. 모습을 드러낼 때 달의 축복이 최대 중첩됩니다. 재사용 대기시간 <#ffb900ff>30초<>."
       }
     },
     "skill_name": {
@@ -1924,6 +1974,12 @@
         "skill1": "회전 검",
         "skill2": "돌진",
         "ult": "삼연격"
+      },
+      "mlbb_miya": {
+        "passive": "달의 축복",
+        "skill1": "달빛 화살",
+        "skill2": "월식의 화살",
+        "ult": "숨은 달빛"
       }
     }
   },
@@ -2200,6 +2256,14 @@
         "skill": "<#5ad0e6ff>旋回剣<> — <#ffb900ff>5本の剣<>を<#ffb900ff>4秒間<>旋回させる。同じ敵に最大<#ffb900ff>2回<>、毎回<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 攻撃力の14%<>の物理ダメージを与える。通常攻撃か三連斬が当たると剣を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 攻撃力の18%<>の物理ダメージを与える。ミニオンと軌道上の敵へのダメージは半減する。主対象への命中で旋回剣は<#ffb900ff>0.25秒<>、突進は<#ffb900ff>0.5秒<>クールダウンが縮まる。 クールダウン <#ffb900ff>5秒<>。",
         "skill2": "<#5ad0e6ff>突進<> — 前方へ突進し、通過した敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 攻撃力の40%<>の物理ダメージを与える。<#ffb900ff>3秒以内<>の次の通常攻撃は敵に踏み込み、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 攻撃力の145%<>の物理ダメージを与え、<#ffb900ff>0.7秒間<><#ef5350ff>30%<>スロウをかける。 クールダウン <#ffb900ff>4秒<>。",
         "ult": "<#e64a6aff>三連斬<> — 敵チャンピオンに接近して三連撃を放つ。初撃で<#ef5350ff>0.67秒間<>打ち上げる。前の二撃はそれぞれ<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 攻撃力の28%<>、最後は<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 攻撃力の56%<>の物理ダメージ。セイバーが妨害されると残りの攻撃は中断される。 クールダウン <#ffb900ff>22秒<>。"
+      },
+      "mlbb_miya": {
+        "name": "ミヤ",
+        "attack": "矢を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>月の祝福<> — 通常攻撃が敵チャンピオン、ミニオン、または中立モンスターに当たると、<#ffb900ff>4秒間<>攻撃速度が<#ffb900ff>4%<>上昇する。スタックを得るたびに持続時間が更新され、最大<#ffb900ff>5スタック<>（<#ffb900ff>20%<>）。最大になった後は、条件を満たす命中ごとに同じ対象へ影の矢を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 攻撃力の15%<>の物理ダメージを与える。",
+        "skill": "<#5ad0e6ff>月の矢<> — <#ffb900ff>4秒間<>、通常攻撃が主対象に<#ffb900ff>6<>の追加物理ダメージを与え、近くの別々の敵に最大<#ffb900ff>2本<>の矢を放つ。追加の矢はそれぞれ、強化された主対象へのダメージの<#ffb900ff>30%<>を与える。クールダウン<#ffb900ff>11秒<>。",
+        "skill2": "<#5ad0e6ff>月蝕の矢<> — 少し遅れて指定範囲に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 攻撃力の45%<>の物理ダメージを与え、<#ffb900ff>0.8秒間<>敵の移動を封じる。その後、<#ffb900ff>6本<>の破片が外側に飛び、それぞれ最初に当たった敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 攻撃力の16%<>の物理ダメージと<#ffb900ff>1.2秒間<>の<#ffb900ff>25%<>スロウを与える。同じ敵に破片が当たるのは1回まで。クールダウン<#ffb900ff>9秒<>。",
+        "ult": "<#e64a6aff>隠れ月<> — 解除可能な行動妨害を取り除き、最大<#ffb900ff>1.5秒間<>姿を隠して移動速度が<#ffb900ff>35%<>上昇する。通常攻撃を放つか別のスキルを使うと早く解除される。姿を現すと月の祝福が最大スタックになる。クールダウン<#ffb900ff>30秒<>。"
       }
     },
     "skill_name": {
@@ -2406,6 +2470,12 @@
         "skill1": "旋回剣",
         "skill2": "突進",
         "ult": "三連斬"
+      },
+      "mlbb_miya": {
+        "passive": "月の祝福",
+        "skill1": "月の矢",
+        "skill2": "月蝕の矢",
+        "ult": "隠れ月"
       }
     }
   },
@@ -2682,6 +2752,14 @@
         "skill": "<#5ad0e6ff>Lames en orbite<> — Fait tourner <#ffb900ff>5 lames<> pendant <#ffb900ff>4 s<>. Elles infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 14 % de l’attaque<> en dégâts physiques, jusqu’à <#ffb900ff>2 touches<> par ennemi. Une attaque de base ou Triple entaille projette une lame à l’impact pour <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 18 % de l’attaque<>. Les sbires et les ennemis sur son trajet subissent la moitié des dégâts. Toucher la cible principale réduit la recharge de Lames en orbite de <#ffb900ff>0,25 s<> et celle de Charge de <#ffb900ff>0,5 s<>. Recharge <#ffb900ff>5 s<>.",
         "skill2": "<#5ad0e6ff>Charge<> — Fonce et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40 % de l’attaque<> en dégâts physiques aux ennemis traversés. Dans les <#ffb900ff>3 s<>, sa prochaine attaque de base lui fait bondir sur sa cible, lui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145 % de l’attaque<> en dégâts physiques et la ralentit de <#ef5350ff>30 %<> pendant <#ffb900ff>0,7 s<>. Recharge <#ffb900ff>4 s<>.",
         "ult": "<#e64a6aff>Triple entaille<> — Se précipite sur un champion ennemi et le frappe trois fois. Le premier coup projette la cible en l’air pendant <#ef5350ff>0,67 s<>. Les deux premiers infligent chacun <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28 % de l’attaque<>. Le dernier inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56 % de l’attaque<>. Tous les coups infligent des dégâts physiques. Une interruption annule les coups restants. Recharge <#ffb900ff>22 s<>."
+      },
+      "mlbb_miya": {
+        "name": "Miya",
+        "attack": "Tire une flèche qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100 % de l’attaque<> en dégâts physiques.",
+        "passive": "<#5ad0e6ff>Bénédiction lunaire<> — Une attaque de base qui touche un champion, un sbire ou un monstre confère <#ffb900ff>+4 %<> de vitesse d’attaque pendant <#ffb900ff>4 s<>. Un nouveau cumul renouvelle la durée, jusqu’à <#ffb900ff>5 cumuls<> (<#ffb900ff>+20 %<>). Une fois le maximum atteint, chaque nouvelle touche admissible décoche une flèche d’ombre sur la même cible pour <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 15 % de l’attaque<> en dégâts physiques.",
+        "skill": "<#5ad0e6ff>Flèche lunaire<> — Pendant <#ffb900ff>4 s<>, chaque attaque de base inflige <#ffb900ff>6<> dégâts physiques supplémentaires à sa cible principale et décoche jusqu’à <#ffb900ff>2<> flèches vers des ennemis proches distincts. Chaque flèche supplémentaire inflige <#ffb900ff>30 %<> des dégâts de l’attaque principale renforcée. Recharge <#ffb900ff>11 s<>.",
+        "skill2": "<#5ad0e6ff>Flèche de l’éclipse<> — Après un bref délai, frappe la zone choisie, inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45 % de l’attaque<> en dégâts physiques et immobilise les ennemis pendant <#ffb900ff>0,8 s<>. Projette ensuite <#ffb900ff>6<> éclats. Chacun inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16 % de l’attaque<> en dégâts physiques à son premier ennemi et le ralentit de <#ffb900ff>25 %<> pendant <#ffb900ff>1,2 s<>. Un même ennemi ne peut subir qu’un impact d’éclat. Recharge <#ffb900ff>9 s<>.",
+        "ult": "<#e64a6aff>Clair de lune caché<> — Dissipe les contrôles dissipables. Miya se dissimule et gagne <#ffb900ff>+35 %<> de vitesse de déplacement pendant au plus <#ffb900ff>1,5 s<>. Décocher une attaque de base ou utiliser une autre compétence la révèle plus tôt. En réapparaissant, elle obtient tous les cumuls de Bénédiction lunaire. Recharge <#ffb900ff>30 s<>."
       }
     },
     "skill_name": {
@@ -2888,6 +2966,12 @@
         "skill1": "Lames en orbite",
         "skill2": "Charge",
         "ult": "Triple entaille"
+      },
+      "mlbb_miya": {
+        "passive": "Bénédiction lunaire",
+        "skill1": "Flèche lunaire",
+        "skill2": "Flèche de l’éclipse",
+        "ult": "Clair de lune caché"
       }
     }
   },
@@ -3164,6 +3248,14 @@
         "skill": "<#5ad0e6ff>Вращающиеся клинки<> — Призывает <#ffb900ff>5 клинков<> на <#ffb900ff>4 сек.<> Они наносят <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 14% силы атаки<> физического урона за касание, до <#ffb900ff>2 раз<> по одной цели. Попадание автоатакой или Тройным ударом выпускает клинок на <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 18% силы атаки<> физического урона. Миньоны и враги на пути получают половину урона. Попадание по основной цели сокращает перезарядку Вращающихся клинков на <#ffb900ff>0,25 сек.<>, а Рывка на <#ffb900ff>0,5 сек.<> Перезарядка <#ffb900ff>5 сек.<>.",
         "skill2": "<#5ad0e6ff>Рывок<> — Делает рывок и наносит врагам на пути <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% силы атаки<> физического урона. Следующая автоатака в течение <#ffb900ff>3 сек.<> сближает с целью, наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% силы атаки<> физического урона и замедляет на <#ef5350ff>30%<> на <#ffb900ff>0,7 сек.<> Перезарядка <#ffb900ff>4 сек.<>.",
         "ult": "<#e64a6aff>Тройной удар<> — Бросается к вражескому чемпиону и бьёт три раза. Первый удар подбрасывает цель на <#ef5350ff>0,67 сек.<> Первые два удара наносят по <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% силы атаки<> физического урона, последний наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% силы атаки<>. Если Сэйбера прерывают, остальные удары отменяются. Перезарядка <#ffb900ff>22 сек.<>."
+      },
+      "mlbb_miya": {
+        "name": "Мия",
+        "attack": "Выпускает стрелу на <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% силы атаки<> физического урона.",
+        "passive": "<#5ad0e6ff>Благословение луны<> — Попадание автоатакой по чемпиону, миньону или монстру даёт <#ffb900ff>+4%<> к скорости атаки на <#ffb900ff>4 сек.<>. Новый заряд обновляет время действия, максимум <#ffb900ff>5 зарядов<> (<#ffb900ff>+20%<>). После достижения максимума каждое следующее подходящее попадание выпускает в ту же цель теневую стрелу на <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 15% силы атаки<> физического урона.",
+        "skill": "<#5ad0e6ff>Лунная стрела<> — В течение <#ffb900ff>4 сек.<> автоатака наносит основной цели <#ffb900ff>6<> дополнительного физического урона и выпускает до <#ffb900ff>2<> стрел по разным противникам поблизости. Каждая дополнительная стрела наносит <#ffb900ff>30%<> урона усиленной основной атаки. Перезарядка <#ffb900ff>11 сек.<>.",
+        "skill2": "<#5ad0e6ff>Стрела затмения<> — После короткой задержки наносит противникам в выбранной области <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45% силы атаки<> физического урона и обездвиживает их на <#ffb900ff>0,8 сек.<>. Затем разлетаются <#ffb900ff>6<> осколков. Каждый наносит первому задетому врагу <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16% силы атаки<> физического урона и замедляет на <#ffb900ff>25%<> на <#ffb900ff>1,2 сек.<>. Каждый враг может получить урон только от одного осколка. Перезарядка <#ffb900ff>9 сек.<>.",
+        "ult": "<#e64a6aff>Скрытый лунный свет<> — Снимает эффекты контроля, поддающиеся очищению, и скрывает Мию, повышая скорость передвижения на <#ffb900ff>35%<> на срок до <#ffb900ff>1,5 сек.<>. Выстрел автоатакой или применение другого умения раскрывает её раньше. При выходе из скрытности она получает максимум зарядов Благословения луны. Перезарядка <#ffb900ff>30 сек.<>."
       }
     },
     "skill_name": {
@@ -3370,6 +3462,12 @@
         "skill1": "Вращающиеся клинки",
         "skill2": "Рывок",
         "ult": "Тройной удар"
+      },
+      "mlbb_miya": {
+        "passive": "Благословение луны",
+        "skill1": "Лунная стрела",
+        "skill2": "Стрела затмения",
+        "ult": "Скрытый лунный свет"
       }
     }
   },
@@ -3646,6 +3744,14 @@
         "skill": "<#5ad0e6ff>Kiếm Xoay<> — Gọi <#ffb900ff>5 lưỡi kiếm<> xoay quanh mình trong <#ffb900ff>4 giây<>. Mỗi lần chạm gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 14% Công Vật Lý<> sát thương vật lý, tối đa <#ffb900ff>2 lần<> mỗi mục tiêu. Đòn đánh thường hoặc Tam Liên Trảm trúng địch sẽ phóng một kiếm gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 18% Công Vật Lý<> sát thương vật lý. Lính và địch trên đường bay chịu nửa sát thương. Trúng mục tiêu chính giảm hồi Kiếm Xoay <#ffb900ff>0,25 giây<> và Lao Tới <#ffb900ff>0,5 giây<>. Hồi chiêu <#ffb900ff>5 giây<>.",
         "skill2": "<#5ad0e6ff>Lao Tới<> — Lao tới, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% Công Vật Lý<> sát thương vật lý lên địch trên đường lướt. Đòn đánh thường kế tiếp trong <#ffb900ff>3 giây<> áp sát mục tiêu, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% Công Vật Lý<> sát thương vật lý và làm chậm <#ef5350ff>30%<> trong <#ffb900ff>0,7 giây<>. Hồi chiêu <#ffb900ff>4 giây<>.",
         "ult": "<#e64a6aff>Tam Liên Trảm<> — Áp sát một tướng địch rồi chém ba nhát. Nhát đầu hất tung mục tiêu trong <#ef5350ff>0,67 giây<>. Hai nhát đầu mỗi nhát gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% Công Vật Lý<> sát thương vật lý. Nhát cuối gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% Công Vật Lý<> sát thương vật lý. Nếu Saber bị ngắt chiêu, các nhát còn lại bị hủy. Hồi chiêu <#ffb900ff>22 giây<>."
+      },
+      "mlbb_miya": {
+        "name": "Miya",
+        "attack": "Bắn một mũi tên gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Nguyệt Phúc<> — Đòn đánh thường trúng tướng, lính hoặc quái rừng cho <#ffb900ff>+4%<> Tốc Đánh trong <#ffb900ff>4 giây<>. Mỗi cộng dồn làm mới thời gian, tối đa <#ffb900ff>5 cộng dồn<> (<#ffb900ff>+20%<>). Sau khi đạt tối đa, mỗi đòn chính đủ điều kiện bắn thêm một tên bóng vào cùng mục tiêu, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>14 + 15% Công Vật Lý<> sát thương vật lý.",
+        "skill": "<#5ad0e6ff>Nguyệt Tiễn<> — Trong <#ffb900ff>4 giây<>, đòn đánh thường gây thêm <#ffb900ff>6<> sát thương vật lý lên mục tiêu chính và bắn thêm tối đa <#ffb900ff>2<> mũi tên vào các địch khác nhau ở gần. Mỗi mũi tên phụ gây <#ffb900ff>30%<> sát thương của đòn đánh chính đã cường hóa. Hồi chiêu <#ffb900ff>11 giây<>.",
+        "skill2": "<#5ad0e6ff>Tiễn Nguyệt Thực<> — Sau một thoáng, đánh trúng vùng đã chọn, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45% Công Vật Lý<> sát thương vật lý và trói chân địch trong <#ffb900ff>0,8 giây<>. Sau đó <#ffb900ff>6<> mảnh tên tỏa ra. Mỗi mảnh gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16% Công Vật Lý<> sát thương vật lý cho địch đầu tiên trúng phải và làm chậm <#ffb900ff>25%<> trong <#ffb900ff>1,2 giây<>. Mỗi địch chỉ có thể trúng một mảnh. Hồi chiêu <#ffb900ff>9 giây<>.",
+        "ult": "<#e64a6aff>Ẩn Nguyệt<> — Xóa hiệu ứng khống chế có thể thanh tẩy và giúp Miya ẩn thân, tăng <#ffb900ff>35%<> Tốc Chạy trong tối đa <#ffb900ff>1,5 giây<>. Bắn đòn đánh thường hoặc dùng kỹ năng khác sẽ làm cô lộ diện sớm. Khi lộ diện, cô nhận đủ cộng dồn Nguyệt Phúc. Hồi chiêu <#ffb900ff>30 giây<>."
       }
     },
     "skill_name": {
@@ -3852,6 +3958,12 @@
         "skill1": "Kiếm Xoay",
         "skill2": "Lao Tới",
         "ult": "Tam Liên Trảm"
+      },
+      "mlbb_miya": {
+        "passive": "Nguyệt Phúc",
+        "skill1": "Nguyệt Tiễn",
+        "skill2": "Tiễn Nguyệt Thực",
+        "ult": "Ẩn Nguyệt"
       }
     }
   }

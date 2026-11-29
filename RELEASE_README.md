@@ -1,20 +1,14 @@
-# MLBB Heroes — Saber playtest 1.1.209
+# MLBB Heroes — Miya and Saber Windows playtest 1.1.211
 
-Adds 34 Mobile Legends heroes to Teamfight Manager 2.
+Miya joins the 35-hero roster as a ranged marksman. The mod includes tooltips in eight languages.
 
-## Hero 34 — Saber
+- **Moon Blessing** builds attack speed on confirmed primary hits. Once fully stacked, further eligible hits send one shadow arrow.
+- **Moon Arrow** strengthens the primary shot and hits up to two nearby enemies with extra arrows.
+- **Arrow of Eclipse** roots enemies at a fixed landing point, then launches six slowing shards.
+- **Hidden Moonlight** clears supported crowd control and briefly conceals Miya with increased movement speed. She gains full Moon Blessing stacks on reveal.
 
-Saber joins as a melee assassin with five orbiting blades, an empowered basic attack, and a three-hit ultimate.
+Saber uses the standard draft card. Build 1.1.211 includes his 1.1.209 combat update. Triple Sweep follows a retreating target for up to 14 ticks and knocks it airborne on the opening hit. Orbiting Swords deals 18 + 14% Attack on orbit contact and 18 + 18% Attack on launched hits.
 
-- **Enemy’s Bane** reduces Defense on damaging hits. It stacks up to five times.
-- **Orbiting Swords** sends five blades around Saber in a wide ring. Basic attacks and Triple Sweep can launch a blade. Hitting the main target with a launched blade reduces the cooldowns of Orbiting Swords and Charge. Base cooldown **5s**.
-- **Charge** damages enemies along the dash. His next basic lunges, deals extra damage, and slows the target. Base cooldown **4s**.
-- **Triple Sweep** closes on one champion and strikes three times. The first cut knocks the target airborne for 0.67s. The remaining cuts follow the first contact. The last cut deals the most damage. Base cooldown **22s**.
+Use `mlbb_heroes_1.1.211_windows_miya_saber_candidate.zip` with Teamfight Manager 2 **0.7.4**. Move any older copy out of `mods` before extracting the `mlbb_heroes` folder. Enable it in the Mods menu and check for build **1.1.211**.
 
-Saber comes with animated sprites, a draft idle, official skill icons, and a compact English voice bank. The roster has 34 heroes in eight languages. This update also cleans up tooltips for X.Borg, Minotaur, and Vexana and corrects the targeting description for Eternal Guard.
-
-Orbiting Swords deals 18 + 14% Attack per orbit hit and 18 + 18% Attack per launched sword. Triple Sweep gives Saber a little longer to reach the original target when it retreats.
-
-## Windows
-
-Use `mlbb_heroes_1.1.209_windows_saber_hotfix.zip` with Teamfight Manager 2 **0.7.4**. Extract the `mlbb_heroes` folder into `mods` and check for build **1.1.209** in the Mods menu.
+Check Miya’s conceal, stock AI, draft cards, and projectiles in a live Windows match. For Saber, check late contact and an immune target on the opening cut. Public v3.4.0 / 1.1.208 is the rollback build.

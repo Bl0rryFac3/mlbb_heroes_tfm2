@@ -7,7 +7,7 @@ import wave
 
 from PIL import Image
 
-from compile_minotaur import ROOT, pack, place, svg, write
+from compile_minotaur import ROOT, pack, place, write
 
 ID = 'mlbb_saber'
 SOURCE = ROOT / 'source/saber'
@@ -126,8 +126,6 @@ def compile_effects(audit):
 
 
 def compile_icons(body):
-    for i, frame in enumerate(body['idle']):
-        (ROOT / 'icons' / f'saber_draft_idle_{i}.svg').write_text(svg(frame))
     body['idle'][0].crop((30, 17, 69, 57)).save(ROOT / 'icons' / f'{ID}_portrait.png')
     icon = body['attack'][4].crop(body['attack'][4].getbbox())
     tile = Image.new('RGBA', (64, 64), '#171923')
