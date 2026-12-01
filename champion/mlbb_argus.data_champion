@@ -1,0 +1,269 @@
+{
+  "id": "mlbb_argus",
+  "category": "Melee",
+  "tags": [
+    "AD",
+    "Melee"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/argus",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 860,
+    "attack": 105,
+    "magic_power": 0,
+    "defence": 26,
+    "magic_resistance": 22,
+    "move_speed": 1090,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 30
+  },
+  "growth": {
+    "hp": 96,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "passive": {
+    "passive_ref": "mlbb_heroes:argus_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_0",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "0",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_1",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "1",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_2",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "2",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_3",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "3",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_4",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "4",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_5",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "5",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_6",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "6",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_claw_7",
+      "anim": "asset/mlbb_heroes/effects/argus_claw",
+      "tag": "7",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_0",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "0",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_1",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "1",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_2",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "2",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_3",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "3",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_4",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "4",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_5",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "5",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_6",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "6",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_trail_7",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_trail",
+      "tag": "7",
+      "is_follow": false,
+      "z": 1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_argus_meteor_mark",
+      "anim": "asset/mlbb_heroes/effects/argus_meteor_mark",
+      "tag": "play",
+      "is_follow": true,
+      "z": 2
+    }
+  ],
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_argus_active_wings",
+      "anim": "asset/mlbb_heroes/effects/argus_wings",
+      "tag": "play",
+      "z": -1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_argus_walk_left",
+      "anim": "asset/mlbb_heroes/sprite/argus",
+      "tag": "run_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_argus_walk_right",
+      "anim": "asset/mlbb_heroes/sprite/argus",
+      "tag": "run_right",
+      "z": 1
+    }
+  ],
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_argus_skill",
+    "asset/mlbb_heroes/icons/mlbb_argus_skill2",
+    "asset/mlbb_heroes/icons/mlbb_argus_ult"
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_argus.attack",
+    "duration": 20,
+    "cooltime": 62,
+    "range": 26000,
+    "start_timing": 13,
+    "cancelable": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:argus_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_argus.skill",
+    "duration": 16,
+    "cooltime": 540,
+    "range": 68000,
+    "start_timing": 0,
+    "cancelable": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:argus_grip"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_argus.skill2",
+    "duration": 23,
+    "cooltime": 600,
+    "range": 58000,
+    "start_timing": 0,
+    "cancelable": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:argus_sword"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_argus.ult",
+    "duration": 13,
+    "cooltime": 2700,
+    "range": 38000,
+    "start_timing": 0,
+    "cancelable": false,
+    "casting_type": "None",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:argus_ult"
+    }
+  }
+}

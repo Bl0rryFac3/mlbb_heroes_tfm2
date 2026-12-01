@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 35 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 40 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.5.0 — Miya, Hero 35.** Miya is a ranged marksman with 900 base HP. Her main arrow builds attack speed against champions, minions, jungle monsters, and enemy towers. Once her Moon Blessing stacks are full, further hits summon a Moonlight Shadow that fires at the same target.
+**New in v3.6.0.** Argus, Nana, Layla, Moskov, and Harley join the roster. This update also includes Saber’s sword fixes, a balance pass, and Nana’s full Molina transformation.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.213**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.227**.
 
 ---
 
@@ -47,6 +47,11 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Vexana** *(Shimmer of Hope)* | `mlbb_vexana` | Magician | Data + native Rust | **Nether Touch** curses enemies and bursts on death. **Deathly Grasp** pushes and fears. **Eternal Guard** summons a sword fighter that prioritizes enemy champions. |
 | **Saber** *(Wandering Sword)* | `mlbb_saber` | Assassin | Data + native Rust | **Enemy’s Bane** shreds Defense, **Orbiting Swords** launches from five slots, **Charge** empowers a basic, and **Triple Sweep** knocks one champion airborne and strikes three times. |
 | **Miya** *(Moonlight Archer)* | `mlbb_miya` | Range | Data + native Rust | **Moon Blessing** adds attack speed and a shadow arrow. **Moon Arrow** splits shots, **Arrow of Eclipse** roots an area, and **Hidden Moonlight** lets her reposition. |
+| **Argus** | `mlbb_argus` | Melee | Data + native Rust | Critical basics trigger **Demonic Slash**. **Demonic Grip** has a follow-up dash, and **Eternal Evil** prevents death. |
+| **Nana** | `mlbb_nana` | Magician | Data + native Rust | Returning boomerang, chasing Molina, and three **Molina Blitz** strikes. **Molina’s Gift** turns Nana into Molina when she would die. |
+| **Layla** | `mlbb_layla` | Range | Data + native Rust | **Malefic Gun** deals more damage at long range. **Destruction Rush** fires a piercing beam. |
+| **Moskov** | `mlbb_moskov` | Range | Data + native Rust | Basic spears pierce, **Spear of Misery** can pin a champion to a wall, and his ultimate can refresh **Abyss Walker**. |
+| **Harley** | `mlbb_harley` | Magician | Data + native Rust | Three waves of cards, a blink with a return to his hat, and a ring that bursts after four seconds. |
 
 ---
 
@@ -58,24 +63,23 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
   - Casts a targeted molten-force slam (`can_use_with_move: true`, `cancelable: false`) on enemy champions and units; Towers/Base are excluded by the native damage effect.
   - Soul Steal stacks are capped at **1,000** and add **2.5 raw Skill 1 damage per stack** (`+2,500` at cap). Nearby enemies take **40%** of the primary damage.
 - **Skill 2 — `Contract: Explosion`**:
-  - Gains a **90 shield** and **25% Movement Speed** for `2s`, then detonates to deal **70 + 100% AD** physical damage and **stun** nearby enemies for `1s`.
+  - Gains a **50 + 45% AD shield**, **25% Movement Speed**, and **20% damage reduction** for two seconds. Then deals **50 + 80% AD** physical damage to nearby enemies and stuns them for **0.75s**.
 - **Ultimate — `Contract: Chase Fate`**:
-  - Flies to the targeted enemy champion in a golden-crimson spiral, dealing **130 + 160% AD** physical damage and stunning for **1.2s** on impact.
+  - Charges an enemy champion. On arrival he deals **110 + 115% AD** physical damage to nearby enemies and stuns them for **1s**. Aldous gains a **60 + 80% AD shield** and **8 Armor** for three seconds.
 
 ---
 
 ### 2. Fanny — Blade Dancer (`mlbb_fanny`)
 - **Passive — `Air Superiority` (`mlbb_heroes:air_superiority`)**:
-  - While flying via **Steel Cable**, Fanny gains **+10% to +25% bonus damage** based on flight speed and applies up to **2 Prey Marks** (`5s` duration) to enemy champions hit.
+  - Hitting enemies during **Steel Cable** triggers Tornado Strike and applies up to two Prey Marks to enemy champions for five seconds.
 - **Skill 1 — `Tornado Strike`**:
-  - Whirls twin blades in a `34,000` radius for `35 + 80% AD` physical damage.
-  - Colliding with an enemy during Steel Cable triggers a mid-air strike for `40 + 70% AD` physical damage and applies Prey Marks to enemy heroes.
+  - Whirls her blades for **48 + 85% AD** physical damage. Hits from cable collisions gain **12–24%** damage based on flight speed, plus **12%** per existing Prey Mark. The third and later flight hits on the same champion within three seconds deal **45%** damage.
 - **Skill 2 — `Steel Cable` (`mlbb_heroes:cable` + `mlbb_heroes:cable_ai`)**:
   - Fires a grappling claw hook (`"hook"`) and directional thin steel wire (`"wire_0".."wire_11"`) into arena obstacles or outer lane walls within `165,000` range and pulls Fanny at `5,200` speed.
   - **Steel Cable charges**. Holds up to **10 charges**, visible on the skill icon. Charges return one at a time while grounded.
   - **Cable routing.** Fanny can plan up to three anchors ahead, including sideways hooks. Steel Cable can target movement waypoints during rotations and retreats.
 - **Ultimate — `Cut Throat` (`mlbb_heroes:cut_throat`)**:
-  - Dashes to an enemy for `100 + 125% AD` physical damage. Each Prey Mark adds `35% AD`, up to two marks, and the hit consumes them.
+  - Dashes to an enemy for **105 + 120% AD** physical damage. Each Prey Mark adds **25% AD** damage, up to two marks. The hit consumes the marks.
 
 ---
 
@@ -147,8 +151,8 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 ### 8. Angela (`mlbb_angela`)
 
 - **Passive — `Smart Heart`**. Casting a skill grants Movement Speed for 4s, stacking up to 4 times for 7%, 15%, 22% or 30% total. While attached, her ally receives the bonus. Charges and cooldowns carry over when attaching or leaving.
-- **Basic attack**. Basic attacks deal 100% AD physical damage.
-- **Skill 1 — `Love Waves`**. Sends a wave that deals 80 + 30% AP magic damage to enemies and heals allies for 46 + 40% AP. Each enemy hit gains a Lover’s Mark for 3s, up to 5 stacks. Each adds 12% damage to later waves and Puppet-on-a-String’s final hit, and a 6% slow. Holds 5 charges. The last cast starts a 5s cooldown.
+- **Basic attack**. Basic attacks deal 100% AD physical damage at up to 70,000 range.
+- **Skill 1 — `Love Waves`**. Sends a wave that deals 65 + 30% AP magic damage to enemies and heals allies for 46 + 40% AP. Each enemy hit gains a Lover’s Mark for 3s, up to 5 stacks. Each adds 12% damage to later waves and Puppet-on-a-String’s final hit, and a 6% slow. Holds 5 charges. The last cast starts a 5s cooldown.
 - **Skill 2 — `Puppet-on-a-String`**. Links to an enemy for 3s, dealing 95 + 25% AP magic damage and gradually slowing by up to 45%. If the link holds, deals another 140 + 35% AP magic damage, increased by Lover’s Marks, and roots for 0.7s. Moving too far apart or dying breaks the link without a final hit.
 - **Ultimate — `Heartguard`**. Shields an allied hero anywhere on the map for 220 + 180% AP for 6s. Angela attaches to them for 12s, disappears from the battlefield and automatically casts Love Waves and Puppet-on-a-String from their position. A doll marks her ally. Recasting, the ally’s death or untargetability ends the attachment. Cooldown: 40s.
 
@@ -216,7 +220,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 
 ### 15. Franco (`mlbb_franco`)
 
-- **Passive — `Wasteland Force`**. After 5s without taking damage, gains 10% Movement Speed, restores 1% maximum HP per second and builds up to 10 stacks. His next skill consumes them for up to 150% bonus skill damage.
+- **Passive — `Wasteland Force`**. After five seconds without taking damage, builds up to 10 stacks and restores 1% maximum HP per second while he has stacks. Each stack adds 15% damage to Bloody Hunt, up to 150%. Taking damage or hitting an enemy with Fury Shock clears the stacks.
 - **Basic attack**. Basic attacks deal 100% AD physical damage.
 - **Skill 1 — `Iron Hook`**. Throws a hook at the first enemy hit, dealing 190 + 100% AD physical damage and pulling them toward Franco. Stuns before pulling. Enemies that cannot be pulled can still be stunned.
 - **Skill 2 — `Fury Shock`**. Deals 160 + 4% maximum HP physical damage to nearby enemies and slows by 70% for 1.5s. Can target jungle monsters and objectives.
@@ -398,7 +402,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 ### Saber — Wandering Sword (`mlbb_saber`)
 
 - **Enemy’s Bane.** Damage to champions, minions, and jungle monsters removes 2 Defense for five seconds. The effect stacks up to five times and refreshes on hit.
-- **Orbiting Swords.** Five swords orbit at 30,000 range for four seconds. Each enemy can take two orbit hits for 18 + 14% AD each. A landed basic or Triple Sweep cut launches a sword for 18 + 18% AD. A hit on the main target cuts S1 cooldown by 0.25 seconds and S2 by 0.5 seconds. Cooldown 5 seconds.
+- **Orbiting Swords.** Five swords orbit at 30,000 range for four seconds. Each enemy can take two orbit hits for 18 + 14% AD each. A landed basic or Triple Sweep cut launches a sword for 18 + 18% AD. Minions and enemies along the blade’s path take half damage. A hit on the main target cuts Orbiting Swords’ cooldown by 0.25 seconds and Charge’s by 0.5 seconds. Cooldown 5 seconds.
 - **Charge.** Dashes forward for 42 + 40% AD physical damage along the path. His next basic within three seconds lunges, hits for 30 + 145% AD, and slows by 30% for 0.7 seconds. Cooldown 4 seconds.
 - **Triple Sweep.** Closes on one enemy champion and strikes three times. The approach can continue for up to 14 ticks against a retreating target. The opening hit knocks the target airborne for 0.67 seconds. The first two cuts each deal 38 + 28% AD, and the last deals 72 + 56% AD. The sequence ends early if Saber is interrupted. Cooldown 22 seconds.
 
@@ -409,14 +413,50 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 - **Arrow of Eclipse.** After a short delay, a volley deals 85 + 45% AD physical damage and roots enemies in the target area for 0.8 seconds. Six shards fan out. Each deals 18 + 16% AD physical damage to the first enemy it hits and slows them by 25% for 1.2 seconds. Each enemy can take one shard hit per cast. Cooldown 9 seconds.
 - **Hidden Moonlight.** Clears removable crowd control and hides Miya for up to 1.5 seconds, giving her 35% more movement speed. A basic attack or another skill reveals her early. She gains full Moon Blessing stacks when she reappears. Cooldown 30 seconds.
 
+
+### Argus (`mlbb_argus`)
+
+- **Warmonger.** Critical basics against enemies trigger a Demonic Slash that heals Argus for part of the damage it deals.
+- **Demonic Grip.** Fires a claw that stops at the first enemy and can pull them. Recast for a short dash and slash.
+- **Meteoric Sword.** Thrusts through enemies. Hitting a champion stuns them and grants attack speed.
+- **Eternal Evil.** Prevents death for four seconds. Casting it strikes nearby enemies, and lethal damage can trigger the protection automatically.
+
+### Nana (`mlbb_nana`)
+
+- **Molina’s Gift.** A lethal hit turns Nana into Molina for 1.5 seconds. She moves faster and recovers HP during the transformation, then changes back.
+- **Magic Boomerang.** The boomerang returns toward Nana as she moves. It deals less damage to additional targets.
+- **Molina Smooch.** Transforms champions caught on landing. Molina chases a nearby champion if the throw misses.
+- **Molina Blitz.** Calls down three strikes. Two consecutive hits stun a champion.
+
+### Layla (`mlbb_layla`)
+
+- **Malefic Gun.** Basic attacks and direct skill hits deal more damage at long range.
+- **Malefic Bomb.** Fires a shot that can crit. A hit briefly increases her range and movement speed.
+- **Void Projectile.** Damages and marks the target. Layla’s next direct hit bursts the mark and briefly stuns nearby champions.
+- **Destruction Rush.** Fires a piercing beam. Her basic attack and Void Projectile reach grow at levels 5, 9, and 12.
+
+### Moskov (`mlbb_moskov`)
+
+- **Spear of Quiescence.** Basic spears pierce up to two enemies behind their target and shorten his first two skill cooldowns.
+- **Abyss Walker.** Blinks and briefly gains attack speed and extra damage against enemies behind the main target.
+- **Spear of Misery.** Pushes an enemy champion back. A wall pins them, and a collision with another champion stuns both.
+- **Spear of Destruction.** Throws a long-range spear that pierces enemies and refreshes Abyss Walker on the first champion hit.
+
+### Harley (`mlbb_harley`)
+
+- **Magic Master.** His hits build attack speed and lower the target’s Magic Resistance. Both effects stack up to five times.
+- **Poker Trick.** Throws three waves of cards. After the third hit on a target, further cards from that cast deal half damage to it.
+- **Space Escape.** Blinks and leaves a hat behind. Cast again within 3.5 seconds to return.
+- **Deadly Magic.** Marks an enemy champion with a ring that bursts four seconds after contact. Harley’s bolts and cards increase the burst damage.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from the Windows ZIP into the **Teamfight Manager 2** `mods/` directory. [Download mlbb_heroes_tfm2_v3.5.0.zip](https://github.com/Bl0rryFac3/mlbb_heroes_tfm2/releases/download/v3.5.0/mlbb_heroes_tfm2_v3.5.0.zip)
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.6.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.213**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.227**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -434,7 +474,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 35 hero definitions
+│   └── …                            # 40 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -449,6 +489,15 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.6.0
+
+- Added Argus, Nana, Layla, Moskov, and Harley, bringing the roster to 40 heroes.
+- Fixed Argus’s walking direction in both directions. Nana now appears as Molina for the full duration of Molina’s Gift. Layla’s Destruction Rush beam looks wider, and Moskov has new hit and defeat animations.
+- Restored Saber’s spinning sword ring, enforced its two-hit limit per enemy, and fixed Defense reduction, sword launches and refunds, Charge’s slow, and Triple Sweep’s opening knock-up.
+- Increased Armor growth for Atlas, Belerick, and Uranus, and starting HP for Granger, Lesley, Popol, and Estes.
+- Shortened Angela’s basic attack range from 80 to 70 and reduced Love Waves’ base damage from 80 to 65.
+- Corrected ability cards for Angela, Fanny, Aldous, and Franco in all eight languages.
 
 ## v3.5.0
 

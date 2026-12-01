@@ -4,7 +4,7 @@ use crate::{
     audio, distance, entity_key, entity_key_ro, fanny_flight, sun, units, EntityKey, Grid,
 };
 use mod_api_stable::*;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, LazyLock, Mutex};
 
 type Point = (f64, f64);
@@ -19,6 +19,7 @@ const ULT_APPROACH_LIMIT: usize = 14;
 const ULT_STANDOFF: f64 = 13_000.;
 const CUTS: [usize; 3] = [0, 15, 32];
 const SWEEP_HOLD: u64 = 40;
+const ORBIT_HIT_CAP: u8 = 2;
 const EMPOWER: &str = "mlbb_saber_empowered";
 const BANE: &str = "mlbb_saber_enemy_bane";
 
@@ -33,7 +34,41 @@ struct Orbit {
     start: usize,
     live: [bool; 5],
     previous_center: Option<Point>,
-    contacts: BTreeMap<usize, u8>,
+    contacts: HashMap<EntityKey, OrbitContacts>,
+}
+
+#[derive(Default)]
+struct OrbitContacts {
+    pending: u8,
+    landed: u8,
+}
+
+#[derive(Clone, Copy, Debug)]
+enum HitKind {
+    Basic { empowered: bool },
+    Orbit { cast: usize },
+    SwordImpact,
+    SwordSplash,
+    Charge,
+    Sweep { first: bool },
+}
+
+#[derive(Clone, Copy)]
+struct Strike {
+    target: EntityKey,
+    raw: usize,
+    kind: HitKind,
+}
+
+struct PendingHit {
+    strike: Strike,
+    submitted: usize,
+}
+
+impl PendingHit {
+    fn is_current(&self, tick: usize) -> bool {
+        tick >= self.submitted && tick - self.submitted <= 1
+    }
 }
 
 struct Sword {
@@ -84,6 +119,8 @@ struct State {
     shots: Vec<Sword>,
     charge: Option<Charge>,
     ultimate: Option<Ultimate>,
+    strikes: Vec<Strike>,
+    pending_hits: Vec<PendingHit>,
 }
 
 static STATES: LazyLock<Mutex<HashMap<EntityKey, State>>> = LazyLock::new(Mutex::default);
@@ -138,9 +175,36 @@ fn octant(direction: Point) -> i32 {
     ((direction.1.atan2(direction.0) / std::f64::consts::FRAC_PI_4).round() as i32).rem_euclid(8)
 }
 
+fn trace(sim: &StableSim<'_>, owner: usize, detail: std::fmt::Arguments<'_>) {
+    static ENABLED: LazyLock<bool> =
+        LazyLock::new(|| std::env::var_os("MLBB_SABER_TRACE").is_some());
+    if *ENABLED {
+        let origin = sim.sim_origin().map(|origin| origin.kind);
+        crate::wlog(format!(
+            "[SABER] tick={} owner={owner} origin={origin:?} {detail}",
+            sim.tick()
+        ));
+    }
+}
+
 fn visual(sim: &mut StableSim<'_>, owner: usize, tag: &str, at: Point) {
-    if audio::voice_in_match_view(sim) {
-        sim.play_view_effect(&format!("mlbb_saber_{tag}"), owner, &point(at), 0, 0, 0);
+    let origin = sim
+        .sim_origin()
+        .and_then(|o| SimOriginKindV1::from_code(o.kind));
+    // Local lane replays use Unknown on 0.7.4. Their visuals follow the
+    // same view API as league matches, while audio keeps its own gate.
+    if !matches!(
+        origin,
+        Some(SimOriginKindV1::ServerPresim | SimOriginKindV1::Tool)
+    ) {
+        let played = sim.play_view_effect(&format!("mlbb_saber_{tag}"), owner, &point(at), 0, 0, 0);
+        if tag.starts_with("orbit_") && sim.tick() % 60 == 0 {
+            trace(
+                sim,
+                owner,
+                format_args!("orbit_visual tag={tag} played={played}"),
+            );
+        }
     }
 }
 
@@ -194,29 +258,59 @@ fn sweep_damage(ad: usize, finisher: bool) -> usize {
     }
 }
 
-fn physical(
-    sim: &mut StableSim<'_>,
-    owner: usize,
-    id: usize,
-    raw: usize,
-    style: AttackTypeV1,
-) -> bool {
-    let Some(kind) = target_kind(sim, owner, id) else {
-        return false;
-    };
-    let health = |s: &StableSim<'_>| {
-        s.get_entity(id)
-            .map_or(0, |e| e.hp().0.saturating_add(e.shield()))
-    };
-    let before = health(sim);
-    sim.deal_damage(owner, id, raw, 0, style);
-    let confirmed = health(sim) < before;
-    if confirmed && can_shred(kind) && pos(sim, id).is_some() {
-        let mut buff = BuffV1::timed(BANE, 300);
-        buff.defence = -2;
-        sim.entity_stack_buff(id, &buff, 5, true);
+impl Strike {
+    fn new(sim: &mut StableSim<'_>, id: usize, raw: usize, kind: HitKind) -> Self {
+        entity_key(sim, id);
+        Self {
+            target: entity_key_ro(sim, id),
+            raw,
+            kind,
+        }
     }
-    confirmed
+
+    fn attack_type(self) -> AttackTypeV1 {
+        match self.kind {
+            HitKind::Basic { .. } => AttackTypeV1::BaseAttack,
+            _ => AttackTypeV1::Skill,
+        }
+    }
+}
+
+fn finish_orbit_contact(orbit: &mut Option<Orbit>, strike: Strike, landed: bool) {
+    if let HitKind::Orbit { cast } = strike.kind {
+        if let Some(contacts) = orbit
+            .as_mut()
+            .filter(|ring| ring.start == cast)
+            .and_then(|ring| ring.contacts.get_mut(&strike.target))
+        {
+            contacts.pending -= 1;
+            contacts.landed += u8::from(landed);
+        }
+    }
+}
+
+fn submit_strikes(sim: &mut StableSim<'_>, key: EntityKey, mut state: State) {
+    let strikes = std::mem::take(&mut state.strikes);
+    save(key, state);
+    // Publish each packet before calling the host. The damage callback can
+    // run immediately or at the next simulation tick.
+    for strike in strikes {
+        let id = strike.target.entity_id;
+        let submitted = sim.tick();
+        let valid = entity_key_ro(sim, id) == strike.target && pos(sim, id).is_some();
+        {
+            let mut states = STATES.lock().unwrap_or_else(|p| p.into_inner());
+            let Some(state) = states.get_mut(&key) else {
+                return;
+            };
+            if !valid {
+                finish_orbit_contact(&mut state.orbit, strike, false);
+                continue;
+            }
+            state.pending_hits.push(PendingHit { strike, submitted });
+        }
+        sim.deal_damage(key.entity_id, id, strike.raw, 0, strike.attack_type());
+    }
 }
 
 fn targets_on_segment(
@@ -286,7 +380,7 @@ impl Orbit {
             start,
             live: [true; 5],
             previous_center: None,
-            contacts: BTreeMap::new(),
+            contacts: HashMap::new(),
         }
     }
 
@@ -315,6 +409,15 @@ fn launch(sim: &mut StableSim<'_>, state: &mut State, owner: usize, target: usiz
     let Some(position) = ring.spend(now, owner_pos, at) else {
         return;
     };
+    trace(
+        sim,
+        owner,
+        format_args!(
+            "blade_launch target={target} cast={} remaining={}",
+            ring.start,
+            ring.live.iter().filter(|&&live| live).count()
+        ),
+    );
     let direction = aim(position, at).unwrap_or((1., 0.));
     visual(
         sim,
@@ -339,7 +442,12 @@ fn sword_damage(sim: &StableSim<'_>, id: usize, raw: usize) -> usize {
     }
 }
 
-fn tick_sword(sim: &mut StableSim<'_>, owner: usize, sword: &mut Sword) -> bool {
+fn tick_sword(
+    sim: &mut StableSim<'_>,
+    owner: usize,
+    sword: &mut Sword,
+    strikes: &mut Vec<Strike>,
+) -> bool {
     let target = sword.target;
     if sim.tick() >= sword.start + 24 || !target_kind(sim, owner, target).is_some_and(skill_target)
     {
@@ -361,21 +469,12 @@ fn tick_sword(sim: &mut StableSim<'_>, owner: usize, sword: &mut Sword) -> bool 
     };
     for id in targets_on_segment(sim, owner, from, end, 2_000.) {
         if id != target && sword.splash.insert(id) {
-            physical(sim, owner, id, sword.damage / 2, AttackTypeV1::Skill);
+            strikes.push(Strike::new(sim, id, sword.damage / 2, HitKind::SwordSplash));
         }
     }
     if hits_primary {
-        if physical(
-            sim,
-            owner,
-            target,
-            sword_damage(sim, target, sword.damage),
-            AttackTypeV1::Skill,
-        ) {
-            sim.entity_reduce_cooldown(owner, SkillSlotV1::Skill, 15);
-            sim.entity_reduce_cooldown(owner, SkillSlotV1::Skill2, 30);
-            visual(sim, owner, "impact", elevated(to, 19_000.));
-        }
+        let raw = sword_damage(sim, target, sword.damage);
+        strikes.push(Strike::new(sim, target, raw, HitKind::SwordImpact));
         return false;
     }
     sword.position = end;
@@ -388,7 +487,13 @@ fn tick_sword(sim: &mut StableSim<'_>, owner: usize, sword: &mut Sword) -> bool 
     true
 }
 
-fn tick_orbit(sim: &mut StableSim<'_>, owner: usize, ring: &mut Orbit, center: Point) -> bool {
+fn tick_orbit(
+    sim: &mut StableSim<'_>,
+    owner: usize,
+    ring: &mut Orbit,
+    center: Point,
+    strikes: &mut Vec<Strike>,
+) -> bool {
     let age = sim.tick().saturating_sub(ring.start);
     if age >= 240 || !ring.live.iter().any(|&active| active) {
         return false;
@@ -410,12 +515,11 @@ fn tick_orbit(sim: &mut StableSim<'_>, owner: usize, ring: &mut Orbit, center: P
             elevated(at, 15_000.),
         );
         for target in targets_on_segment(sim, owner, prev, at, 2_500.) {
-            let hits = ring.contacts.entry(target).or_default();
-            if *hits < 2 && physical(sim, owner, target, raw, AttackTypeV1::Skill) {
-                *hits += 1;
-                if let Some(p) = pos(sim, target) {
-                    visual(sim, owner, "impact", elevated(p, 19_000.));
-                }
+            let strike = Strike::new(sim, target, raw, HitKind::Orbit { cast: ring.start });
+            let contacts = ring.contacts.entry(strike.target).or_default();
+            if contacts.pending + contacts.landed < ORBIT_HIT_CAP {
+                contacts.pending += 1;
+                strikes.push(strike);
             }
         }
     }
@@ -483,15 +587,12 @@ fn basic_tick(
             elevated(hand, 25_000.),
         );
     }
-    let eligible = target_kind(sim, owner, basic.target).is_some_and(skill_target);
-    if physical(sim, owner, basic.target, raw, AttackTypeV1::BaseAttack) && eligible {
-        if empowered && pos(sim, basic.target).is_some() {
-            let mut slow = BuffV1::timed("mlbb_saber_charge_slow", 42);
-            slow.move_speed_mult = -30;
-            sim.add_buff(basic.target, &slow);
-        }
-        launch(sim, state, owner, basic.target, at);
-    }
+    state.strikes.push(Strike::new(
+        sim,
+        basic.target,
+        raw,
+        HitKind::Basic { empowered },
+    ));
     false
 }
 
@@ -558,7 +659,9 @@ fn charge_tick(
     let damage = charge_damage(attack(sim, owner));
     for id in targets_on_segment(sim, owner, here, to, 7_000.) {
         if dash.hit.insert(id) {
-            physical(sim, owner, id, damage, AttackTypeV1::Skill);
+            state
+                .strikes
+                .push(Strike::new(sim, id, damage, HitKind::Charge));
         }
     }
     dash.elapsed += 1;
@@ -662,14 +765,66 @@ fn ultimate_tick(
     let (tag, ticks) = [("ult_hit1", 15), ("ult_hit2", 17), ("ult_hit3", 18)][ult.next_cut];
     sun::animate(sim, owner, tag, ticks);
     let raw = sweep_damage(attack(sim, owner), ult.next_cut == 2);
-    if physical(sim, owner, target, raw, AttackTypeV1::Skill) {
-        if ult.next_cut == 0 && pos(sim, target).is_some() {
-            sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, SWEEP_HOLD));
-        }
-        launch(sim, state, owner, target, at);
-    }
+    state.strikes.push(Strike::new(
+        sim,
+        target,
+        raw,
+        HitKind::Sweep {
+            first: ult.next_cut == 0,
+        },
+    ));
     ult.next_cut += 1;
     ult.next_cut < CUTS.len()
+}
+
+fn confirm_strike(sim: &mut StableSim<'_>, state: &mut State, owner: usize, strike: Strike) {
+    let target = strike.target.entity_id;
+    let Some(entity) = sim.get_entity(target).filter(|e| e.is_alive()) else {
+        return;
+    };
+    let Some(kind) = entity.kind() else { return };
+    let (x, y) = entity.pos();
+    let at = (x as f64, y as f64);
+    if can_shred(kind) {
+        let mut buff = BuffV1::timed(BANE, 300);
+        buff.defence = -2;
+        let stacks = sim.entity_stack_buff(target, &buff, 5, true);
+        trace(
+            sim,
+            owner,
+            format_args!("bane target={target} stacks={stacks}"),
+        );
+    }
+    match strike.kind {
+        HitKind::Basic { empowered } if skill_target(kind) => {
+            if empowered {
+                let mut slow = BuffV1::timed("mlbb_saber_charge_slow", 42);
+                slow.move_speed_mult = -30;
+                sim.add_buff(target, &slow);
+                trace(sim, owner, format_args!("charge_slow target={target}"));
+            }
+            launch(sim, state, owner, target, at);
+        }
+        HitKind::Sweep { first } => {
+            if first {
+                sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, SWEEP_HOLD));
+                trace(sim, owner, format_args!("sweep_airborne target={target}"));
+            }
+            launch(sim, state, owner, target, at);
+        }
+        HitKind::SwordImpact => {
+            sim.entity_reduce_cooldown(owner, SkillSlotV1::Skill, 15);
+            sim.entity_reduce_cooldown(owner, SkillSlotV1::Skill2, 30);
+            trace(
+                sim,
+                owner,
+                format_args!("blade_refund target={target} orbit_ticks=15 charge_ticks=30"),
+            );
+            visual(sim, owner, "impact", elevated(at, 19_000.));
+        }
+        HitKind::Orbit { .. } => visual(sim, owner, "impact", elevated(at, 19_000.)),
+        _ => (),
+    }
 }
 
 struct Passive;
@@ -692,6 +847,43 @@ impl StablePassive for Passive {
         }
     }
 
+    fn on_attack(
+        &mut self,
+        sim: &mut StableSim<'_>,
+        _: usize,
+        owner: usize,
+        target: usize,
+        damage: &mut usize,
+    ) {
+        let key = entity_key_ro(sim, owner);
+        let target = entity_key_ro(sim, target);
+        let now = sim.tick();
+        let mut state = take(key);
+        // All Saber packets are recorded, including dash and splash damage.
+        // Only the oldest matching live packet can consume this receipt.
+        if let Some(index) = state
+            .pending_hits
+            .iter()
+            .position(|hit| hit.strike.target == target && hit.is_current(now))
+        {
+            let hit = state.pending_hits.remove(index);
+            let landed = *damage > 0;
+            finish_orbit_contact(&mut state.orbit, hit.strike, landed);
+            trace(
+                sim,
+                owner,
+                format_args!(
+                    "receipt source={:?} target={} submitted={} damage={damage}",
+                    hit.strike.kind, target.entity_id, hit.submitted
+                ),
+            );
+            if landed {
+                confirm_strike(sim, &mut state, owner, hit.strike);
+            }
+        }
+        save(key, state);
+    }
+
     fn on_update(&mut self, sim: &mut StableSim<'_>, _: u64, _: usize, owner: usize) {
         let key = entity_key_ro(sim, owner);
         let mut state = take(key);
@@ -704,6 +896,14 @@ impl StablePassive for Passive {
             return;
         }
         state.updated = Some(now);
+        state.pending_hits.retain(|hit| {
+            if hit.is_current(now) {
+                true
+            } else {
+                finish_orbit_contact(&mut state.orbit, hit.strike, false);
+                false
+            }
+        });
         if let Some(basic) = state.basic.take() {
             if basic_tick(sim, &mut state, owner, basic, here) {
                 state.basic = Some(basic);
@@ -723,19 +923,20 @@ impl StablePassive for Passive {
             state.pending_orbit = None;
             if !sun::blocked(sim, owner, false) {
                 state.orbit = Some(Orbit::new(now));
+                trace(sim, owner, format_args!("orbit_start cast={now}"));
             }
         }
         let center = pos(sim, owner).unwrap_or(here);
         if let Some(mut ring) = state.orbit.take() {
-            if tick_orbit(sim, owner, &mut ring, center) {
+            if tick_orbit(sim, owner, &mut ring, center, &mut state.strikes) {
                 state.orbit = Some(ring);
             }
         }
         state
             .shots
-            .retain_mut(|sword| tick_sword(sim, owner, sword));
+            .retain_mut(|sword| tick_sword(sim, owner, sword, &mut state.strikes));
         if pos(sim, owner).is_some() {
-            save(key, state);
+            submit_strikes(sim, key, state);
         }
     }
 }

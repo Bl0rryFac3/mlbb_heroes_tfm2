@@ -32,15 +32,21 @@ pub(crate) struct Host {
     pub(crate) typed: Vec<u32>,
     hits: Vec<(usize, usize, u32, usize)>,
     pub(crate) cc: Vec<(usize, CcV1)>,
+    pub(crate) capture_projectiles: bool,
+    pub(crate) projectiles: Vec<(String, String, ProjectileSpawnV1)>,
+    pub(crate) cooldown_reductions: Vec<(usize, u32, usize)>,
     pub(crate) pull_allowed: bool,
     pub(crate) pulls: Vec<(usize, usize, usize)>,
     skill_cycle: usize,
+    test_cc: Vec<(usize, CcV1)>,
+    slot_two_remaining: usize,
     origin_kind: u32,
     seen: bool,
     allow_skill: bool,
     allow_dash: bool,
     allow_ult: bool,
     pub(crate) effects: Vec<(String, Pos, u64)>,
+    pub(crate) played_sfx: Vec<String>,
     native_attack_range: usize,
     basic_metadata: bool,
     deferred_damage: bool,
@@ -65,15 +71,21 @@ impl Host {
             typed: vec![],
             hits: vec![],
             cc: vec![],
+            capture_projectiles: false,
+            projectiles: vec![],
+            cooldown_reductions: vec![],
             pull_allowed: false,
             pulls: vec![],
             skill_cycle: 30,
+            test_cc: vec![],
+            slot_two_remaining: 0,
             origin_kind: 0,
             seen: true,
             allow_skill: true,
             allow_dash: true,
             allow_ult: true,
             effects: vec![],
+            played_sfx: vec![],
             native_attack_range: 18000,
             basic_metadata: true,
             deferred_damage: false,
@@ -125,10 +137,16 @@ impl Host {
         t.entity_radius = Some(radius);
         t.sim_origin = Some(origin);
         t.play_view_effect = Some(play_effect);
+        t.play_sfx = Some(play_test_sfx);
         t.player_is_valid = Some(player_valid);
         t.player_champion = Some(player_champion);
         t.player_respawn_time = Some(player_respawn_time);
         t.entity_cooldown = Some(cooldown);
+        t.entity_reduce_cooldown = Some(reduce_cooldown);
+        t.entity_cc_count = Some(test_cc_count);
+        t.entity_cc_at = Some(test_cc_at);
+        t.entity_stack_buff = Some(stack_test_buff);
+        t.spawn_projectile = Some(spawn_projectile);
         t.entity_kind = Some(kind);
         t.entity_buff_count = Some(buff_count);
         t.entity_buff_at = Some(buff_at);
@@ -159,6 +177,32 @@ impl Host {
         let mut s = unsafe { StableSim::from_raw(&mut c) }.unwrap();
         f(&mut s)
     }
+    pub(crate) fn damage_packets(&self) -> &[(usize, usize, u32, usize)] {
+        &self.hits
+    }
+
+    pub(crate) fn set_test_actor_cc(&mut self, actor: usize, effect: Option<CcV1>) {
+        self.test_cc.retain(|(id, _)| *id != actor);
+        if let Some(effect) = effect { self.test_cc.push((actor, effect)); }
+    }
+
+    pub(crate) fn set_test_skill2_clock(&mut self, cycle: usize, remaining: usize) {
+        self.skill_cycle = cycle;
+        self.slot_two_remaining = remaining;
+    }
+
+    pub(crate) fn set_test_origin(&mut self, origin: SimOriginKindV1) {
+        self.origin_kind = origin.code();
+    }
+
+    pub(crate) fn set_test_visibility(&mut self, visible: bool) {
+        self.seen = visible;
+    }
+
+    pub(crate) fn set_test_shield(&mut self, id: usize, amount: usize) {
+        self.units.get_mut(&id).unwrap().shield = amount;
+    }
+
     pub(crate) fn set_unit_position(&mut self, id: usize, p: (u64, u64)) {
         self.units.get_mut(&id).unwrap().p = p;
     }
@@ -401,12 +445,69 @@ unsafe extern "C" fn record_queue(
     true
 }
 
+unsafe extern "C" fn spawn_projectile(
+    state: *mut c_void,
+    projectile: *const u8,
+    projectile_len: usize,
+    effect: *const u8,
+    effect_len: usize,
+    spec: *const ProjectileSpawnV1,
+) -> bool {
+    if !h(state).capture_projectiles { return false; }
+    let read = |ptr, len| String::from_utf8_lossy(std::slice::from_raw_parts(ptr, len)).into_owned();
+    h(state).projectiles.push((read(projectile, projectile_len), read(effect, effect_len), *spec));
+    true
+}
+
+unsafe extern "C" fn reduce_cooldown(
+    state: *mut c_void,
+    entity: EntityHandleV1,
+    slot: u32,
+    ticks: usize,
+) -> bool {
+    h(state).cooldown_reductions.push((id(entity), slot, ticks));
+    if slot == SkillSlotV1::Skill2.code() {
+        let host = h(state);
+        host.slot_two_remaining = host.slot_two_remaining.saturating_sub(ticks);
+    }
+    true
+}
+
 unsafe extern "C" fn allow_knockback(
     s: *mut c_void, _: usize, _: EntityHandleV1, _: usize, _: usize,
 ) -> bool {
     h(s).knockback_allowed
 }
 
+unsafe extern "C" fn test_cc_count(s: *const c_void, e: EntityHandleV1) -> usize {
+    h(s).test_cc.iter().filter(|(owner, _)| *owner == id(e)).count()
+}
+unsafe extern "C" fn test_cc_at(
+    s: *const c_void, e: EntityHandleV1, index: usize, out: *mut CcV1,
+) -> bool {
+    let Some((_, effect)) = h(s).test_cc.iter().filter(|(owner, _)| *owner == id(e)).nth(index)
+    else { return false };
+    *out = *effect;
+    true
+}
+unsafe extern "C" fn stack_test_buff(
+    s: *mut c_void, e: EntityHandleV1, value: *const BuffV1, cap: usize, refresh: u32,
+) -> usize {
+    let value = *value;
+    let buffs = &mut h(s).units.get_mut(&id(e)).unwrap().buffs;
+    let mut count = 0;
+    for buff in buffs.iter_mut().filter(|b| b.name() == value.name()) {
+        if refresh != 0 {
+            buff.duration_tick = value.duration_tick;
+        }
+        count += 1;
+    }
+    if cap == 0 || count < cap {
+        buffs.push(value);
+        count += 1;
+    }
+    count
+}
 unsafe extern "C" fn cc(s: *mut c_void, e: usize, c: *const CcV1) {
     h(s).cc.push((e, *c));
 }
@@ -976,6 +1077,8 @@ unsafe extern "C" fn cooldown(
         cooltime: h(s).skill_cycle,
         remaining: if slot == SkillSlotV1::Attack.code() {
             h(s).attack_remaining
+        } else if slot == SkillSlotV1::Skill2.code() {
+            h(s).slot_two_remaining
         } else {
             0
         },
@@ -1031,6 +1134,15 @@ unsafe extern "C" fn player_respawn_time(s: *const c_void, _: PlayerHandleV1) ->
 }
 unsafe extern "C" fn player_champion(_: *const c_void, _: PlayerHandleV1) -> EntityHandleV1 {
     EntityHandleV1::from_id(1)
+}
+unsafe extern "C" fn play_test_sfx(
+    s: *mut c_void, p: *const u8, n: usize, _: usize, _: *const InputTargetV1,
+) -> bool {
+    let Ok(name) = std::str::from_utf8(std::slice::from_raw_parts(p, n)) else {
+        return false;
+    };
+    h(s).played_sfx.push(name.to_owned());
+    true
 }
 unsafe extern "C" fn play_effect(
     s: *mut c_void,

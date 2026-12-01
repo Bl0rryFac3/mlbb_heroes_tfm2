@@ -156,6 +156,18 @@ pub(crate) fn voice_in_match_view(sim: &StableSim<'_>) -> bool {
     viewer_origin(sim.sim_origin().and_then(|o| SimOriginKindV1::from_code(o.kind)))
 }
 
+thread_local! {
+    static CLIENT_PLAYBACK_FRAME: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub(crate) fn voice_in_visible_match(sim: &StableSim<'_>) -> bool {
+    let kind = sim.sim_origin().and_then(|origin| SimOriginKindV1::from_code(origin.kind));
+    // Local Lane Test on 0.7.4 labels playback as Unknown. Only allow that
+    // origin from the visible client update, on its own thread.
+    viewer_origin(kind)
+        || (kind == Some(SimOriginKindV1::Unknown) && CLIENT_PLAYBACK_FRAME.get())
+}
+
 fn path_scene_visible(ctx: &StableClient<'_>) -> bool {
     ctx.scene_kind() == Some(SceneKindV1::InGame)
         && matches!(
@@ -253,12 +265,15 @@ fn play_julian_voice_path(
 pub struct VoicePathExtension;
 impl StableExtension for VoicePathExtension {
     fn pre_update(&self, ctx: &mut StableClient<'_>, dt_micros: u64) {
+        let visible = path_scene_visible(ctx);
+        CLIENT_PLAYBACK_FRAME.set(visible);
         if let Ok(mut playback) = PATH_PLAYBACK.lock() {
-            playback.begin_frame(path_scene_visible(ctx), dt_micros);
+            playback.begin_frame(visible, dt_micros);
         }
     }
 
     fn post_update(&self, ctx: &mut StableClient<'_>, _dt_micros: u64) {
+        CLIENT_PLAYBACK_FRAME.set(false);
         let next = PATH_PLAYBACK
             .lock()
             .ok()
@@ -283,6 +298,7 @@ impl StableExtension for VoicePathExtension {
     }
 
     fn on_end(&self) {
+        CLIENT_PLAYBACK_FRAME.set(false);
         if let Ok(mut playback) = PATH_PLAYBACK.lock() {
             *playback = PathPlayback::default();
         }
@@ -294,6 +310,20 @@ pub(crate) const VOICE_CUES: &[(&str, &str, bool, bool)] = &[
     ("miya_skill", "mlbb_miya_voice_skill", false, false),
     ("miya_skill2", "mlbb_miya_voice_skill2", false, false),
     ("miya_ult", "mlbb_miya_voice_ult", true, true),
+    ("argus_basic", "mlbb_argus_voice_basic", false, false),
+    ("argus_grip", "mlbb_argus_voice_skill", false, false),
+    ("argus_sword", "mlbb_argus_voice_skill2", false, false),
+    ("argus_ult", "mlbb_argus_voice_ult", true, true),
+    ("layla_basic", "mlbb_layla_voice_basic", false, false),
+    ("layla_skill", "mlbb_layla_voice_skill", true, true),
+    ("layla_skill2", "mlbb_layla_voice_skill2", true, true),
+    ("layla_ult", "mlbb_layla_voice_ult", true, true),
+    ("moskov_basic", "mlbb_moskov_voice_basic", false, false),
+    ("moskov_skill", "mlbb_moskov_voice_skill", true, true),
+    ("moskov_skill2", "mlbb_moskov_voice_skill2", true, true),
+    ("moskov_ult", "mlbb_moskov_voice_ult", true, true),
+    ("nana_skill", "mlbb_nana_voice_skill", false, false),
+    ("nana_ult", "mlbb_nana_voice_ult", true, true),
     ("saber_basic", "mlbb_saber_voice_basic", false, false),
     ("saber_ult", "mlbb_saber_voice_ult", true, true),
     ("minotaur_basic", "mlbb_minotaur_voice_basic", false, false),
@@ -1184,6 +1214,20 @@ pub(crate) fn voice_lock_ticks(line: &str) -> usize {
         "mlbb_miya_voice_basic" | "mlbb_miya_voice_skill" => 34,
         "mlbb_miya_voice_skill2" => 35,
         "mlbb_miya_voice_ult" => 105,
+        "mlbb_argus_voice_basic" => 77,
+        "mlbb_argus_voice_skill" => 142,
+        "mlbb_argus_voice_skill2" => 138,
+        "mlbb_argus_voice_ult" => 201,
+        "mlbb_layla_voice_basic" => 52,
+        "mlbb_layla_voice_skill" => 57,
+        "mlbb_layla_voice_skill2" => 80,
+        "mlbb_layla_voice_ult" => 110,
+        "mlbb_moskov_voice_basic" => 48,
+        "mlbb_moskov_voice_skill" => 88,
+        "mlbb_moskov_voice_skill2" => 65,
+        "mlbb_moskov_voice_ult" => 123,
+        "mlbb_nana_voice_skill" => 110,
+        "mlbb_nana_voice_ult" => 126,
         "mlbb_saber_voice_basic" => 41,
         "mlbb_saber_voice_ult" => 133,
         "mlbb_minotaur_voice_basic" => 61,
@@ -2175,6 +2219,7 @@ mod path_audio_tests {
             extension.pre_update(&mut ctx, 16_667);
             let mut sim = unsafe { StableSim::from_raw(&mut sim_raw).unwrap() };
             observe_voice_tick(&sim);
+            let nana_allowed = voice_in_visible_match(&sim);
             VoiceCue {
                 suffix: "julian_ult01",
                 line: "mlbb_julian_voice_ult01",
@@ -2183,6 +2228,7 @@ mod path_audio_tests {
             }
             .apply(&mut sim, 0, 7, InputTargetV1::target(7));
             extension.post_update(&mut ctx, 16_667);
+            nana_allowed
         };
         let view = SimOriginKindV1::ClientMatchView.code();
         let live = ClientSceneKindV1::InGame.code();
@@ -2230,6 +2276,12 @@ mod path_audio_tests {
             2,
             "a fresh cast on resume must still be audible"
         );
+        assert!(!frame(&mut host, live, SimOriginKindV1::ServerPresim.code(), 9));
+        assert!(!frame(&mut host, live, SimOriginKindV1::Tool.code(), 9));
+        assert!(!frame(&mut host, ClientSceneKindV1::Main.code(), SimOriginKindV1::Unknown.code(), 9));
+        assert!(frame(&mut host, live, SimOriginKindV1::ClientMatchView.code(), 9));
+        assert!(frame(&mut host, live, SimOriginKindV1::ClientSpectate.code(), 9));
+        assert!(frame(&mut host, live, SimOriginKindV1::ClientReplay.code(), 9));
         extension.on_end();
     }
 }

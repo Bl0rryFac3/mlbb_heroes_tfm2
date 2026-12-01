@@ -43,3 +43,7 @@ The revised Mind Eater travel sprite and impact burst are custom procedural pixe
 - The page supplies voice/grunt clips, not distinct non-voice Skill 1/Skill 2 ability SFX. No voice lines were fabricated.
 
 **Rights warning:** the source references identify provenance only and do not establish permission to redistribute user-supplied images, game art, icons, or game voice recordings. Confirm rights before public redistribution.
+
+## Harley
+
+Body, bolt and skill effects use the project owner’s supplied PNG sheets. The four skill icons use the same Harley art indexed by the MLBB wiki and served by Metammo. See [Harley media sources](../../source/harley/README.md).

@@ -12,13 +12,18 @@ mod popol_probe;
 mod popol_menu;
 mod granger;
 mod lesley;
+mod layla;
+mod moskov;
+mod harley;
 mod minotaur;
 mod saber;
 mod miya;
+mod nana;
 mod valir;
 mod hanzo;
 mod atlas;
 mod yu_zhong;
+mod argus;
 mod arlott;
 mod audio;
 mod balmond;
@@ -1801,7 +1806,7 @@ fn init(host: &StableHost) -> StableMod {
     // Which build is actually loaded? Until now nothing in the log said, so a stale DLL
     // was indistinguishable from a broken one.
     wlog(&format!(
-        "=== MLBB Heroes {} loaded (Granger technical probe; published Popol & Kupa and Julian audio preserved)",
+        "=== MLBB Heroes {} loaded",
         env!("CARGO_PKG_VERSION")
     ));
     wlog("=== Sun candidate loaded with Fanny stock-AI cable routing ===");
@@ -1824,11 +1829,16 @@ fn init(host: &StableHost) -> StableMod {
     minotaur::register(&mut module);
     saber::register(&mut module);
     miya::register(&mut module);
+    layla::register(&mut module);
+    moskov::register(&mut module);
+    harley::register(&mut module);
+    nana::register(&mut module);
     module.set_extension(hanzo::Extension);
     franco::register(&mut module);
     balmond::register(&mut module);
     alpha::register(&mut module);
     obsidia::register(&mut module);
+    argus::register(&mut module);
     arlott::register(&mut module);
     module.add_native_effect("mlbb_heroes:cable", SteelCable);
     module.add_native_effect(CABLE_IMPACT_EFFECT, CableImpact);

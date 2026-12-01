@@ -45,17 +45,17 @@
         "name": "Aldous",
         "attack": "Basic attacks deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
         "skill": "<#5ad0e6ff>Contract: Soul Steal<>: Deals <#ffb900ff>40<> base physical damage, increasing with level, plus <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> and <#ffb900ff>2.5<> damage per Soul Steal stack. Nearby enemies take <#ffb900ff>40%<> of this damage.",
-        "skill2": "<#5ad0e6ff>Contract: Explosion<>: Gains a <#ffb900ff>90<> shield and <#ffb900ff>25%<> Movement Speed for <#ffb900ff>2<>s, then detonates the barrier to deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>70 + 100% AD<> physical damage and stun nearby enemies for <#ffb900ff>1<>s.",
-        "ult": "<#e64a6aff>Contract: Chase Fate<>: Flies to an enemy hero and crashes into them, dealing <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 160% AD<> physical damage and stunning for <#ffb900ff>1.2<>s.",
+        "skill2": "<#5ad0e6ff>Contract: Explosion<>: Gains a <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% AD<> shield, 25% Move Speed and 20% damage reduction for 2s. Then deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% AD<> physical damage to nearby enemies and stuns them for 0.75s.",
+        "ult": "<#e64a6aff>Contract: Chase Fate<>: Charges an enemy champion. On arrival deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% AD<> physical damage to nearby enemies and stuns them for 1s. Aldous gains a <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% AD<> shield and 8 Armor for 3s.",
         "passive": "<#5ad0e6ff>Contract: Transform<>: Gains <#ffb900ff>1<> Soul Steal stack every <#ffb900ff>5<>s, <#ffb900ff>10<> on a kill, and more when Contract: Soul Steal hits, up to <#ffb900ff>1,000<>. Every third basic attack grants a shield equal to <#ffb900ff>35<> + <#ffb900ff>5<> × level + <#ffb900ff>0.45<> × stacks for <#ffb900ff>2<>s. Shield cooldown: <#ffb900ff>5<>s. Stacks also increase Contract: Soul Steal’s damage."
       },
       "mlbb_fanny": {
         "name": "Fanny",
         "attack": "Basic attacks deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
-        "skill": "<#5ad0e6ff>Tornado Strike<>: Spins to deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>35 + 80% AD<> physical damage around her. Colliding with an enemy during Steel Cable triggers a mid-air strike for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>40 + 70% AD<> physical damage and marks enemy heroes.",
+        "skill": "<#5ad0e6ff>Tornado Strike<>: Spins for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% AD<> physical damage. Cable collisions deal the same base damage plus 12–24% based on flight speed and 12% per existing Prey Mark. The third and later flight hits on the same champion within 3s deal 45% damage.",
         "skill2": "<#5ad0e6ff>Steel Cable<>. Hooks onto terrain or a standing tower within <#ffb900ff>165,000<> units. Recast in the air to change direction. Each launch spends <#ffb900ff>1 of 10 charges<>. Charges recover one at a time while grounded. Up to <#ffb900ff>10 casts<> per flight.",
-        "ult": "<#e64a6aff>Cut Throat<>: Dashes to an enemy and deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100 + 125% AD<> physical damage. Each Prey Mark adds <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>35% AD<> damage, up to <#ffb900ff>2<> marks. Consumes the marks on hit.",
-        "passive": "<#5ad0e6ff>Air Superiority<>: Gains <#ffb900ff>10–25%<> bonus damage while flying, based on flight speed. Hitting an enemy hero in flight triggers Tornado Strike and applies a Prey Mark for <#ffb900ff>5<>s, stacking up to <#ffb900ff>2<> times."
+        "ult": "<#e64a6aff>Cut Throat<>: Dashes to an enemy for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% AD<> physical damage. Each Prey Mark adds 25% AD, up to 2 marks. The hit consumes the marks.",
+        "passive": "<#5ad0e6ff>Air Superiority<>: Cable collisions trigger Tornado Strike and mark enemy champions for 5s, up to 2 marks."
       },
       "mlbb_lancelot": {
         "name": "Lancelot",
@@ -151,7 +151,7 @@
         "skill": "<#5ad0e6ff>Iron Hook<>: Throws a hook at the first enemy hit, dealing <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>190 + 100% AD<> physical damage and pulling them toward Franco. Stuns before pulling. Enemies that cannot be pulled can still be stunned.",
         "skill2": "<#5ad0e6ff>Fury Shock<>: Deals <#ffb900ff>160<> + <#ffb900ff>4%<> maximum HP physical damage to nearby enemies and slows by <#ffb900ff>70%<> for <#ffb900ff>1.5<>s. Can target jungle monsters and objectives.",
         "ult": "<#e64a6aff>Bloody Hunt<>: Suppresses an enemy hero for <#ffb900ff>1.8<>s and strikes <#ffb900ff>6<> times, each dealing <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 70% AD<> physical damage. Ends early if Franco is crowd controlled.",
-        "passive": "<#5ad0e6ff>Wasteland Force<>: After <#ffb900ff>5<>s without taking damage, gains <#ffb900ff>10%<> Movement Speed, restores <#ffb900ff>1%<> maximum HP per second and builds up to <#ffb900ff>10<> stacks. His next skill consumes them for up to <#ffb900ff>150%<> bonus skill damage."
+        "passive": "<#5ad0e6ff>Wasteland Force<>: After 5s without taking damage, starts building up to 10 stacks. While he has stacks, Franco heals for 1% max HP per second. Each stack adds 15% damage to Bloody Hunt, up to 150%. Taking damage or hitting an enemy with Fury Shock clears the stacks."
       },
       "mlbb_obsidia": {
         "name": "Obsidia",
@@ -195,8 +195,8 @@
       },
       "mlbb_angela": {
         "name": "Angela",
-        "attack": "Basic attacks deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
-        "skill": "<#5ad0e6ff>Love Waves<>: Sends a wave that deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>80 + 30% AP<> magic damage to enemies and heals allies for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>46 + 40% AP<>. Each enemy hit gains a Lover’s Mark for <#ffb900ff>3<>s, up to <#ffb900ff>5<> stacks. Each adds <#ffb900ff>12%<> damage to later waves and Puppet-on-a-String’s final hit, and a <#ffb900ff>6%<> slow. Holds <#ffb900ff>5<> charges; the last cast starts a <#ffb900ff>5<>s cooldown.",
+        "attack": "Fires a heart-shaped bolt for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage at up to <#ffb900ff>70,000<> range.",
+        "skill": "<#5ad0e6ff>Love Waves<>: Sends a wave that deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>65 + 30% AP<> magic damage to enemies and heals allies for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>46 + 40% AP<>. Each enemy hit gains a Lover’s Mark for <#ffb900ff>3<>s, up to <#ffb900ff>5<> stacks. Each adds <#ffb900ff>12%<> damage to later waves and Puppet-on-a-String’s final hit, and a <#ffb900ff>6%<> slow. Holds <#ffb900ff>5<> charges; the last cast starts a <#ffb900ff>5<>s cooldown.",
         "skill2": "<#5ad0e6ff>Puppet-on-a-String<>: Links to an enemy for <#ffb900ff>3<>s, dealing <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>95 + 25% AP<> magic damage and gradually slowing by up to <#ffb900ff>45%<>. If the link holds, deals another <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140 + 35% AP<> magic damage, increased by Lover’s Marks, and roots for <#ffb900ff>0.7<>s. Moving too far apart or dying breaks the link without a final hit.",
         "ult": "<#e64a6aff>Heartguard<>: Shields an allied hero anywhere on the map for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>220 + 180% AP<> for <#ffb900ff>6<>s. Angela attaches to them for <#ffb900ff>12<>s, disappears from the battlefield and automatically casts Love Waves and Puppet-on-a-String from their position. A doll marks her ally. Recasting, the ally’s death or untargetability ends the attachment. Cooldown: <#ffb900ff>40<>s.",
         "passive": "<#5ad0e6ff>Smart Heart<>: Casting a skill grants Movement Speed for <#ffb900ff>4<>s, stacking up to <#ffb900ff>4<> times for <#ffb900ff>7%<>, <#ffb900ff>15%<>, <#ffb900ff>22%<> or <#ffb900ff>30%<> total. While attached, her ally receives the bonus. Charges and cooldowns carry over when attaching or leaving."
@@ -273,6 +273,14 @@
         "skill2": "<#5ad0e6ff>Charge<> — Dashes forward, dealing <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% AD<> physical damage to enemies in his path. His next basic within <#ffb900ff>3s<> lunges, deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% AD<> physical damage and slows by <#ef5350ff>30%<> for <#ffb900ff>0.7s<>. Cooldown <#ffb900ff>4s<>.",
         "ult": "<#e64a6aff>Triple Sweep<> — Dashes to an enemy champion and strikes three times. The first cut knocks the target airborne for <#ef5350ff>0.67s<>. The first two cuts deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% AD<> each. The last deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% AD<>. All three deal physical damage. Ends early if Saber is interrupted. Cooldown <#ffb900ff>22s<>."
       },
+      "mlbb_argus": {
+        "name": "Argus",
+        "attack": "Swings his sword for 100% Attack as physical damage.",
+        "passive": "<#5ad0e6ff>Warmonger<> — Starts with 30% Crit Chance. A basic that rolls a crit against a champion, minion or monster deals its usual damage and follows with Demonic Slash for 30 + 45% Attack physical damage. Argus heals for half the HP the slash removes, up to 35 HP. Structures do not trigger the slash.",
+        "skill": "<#5ad0e6ff>Demonic Grip<> — Fires a claw that stops on the first enemy. It deals 55 + 45% Attack physical damage, stuns briefly, slows by 30% for 0.7s, and pulls eligible targets. Argus moves toward the hit or toward the end of a missed shot. Recast within 2s to dash and slash for 52 + 45% Attack physical damage. Both casts share a 9s cooldown.",
+        "skill2": "<#5ad0e6ff>Meteoric Sword<> — Winds up and thrusts through enemies for 76 + 65% Attack physical damage. Crit chance increases the damage by up to 40%. Hitting an enemy champion stuns them for 0.4s and gives Argus 35% Attack Speed for 3s. Cooldown 10s.",
+        "ult": "<#e64a6aff>Eternal Evil<> — Clears removable crowd control, strikes nearby enemies for 90 + 45% Attack physical damage and prevents death for 4s. The opening strike deals up to 50% more damage at low HP. A lethal hit can trigger the protection without the strike. At expiry, enemy champion HP damage dealt during protection heals Argus. Both activations share a 45s cooldown."
+      },
       "mlbb_miya": {
         "name": "Miya",
         "attack": "Fires an arrow that deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
@@ -280,6 +288,38 @@
         "skill": "<#5ad0e6ff>Moon Arrow<> — For <#ffb900ff>4s<>, her main arrow deals <#ffb900ff>6<> bonus physical damage. Each basic attack also fires up to <#ffb900ff>2<> extra arrows, each at a different nearby enemy. The extra arrows each deal <#ffb900ff>30%<> of the main arrow’s boosted damage. Cooldown <#ffb900ff>11s<>.",
         "skill2": "<#5ad0e6ff>Arrow of Eclipse<> — After a short delay, a volley hits the chosen area for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45% AD<> physical damage and roots enemies for <#ffb900ff>0.8s<>. A ring of <#ffb900ff>6<> shards fans out. Each shard hits the first enemy in its path for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16% AD<> physical damage and slows them by <#ffb900ff>25%<> for <#ffb900ff>1.2s<>. Each enemy can take one shard hit per cast. Cooldown <#ffb900ff>9s<>.",
         "ult": "<#e64a6aff>Hidden Moonlight<> — Clears removable crowd control. Miya hides and gains <#ffb900ff>+35%<> Move Speed for up to <#ffb900ff>1.5s<>. Firing a basic attack or casting another skill reveals her early. She gains full Moon Blessing stacks when she reappears. Cooldown <#ffb900ff>30s<>."
+      },
+      "mlbb_nana": {
+        "name": "Nana",
+        "attack": "Throws a small boomerang that deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage on hit.",
+        "passive": "<#5ad0e6ff>Molina’s Gift<> — Lethal damage transforms Nana for <#ffb900ff>1.5s<>, clears crowd control, and keeps her alive. She can move <#ffb900ff>30%<> faster and recovers <#76df9cff>10%<> max HP over the duration. She cannot attack or cast while transformed. Cooldown <#ffb900ff>90s<>.",
+        "skill": "<#5ad0e6ff>Magic Boomerang<> — Throws a boomerang that returns to Nana as she moves. It deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<> magic damage to the first enemy and <#ffb900ff>10%<> less to each additional enemy, up to <#ffb900ff>30%<> less. Each enemy can be hit once per throw. Cooldown <#ffb900ff>8s<>.",
+        "skill2": "<#5ad0e6ff>Molina Smooch<> — Tosses Molina, dealing <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<> magic damage on landing and transforming enemy champions in the area. If the landing catches no champion, Molina waits and chases the first eligible champion she can reach. Transformed champions can move, but cannot attack or cast. Their Move Speed falls by <#ef5350ff>40%<> and their Magic Resistance by <#ef5350ff>15%<> for <#ffb900ff>1s<>. Cooldown <#ffb900ff>12s<>.",
+        "ult": "<#5ad0e6ff>Molina Blitz<> — Calls down <#ffb900ff>3<> strikes. Each deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<> magic damage and slows enemy champions by <#ef5350ff>20%<> for <#ffb900ff>0.6s<>. Two consecutive strikes stun the same champion for <#ffb900ff>0.7s<> once per cast. Cooldown <#ffb900ff>36s<>."
+      },
+      "mlbb_layla": {
+        "name": "Layla",
+        "attack": "Fires a bolt for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Malefic Gun<> — Basics and direct skill hits deal up to <#ffb900ff>12%<> more physical damage at long range. The bonus does not apply to structures.",
+        "skill": "<#5ad0e6ff>Malefic Bomb<> — Fires a shot that can critically strike. The first enemy hit takes <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<> physical damage. A hit extends basic and Void Projectile range by <#ffb900ff>8<> for <#ffb900ff>3s<> and grants up to <#ffb900ff>35%<> decaying move speed for <#ffb900ff>1.2s<>, or <#ffb900ff>2.4s<> against a champion. Cooldown <#ffb900ff>7s<>.",
+        "skill2": "<#5ad0e6ff>Void Projectile<> — Fires an orb for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<> physical damage to the target and nearby enemies. Marks the main target for <#ffb900ff>3s<>. Layla's next direct hit on it detonates the mark for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<> physical damage nearby and stuns champions for <#ffb900ff>0.25s<>. Cooldown <#ffb900ff>9s<>.",
+        "ult": "<#5ad0e6ff>Destruction Rush<> — Charges and fires a piercing beam for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<> physical damage. Basic and Void Projectile range increase at levels <#ffb900ff>5, 9, and 12<>. Cooldown <#ffb900ff>46s<>."
+      },
+      "mlbb_moskov": {
+        "name": "Moskov",
+        "attack": "Throws a spear for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Spear of Quiescence<> — Basic spears pierce through a unit to hit up to <#ffb900ff>2<> enemies behind it for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<> physical damage based on level. Dealing damage to the first target takes <#ffb900ff>0.3s<> off Abyss Walker and Spear of Misery once per attack. Structures take the basic hit only.",
+        "skill": "<#5ad0e6ff>Abyss Walker<> — Blinks a short distance and gains <#ffb900ff>25%<> attack speed for <#ffb900ff>2.5s<>. Spears thrown during this time deal an extra <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<> to enemies behind the first target. Cooldown <#ffb900ff>8s<>.",
+        "skill2": "<#5ad0e6ff>Spear of Misery<> — Throws a spear at an enemy champion for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<> physical damage and pushes them back. A wall pins them for <#ffb900ff>0.8s<>. If they collide with another enemy champion first, both take <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<> additional physical damage and are stunned for <#ffb900ff>0.8s<>. Cooldown <#ffb900ff>11s<>.",
+        "ult": "<#5ad0e6ff>Spear of Destruction<> — Throws a long-range spear that pierces enemies for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<> physical damage. It slows enemy champions by <#ffb900ff>30%<> for <#ffb900ff>0.75–1.5s<> based on distance. The first champion hit refreshes Abyss Walker. Targets farther along the spear’s path take <#ffb900ff>10%<> more damage. Cooldown <#ffb900ff>48s<>."
+      },
+      "mlbb_harley": {
+        "name": "Harley",
+        "attack": "Fires a magic bolt for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<> magic damage. Deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<> physical damage to structures.",
+        "passive": "<#5ad0e6ff>Magic Master<> — Each direct hit that removes HP grants Harley <#ffb900ff>5%<> attack speed and lowers the target’s Magic Resistance by <#ffb900ff>2<> for <#ffb900ff>3s<>. Each effect stacks up to <#ffb900ff>5<> times and refreshes on another hit. Structures are excluded.",
+        "skill": "<#5ad0e6ff>Poker Trick<> — Throws <#ffb900ff>3<> waves of <#ffb900ff>3<> cards. Each card deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<> magic damage to the first enemy it hits. After <#ffb900ff>3<> hits on the same target, further cards from that cast deal half damage to it. Cooldown <#ffb900ff>8s<>.",
+        "skill2": "<#5ad0e6ff>Space Escape<> — Blinks and leaves a hat at the departure point. Cast again within <#ffb900ff>3.5s<> to return to the hat. Grants <#ffb900ff>30%<> move speed that fades over <#ffb900ff>1.5s<>. Returning keeps the original cooldown. Cooldown <#ffb900ff>11s<>.",
+        "ult": "<#5ad0e6ff>Deadly Magic<> — Sends a ring through other units to an enemy champion, dealing <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<> magic damage and slowing them by <#ffb900ff>30%<> for <#ffb900ff>0.75s<>, then <#ffb900ff>15%<> for <#ffb900ff>0.75s<>. After <#ffb900ff>4s<>, the ring deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<> magic damage plus <#ffb900ff>25%<> of the HP Harley’s bolts and cards removed during the mark, up to <#ffb900ff>110<> bonus damage. Cooldown <#ffb900ff>42s<>."
       }
     },
     "skill_name": {
@@ -487,11 +527,45 @@
         "skill2": "Charge",
         "ult": "Triple Sweep"
       },
+      "mlbb_argus": {
+        "passive": "Warmonger",
+        "skill1": "Demonic Grip",
+        "skill2": "Meteoric Sword",
+        "ult": "Eternal Evil"
+      },
       "mlbb_miya": {
         "passive": "Moon Blessing",
         "skill1": "Moon Arrow",
         "skill2": "Arrow of Eclipse",
         "ult": "Hidden Moonlight"
+      },
+      "mlbb_nana": {
+        "attack": "Boomerang",
+        "passive": "Molina’s Gift",
+        "skill1": "Magic Boomerang",
+        "skill2": "Molina Smooch",
+        "ult": "Molina Blitz"
+      },
+      "mlbb_layla": {
+        "attack": "Basic Attack",
+        "passive": "Malefic Gun",
+        "skill1": "Malefic Bomb",
+        "skill2": "Void Projectile",
+        "ult": "Destruction Rush"
+      },
+      "mlbb_moskov": {
+        "attack": "Basic Attack",
+        "passive": "Spear of Quiescence",
+        "skill1": "Abyss Walker",
+        "skill2": "Spear of Misery",
+        "ult": "Spear of Destruction"
+      },
+      "mlbb_harley": {
+        "attack": "Basic Attack",
+        "passive": "Magic Master",
+        "skill1": "Poker Trick",
+        "skill2": "Space Escape",
+        "ult": "Deadly Magic"
       }
     }
   },
@@ -533,17 +607,17 @@
         "name": "奥尔德斯",
         "attack": "挥舞熔岩巨拳造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<><#ff9028ff>物理伤害<>。",
         "skill": "<#ff9028ff>契约：夺魂<>：主目标受到<#ff9028ff>40 + 等级加成 + 100%攻击力 + 每层夺魂2.5点<>物理伤害；附近敌人受到<#ff9028ff>40%<>溅射伤害。达到<#ffb900ff>1,000<>层时，层数额外提供<#ffb900ff>+2,500<>点原始伤害（护甲减免前）。",
-        "skill2": "<#ffb900ff>契约：爆裂<>：展开符文护盾<#ffb900ff>2秒<>（<#ffb900ff>90<>护盾与<#ffb900ff>+25%<>移速），随后引爆造成<#ff9028ff>70<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<><#ff9028ff>物理伤害<>并<#ef5350ff>眩晕<>周围敌人<#ffb900ff>1秒<>。",
-        "ult": "<#e64a6aff>契约：追命<>：在敌方头顶凝结<#e64a6aff>命运之眼<>并化作熔岩钻头冲撞目标，造成<#ff9028ff>130<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160%攻击力<><#ff9028ff>物理伤害<>与<#ffb900ff>1.2秒<><#ef5350ff>眩晕<>。",
+        "skill2": "<#ffb900ff>契约：爆裂<>：获得<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% 攻击力<>护盾、25%移速和20%伤害减免，持续2秒。随后爆炸，对附近敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% 攻击力<>物理伤害并眩晕0.75秒。",
+        "ult": "<#e64a6aff>契约：追命<>：冲向敌方英雄，抵达时对附近敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% 攻击力<>物理伤害并眩晕1秒。奥尔多斯获得<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% 攻击力<>护盾和8点护甲，持续3秒。",
         "passive": "契约·变换：奥杜斯吸取灵魂能量——每<#ffb900ff>5秒<>+1层，击杀+10层，<#5ad0e6ff>灵魂窃取<>命中时额外获得（上限<#ffb900ff>1000<>层）。每第<#ffb900ff>3<>次普攻（<#ffb900ff>5秒<>冷却）将层数转化为持续<#ffb900ff>2秒<>的护盾，数值为<#ffb900ff>35<>+<#ffb900ff>5<>/级+<#ffb900ff>0.45<>/层。层数同时强化<#5ad0e6ff>灵魂窃取<>。"
       },
       "mlbb_fanny": {
         "name": "芬妮",
         "attack": "普攻造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<>的物理伤害。",
-        "skill": "<#ff9028ff>飓风突刺<>：造成<#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80%攻击力<>伤害，范围<#ffb900ff>22,000<>。钢索飞行时撞到敌人会自动触发空中飓风突刺，造成<#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>70%攻击力<>伤害。",
+        "skill": "<#ff9028ff>飓风突刺<>：旋转并造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% 攻击力<>物理伤害。钢索飞行中撞击敌人时，基础伤害相同，并根据速度提高12–24%，目标每层已有的猎物印记额外提高12%。3秒内对同一英雄的第3次及后续空中命中只造成45%伤害。",
         "skill2": "<#5ad0e6ff>钢索<>：钩住<#ffb900ff>165,000<>范围内的地形或未摧毁的防御塔。空中再次施放可改变方向。每次消耗<#ffb900ff>1层<>，最多储存<#ffb900ff>10层<>。落地后逐层恢复，每次飞行最多施放<#ffb900ff>10次<>。",
-        "ult": "<#ff9028ff>割喉<>：冲向目标，造成<#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>125%攻击力<>伤害；每层猎物印记额外造成<#ff9028ff>35%攻击力<>（最多2层）。命中后消耗印记。",
-        "passive": "<#ff9028ff>制空权<>：钢索飞行时，芬妮根据飞行速度获得<#ffb900ff>10–25%<>伤害加成。飞行中命中敌方英雄会施加或升级<#ff9028ff>猎物印记<>（最多2层，持续<#ffb900ff>5秒<>），并触发飓风突刺。"
+        "ult": "<#ff9028ff>割喉<>：冲向敌人并造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% 攻击力<>物理伤害。每层猎物印记额外造成25%攻击力的伤害，最多2层。命中后消耗印记。",
+        "passive": "<#ff9028ff>制空权<>：钢索飞行中撞到敌人会触发飓风突刺，并为敌方英雄施加持续5秒的猎物印记，最多2层。"
       },
       "mlbb_lancelot": {
         "name": "兰斯洛特",
@@ -631,7 +705,7 @@
         "skill": "<#5ad0e6ff>铁钩<>：掷出铁钩，钩住命中的第一个敌人，造成 <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>物理伤害<>并将其拖向弗兰克。铁钩先<#ef5350ff>眩晕<>，再拉拽——即使目标无法被拖动，也会被定住。",
         "skill2": "<#5ad0e6ff>狂怒震慑<>：挥击四周，对附近敌人造成 <#ff9028ff>160<> + 自身<#ffb900ff>最大生命值<>的 <#ff9028ff>4%<> 的 <#ff9028ff>物理伤害<>，并使其<#ffb900ff>减速<> <#ffb900ff>70%<>，持续 <#ffb900ff>1.5秒<>。可对野怪与远古生物释放。移动中可施放。",
         "ult": "<#e64a6aff>血猎<>：<#ef5350ff>压制<>一名敌方英雄 <#ffb900ff>1.8秒<>，期间攻击 <#ffb900ff>六<> 次，战锤与铁钩交替，每次造成 <#ff9028ff>50<> + <#ff9028ff>70% AD<> 伤害。若弗兰克被控制，技能会提前结束。",
-        "passive": "<#5ad0e6ff>荒原之力<>：<#ffb900ff>5秒<>内未受到伤害后，弗兰克获得 <#ffb900ff>10%<> 移动速度、每秒回复 <#ffb900ff>1%<> 最大生命值，并最多积累 <#ffb900ff>10<> 层。下一次技能将消耗全部层数，最多提升 <#ffb900ff>+150%<> 技能伤害。"
+        "passive": "<#5ad0e6ff>荒原之力<>：5秒未受到伤害后开始累积层数，最多10层。持有层数时，每秒回复1%最大生命值。每层使血腥狩猎的伤害提高15%，最多提高150%。受到伤害或怒气震击命中敌人时清空层数。"
       },
       "mlbb_balmond": {
         "name": "巴蒙德",
@@ -683,8 +757,8 @@
       },
       "mlbb_angela": {
         "name": "安琪拉",
-        "attack": "发射心形飞弹，在<#ffb900ff>88,000<>射程内造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% 物理攻击<>的物理伤害。",
-        "skill": "<#5ad0e6ff>爱意波动<>：消耗<#ffb900ff>1层<>充能，向前方<#ffb900ff>92,000<>释放波动，对敌人造成<#a974ffff>80<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法术攻击的30%<>法术伤害，并为经过的友方回复<#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>法术攻击的40%<>生命。被命中的敌人获得<#ffb900ff>1层<><#5ad0e6ff>恋人印记<>，持续<#ffb900ff>3秒<>（最多<#ffb900ff>5层<>），每层使后续波动与S2最终一击的伤害提高<#ffb900ff>+12%<>，并降低<#ffb900ff>6%<>移动速度。最多可连续施放<#ffb900ff>5次<>，最后一次施放后进入<#ffb900ff>5秒<>冷却。",
+        "attack": "发射心形飞弹，在<#ffb900ff>70,000<>射程内造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% 物理攻击<>的物理伤害。",
+        "skill": "<#5ad0e6ff>爱意波动<>：消耗<#ffb900ff>1层<>充能，向前方<#ffb900ff>92,000<>释放波动，对敌人造成<#a974ffff>65<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法术攻击的30%<>法术伤害，并为经过的友方回复<#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>法术攻击的40%<>生命。被命中的敌人获得<#ffb900ff>1层<><#5ad0e6ff>恋人印记<>，持续<#ffb900ff>3秒<>（最多<#ffb900ff>5层<>），每层使后续波动与S2最终一击的伤害提高<#ffb900ff>+12%<>，并降低<#ffb900ff>6%<>移动速度。最多可连续施放<#ffb900ff>5次<>，最后一次施放后进入<#ffb900ff>5秒<>冷却。",
         "skill2": "<#5ad0e6ff>傀儡之线<>：牵连<#ffb900ff>95,000<>射程内的一名敌人<#ffb900ff>3秒<>，造成<#a974ffff>95<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法术攻击的25%<>法术伤害，并在持续期间最多降低其<#ffb900ff>45%<>移动速度。结束时若仍相连，则额外造成<#a974ffff>140<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法术攻击的35%<>伤害（受<#5ad0e6ff>恋人印记<>层数提高），并<#ffb900ff>束缚0.7秒<>。相距超过<#ffb900ff>150,000<>或目标死亡则连线中断，不会造成最终伤害。",
         "ult": "<#e64a6aff>真心守护<>：为全图任意一名友方英雄提供<#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法术攻击的180%<>护盾，持续<#ffb900ff>6秒<>。安琪拉随之消失并在<#ffb900ff>12秒<>内附身于该友方，从其位置自动施放S1与S2，其头顶的<#5ad0e6ff>人偶<>标示羁绊。宿主死亡或无法被选取时提前结束，再次施放可立即解除。冷却<#ffb900ff>40秒<>。",
         "passive": "<#5ad0e6ff>灵心<>：每次施放技能获得移动速度，持续<#ffb900ff>4秒<>；附身期间该加成归于宿主。最多叠加<#ffb900ff>4层<>，合计<#ffb900ff>7%、15%、22%、30%<>。达到上限后刷新不会超过上限，使用次数与冷却会跨附身保留。"
@@ -769,6 +843,14 @@
         "skill2": "<#5ad0e6ff>突进<> — 向前突进，对沿途敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40%攻击力<>的物理伤害。<#ffb900ff>3秒<>内的下次普攻会突向目标，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145%攻击力<>的物理伤害，并使其<#ef5350ff>减速30%<>，持续<#ffb900ff>0.7秒<>。 冷却 <#ffb900ff>4秒<>。",
         "ult": "<#e64a6aff>三连斩<> — 突向一名敌方英雄并连斩三次。首斩击飞目标<#ef5350ff>0.67秒<>。前两斩各造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28%攻击力<>的物理伤害，末斩造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56%攻击力<>的物理伤害。萨贝尔被打断时，取消剩余斩击。 冷却 <#ffb900ff>22秒<>。"
       },
+      "mlbb_argus": {
+        "name": "阿格斯",
+        "attack": "挥剑造成相当于100%攻击力的物理伤害。",
+        "passive": "<#5ad0e6ff>战争狂人<> — 初始暴击率为30%。对英雄、小兵或野怪的普攻触发暴击时，普攻造成通常的伤害，随后追加恶魔斩，造成30 + 45%攻击力的物理伤害。阿格斯回复恶魔斩实际扣除生命值的一半，最多35点。攻击建筑不会触发恶魔斩。",
+        "skill": "<#5ad0e6ff>恶魔之握<> — 射出利爪，在命中的第一个敌人处停下，造成55 + 45%攻击力的物理伤害，使其短暂眩晕并减速30%，持续0.7秒。可被拉动的目标会被拉近。阿格斯朝命中处移动，未命中时则朝利爪终点移动。2秒内可再次施放，突进并斩击，造成52 + 45%攻击力的物理伤害。两段共用9秒冷却。",
+        "skill2": "<#5ad0e6ff>陨星剑<> — 蓄力后向前突刺，对路径上的敌人造成76 + 65%攻击力的物理伤害。暴击率最多可使伤害提高40%。命中敌方英雄会使其眩晕0.4秒，并使阿格斯获得35%攻速，持续3秒。冷却10秒。",
+        "ult": "<#e64a6aff>永恒之恶<> — 解除可移除的控制效果，对附近敌人造成90 + 45%攻击力的物理伤害，并在4秒内免于死亡。生命值越低，首次斩击的伤害越高，最多提高50%。受到致命伤害时也可自动触发免死，但不会斩击。效果结束时，期间对敌方英雄实际扣除的生命值转化为治疗。两种触发方式共用45秒冷却。"
+      },
       "mlbb_miya": {
         "name": "弥亚",
         "attack": "射出一支箭，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<>的物理伤害。",
@@ -776,6 +858,38 @@
         "skill": "<#5ad0e6ff>月之箭<> — 在<#ffb900ff>4秒<>内，普攻对主要目标额外造成<#ffb900ff>6<>点物理伤害，并向附近不同敌人发射最多<#ffb900ff>2支<>额外箭矢。额外箭矢各造成强化普攻主要伤害的<#ffb900ff>30%<>。冷却<#ffb900ff>11秒<>。",
         "skill2": "<#5ad0e6ff>月蚀之箭<> — 短暂延迟后命中指定区域，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45%攻击力<>的物理伤害并禁锢敌人<#ffb900ff>0.8秒<>。随后向外射出<#ffb900ff>6支<>碎箭，各对首个命中的敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16%攻击力<>的物理伤害，并使其减速<#ffb900ff>25%<>，持续<#ffb900ff>1.2秒<>。同一敌人最多受到一次碎箭伤害。冷却<#ffb900ff>9秒<>。",
         "ult": "<#e64a6aff>隐月<> — 解除可净化的控制，使弥亚进入隐蔽并提高<#ffb900ff>35%<>移速，最多持续<#ffb900ff>1.5秒<>。射出普攻或施放其他技能会提前显形。显形时获得满层月之祝福。冷却<#ffb900ff>30秒<>。"
+      },
+      "mlbb_nana": {
+        "name": "娜娜",
+        "attack": "投出小回旋镖，命中时造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>莫利娜的赠礼<> — 受到致命伤害时，娜娜解除控制并变身<#ffb900ff>1.5秒<>，免于死亡。变身期间移动速度提高<#ffb900ff>30%<>，共回复<#76df9cff>10%<>最大生命值，且无法普攻或施放技能。冷却时间<#ffb900ff>90秒<>。",
+        "skill": "<#5ad0e6ff>魔法回旋镖<> — 投出回旋镖。回旋镖会飞回移动中的娜娜身边，对第一个敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<>魔法伤害。每多命中一个敌人，伤害降低<#ffb900ff>10%<>，最多降低<#ffb900ff>30%<>。每次投掷对同一敌人只造成一次伤害。冷却时间<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>莫利娜之吻<> — 投出莫利娜，落地时对范围内敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<>魔法伤害，并使敌方英雄变形。若落地未命中英雄，莫利娜会原地等待并追向能接近的敌方英雄。变形持续<#ffb900ff>1秒<>，目标仍可移动，但无法普攻或施放技能，移动速度降低<#ef5350ff>40%<>，魔法抗性降低<#ef5350ff>15%<>。冷却时间<#ffb900ff>12秒<>。",
+        "ult": "<#5ad0e6ff>莫利娜突袭<> — 召唤<#ffb900ff>3<>次冲击，每次造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<>魔法伤害，并使敌方英雄减速<#ef5350ff>20%<>，持续<#ffb900ff>0.6秒<>。同一英雄连续受到两次冲击时眩晕<#ffb900ff>0.7秒<>，每次施法最多眩晕一次。冷却时间<#ffb900ff>36秒<>。"
+      },
+      "mlbb_layla": {
+        "name": "蕾拉",
+        "attack": "发射能量弹，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>魔能枪<> — 普通攻击和技能直击的物理伤害随距离增加，最多提高<#ffb900ff>12%<>。此加成对建筑无效。",
+        "skill": "<#5ad0e6ff>魔能炸弹<> — 发射一枚可暴击的能量弹，对首个命中的敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<>物理伤害。命中后，普通攻击和虚空弹的射程增加<#ffb900ff>8<>，持续<#ffb900ff>3秒<>，并获得最高<#ffb900ff>35%<>的移速加成，持续衰减，持续<#ffb900ff>1.2秒<>。命中英雄时移速加成持续<#ffb900ff>2.4秒<>。冷却<#ffb900ff>7秒<>。",
+        "skill2": "<#5ad0e6ff>虚空弹<> — 向目标发射能量球，对目标及周围敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<>物理伤害。主目标被标记<#ffb900ff>3秒<>。蕾拉下一次直接命中该目标时引爆标记，对周围敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<>物理伤害，并使英雄眩晕<#ffb900ff>0.25秒<>。冷却<#ffb900ff>9秒<>。",
+        "ult": "<#5ad0e6ff>毁灭冲击<> — 蓄力后发射穿透光束，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<>物理伤害。普通攻击和虚空弹的射程在<#ffb900ff>5、9、12级<>时提升。冷却<#ffb900ff>46秒<>。"
+      },
+      "mlbb_moskov": {
+        "name": "莫斯科夫",
+        "attack": "投出长矛，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>静默之矛<> — 普攻长矛穿过首个单位，最多命中其身后<#ffb900ff>2<>个敌人，根据等级造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<>物理伤害。每次普攻对首个目标造成伤害时，深渊行者和苦痛之矛各缩短<#ffb900ff>0.3秒<>冷却。对建筑只造成普攻伤害。",
+        "skill": "<#5ad0e6ff>深渊行者<> — 向前方短距离闪现，获得<#ffb900ff>25%<>攻速，持续<#ffb900ff>2.5秒<>。期间投出的普攻长矛对首个目标身后的敌人额外造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<>物理伤害。冷却<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>苦痛之矛<> — 向敌方英雄投矛，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<>物理伤害并击退。撞墙时眩晕<#ffb900ff>0.8秒<>。若先撞到另一名敌方英雄，两人各受到<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<>额外物理伤害，并眩晕<#ffb900ff>0.8秒<>。冷却<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>毁灭之矛<> — 投出一支远距离穿透长矛，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<>物理伤害。敌方英雄移速降低<#ffb900ff>30%<>，持续<#ffb900ff>0.75–1.5秒<>，取决于飞行距离。命中首名敌方英雄时重置深渊行者的冷却，之后命中的敌人受到的伤害提高<#ffb900ff>10%<>。冷却<#ffb900ff>48秒<>。"
+      },
+      "mlbb_harley": {
+        "name": "哈利",
+        "attack": "发射魔法弹，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<>魔法伤害。对建筑造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>魔法大师<> — 直接命中并扣除生命值时，哈利获得<#ffb900ff>5%<>攻速，目标降低<#ffb900ff>2<>点魔抗，持续<#ffb900ff>3秒<>。两种效果各可叠加<#ffb900ff>5<>层，再次命中刷新持续时间。攻击建筑时不触发。",
+        "skill": "<#5ad0e6ff>魔术飞牌<> — 连续掷出<#ffb900ff>3<>波飞牌，每波<#ffb900ff>3<>张。每张牌对命中的首个敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<>魔法伤害。同一次施法中，同一目标被命中<#ffb900ff>3<>次后，后续飞牌对其伤害减半。冷却<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>空间遁术<> — 闪现并在原地留下帽子。<#ffb900ff>3.5秒<>内再次施放可回到帽子处。获得<#ffb900ff>30%<>移速，效果在<#ffb900ff>1.5秒<>内逐渐消退。返回时沿用首次施法的冷却。冷却<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>致命魔术<> — 向敌方英雄发射穿过其他单位的火环，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<>魔法伤害。先减速<#ffb900ff>30%<>，持续<#ffb900ff>0.75秒<>，再减速<#ffb900ff>15%<>，持续<#ffb900ff>0.75秒<>。<#ffb900ff>4秒<>后爆炸，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<>魔法伤害，并附加标记期间哈利的普攻魔法弹和飞牌所扣生命值的<#ffb900ff>25%<>，附加伤害最多<#ffb900ff>110<>点。冷却<#ffb900ff>42秒<>。"
       }
     },
     "skill_name": {
@@ -983,11 +1097,45 @@
         "skill2": "突进",
         "ult": "三连斩"
       },
+      "mlbb_argus": {
+        "passive": "战争狂人",
+        "skill1": "恶魔之握",
+        "skill2": "陨星剑",
+        "ult": "永恒之恶"
+      },
       "mlbb_miya": {
         "passive": "月之祝福",
         "skill1": "月之箭",
         "skill2": "月蚀之箭",
         "ult": "隐月"
+      },
+      "mlbb_nana": {
+        "attack": "回旋镖",
+        "passive": "莫利娜的赠礼",
+        "skill1": "魔法回旋镖",
+        "skill2": "莫利娜之吻",
+        "ult": "莫利娜突袭"
+      },
+      "mlbb_layla": {
+        "attack": "普通攻击",
+        "passive": "魔能枪",
+        "skill1": "魔能炸弹",
+        "skill2": "虚空弹",
+        "ult": "毁灭冲击"
+      },
+      "mlbb_moskov": {
+        "attack": "普通攻击",
+        "passive": "静默之矛",
+        "skill1": "深渊行者",
+        "skill2": "苦痛之矛",
+        "ult": "毁灭之矛"
+      },
+      "mlbb_harley": {
+        "attack": "普通攻击",
+        "passive": "魔法大师",
+        "skill1": "魔术飞牌",
+        "skill2": "空间遁术",
+        "ult": "致命魔术"
       }
     }
   },
@@ -1029,17 +1177,17 @@
         "name": "奧爾德斯",
         "attack": "揮舞熔岩巨拳造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<><#ff9028ff>物理傷害<>。",
         "skill": "<#ff9028ff>契約：奪魂<>：主要目標受到<#ff9028ff>40 + 等級加成 + 100%攻擊力 + 每層奪魂2.5點<>物理傷害；附近敵人受到<#ff9028ff>40%<>濺射傷害。達到<#ffb900ff>1,000<>層時，層數額外提供<#ffb900ff>+2,500<>點原始傷害（護甲減免前）。",
-        "skill2": "<#ffb900ff>契約：爆裂<>：展開符文護盾<#ffb900ff>2秒<>（<#ffb900ff>90<>護盾與<#ffb900ff>+25%<>移速），隨後引爆造成<#ff9028ff>70<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<><#ff9028ff>物理傷害<>並<#ef5350ff>眩暈<>周圍敵人<#ffb900ff>1秒<>。",
-        "ult": "<#e64a6aff>契約：追命<>：在敵方頭頂凝結<#e64a6aff>命運之眼<>並化作熔岩鑽頭衝撞目標，造成<#ff9028ff>130<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160%攻擊力<><#ff9028ff>物理傷害<>與<#ffb900ff>1.2秒<><#ef5350ff>眩暈<>。",
+        "skill2": "<#ffb900ff>契約：爆裂<>：獲得<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% 攻擊力<>護盾、25%移速和20%傷害減免，持續2秒。隨後爆炸，對附近敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% 攻擊力<>物理傷害並暈眩0.75秒。",
+        "ult": "<#e64a6aff>契約：追命<>：衝向敵方英雄，抵達時對附近敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% 攻擊力<>物理傷害並暈眩1秒。奧爾多斯獲得<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% 攻擊力<>護盾和8點護甲，持續3秒。",
         "passive": "契約·變換：奧杜斯吸取靈魂能量——每<#ffb900ff>5秒<>+1層，擊殺+10層，<#5ad0e6ff>靈魂竊取<>命中時額外獲得（上限<#ffb900ff>1000<>層）。每第<#ffb900ff>3<>次普攻（<#ffb900ff>5秒<>冷卻）將層數轉化為持續<#ffb900ff>2秒<>的護盾，數值為<#ffb900ff>35<>+<#ffb900ff>5<>/級+<#ffb900ff>0.45<>/層。層數同時強化<#5ad0e6ff>靈魂竊取<>。"
       },
       "mlbb_fanny": {
         "name": "芬妮",
         "attack": "普攻造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<>的物理傷害。",
-        "skill": "<#ff9028ff>颶風突刺<>：造成<#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80%攻擊力<>傷害，範圍<#ffb900ff>22,000<>。鋼索飛行時撞到敵人會自動觸發空中颶風突刺，造成<#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>70%攻擊力<>傷害。",
+        "skill": "<#ff9028ff>颶風突刺<>：旋轉並造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% 攻擊力<>物理傷害。鋼索飛行中撞擊敵人時，基礎傷害相同，並根據速度提高12–24%，目標每層已有的獵物印記額外提高12%。3秒內對同一英雄的第3次及後續空中命中只造成45%傷害。",
         "skill2": "<#5ad0e6ff>鋼索<>：勾住<#ffb900ff>165,000<>範圍內的地形或未摧毀的防禦塔。空中再次施放可改變方向。每次消耗<#ffb900ff>1層<>，最多儲存<#ffb900ff>10層<>。落地後逐層恢復，每次飛行最多施放<#ffb900ff>10次<>。",
-        "ult": "<#ff9028ff>割喉<>：衝向目標，造成<#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>125%攻擊力<>傷害；每層獵物印記額外造成<#ff9028ff>35%攻擊力<>（最多2層）。命中後消耗印記。",
-        "passive": "<#ff9028ff>制空權<>：鋼索飛行時，芬妮根據飛行速度獲得<#ffb900ff>10–25%<>傷害加成。飛行中命中敵方英雄會施加或升級<#ff9028ff>獵物印記<>（最多2層，持續<#ffb900ff>5秒<>），並觸發颶風突刺。"
+        "ult": "<#ff9028ff>割喉<>：衝向敵人並造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% 攻擊力<>物理傷害。每層獵物印記額外造成25%攻擊力的傷害，最多2層。命中後消耗印記。",
+        "passive": "<#ff9028ff>制空權<>：鋼索飛行中撞到敵人會觸發颶風突刺，並為敵方英雄施加持續5秒的獵物印記，最多2層。"
       },
       "mlbb_lancelot": {
         "name": "藍斯洛特",
@@ -1127,7 +1275,7 @@
         "skill": "<#5ad0e6ff>鐵鉤<>：擲出鐵鉤，鉤住命中的第一個敵人，造成 <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>物理傷害<>並將其拖向弗蘭克。鐵鉤先<#ef5350ff>暈眩<>，再拉拽——即使目標無法被拖動，也會被定住。",
         "skill2": "<#5ad0e6ff>狂怒震懾<>：揮擊四周，對附近敵人造成 <#ff9028ff>160<> + 自身<#ffb900ff>最大生命值<>的 <#ff9028ff>4%<> 的 <#ff9028ff>物理傷害<>，並使其<#ffb900ff>減速<> <#ffb900ff>70%<>，持續 <#ffb900ff>1.5秒<>。可對野怪與遠古生物釋放。移動中可施放。",
         "ult": "<#e64a6aff>血獵<>：<#ef5350ff>壓制<>一名敵方英雄 <#ffb900ff>1.8秒<>，期間攻擊 <#ffb900ff>六<> 次，戰錘與鐵鉤交替，每次造成 <#ff9028ff>50<> + <#ff9028ff>70% AD<> 傷害。若弗蘭克被控制，技能會提前結束。",
-        "passive": "<#5ad0e6ff>荒原之力<>：<#ffb900ff>5秒<>內未受到傷害後，弗蘭克獲得 <#ffb900ff>10%<> 移動速度、每秒回復 <#ffb900ff>1%<> 最大生命值，並最多累積 <#ffb900ff>10<> 層。下一次技能將消耗全部層數，最多提升 <#ffb900ff>+150%<> 技能傷害。"
+        "passive": "<#5ad0e6ff>荒原之力<>：5秒未受到傷害後開始累積層數，最多10層。持有層數時，每秒回復1%最大生命值。每層使血腥狩獵的傷害提高15%，最多提高150%。受到傷害或怒氣震擊命中敵人時清空層數。"
       },
       "mlbb_balmond": {
         "name": "巴蒙德",
@@ -1179,8 +1327,8 @@
       },
       "mlbb_angela": {
         "name": "安琪拉",
-        "attack": "發射心形飛彈，在<#ffb900ff>88,000<>射程內造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% 物理攻擊<>的物理傷害。",
-        "skill": "<#5ad0e6ff>愛意波動<>：消耗<#ffb900ff>1層<>充能，向前方<#ffb900ff>92,000<>釋放波動，對敵人造成<#a974ffff>80<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法術攻擊的30%<>法術傷害，並為經過的友方回復<#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>法術攻擊的40%<>生命。被命中的敵人獲得<#ffb900ff>1層<><#5ad0e6ff>戀人印記<>，持續<#ffb900ff>3秒<>（最多<#ffb900ff>5層<>），每層使後續波動與S2最終一擊的傷害提高<#ffb900ff>+12%<>，並降低<#ffb900ff>6%<>移動速度。最多可連續施放<#ffb900ff>5次<>，最後一次施放後進入<#ffb900ff>5秒<>冷卻。",
+        "attack": "發射心形飛彈，在<#ffb900ff>70,000<>射程內造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% 物理攻擊<>的物理傷害。",
+        "skill": "<#5ad0e6ff>愛意波動<>：消耗<#ffb900ff>1層<>充能，向前方<#ffb900ff>92,000<>釋放波動，對敵人造成<#a974ffff>65<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法術攻擊的30%<>法術傷害，並為經過的友方回復<#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>法術攻擊的40%<>生命。被命中的敵人獲得<#ffb900ff>1層<><#5ad0e6ff>戀人印記<>，持續<#ffb900ff>3秒<>（最多<#ffb900ff>5層<>），每層使後續波動與S2最終一擊的傷害提高<#ffb900ff>+12%<>，並降低<#ffb900ff>6%<>移動速度。最多可連續施放<#ffb900ff>5次<>，最後一次施放後進入<#ffb900ff>5秒<>冷卻。",
         "skill2": "<#5ad0e6ff>傀儡之線<>：牽連<#ffb900ff>95,000<>射程內的一名敵人<#ffb900ff>3秒<>，造成<#a974ffff>95<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法術攻擊的25%<>法術傷害，並在持續期間最多降低其<#ffb900ff>45%<>移動速度。結束時若仍相連，則額外造成<#a974ffff>140<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法術攻擊的35%<>傷害（受<#5ad0e6ff>戀人印記<>層數提高），並<#ffb900ff>束縛0.7秒<>。相距超過<#ffb900ff>150,000<>或目標死亡則連線中斷，不會造成最終傷害。",
         "ult": "<#e64a6aff>真心守護<>：為全圖任意一名友方英雄提供<#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>法術攻擊的180%<>護盾，持續<#ffb900ff>6秒<>。安琪拉隨之消失並在<#ffb900ff>12秒<>內附身於該友方，從其位置自動施放S1與S2，其頭頂的<#5ad0e6ff>人偶<>標示羈絆。宿主死亡或無法被選取時提前結束，再次施放可立即解除。冷卻<#ffb900ff>40秒<>。",
         "passive": "<#5ad0e6ff>靈心<>：每次施放技能獲得移動速度，持續<#ffb900ff>4秒<>；附身期間該加成歸於宿主。最多疊加<#ffb900ff>4層<>，合計<#ffb900ff>7%、15%、22%、30%<>。達到上限後刷新不會超過上限，使用次數與冷卻會跨附身保留。"
@@ -1265,6 +1413,14 @@
         "skill2": "<#5ad0e6ff>突進<> — 向前突進，對沿途敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40%攻擊力<>的物理傷害。<#ffb900ff>3秒<>內的下次普攻會突向目標，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145%攻擊力<>的物理傷害，並使其<#ef5350ff>緩速30%<>，持續<#ffb900ff>0.7秒<>。 冷卻 <#ffb900ff>4秒<>。",
         "ult": "<#e64a6aff>三連斬<> — 突向一名敵方英雄並連斬三次。首斬擊飛目標<#ef5350ff>0.67秒<>。前兩斬各造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28%攻擊力<>的物理傷害，末斬造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56%攻擊力<>的物理傷害。薩貝爾被打斷時，取消剩餘斬擊。 冷卻 <#ffb900ff>22秒<>。"
       },
+      "mlbb_argus": {
+        "name": "阿格斯",
+        "attack": "揮劍造成相當於100%攻擊力的物理傷害。",
+        "passive": "<#5ad0e6ff>戰爭狂人<> — 初始暴擊率為30%。對英雄、小兵或野怪的普攻觸發暴擊時，普攻造成原本的傷害，接著追加惡魔斬，造成30 + 45%攻擊力的物理傷害。阿格斯回復惡魔斬實際扣除生命值的一半，最多35點。攻擊建築不會觸發惡魔斬。",
+        "skill": "<#5ad0e6ff>惡魔之握<> — 射出利爪，在命中的第一個敵人處停下，造成55 + 45%攻擊力的物理傷害，使其短暫暈眩並緩速30%，持續0.7秒。可被拉動的目標會被拉近。阿格斯朝命中處移動，未命中時則朝利爪終點移動。2秒內可再次施放，突進並斬擊，造成52 + 45%攻擊力的物理傷害。兩段共用9秒冷卻。",
+        "skill2": "<#5ad0e6ff>隕星劍<> — 蓄力後向前突刺，對路徑上的敵人造成76 + 65%攻擊力的物理傷害。暴擊率最多可使傷害提高40%。命中敵方英雄會使其暈眩0.4秒，並使阿格斯獲得35%攻速，持續3秒。冷卻10秒。",
+        "ult": "<#e64a6aff>永恆之惡<> — 解除可移除的控制效果，對附近敵人造成90 + 45%攻擊力的物理傷害，並在4秒內免於死亡。生命值越低，首次斬擊的傷害越高，最多提高50%。受到致命傷害時也可自動觸發免死，但不會斬擊。效果結束時，期間對敵方英雄實際扣除的生命值轉為治療。兩種觸發方式共用45秒冷卻。"
+      },
       "mlbb_miya": {
         "name": "彌亞",
         "attack": "射出一支箭，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<>的物理傷害。",
@@ -1272,6 +1428,38 @@
         "skill": "<#5ad0e6ff>月之箭<> — 在<#ffb900ff>4秒<>內，普攻對主要目標額外造成<#ffb900ff>6<>點物理傷害，並向附近不同敵人射出最多<#ffb900ff>2支<>額外箭矢。額外箭矢各造成強化普攻主要傷害的<#ffb900ff>30%<>。冷卻<#ffb900ff>11秒<>。",
         "skill2": "<#5ad0e6ff>月蝕之箭<> — 短暫延遲後命中指定區域，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45%攻擊力<>的物理傷害並禁錮敵人<#ffb900ff>0.8秒<>。隨後向外射出<#ffb900ff>6支<>碎箭，各對首個命中的敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16%攻擊力<>的物理傷害，並使其緩速<#ffb900ff>25%<>，持續<#ffb900ff>1.2秒<>。同一敵人最多受到一次碎箭傷害。冷卻<#ffb900ff>9秒<>。",
         "ult": "<#e64a6aff>隱月<> — 解除可淨化的控制，使彌亞進入隱蔽並提高<#ffb900ff>35%<>移速，最多持續<#ffb900ff>1.5秒<>。射出普攻或施放其他技能會提前現形。現形時獲得滿層月之祝福。冷卻<#ffb900ff>30秒<>。"
+      },
+      "mlbb_nana": {
+        "name": "娜娜",
+        "attack": "投出小迴旋鏢，命中時造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>莫利娜的贈禮<> — 受到致命傷害時，娜娜解除控場效果並變身<#ffb900ff>1.5秒<>，免於死亡。變身期間移動速度提高<#ffb900ff>30%<>，共恢復<#76df9cff>10%<>最大生命值，且無法普攻或施放技能。冷卻時間<#ffb900ff>90秒<>。",
+        "skill": "<#5ad0e6ff>魔法迴旋鏢<> — 投出迴旋鏢。迴旋鏢會飛回移動中的娜娜身邊，對第一個敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<>魔法傷害。每多命中一個敵人，傷害降低<#ffb900ff>10%<>，最多降低<#ffb900ff>30%<>。每次投擲對同一敵人只造成一次傷害。冷卻時間<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>莫利娜之吻<> — 投出莫利娜，落地時對範圍內敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<>魔法傷害，並使敵方英雄變形。若落地未命中英雄，莫利娜會原地等待並追向能接近的敵方英雄。變形持續<#ffb900ff>1秒<>，目標仍可移動，但無法普攻或施放技能，移動速度降低<#ef5350ff>40%<>，魔法抗性降低<#ef5350ff>15%<>。冷卻時間<#ffb900ff>12秒<>。",
+        "ult": "<#5ad0e6ff>莫利娜突襲<> — 召喚<#ffb900ff>3<>次衝擊，每次造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<>魔法傷害，並使敵方英雄緩速<#ef5350ff>20%<>，持續<#ffb900ff>0.6秒<>。同一英雄連續受到兩次衝擊時暈眩<#ffb900ff>0.7秒<>，每次施法最多暈眩一次。冷卻時間<#ffb900ff>36秒<>。"
+      },
+      "mlbb_layla": {
+        "name": "蕾拉",
+        "attack": "發射能量彈，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>魔能槍<> — 普通攻擊及技能直接命中的物理傷害隨距離增加，最多提高<#ffb900ff>12%<>。此加成對建築無效。",
+        "skill": "<#5ad0e6ff>魔能炸彈<> — 發射一枚可暴擊的能量彈，對首個命中的敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<>物理傷害。命中後，普通攻擊及虛空彈的射程增加<#ffb900ff>8<>，持續<#ffb900ff>3秒<>，並獲得最高<#ffb900ff>35%<>、逐漸衰減的移動速度加成，持續<#ffb900ff>1.2秒<>。命中英雄時加成持續<#ffb900ff>2.4秒<>。冷卻<#ffb900ff>7秒<>。",
+        "skill2": "<#5ad0e6ff>虛空彈<> — 向目標發射能量球，對目標及附近敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<>物理傷害。主目標被標記<#ffb900ff>3秒<>。蕾拉下次直接命中該目標時會引爆標記，對附近敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<>物理傷害，並使英雄暈眩<#ffb900ff>0.25秒<>。冷卻<#ffb900ff>9秒<>。",
+        "ult": "<#5ad0e6ff>毀滅衝擊<> — 蓄力後發射穿透光束，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<>物理傷害。普通攻擊及虛空彈的射程在<#ffb900ff>5、9、12級<>時提升。冷卻<#ffb900ff>46秒<>。"
+      },
+      "mlbb_moskov": {
+        "name": "莫斯科夫",
+        "attack": "投出長矛，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>靜默之矛<> — 普攻長矛穿過首個單位，最多命中其身後<#ffb900ff>2<>名敵人，依等級造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<>物理傷害。每次普攻對首個目標造成傷害時，深淵行者和苦痛之矛的冷卻時間各縮短<#ffb900ff>0.3秒<>。對建築只造成普攻傷害。",
+        "skill": "<#5ad0e6ff>深淵行者<> — 朝指定方向短距離瞬移，獲得<#ffb900ff>25%<>攻速，持續<#ffb900ff>2.5秒<>。期間投出的普攻長矛對首個目標身後的敵人額外造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<>物理傷害。冷卻<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>苦痛之矛<> — 向敵方英雄投矛，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<>物理傷害並擊退。撞牆時暈眩<#ffb900ff>0.8秒<>。若先撞到另一名敵方英雄，兩人各受到<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<>額外物理傷害，並暈眩<#ffb900ff>0.8秒<>。冷卻<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>毀滅之矛<> — 投出遠距離穿透長矛，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<>物理傷害。敵方英雄移速降低<#ffb900ff>30%<>，依飛行距離持續<#ffb900ff>0.75–1.5秒<>。命中首名敵方英雄時重置深淵行者的冷卻，之後命中的敵人受到的傷害增加<#ffb900ff>10%<>。冷卻<#ffb900ff>48秒<>。"
+      },
+      "mlbb_harley": {
+        "name": "哈利",
+        "attack": "發射魔法彈，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<>魔法傷害。對建築造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>魔法大師<> — 直接命中並扣除生命值時，哈利獲得<#ffb900ff>5%<>攻速，目標降低<#ffb900ff>2<>點魔抗，持續<#ffb900ff>3秒<>。兩種效果各可疊加<#ffb900ff>5<>層，再次命中會刷新持續時間。攻擊建築時不觸發。",
+        "skill": "<#5ad0e6ff>魔術飛牌<> — 連續擲出<#ffb900ff>3<>波飛牌，每波<#ffb900ff>3<>張。每張牌對命中的首個敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<>魔法傷害。同一次施放中，同一目標被命中<#ffb900ff>3<>次後，後續飛牌對其傷害減半。冷卻<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>空間遁術<> — 瞬移並在原地留下帽子。<#ffb900ff>3.5秒<>內再次施放可回到帽子處。獲得<#ffb900ff>30%<>跑速，效果於<#ffb900ff>1.5秒<>內逐漸消退。返回時沿用首次施放的冷卻。冷卻<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>致命魔術<> — 向敵方英雄射出穿過其他單位的火環，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<>魔法傷害。先緩速<#ffb900ff>30%<>，持續<#ffb900ff>0.75秒<>，再緩速<#ffb900ff>15%<>，持續<#ffb900ff>0.75秒<>。<#ffb900ff>4秒<>後引爆，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<>魔法傷害，並附加標記期間哈利的普攻魔法彈與飛牌所扣生命值的<#ffb900ff>25%<>，附加傷害最高<#ffb900ff>110<>點。冷卻<#ffb900ff>42秒<>。"
       }
     },
     "skill_name": {
@@ -1479,11 +1667,45 @@
         "skill2": "突進",
         "ult": "三連斬"
       },
+      "mlbb_argus": {
+        "passive": "戰爭狂人",
+        "skill1": "惡魔之握",
+        "skill2": "隕星劍",
+        "ult": "永恆之惡"
+      },
       "mlbb_miya": {
         "passive": "月之祝福",
         "skill1": "月之箭",
         "skill2": "月蝕之箭",
         "ult": "隱月"
+      },
+      "mlbb_nana": {
+        "attack": "迴旋鏢",
+        "passive": "莫利娜的贈禮",
+        "skill1": "魔法迴旋鏢",
+        "skill2": "莫利娜之吻",
+        "ult": "莫利娜突襲"
+      },
+      "mlbb_layla": {
+        "attack": "普通攻擊",
+        "passive": "魔能槍",
+        "skill1": "魔能炸彈",
+        "skill2": "虛空彈",
+        "ult": "毀滅衝擊"
+      },
+      "mlbb_moskov": {
+        "attack": "普通攻擊",
+        "passive": "靜默之矛",
+        "skill1": "深淵行者",
+        "skill2": "苦痛之矛",
+        "ult": "毀滅之矛"
+      },
+      "mlbb_harley": {
+        "attack": "普通攻擊",
+        "passive": "魔法大師",
+        "skill1": "魔術飛牌",
+        "skill2": "空間遁術",
+        "ult": "致命魔術"
       }
     }
   },
@@ -1525,17 +1747,17 @@
         "name": "올더스",
         "attack": "거대한 용암 건틀릿으로 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% 공격력<>의 <#ff9028ff>물리 피해<>를 입힙니다.",
         "skill": "<#ff9028ff>계약: 영혼 탈취<>: 주 대상에게 <#ff9028ff>40 + 레벨 보정 + 공격력의 100% + 영혼 탈취 중첩당 2.5<>의 물리 피해를 줍니다. 주변 적은 <#ff9028ff>40%<>의 광역 피해를 받습니다. <#ffb900ff>1,000<>중첩에서는 중첩 보너스가 방어력 적용 전 <#ffb900ff>+2,500<>입니다.",
-        "skill2": "<#ffb900ff>계약: 폭발<>: <#ffb900ff>2초<>간 보호막(<#ffb900ff>90<>)과 이동 속도(<#ffb900ff>+25%<>)를 얻은 뒤 폭발하여 <#ff9028ff>70<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% 공격력<>의 <#ff9028ff>물리 피해<>와 <#ffb900ff>1초<> <#ef5350ff>기절<>을 부여합니다.",
-        "ult": "<#e64a6aff>계약: 운명 추적<>: 적에게 <#e64a6aff>운명의 눈<>을 각인하고 용암 운석으로 돌진해 <#ff9028ff>130<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160% 공격력<>의 <#ff9028ff>물리 피해<>와 <#ffb900ff>1.2초<> <#ef5350ff>기절<>을 입힙니다.",
+        "skill2": "<#ffb900ff>계약: 폭발<>: 2초 동안 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% 공격력<>의 보호막, 이동 속도 25%, 받는 피해 감소 20%를 얻습니다. 이후 폭발해 주변 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% 공격력<>의 물리 피해를 주고 0.75초 동안 기절시킵니다.",
+        "ult": "<#e64a6aff>계약: 운명 추적<>: 적 챔피언에게 돌진해 도착 지점 주변 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% 공격력<>의 물리 피해를 주고 1초 동안 기절시킵니다. 3초 동안 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% 공격력<>의 보호막과 방어력 8을 얻습니다.",
         "passive": "계약: 변환 — 알두스는 영혼 에너지를 흡수합니다. <#ffb900ff>5초<>마다 <#ffb900ff>+1<>중첩, 처치 시 <#ffb900ff>+10<>중첩, <#5ad0e6ff>영혼 강탈<>이 적중할 때 추가 중첩(최대 <#ffb900ff>1,000<>). <#ffb900ff>3<>번째 기본 공격마다(<#ffb900ff>5초<> 재사용 대기) 이 중첩을 <#ffb900ff>2초<>간 유지되는 보호막으로 전환하며, 수치는 <#ffb900ff>35<> + 레벨당 <#ffb900ff>5<> + 중첩당 <#ffb900ff>0.45<>입니다. 중첩은 <#5ad0e6ff>영혼 강탈<>도 강화합니다."
       },
       "mlbb_fanny": {
         "name": "파니",
         "attack": "기본 공격은 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<> 물리 피해를 줍니다.",
-        "skill": "<#ff9028ff>토네이도 스트라이크<>: 반경<#ffb900ff>22,000<> 안의 적에게 <#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 80%<> 피해를 줍니다. 케이블 비행 중 적과 충돌하면 <#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 70%<> 토네이도 스트라이크를 자동 발동합니다.",
+        "skill": "<#ff9028ff>토네이도 스트라이크<>: 회전해 주위에 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% 공격력<>의 물리 피해를 줍니다. 케이블 비행 중 충돌하면 같은 기본 피해에 비행 속도에 따라 12~24%, 기존 먹잇감 표식당 12%가 추가됩니다. 3초 안에 같은 챔피언에게 가한 세 번째 이후 공중 공격은 피해가 45%로 줄어듭니다.",
         "skill2": "<#5ad0e6ff>스틸 케이블<>: 사거리 <#ffb900ff>165,000<> 내 지형이나 남아 있는 포탑에 케이블을 겁니다. 공중에서 다시 사용하면 방향을 바꿉니다. 최대 <#ffb900ff>10회<> 충전되며 발사할 때마다 <#ffb900ff>1회<>를 소모합니다. 지상에서 한 번씩 충전되며 비행당 최대 <#ffb900ff>10회<> 발사할 수 있습니다.",
-        "ult": "<#ff9028ff>컷 스로트<>: 대상에게 돌진해<#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 125%<> 피해를 줍니다. 먹잇감 표식마다<#ff9028ff>공격력의 35%<> 추가 피해 (최대 2중첩). 적중하면 표식을 소모합니다.",
-        "passive": "<#ff9028ff>공중 우세<>: 케이블 비행 중 이동 속도에 따라<#ffb900ff>10–25%<> 피해가 증가합니다. 비행 중 적 영웅을 맞히면<#ff9028ff>먹잇감 표식<>을 적용/강화(최대 2중첩,<#ffb900ff>5초<>)하고 토네이도 스트라이크를 발동합니다."
+        "ult": "<#ff9028ff>컷 스로트<>: 적에게 돌진해 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% 공격력<>의 물리 피해를 줍니다. 먹잇감 표식 하나당 공격력의 25%만큼 피해가 추가되며, 최대 2개까지 적용됩니다. 적중하면 표식을 소모합니다.",
+        "passive": "<#ff9028ff>공중 우세<>: 케이블 비행 중 적과 부딪히면 토네이도 스트라이크가 발동하고 적 챔피언에게 5초 동안 먹잇감 표식을 남깁니다. 표식은 최대 2개까지 쌓입니다."
       },
       "mlbb_lancelot": {
         "name": "랜슬롯",
@@ -1623,7 +1845,7 @@
         "skill": "<#5ad0e6ff>강철 갈고리<>: 갈고리를 던져 처음 맞는 적을 걸고, <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>물리 피해<>를 입힌 뒤 프랑코 쪽으로 끌어옵니다. 갈고리는 먼저 <#ef5350ff>기절<>시키고 그다음 끌어오므로, 끌 수 없는 대상도 이동이 봉쇄됩니다.",
         "skill2": "<#5ad0e6ff>분노의 진동<>: 주변을 후려쳐 적에게 <#ff9028ff>160<> + 프랑코 <#ffb900ff>최대 체력<>의 <#ff9028ff>4%<> 만큼의 <#ff9028ff>물리 피해<>를 입히고 <#ffb900ff>1.5초<> 동안 <#ffb900ff>70%<> <#ffb900ff>둔화<>시킵니다. 정글 몬스터와 오브젝트에도 사용할 수 있습니다. 이동 중 시전 가능.",
         "ult": "<#e64a6aff>피의 사냥<>: 적 챔피언을 <#ffb900ff>1.8초<> 동안 <#ef5350ff>제압<>하고 <#ffb900ff>6<> 회 공격하며 망치와 갈고리를 번갈아 사용해 매회 <#ff9028ff>50<> + <#ff9028ff>70% AD<> 피해를 입힙니다. 프랑코가 군중 제어에 걸리면 스킬이 조기 종료됩니다.",
-        "passive": "<#5ad0e6ff>황야의 힘<>: <#ffb900ff>5초<> 동안 피해를 받지 않으면 이동 속도 <#ffb900ff>10%<>, 초당 최대 체력 <#ffb900ff>1%<> 회복, 최대 <#ffb900ff>10<>중첩을 쌓습니다. 다음 스킬이 중첩을 모두 소모해 스킬 피해를 최대 <#ffb900ff>+150%<> 높입니다."
+        "passive": "<#5ad0e6ff>황야의 힘<>: 5초 동안 피해를 받지 않으면 최대 10중첩을 쌓기 시작합니다. 중첩이 있는 동안 초당 최대 체력의 1%를 회복합니다. 중첩당 궁극기 피해가 15% 증가하며 최대 150%까지 증가합니다. 피해를 받거나 두 번째 스킬이 적에게 적중하면 중첩이 사라집니다."
       },
       "mlbb_balmond": {
         "name": "발몬드",
@@ -1675,8 +1897,8 @@
       },
       "mlbb_angela": {
         "name": "안젤라",
-        "attack": "하트 탄환을 발사해 <#ffb900ff>88,000<> 사거리에서 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<>만큼 물리 피해를 입힙니다.",
-        "skill": "<#5ad0e6ff>러브 웨이브<>: 충전을 <#ffb900ff>1회<> 소모해 전방 <#ffb900ff>92,000<>까지 파동을 보내, 적에게 <#a974ffff>80<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>마법력의 30%<>만큼 마법 피해를 입히고 통과한 아군을 <#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>마법력의 40%<>만큼 회복시킵니다. 적중한 적은 <#5ad0e6ff>연인 표식<>을 <#ffb900ff>1중첩<> 얻고 <#ffb900ff>3초<> 동안 유지되며(최대 <#ffb900ff>5중첩<>), 중첩마다 이후 파동과 S2 최종 타격의 피해가 <#ffb900ff>+12%<> 증가하고 이동 속도가 <#ffb900ff>6%<> 감소합니다. 최대 <#ffb900ff>5회<>까지 연속 사용할 수 있으며, 마지막 사용 후 <#ffb900ff>5초<>의 재사용 대기시간에 들어갑니다.",
+        "attack": "하트 탄환을 발사해 <#ffb900ff>70,000<> 사거리에서 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<>만큼 물리 피해를 입힙니다.",
+        "skill": "<#5ad0e6ff>러브 웨이브<>: 충전을 <#ffb900ff>1회<> 소모해 전방 <#ffb900ff>92,000<>까지 파동을 보내, 적에게 <#a974ffff>65<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>마법력의 30%<>만큼 마법 피해를 입히고 통과한 아군을 <#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>마법력의 40%<>만큼 회복시킵니다. 적중한 적은 <#5ad0e6ff>연인 표식<>을 <#ffb900ff>1중첩<> 얻고 <#ffb900ff>3초<> 동안 유지되며(최대 <#ffb900ff>5중첩<>), 중첩마다 이후 파동과 S2 최종 타격의 피해가 <#ffb900ff>+12%<> 증가하고 이동 속도가 <#ffb900ff>6%<> 감소합니다. 최대 <#ffb900ff>5회<>까지 연속 사용할 수 있으며, 마지막 사용 후 <#ffb900ff>5초<>의 재사용 대기시간에 들어갑니다.",
         "skill2": "<#5ad0e6ff>꼭두각시 인형<>: 사거리 <#ffb900ff>95,000<> 내의 적을 <#ffb900ff>3초<> 동안 연결해 <#a974ffff>95 + 마법력의 25%<>만큼 마법 피해를 입히고, 지속 중 이동 속도를 최대 <#ffb900ff>45%<>까지 감소시킵니다. 종료 시 연결이 유지되어 있으면 <#a974ffff>140 + 마법력의 35%<>만큼의 추가 피해(<#5ad0e6ff>연인 표식<> 중첩으로 증가)를 입히고 <#ffb900ff>0.7초<> 동안 속박합니다. <#ffb900ff>150,000<> 이상 벌어지거나 대상이 사망하면 실이 끊기며 최종 피해는 발생하지 않습니다.",
         "ult": "<#e64a6aff>하트 가드<>: 맵 어디에 있든 아군 영웅 1명에게 <#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>마법력의 180%<>만큼의 보호막을 <#ffb900ff>6초<> 동안 부여합니다. 안젤라는 사라져 <#ffb900ff>12초<> 동안 그 아군에게 깃들어 아군의 위치에서 S1과 S2를 자동으로 사용하며, 머리 위의 <#5ad0e6ff>인형<>이 유대를 표시합니다. 숙주가 사망하거나 대상으로 지정될 수 없으면 조기 종료되고, 재사용하면 즉시 해제됩니다. 재사용 대기시간 <#ffb900ff>40초<>.",
         "passive": "<#5ad0e6ff>스마트 하트<>: 스킬을 사용할 때마다 이동 속도를 <#ffb900ff>4초<> 동안 얻습니다(깃든 동안에는 숙주가 받습니다). 최대 <#ffb900ff>4중첩<>까지 쌓여 합계 <#ffb900ff>7%, 15%, 22%, 30%<>이며, 상한에서 갱신해도 상한을 넘지 않고 사용 횟수와 재사용 대기시간은 깃듦을 넘어 유지됩니다."
@@ -1761,6 +1983,14 @@
         "skill2": "<#5ad0e6ff>돌진<> — 전방으로 돌진해 경로상의 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 공격력의 40%<>의 물리 피해를 줍니다. <#ffb900ff>3초<> 안에 쓰는 다음 기본 공격은 적에게 파고들어 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 공격력의 145%<>의 물리 피해를 주고 <#ffb900ff>0.7초<> 동안 <#ef5350ff>30%<> 둔화시킵니다. 재사용 대기시간 <#ffb900ff>4초<>.",
         "ult": "<#e64a6aff>삼연격<> — 적 챔피언에게 돌진해 세 번 벱니다. 첫 타격은 대상을 <#ef5350ff>0.67초<> 동안 공중에 띄웁니다. 앞의 두 타격은 각각 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 공격력의 28%<>, 마지막 타격은 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 공격력의 56%<>의 물리 피해를 줍니다. 세이버가 방해를 받으면 남은 공격이 취소됩니다. 재사용 대기시간 <#ffb900ff>22초<>."
       },
+      "mlbb_argus": {
+        "name": "아르거스",
+        "attack": "검을 휘둘러 공격력의 100%에 해당하는 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>전쟁광<> — 기본 치명타 확률이 30%입니다. 챔피언, 미니언 또는 정글 몬스터에게 기본 공격이 치명타로 판정되면 기본 피해를 준 뒤 악마의 참격을 한 번 가해 30 + 공격력의 45%만큼 물리 피해를 줍니다. 참격으로 감소시킨 체력의 절반을 최대 35까지 회복합니다. 구조물을 공격할 때는 참격이 발동하지 않습니다.",
+        "skill": "<#5ad0e6ff>악마의 손아귀<> — 발사한 발톱이 처음 맞은 적에게 멈춰 55 + 공격력의 45%만큼 물리 피해를 줍니다. 대상을 잠시 기절시키고 0.7초 동안 30% 둔화시키며, 끌어올 수 있는 적을 당깁니다. 아르거스는 적중 지점으로, 빗나가면 발톱의 끝 지점으로 이동합니다. 2초 안에 재사용하면 돌진하며 52 + 공격력의 45%만큼 물리 피해를 줍니다. 재사용 대기시간은 두 시전 모두 9초로 공유됩니다.",
+        "skill2": "<#5ad0e6ff>유성검<> — 힘을 모아 전방을 찔러 경로상의 적에게 76 + 공격력의 65%만큼 물리 피해를 줍니다. 치명타 확률에 따라 피해가 최대 40% 증가합니다. 적 챔피언에게 적중하면 0.4초 동안 기절시키고 아르거스의 공격 속도가 3초 동안 35% 증가합니다. 재사용 대기시간 10초.",
+        "ult": "<#e64a6aff>영원한 악<> — 해제 가능한 군중 제어를 제거하고 주변 적에게 90 + 공격력의 45%만큼 물리 피해를 준 뒤 4초 동안 죽지 않습니다. 체력이 낮을수록 첫 공격 피해가 최대 50% 증가합니다. 치명적인 피해를 받으면 공격 없이 사망 방지가 자동으로 발동할 수 있습니다. 효과가 끝날 때 효과 중 적 챔피언에게 입힌 체력 피해만큼 회복합니다. 두 발동 방식의 재사용 대기시간은 45초로 공유됩니다."
+      },
       "mlbb_miya": {
         "name": "미야",
         "attack": "화살을 쏴 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<>에 해당하는 물리 피해를 줍니다.",
@@ -1768,6 +1998,38 @@
         "skill": "<#5ad0e6ff>달빛 화살<> — <#ffb900ff>4초<> 동안 기본 공격이 주 대상에게 <#ffb900ff>6<>의 추가 물리 피해를 주고 주변의 서로 다른 적에게 화살을 최대 <#ffb900ff>2발<> 더 쏩니다. 추가 화살은 각각 강화된 주 대상 피해의 <#ffb900ff>30%<>를 줍니다. 재사용 대기시간 <#ffb900ff>11초<>.",
         "skill2": "<#5ad0e6ff>월식의 화살<> — 잠시 후 지정 범위의 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 공격력의 45%<>의 물리 피해를 주고 <#ffb900ff>0.8초<> 동안 이동을 막습니다. 이어서 파편 <#ffb900ff>6개<>가 퍼져 나갑니다. 각 파편은 처음 맞힌 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 공격력의 16%<>의 물리 피해를 주고 <#ffb900ff>1.2초<> 동안 <#ffb900ff>25%<> 둔화시킵니다. 적 하나당 파편은 한 번만 적중합니다. 재사용 대기시간 <#ffb900ff>9초<>.",
         "ult": "<#e64a6aff>숨은 달빛<> — 해제 가능한 군중 제어를 제거하고 최대 <#ffb900ff>1.5초<> 동안 은폐하며 이동 속도가 <#ffb900ff>35%<> 증가합니다. 기본 공격을 발사하거나 다른 스킬을 사용하면 은폐가 일찍 끝납니다. 모습을 드러낼 때 달의 축복이 최대 중첩됩니다. 재사용 대기시간 <#ffb900ff>30초<>."
+      },
+      "mlbb_nana": {
+        "name": "나나",
+        "attack": "작은 부메랑을 던져 적중 시 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 입힙니다.",
+        "passive": "<#5ad0e6ff>몰리나의 선물<> — 치명적인 피해를 받으면 군중 제어 효과를 해제하고 <#ffb900ff>1.5초<> 동안 변신해 살아남습니다. 이동 속도가 <#ffb900ff>30%<> 증가하며 최대 체력의 <#76df9cff>10%<>를 회복합니다. 변신 중에는 기본 공격과 스킬을 사용할 수 없습니다. 재사용 대기시간 <#ffb900ff>90초<>.",
+        "skill": "<#5ad0e6ff>마법 부메랑<> — 부메랑을 던집니다. 부메랑은 움직이는 나나에게 돌아오며 처음 맞은 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<>의 마법 피해를 입힙니다. 이후 적을 하나 맞힐 때마다 피해량이 <#ffb900ff>10%<>씩, 최대 <#ffb900ff>30%<> 감소합니다. 같은 적은 한 번만 맞습니다. 재사용 대기시간 <#ffb900ff>8초<>.",
+        "skill2": "<#5ad0e6ff>몰리나의 입맞춤<> — 몰리나를 던져 착지 지점에 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<>의 마법 피해를 입히고 범위 안의 적 챔피언을 변이시킵니다. 착지할 때 챔피언을 맞히지 못하면 몰리나가 기다렸다가 닿을 수 있는 적 챔피언을 쫓습니다. 변이된 대상은 <#ffb900ff>1초<> 동안 이동할 수 있지만 기본 공격과 스킬을 사용할 수 없으며, 이동 속도가 <#ef5350ff>40%<>, 마법 저항력이 <#ef5350ff>15%<> 감소합니다. 재사용 대기시간 <#ffb900ff>12초<>.",
+        "ult": "<#5ad0e6ff>몰리나의 공세<> — <#ffb900ff>3<>번 타격합니다. 타격마다 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<>의 마법 피해를 입히고 적 챔피언의 이동 속도를 <#ef5350ff>20%<>만큼 <#ffb900ff>0.6초<> 동안 낮춥니다. 연속 두 번 맞은 챔피언은 시전당 한 번 <#ffb900ff>0.7초<> 동안 기절합니다. 재사용 대기시간 <#ffb900ff>36초<>."
+      },
+      "mlbb_layla": {
+        "name": "레일라",
+        "attack": "에너지 탄환을 발사해 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>마력포<> — 기본 공격과 스킬의 직접 물리 피해가 거리에 따라 최대 <#ffb900ff>12%<> 증가합니다. 구조물에는 적용되지 않습니다.",
+        "skill": "<#5ad0e6ff>마력 폭탄<> — 처음 적중한 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<>의 물리 피해를 주는 탄환을 발사합니다. 치명타가 적용됩니다. 적중 시 <#ffb900ff>3초<> 동안 기본 공격과 공허 탄환의 사거리가 <#ffb900ff>8<> 늘어나고, <#ffb900ff>1.2초<> 동안 이동 속도가 최대 <#ffb900ff>35%<> 증가했다가 점차 감소합니다. 챔피언에게 적중하면 이동 속도 효과가 <#ffb900ff>2.4초<> 지속됩니다. 재사용 대기시간 <#ffb900ff>7초<>.",
+        "skill2": "<#5ad0e6ff>공허 탄환<> — 구체를 발사해 대상과 주변 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<>의 물리 피해를 주고, 주 대상에게 <#ffb900ff>3초<> 동안 표식을 남깁니다. 레일라가 표식이 있는 적을 직접 적중시키면 폭발하여 주변에 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<>의 물리 피해를 주고 챔피언을 <#ffb900ff>0.25초<> 동안 기절시킵니다. 재사용 대기시간 <#ffb900ff>9초<>.",
+        "ult": "<#5ad0e6ff>파멸의 광선<> — 충전 후 적을 관통하는 광선을 발사해 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<>의 물리 피해를 줍니다. <#ffb900ff>5, 9, 12레벨<>에 기본 공격과 공허 탄환의 사거리가 늘어납니다. 재사용 대기시간 <#ffb900ff>46초<>."
+      },
+      "mlbb_moskov": {
+        "name": "모스코프",
+        "attack": "창을 던져 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>침묵의 창<> — 기본 공격의 창이 첫 대상을 관통해 뒤에 있는 적 최대 <#ffb900ff>2<>명에게 레벨에 따라 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<>의 물리 피해를 줍니다. 첫 대상에게 피해를 주면 공격당 한 번 심연의 방랑자와 고통의 창의 재사용 대기시간이 <#ffb900ff>0.3초<> 줄어듭니다. 구조물에는 기본 공격 피해만 적용됩니다.",
+        "skill": "<#5ad0e6ff>심연의 방랑자<> — 짧은 거리를 순간이동하고 <#ffb900ff>2.5초<> 동안 공격 속도가 <#ffb900ff>25%<> 증가합니다. 이때 던진 창은 첫 대상 뒤에 있는 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<>의 추가 물리 피해를 줍니다. 재사용 대기시간 <#ffb900ff>8초<>.",
+        "skill2": "<#5ad0e6ff>고통의 창<> — 적 챔피언에게 창을 던져 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<>의 물리 피해를 주고 밀쳐냅니다. 벽에 부딪히면 <#ffb900ff>0.8초<> 동안 기절합니다. 다른 적 챔피언에게 먼저 부딪히면 둘 다 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<>의 추가 물리 피해를 받고 <#ffb900ff>0.8초<> 동안 기절합니다. 재사용 대기시간 <#ffb900ff>11초<>.",
+        "ult": "<#5ad0e6ff>파멸의 창<> — 멀리까지 날아가는 관통 창을 던져 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<>의 물리 피해를 줍니다. 적 챔피언의 이동 속도를 <#ffb900ff>30%<> 낮추며, 비행 거리에 따라 <#ffb900ff>0.75–1.5초<> 지속됩니다. 처음 맞힌 챔피언은 심연의 방랑자의 재사용 대기시간을 초기화합니다. 그 뒤에 맞은 적은 <#ffb900ff>10%<>의 추가 피해를 받습니다. 재사용 대기시간 <#ffb900ff>48초<>."
+      },
+      "mlbb_harley": {
+        "name": "할리",
+        "attack": "마법탄을 발사해 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<>의 마법 피해를 줍니다. 구조물에는 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<>의 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>마법의 대가<> — 직접 공격으로 체력을 깎을 때마다 할리의 공격 속도가 <#ffb900ff>5%<> 증가하고 대상의 마법 저항력이 <#ffb900ff>2<> 감소합니다. 두 효과는 각각 <#ffb900ff>3초<> 동안 유지되며 최대 <#ffb900ff>5<>회 중첩됩니다. 다시 피해를 주면 지속시간이 갱신됩니다. 구조물에는 발동하지 않습니다.",
+        "skill": "<#5ad0e6ff>포커 트릭<> — 카드 <#ffb900ff>3<>장씩 <#ffb900ff>3<>번 던집니다. 각 카드는 처음 맞은 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<>의 마법 피해를 줍니다. 한 번의 사용으로 같은 대상에게 <#ffb900ff>3<>장까지 온전한 피해를 주고, 이후에는 절반의 피해를 줍니다. 재사용 대기시간 <#ffb900ff>8초<>.",
+        "skill2": "<#5ad0e6ff>공간 탈출<> — 순간이동하고 출발 지점에 모자를 남깁니다. <#ffb900ff>3.5초<> 안에 다시 사용하면 모자로 돌아갑니다. 이동 속도가 <#ffb900ff>30%<> 증가했다가 <#ffb900ff>1.5초<>에 걸쳐 원래대로 돌아옵니다. 복귀해도 첫 사용의 재사용 대기시간을 유지합니다. 재사용 대기시간 <#ffb900ff>11초<>.",
+        "ult": "<#5ad0e6ff>치명적인 마법<> — 다른 유닛을 통과하는 고리를 적 챔피언에게 날려 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<>의 마법 피해를 줍니다. 이동 속도를 <#ffb900ff>0.75초<> 동안 <#ffb900ff>30%<>, 이후 <#ffb900ff>0.75초<> 동안 <#ffb900ff>15%<> 감소시킵니다. <#ffb900ff>4초<> 후 폭발해 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<>의 마법 피해에 더해, 표식이 남은 동안 할리의 마법탄과 카드로 깎은 체력의 <#ffb900ff>25%<>만큼 추가 피해를 줍니다. 추가 피해는 최대 <#ffb900ff>110<>입니다. 재사용 대기시간 <#ffb900ff>42초<>."
       }
     },
     "skill_name": {
@@ -1975,11 +2237,45 @@
         "skill2": "돌진",
         "ult": "삼연격"
       },
+      "mlbb_argus": {
+        "passive": "전쟁광",
+        "skill1": "악마의 손아귀",
+        "skill2": "유성검",
+        "ult": "영원한 악"
+      },
       "mlbb_miya": {
         "passive": "달의 축복",
         "skill1": "달빛 화살",
         "skill2": "월식의 화살",
         "ult": "숨은 달빛"
+      },
+      "mlbb_nana": {
+        "attack": "부메랑",
+        "passive": "몰리나의 선물",
+        "skill1": "마법 부메랑",
+        "skill2": "몰리나의 입맞춤",
+        "ult": "몰리나의 공세"
+      },
+      "mlbb_layla": {
+        "attack": "기본 공격",
+        "passive": "마력포",
+        "skill1": "마력 폭탄",
+        "skill2": "공허 탄환",
+        "ult": "파멸의 광선"
+      },
+      "mlbb_moskov": {
+        "attack": "기본 공격",
+        "passive": "침묵의 창",
+        "skill1": "심연의 방랑자",
+        "skill2": "고통의 창",
+        "ult": "파멸의 창"
+      },
+      "mlbb_harley": {
+        "attack": "기본 공격",
+        "passive": "마법의 대가",
+        "skill1": "포커 트릭",
+        "skill2": "공간 탈출",
+        "ult": "치명적인 마법"
       }
     }
   },
@@ -2021,17 +2317,17 @@
         "name": "オルダス",
         "attack": "溶岩の巨拳で<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻撃力<>の<#ff9028ff>物理ダメージ<>を与える。",
         "skill": "<#ff9028ff>契約：ソウルスティール<>：主対象に<#ff9028ff>40 + レベル補正 + 攻撃力の100% + ソウルスティール1スタックごとに2.5<>の物理ダメージを与えます。周囲の敵は<#ff9028ff>40%<>の範囲ダメージを受けます。<#ffb900ff>1,000<>スタック時、スタックボーナスは防御適用前で<#ffb900ff>+2,500<>です。",
-        "skill2": "<#ffb900ff>契約：エクスプロージョン<>：<#ffb900ff>2秒<>間シールド（<#ffb900ff>90<>）と移動速度（<#ffb900ff>+25%<>）を得てから爆発し、周囲に<#ff9028ff>70<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻撃力<>の<#ff9028ff>物理ダメージ<>と<#ffb900ff>1秒<><#ef5350ff>スタン<>を与える。",
-        "ult": "<#e64a6aff>契約：チェイスフェイト<>：敵に<#e64a6aff>運命の眼<>を刻み溶岩ドリルとなって突撃、<#ff9028ff>130<>+<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160%攻撃力<>の<#ff9028ff>物理ダメージ<>と<#ffb900ff>1.2秒<><#ef5350ff>スタン<>を与える。",
+        "skill2": "<#ffb900ff>契約：エクスプロージョン<>：2秒間、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% 攻撃力<>のシールドを得て、移動速度が25%上昇し、受けるダメージが20%減少する。その後、周囲の敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% 攻撃力<>の物理ダメージを与え、0.75秒間スタンさせる。",
+        "ult": "<#e64a6aff>契約：チェイスフェイト<>：敵チャンピオンに突進し、到着時に周囲の敵へ<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% 攻撃力<>の物理ダメージと1秒間のスタンを与える。自身は3秒間、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% 攻撃力<>のシールドと物理防御8を得る。",
         "passive": "契約：変容 — アルダスは魂のエネルギーを吸収する：<#ffb900ff>5秒<>ごとに<#ffb900ff>+1<>、キルで<#ffb900ff>+10<>、<#5ad0e6ff>ソウルスティール<>命中時にも獲得（上限<#ffb900ff>1,000<>）。<#ffb900ff>3<>回目の通常攻撃ごとに（<#ffb900ff>5秒<>クールダウン）<#ffb900ff>2秒<>間のシールドを得る。数値は<#ffb900ff>35<>+レベル×<#ffb900ff>5<>+スタック×<#ffb900ff>0.45<>。スタックは<#5ad0e6ff>ソウルスティール<>も強化する。"
       },
       "mlbb_fanny": {
         "name": "ファニー",
         "attack": "通常攻撃は<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の<#ff9028ff>物理ダメージ<>を与える。",
-        "skill": "<#ff9028ff>トルネードストライク<>：半径<#ffb900ff>22,000<>以内の敵に<#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の80%<>のダメージを与える。スチールケーブル飛行中に敵と衝突すると、<#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の70%<>の空中トルネードストライクが自動で発動する。",
+        "skill": "<#ff9028ff>トルネードストライク<>：回転して周囲の敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% 攻撃力<>の物理ダメージを与える。ケーブル飛行中に敵に触れると、同じ基本ダメージに飛行速度に応じて12～24%、付いている獲物の印1つにつき12%が加わる。3秒以内に同じ敵チャンピオンへ当てた3回目以降の空中攻撃はダメージが45%になる。",
         "skill2": "<#5ad0e6ff>スチールケーブル<>：射程<#ffb900ff>165,000<>以内の地形や残存するタワーに引っ掛ける。空中で再使用すると方向転換する。最大<#ffb900ff>10チャージ<>を保持し、発射ごとに<#ffb900ff>1<>消費。地上で1つずつ回復し、1回の飛行で最大<#ffb900ff>10回<>発射できる。",
-        "ult": "<#ff9028ff>カットスロート<>：対象へ突進し<#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の125%<>のダメージを与える。獲物の印1つごとに<#ff9028ff>攻撃力の35%<>の追加ダメージ（最大2スタック）。命中すると印を消費する。",
-        "passive": "<#ff9028ff>制空権<>：ケーブル飛行中、移動速度に応じて<#ffb900ff>10–25%<>のダメージが増加する。飛行中に敵英雄へ命中すると<#ff9028ff>獲物の印<>を付与・強化（最大2スタック、<#ffb900ff>5秒<>）し、トルネードストライクを発動する。"
+        "ult": "<#ff9028ff>カットスロート<>：敵に突進し、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% 攻撃力<>の物理ダメージを与える。獲物の印1つにつき攻撃力の25%が加算される。最大2つまで適用し、命中すると印を消費する。",
+        "passive": "<#ff9028ff>制空権<>：ケーブル飛行中に敵に触れるとトルネードストライクが発動し、敵チャンピオンに5秒間、最大2つまで獲物の印を付ける。"
       },
       "mlbb_lancelot": {
         "name": "ランスロット",
@@ -2119,7 +2415,7 @@
         "skill": "<#5ad0e6ff>アイアンフック<>：鉤爪を投げ、最初に当たった敵を引っ掛けて <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> の <#ff9028ff>物理ダメージ<>を与え、フランコの元へ引き寄せる。フックは先に<#ef5350ff>スタン<>させ、その後に引くため、引き寄せられない相手も足止めされる。",
         "skill2": "<#5ad0e6ff>フューリーショック<>：周囲を薙ぎ払い、敵に <#ff9028ff>160<> + 自身の<#ffb900ff>最大HP<>の <#ff9028ff>4%<> の <#ff9028ff>物理ダメージ<>を与え、<#ffb900ff>1.5秒<> の間 <#ffb900ff>70%<> <#ffb900ff>スロウ<>を付与する。ジャングルモンスターやオブジェクトにも使用可能。移動しながら使用できる。",
         "ult": "<#e64a6aff>ブラッディハント<>：敵チャンピオンを <#ffb900ff>1.8秒<> の間 <#ef5350ff>サプレッション<>し、<#ffb900ff>6<> 回攻撃する。ハンマーとフックを交互に使い、毎回 <#ff9028ff>50<> + <#ff9028ff>70% AD<> のダメージを与える。フランコが群衆制御を受けると途中で終了する。",
-        "passive": "<#5ad0e6ff>ウェイストランドフォース<>：<#ffb900ff>5秒<> 間ダメージを受けないと、移動速度 <#ffb900ff>10%<>、毎秒最大HPの <#ffb900ff>1%<> を回復し、最大 <#ffb900ff>10<> スタックを蓄積する。次のスキルが全スタックを消費し、スキルダメージを最大 <#ffb900ff>+150%<> 増加させる。"
+        "passive": "<#5ad0e6ff>ウェイストランドフォース<>：5秒間ダメージを受けないと、最大10スタックまで蓄積し始める。スタックがある間は毎秒最大HPの1%を回復する。1スタックごとにウルトのダメージが15%、最大150%増加する。ダメージを受けるか、スキル2を敵に当てるとスタックが消える。"
       },
       "mlbb_balmond": {
         "name": "バルモンド",
@@ -2171,8 +2467,8 @@
       },
       "mlbb_angela": {
         "name": "アンジェラ",
-        "attack": "ハートの弾を放ち、射程<#ffb900ff>88,000<>で<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の物理ダメージを与えます。",
-        "skill": "<#5ad0e6ff>ラブウェーブ<>：チャージを<#ffb900ff>1つ<>消費し、前方<#ffb900ff>92,000<>まで波を放ちます。敵に<#a974ffff>80 + 魔力の30%<>の魔法ダメージを与え、通過した味方を<#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>魔力の40%<>回復します。命中した敵は<#5ad0e6ff>恋人の刻印<>を<#ffb900ff>1スタック<>獲得し、<#ffb900ff>3秒<>持続します（最大<#ffb900ff>5<>）。スタックごとに以降の波とS2の最終打撃のダメージが<#ffb900ff>+12%<>増加し、移動速度が<#ffb900ff>6%<>低下します。最大<#ffb900ff>5回<>まで連続で発動でき、最後の発動で<#ffb900ff>5秒<>のクールダウンに入ります。",
+        "attack": "ハートの弾を放ち、射程<#ffb900ff>70,000<>で<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の物理ダメージを与えます。",
+        "skill": "<#5ad0e6ff>ラブウェーブ<>：チャージを<#ffb900ff>1つ<>消費し、前方<#ffb900ff>92,000<>まで波を放ちます。敵に<#a974ffff>65 + 魔力の30%<>の魔法ダメージを与え、通過した味方を<#5bd18aff>46<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#5bd18aff>魔力の40%<>回復します。命中した敵は<#5ad0e6ff>恋人の刻印<>を<#ffb900ff>1スタック<>獲得し、<#ffb900ff>3秒<>持続します（最大<#ffb900ff>5<>）。スタックごとに以降の波とS2の最終打撃のダメージが<#ffb900ff>+12%<>増加し、移動速度が<#ffb900ff>6%<>低下します。最大<#ffb900ff>5回<>まで連続で発動でき、最後の発動で<#ffb900ff>5秒<>のクールダウンに入ります。",
         "skill2": "<#5ad0e6ff>パペットストリング<>：射程<#ffb900ff>95,000<>以内の敵を<#ffb900ff>3秒<>繋ぎ止め、<#a974ffff>95 + 魔力の25%<>の魔法ダメージを与え、持続中に移動速度を最大<#ffb900ff>45%<>まで低下させます。終了時に繋がったままであれば、さらに<#a974ffff>140 + 魔力の35%<>のダメージ（<#5ad0e6ff>恋人の刻印<>のスタックで増加）を与え、<#ffb900ff>0.7秒<>拘束します。距離が<#ffb900ff>150,000<>を超えるか、対象が死亡すると糸は切れ、最終打撃は発生しません。",
         "ult": "<#e64a6aff>ハートガード<>：マップ上の味方英雄1体に<#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>魔力の180%<>のシールドを<#ffb900ff>6秒<>付与します。アンジェラは姿を消し、<#ffb900ff>12秒<>その味方に憑依して、味方の位置からS1・S2を自動で使用します。頭上に現れる<#5ad0e6ff>人形<>が絆を示します。憑依は宿主の死亡または対象外化で終了し、再使用で即座に解除されます。クールダウン<#ffb900ff>40秒<>。",
         "passive": "<#5ad0e6ff>スマートハート<>：スキルを使用するたびに移動速度を<#ffb900ff>4秒<>獲得します（憑依中は宿主に付与）。最大<#ffb900ff>4スタック<>まで重なり、合計は<#ffb900ff>7%、15%、22%、30%<>。上限で更新しても上限は超えず、使用回数とクールダウンは憑依をまたいで引き継がれます。"
@@ -2257,6 +2553,14 @@
         "skill2": "<#5ad0e6ff>突進<> — 前方へ突進し、通過した敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 攻撃力の40%<>の物理ダメージを与える。<#ffb900ff>3秒以内<>の次の通常攻撃は敵に踏み込み、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 攻撃力の145%<>の物理ダメージを与え、<#ffb900ff>0.7秒間<><#ef5350ff>30%<>スロウをかける。 クールダウン <#ffb900ff>4秒<>。",
         "ult": "<#e64a6aff>三連斬<> — 敵チャンピオンに接近して三連撃を放つ。初撃で<#ef5350ff>0.67秒間<>打ち上げる。前の二撃はそれぞれ<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 攻撃力の28%<>、最後は<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 攻撃力の56%<>の物理ダメージ。セイバーが妨害されると残りの攻撃は中断される。 クールダウン <#ffb900ff>22秒<>。"
       },
+      "mlbb_argus": {
+        "name": "アルゴス",
+        "attack": "剣を振り、攻撃力の100%に相当する物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>戦闘狂<> — 初期クリティカル率は30%。チャンピオン、ミニオン、モンスターへの通常攻撃がクリティカル判定になると、通常分のダメージに続いて悪魔の斬撃を放ち、30 + 攻撃力の45%の物理ダメージを与える。斬撃で実際に減らしたHPの半分を、最大35まで回復する。建造物への攻撃では斬撃は発動しない。",
+        "skill": "<#5ad0e6ff>悪魔の掌握<> — 爪を放ち、最初に命中した敵に55 + 攻撃力の45%の物理ダメージを与える。短時間スタンさせ、0.7秒間30%スロウを付与し、引き寄せられる敵を引き寄せる。アルゴスは命中地点へ移動し、外した場合は爪の終点へ向かう。2秒以内に再使用すると突進して斬り、52 + 攻撃力の45%の物理ダメージを与える。共通のクールダウンは9秒。",
+        "skill2": "<#5ad0e6ff>隕星剣<> — 力を溜めて剣を突き出し、範囲内の敵に76 + 攻撃力の65%の物理ダメージを与える。クリティカル率に応じてダメージが最大40%増加する。敵チャンピオンに命中すると0.4秒間スタンさせ、アルゴスの攻撃速度が3秒間35%増加する。クールダウン10秒。",
+        "ult": "<#e64a6aff>永遠の悪<> — 解除可能な行動妨害を解除し、周囲の敵に90 + 攻撃力の45%の物理ダメージを与え、4秒間死亡しなくなる。HPが低いほど初撃のダメージが増え、最大50%増加する。致死ダメージを受けたときは、攻撃を伴わず死亡防止のみが自動で発動する。効果終了時に、効果中に敵チャンピオンから実際に減らしたHP分だけ回復する。どちらの発動もクールダウンは共通で45秒。"
+      },
       "mlbb_miya": {
         "name": "ミヤ",
         "attack": "矢を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の物理ダメージを与える。",
@@ -2264,6 +2568,38 @@
         "skill": "<#5ad0e6ff>月の矢<> — <#ffb900ff>4秒間<>、通常攻撃が主対象に<#ffb900ff>6<>の追加物理ダメージを与え、近くの別々の敵に最大<#ffb900ff>2本<>の矢を放つ。追加の矢はそれぞれ、強化された主対象へのダメージの<#ffb900ff>30%<>を与える。クールダウン<#ffb900ff>11秒<>。",
         "skill2": "<#5ad0e6ff>月蝕の矢<> — 少し遅れて指定範囲に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 攻撃力の45%<>の物理ダメージを与え、<#ffb900ff>0.8秒間<>敵の移動を封じる。その後、<#ffb900ff>6本<>の破片が外側に飛び、それぞれ最初に当たった敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 攻撃力の16%<>の物理ダメージと<#ffb900ff>1.2秒間<>の<#ffb900ff>25%<>スロウを与える。同じ敵に破片が当たるのは1回まで。クールダウン<#ffb900ff>9秒<>。",
         "ult": "<#e64a6aff>隠れ月<> — 解除可能な行動妨害を取り除き、最大<#ffb900ff>1.5秒間<>姿を隠して移動速度が<#ffb900ff>35%<>上昇する。通常攻撃を放つか別のスキルを使うと早く解除される。姿を現すと月の祝福が最大スタックになる。クールダウン<#ffb900ff>30秒<>。"
+      },
+      "mlbb_nana": {
+        "name": "ナナ",
+        "attack": "小さなブーメランを投げ、命中すると<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>モリナの贈り物<> — 致死ダメージを受けると行動妨害を解除し、<#ffb900ff>1.5秒<>変身して生き延びる。変身中は移動速度が<#ffb900ff>30%<>上がり、最大HPの<#76df9cff>10%<>を徐々に回復する。通常攻撃とスキルは使用できない。クールダウン<#ffb900ff>90秒<>。",
+        "skill": "<#5ad0e6ff>マジックブーメラン<> — ブーメランを投げる。ブーメランは移動中のナナにも戻り、最初に当たった敵に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<>の魔法ダメージを与える。その後は敵に当たるたびにダメージが<#ffb900ff>10%<>ずつ、最大<#ffb900ff>30%<>減る。同じ敵には一投につき一度だけ当たる。クールダウン<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>モリナのキス<> — モリナを投げ、着地時に範囲内の敵に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<>の魔法ダメージを与え、敵チャンピオンを変身させる。着地時にチャンピオンに当たらなかった場合、モリナはその場で待ち、接近できる敵チャンピオンを追う。変身した敵は移動できるが、<#ffb900ff>1秒<>通常攻撃とスキルを使えず、移動速度が<#ef5350ff>40%<>、魔法耐性が<#ef5350ff>15%<>低下する。クールダウン<#ffb900ff>12秒<>。",
+        "ult": "<#5ad0e6ff>モリナブリッツ<> — <#ffb900ff>3<>回の衝撃を起こす。各衝撃は<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<>の魔法ダメージを与え、敵チャンピオンの移動速度を<#ef5350ff>20%<>、<#ffb900ff>0.6秒<>低下させる。連続で2回当たったチャンピオンは<#ffb900ff>0.7秒<>スタンする。スタンは一度の発動につき1回まで。クールダウン<#ffb900ff>36秒<>。"
+      },
+      "mlbb_layla": {
+        "name": "ライラ",
+        "attack": "エネルギー弾を発射し、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>魔導砲<> — 通常攻撃とスキルの直接物理ダメージは、距離に応じて最大<#ffb900ff>12%<>増加する。建造物には適用されない。",
+        "skill": "<#5ad0e6ff>魔導弾<> — 最初に命中した敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<>の物理ダメージを与える。クリティカルが発生する。命中すると<#ffb900ff>3秒<>間、通常攻撃とヴォイド弾の射程が<#ffb900ff>8<>伸び、移動速度が最大<#ffb900ff>35%<>上がって<#ffb900ff>1.2秒<>かけて元に戻る。チャンピオンに命中した場合は<#ffb900ff>2.4秒<>。クールダウン<#ffb900ff>7秒<>。",
+        "skill2": "<#5ad0e6ff>ヴォイド弾<> — エネルギー球を撃ち、対象と周囲の敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<>の物理ダメージを与える。主対象に<#ffb900ff>3秒<>間マークを付け、ライラが次に直接攻撃を当てると爆発する。周囲の敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<>の物理ダメージを与え、チャンピオンを<#ffb900ff>0.25秒<>スタンさせる。クールダウン<#ffb900ff>9秒<>。",
+        "ult": "<#5ad0e6ff>破壊光線<> — チャージ後に貫通光線を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<>の物理ダメージを与える。レベル<#ffb900ff>5、9、12<>で通常攻撃とヴォイド弾の射程が伸びる。クールダウン<#ffb900ff>46秒<>。"
+      },
+      "mlbb_moskov": {
+        "name": "モスコフ",
+        "attack": "槍を投げ、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>静寂の槍<> — 通常攻撃の槍が最初の対象を貫通し、その後方の敵最大<#ffb900ff>2<>体にレベルに応じて<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<>の物理ダメージを与える。最初の対象にダメージを与えると、攻撃1回につき深淵渡りと苦痛の槍のクールダウンが<#ffb900ff>0.3秒<>短縮される。建造物には通常攻撃分のみ。",
+        "skill": "<#5ad0e6ff>深淵渡り<> — 短距離を瞬間移動し、<#ffb900ff>2.5秒<>間、攻撃速度が<#ffb900ff>25%<>上昇する。効果中に投げた槍は、最初の対象の後方にいる敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<>の追加物理ダメージを与える。クールダウン<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>苦痛の槍<> — 敵チャンピオンに槍を投げ、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<>の物理ダメージを与えて押し戻す。壁に当たると<#ffb900ff>0.8秒<>間スタン。別の敵チャンピオンに先に当たると、両者に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<>の追加物理ダメージを与え、<#ffb900ff>0.8秒<>間スタンさせる。クールダウン<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>破滅の槍<> — 遠方まで敵を貫く槍を投げ、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<>の物理ダメージを与える。敵チャンピオンの移動速度を<#ffb900ff>30%<>低下させる。持続時間は飛距離に応じて<#ffb900ff>0.75～1.5秒<>。最初の敵チャンピオンに当たると深淵渡りのクールダウンが解消され、その後に当たる敵へのダメージが<#ffb900ff>10%<>増加する。クールダウン<#ffb900ff>48秒<>。"
+      },
+      "mlbb_harley": {
+        "name": "ハーリー",
+        "attack": "魔法弾を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<>の魔法ダメージを与える。建造物には<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>マジックマスター<> — 直接攻撃でHPを減らすたびに、ハーリーの攻撃速度が<#ffb900ff>5%<>上がり、対象の魔法防御が<#ffb900ff>2<>下がる。各効果は<#ffb900ff>3秒<>間持続し、最大<#ffb900ff>5<>回まで重複する。再びダメージを与えると持続時間を更新する。建造物への攻撃では発動しない。",
+        "skill": "<#5ad0e6ff>ポーカートリック<> — カードを<#ffb900ff>3<>枚ずつ、<#ffb900ff>3<>回に分けて放つ。各カードは最初に当たった敵に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<>の魔法ダメージを与える。一度の発動で同じ敵に<#ffb900ff>3<>回当たると、それ以降のカードのダメージは半分になる。クールダウン<#ffb900ff>8秒<>。",
+        "skill2": "<#5ad0e6ff>スペースエスケープ<> — 瞬間移動し、出発地点に帽子を残す。<#ffb900ff>3.5秒<>以内に再発動すると帽子の位置に戻る。移動速度が<#ffb900ff>30%<>上昇し、<#ffb900ff>1.5秒<>かけて元に戻る。戻っても最初の発動からのクールダウンは続く。クールダウン<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>デッドリーマジック<> — 他のユニットをすり抜ける炎の輪を敵チャンピオンに放ち、<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<>の魔法ダメージを与える。移動速度をはじめの<#ffb900ff>0.75秒<>は<#ffb900ff>30%<>、次の<#ffb900ff>0.75秒<>は<#ffb900ff>15%<>下げる。<#ffb900ff>4秒<>後に爆発し、<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<>の魔法ダメージに加え、マーク中にハーリーの魔法弾とカードが減らしたHPの<#ffb900ff>25%<>を追加ダメージとして与える。追加分は最大<#ffb900ff>110<>。クールダウン<#ffb900ff>42秒<>。"
       }
     },
     "skill_name": {
@@ -2471,11 +2807,45 @@
         "skill2": "突進",
         "ult": "三連斬"
       },
+      "mlbb_argus": {
+        "passive": "戦闘狂",
+        "skill1": "悪魔の掌握",
+        "skill2": "隕星剣",
+        "ult": "永遠の悪"
+      },
       "mlbb_miya": {
         "passive": "月の祝福",
         "skill1": "月の矢",
         "skill2": "月蝕の矢",
         "ult": "隠れ月"
+      },
+      "mlbb_nana": {
+        "attack": "ブーメラン",
+        "passive": "モリナの贈り物",
+        "skill1": "マジックブーメラン",
+        "skill2": "モリナのキス",
+        "ult": "モリナブリッツ"
+      },
+      "mlbb_layla": {
+        "attack": "通常攻撃",
+        "passive": "魔導砲",
+        "skill1": "魔導弾",
+        "skill2": "ヴォイド弾",
+        "ult": "破壊光線"
+      },
+      "mlbb_moskov": {
+        "attack": "通常攻撃",
+        "passive": "静寂の槍",
+        "skill1": "深淵渡り",
+        "skill2": "苦痛の槍",
+        "ult": "破滅の槍"
+      },
+      "mlbb_harley": {
+        "attack": "通常攻撃",
+        "passive": "マジックマスター",
+        "skill1": "ポーカートリック",
+        "skill2": "スペースエスケープ",
+        "ult": "デッドリーマジック"
       }
     }
   },
@@ -2517,8 +2887,8 @@
         "name": "Aldous",
         "attack": "Frappe avec son gantelet de lave pour infliger <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% d'AD<> en <#ff9028ff>dégâts physiques<>.",
         "skill": "<#ff9028ff>Contrat : Vol d'âme<> : la cible principale subit <#ff9028ff>40 + échelle de niveau + 100% d'AD + 2,5 dégâts par cumul de Vol d'âme<> en dégâts physiques ; les ennemis proches subissent <#ff9028ff>40%<> de dégâts de zone. À <#ffb900ff>1 000<> cumuls, le bonus est de <#ffb900ff>+2 500 dégâts bruts<> avant défense.",
-        "skill2": "<#ffb900ff>Contrat : Explosion<> : invoque une barrière runique ardente pendant <#ffb900ff>2 s<> (<#ffb900ff>90<> de bouclier, <#ffb900ff>+25%<> de vitesse), puis détonne en infligeant <#ff9028ff>70<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% d'AD<> de <#ff9028ff>dégâts physiques<> et en <#ef5350ff>étourdissant<> les ennemis proches pendant <#ffb900ff>1 s<>.",
-        "ult": "<#e64a6aff>Contrat : Poursuite du destin<> : verrouille l'<#e64a6aff>Œil du destin<> sur un ennemi et traverse l'arène en météore de lave, infligeant <#ff9028ff>130<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160% d'AD<> de <#ff9028ff>dégâts physiques<> et un <#ef5350ff>étourdissement<> de <#ffb900ff>1,2 s<>.",
+        "skill2": "<#ffb900ff>Contrat : Explosion<> : Obtient un bouclier de <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% d’AD<>, 25 % de vitesse de déplacement et 20 % de réduction des dégâts pendant 2 s. Inflige ensuite <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% d’AD<> de dégâts physiques aux ennemis proches et les étourdit pendant 0,75 s.",
+        "ult": "<#e64a6aff>Contrat : Poursuite du destin<> : Fonce sur un champion ennemi. À l’arrivée, inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% d’AD<> de dégâts physiques aux ennemis proches et les étourdit pendant 1 s. Aldous gagne un bouclier de <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% d’AD<> et 8 points d’armure pendant 3 s.",
         "passive": "Contrat : Transformation — Aldous absorbe l'énergie animale : <#ffb900ff>+1<> cumul toutes les <#ffb900ff>5 s<>, <#ffb900ff>+10<> par élimination, et davantage chaque fois que <#5ad0e6ff>Vol d'âme<> touche (max <#ffb900ff>1 000<>). Toutes les <#ffb900ff>3e<> attaques de base (<#ffb900ff>5 s<> de recharge), il convertit ces cumuls en un bouclier de <#ffb900ff>2 s<> valant <#ffb900ff>35<> + <#ffb900ff>5<> par niveau + <#ffb900ff>0,45<> par cumul. Les cumuls renforcent aussi <#5ad0e6ff>Vol d'âme<>."
       },
       "mlbb_alpha": {
@@ -2564,15 +2934,15 @@
       "mlbb_fanny": {
         "name": "Fanny",
         "attack": "Les attaques de base infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% d'AD<> en dégâts physiques.",
-        "passive": "<#ff9028ff>Supériorité aérienne<> : en vol câblé, Fanny gagne <#ffb900ff>10–25%<> de dégâts bonus selon sa vitesse de vol. Toucher un champion ennemi en vol applique ou améliore une <#ff9028ff>Marque de proie<> (max 2 cumuls, <#ffb900ff>5 s<>) et déclenche Frappe Tornade.",
-        "skill": "<#ff9028ff>Frappe Tornade<> : inflige <#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80% d'AD<> dans un rayon de <#ffb900ff>22 000<>. Pendant le vol du Câble d'acier, heurter un ennemi déclenche automatiquement une Frappe Tornade aérienne pour <#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>70% d'AD<> et applique une Marque de proie aux champions ennemis.",
+        "passive": "<#ff9028ff>Supériorité aérienne<> : En vol, une collision déclenche Frappe Tornade et applique une Marque de proie pendant 5 s aux champions ennemis, jusqu’à 2 marques.",
+        "skill": "<#ff9028ff>Frappe Tornade<> : Tournoie et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% d’AD<> de dégâts physiques. En vol, les collisions infligent les mêmes dégâts de base, augmentés de 12 à 24 % selon la vitesse et de 12 % par Marque de proie déjà présente. Dès le troisième impact aérien sur le même champion en 3 s, les dégâts tombent à 45 %.",
         "skill2": "<#5ad0e6ff>Câble d’acier<>. S’accroche au terrain ou à une tourelle intacte à <#ffb900ff>165 000<> unités ou moins. Relancez en plein vol pour changer de direction. Chaque tir dépense <#ffb900ff>1 charge sur 10<>. Les charges reviennent une à une au sol. Jusqu’à <#ffb900ff>10 tirs<> par vol.",
-        "ult": "<#ff9028ff>Égorgement<> : bondit vers l'ennemi ciblé et inflige <#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>125% d'AD<> ; chaque Marque de proie ajoute <#ff9028ff>35% d'AD<> (jusqu'à 2 marques). Une touche réussie consomme les marques."
+        "ult": "<#ff9028ff>Égorgement<> : Fonce sur un ennemi et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% d’AD<> de dégâts physiques. Chaque Marque de proie ajoute 25 % d’AD, jusqu’à 2 marques. L’impact consomme les marques."
       },
       "mlbb_franco": {
         "name": "Franco",
         "attack": "Balance son marteau de guerre pour <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% d'AD<> en <#ff9028ff>dégâts physiques<>.",
-        "passive": "<#5ad0e6ff>Force des friches<> : après <#ffb900ff>5 s<> sans subir de dégâts, Franco gagne <#ffb900ff>10%<> de vitesse de déplacement, récupère <#ffb900ff>1%<> de ses PV max par seconde et accumule jusqu'à <#ffb900ff>10<> charges. Sa prochaine compétence les consomme toutes pour jusqu'à <#ffb900ff>+150%<> de dégâts.",
+        "passive": "<#5ad0e6ff>Force des friches<> : Après 5 s sans subir de dégâts, Franco commence à cumuler jusqu’à 10 charges. Tant qu’il en possède, il récupère 1 % de ses PV max par seconde. Chaque charge ajoute 15 % aux dégâts de son ultime, jusqu’à 150 %. Subir des dégâts ou toucher un ennemi avec sa deuxième compétence efface les charges.",
         "skill": "<#5ad0e6ff>Crochet de fer<> : lance un crochet qui attrape le premier ennemi touché, infligeant <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% d'AD<> de <#ff9028ff>dégâts physiques<> et le tire vers Franco. Le crochet <#ef5350ff>étourdit<> d'abord, puis tire — une cible qui ne peut pas être déplacée est tout de même immobilisée.",
         "skill2": "<#5ad0e6ff>Choc de furie<> : frappe, infligeant <#ff9028ff>160<> + <#ff9028ff>4%<> des <#ffb900ff>PV max<> de Franco en <#ff9028ff>dégâts physiques<> aux ennemis proches et les <#ffb900ff>ralentissant<> de <#ffb900ff>70%<> pendant <#ffb900ff>1,5 s<>. Utilisable sur les monstres de la jungle et les objectifs.",
         "ult": "<#e64a6aff>Chasse sanglante<> : <#ef5350ff>neutralise<> un héros ennemi pendant <#ffb900ff>1,8 s<> et le frappe <#ffb900ff>six<> fois, alternant marteau et crochet, pour <#ff9028ff>50<> + <#ff9028ff>70% d'AD<> chacun. La compétence s'interrompt si Franco subit un contrôle de foule."
@@ -2667,8 +3037,8 @@
       },
       "mlbb_angela": {
         "name": "Angela",
-        "attack": "Tire un éclair de cœur infligeant <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques à <#ffb900ff>88 000<> de portée.",
-        "skill": "<#5ad0e6ff>Vagues d'Amour<> : dépense une charge pour envoyer une vague jusqu'à <#ffb900ff>92 000<> devant elle, infligeant <#a974ffff>80 + 30% AP<> de dégâts magiques aux ennemis et soignant les alliés traversés de <#5bd18aff>46 + 40% AP<>. Les ennemis touchés gagnent une charge de <#5ad0e6ff>Marque de l'Amante<> pendant <#ffb900ff>3s<> (max <#ffb900ff>5<>), chacune ajoutant <#ffb900ff>+12%<> de dégâts aux vagues suivantes et au coup final de S2, et ralentissant de <#ffb900ff>6%<>. Jusqu'à <#ffb900ff>5 utilisations<> d'affilée ; la dernière lance un rechargement de <#ffb900ff>5s<>.",
+        "attack": "Tire un éclair de cœur infligeant <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques à <#ffb900ff>70 000<> de portée.",
+        "skill": "<#5ad0e6ff>Vagues d'Amour<> : dépense une charge pour envoyer une vague jusqu'à <#ffb900ff>92 000<> devant elle, infligeant <#a974ffff>65 + 30% AP<> de dégâts magiques aux ennemis et soignant les alliés traversés de <#5bd18aff>46 + 40% AP<>. Les ennemis touchés gagnent une charge de <#5ad0e6ff>Marque de l'Amante<> pendant <#ffb900ff>3s<> (max <#ffb900ff>5<>), chacune ajoutant <#ffb900ff>+12%<> de dégâts aux vagues suivantes et au coup final de S2, et ralentissant de <#ffb900ff>6%<>. Jusqu'à <#ffb900ff>5 utilisations<> d'affilée ; la dernière lance un rechargement de <#ffb900ff>5s<>.",
         "skill2": "<#5ad0e6ff>Marionnette à Fils<> : relie un ennemi à moins de <#ffb900ff>95 000<> pendant <#ffb900ff>3s<>, lui infligeant <#a974ffff>95<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>25% AP<> de dégâts magiques et le ralentissant jusqu'à <#ffb900ff>45%<> sur la durée. Si le lien tient jusqu'au bout, il inflige <#a974ffff>140 + 35% AP<> supplémentaires (augmentés par les charges de <#5ad0e6ff>Marque de l'Amante<>) et entrave <#ffb900ff>0,7s<>. Se rompt sans effet au-delà de <#ffb900ff>150 000<> ou à la mort ; un lien rompu ne frappe pas une seconde fois.",
         "ult": "<#e64a6aff>Garde du Cœur<> : accorde à un allié où qu'il soit sur la carte un bouclier de <#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>180% AP<> pendant <#ffb900ff>6s<>. Angela disparaît dans cet allié pendant <#ffb900ff>12s<> et lance S1 et S2 automatiquement depuis sa position, tandis que la <#5ad0e6ff>poupée<> au-dessus de lui marque le lien. L'attachement cesse si l'hôte meurt ou devient non ciblable ; le relancer l'interrompt aussitôt. Rechargement <#ffb900ff>40s<>.",
         "passive": "<#5ad0e6ff>Cœur Malin<> : chaque sort lancé accorde de la vitesse de déplacement pendant <#ffb900ff>4s<> à Angela, ou à son hôte pendant l'attachement. Jusqu'à <#ffb900ff>4 cumuls<> pour <#ffb900ff>7%, 15%, 22%, 30%<> au total ; rafraîchir au maximum ne le dépasse pas, et les utilisations comme les rechargements se conservent à travers l'attachement."
@@ -2753,6 +3123,14 @@
         "skill2": "<#5ad0e6ff>Charge<> — Fonce et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40 % de l’attaque<> en dégâts physiques aux ennemis traversés. Dans les <#ffb900ff>3 s<>, sa prochaine attaque de base lui fait bondir sur sa cible, lui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145 % de l’attaque<> en dégâts physiques et la ralentit de <#ef5350ff>30 %<> pendant <#ffb900ff>0,7 s<>. Recharge <#ffb900ff>4 s<>.",
         "ult": "<#e64a6aff>Triple entaille<> — Se précipite sur un champion ennemi et le frappe trois fois. Le premier coup projette la cible en l’air pendant <#ef5350ff>0,67 s<>. Les deux premiers infligent chacun <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28 % de l’attaque<>. Le dernier inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56 % de l’attaque<>. Tous les coups infligent des dégâts physiques. Une interruption annule les coups restants. Recharge <#ffb900ff>22 s<>."
       },
+      "mlbb_argus": {
+        "name": "Argus",
+        "attack": "Frappe de son épée et inflige des dégâts physiques égaux à 100 % de son attaque.",
+        "passive": "<#5ad0e6ff>Va-t-en-guerre<> — Commence avec 30 % de chances de coup critique. Lorsqu’une attaque de base obtient un critique contre un champion, un sbire ou un monstre, elle inflige ses dégâts habituels et déclenche une Entaille démoniaque pour 30 + 45 % de l’attaque en dégâts physiques. Argus récupère la moitié des PV retirés par l’entaille, jusqu’à 35 PV. Les structures ne déclenchent pas l’entaille.",
+        "skill": "<#5ad0e6ff>Emprise démoniaque<> — Lance une griffe qui s’arrête au premier ennemi touché et lui inflige 55 + 45 % de l’attaque en dégâts physiques. Elle l’étourdit brièvement, le ralentit de 30 % pendant 0,7 s et l’attire s’il peut être déplacé. Argus se rapproche du point d’impact ou de l’extrémité du tir s’il manque sa cible. Il peut relancer dans les 2 s pour foncer et trancher, infligeant 52 + 45 % de l’attaque en dégâts physiques. Délai commun de 9 s.",
+        "skill2": "<#5ad0e6ff>Épée météorique<> — Après un court élan, Argus transperce les ennemis devant lui et leur inflige 76 + 65 % de l’attaque en dégâts physiques. Ses chances de critique augmentent ces dégâts de 40 % au maximum. Un champion ennemi touché est étourdi pendant 0,4 s et Argus gagne 35 % de vitesse d’attaque pendant 3 s. Délai de récupération de 10 s.",
+        "ult": "<#e64a6aff>Mal éternel<> — Lève les effets de contrôle qu’il peut dissiper, inflige 90 + 45 % de l’attaque en dégâts physiques aux ennemis proches et empêche Argus de mourir pendant 4 s. Le coup initial inflige jusqu’à 50 % de dégâts en plus quand ses PV sont bas. Un coup fatal peut déclencher la protection sans le coup initial. À la fin de l’effet, Argus récupère les PV qu’il a retirés aux champions ennemis pendant la protection. Les deux activations partagent un délai de récupération de 45 s."
+      },
       "mlbb_miya": {
         "name": "Miya",
         "attack": "Tire une flèche qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100 % de l’attaque<> en dégâts physiques.",
@@ -2760,6 +3138,38 @@
         "skill": "<#5ad0e6ff>Flèche lunaire<> — Pendant <#ffb900ff>4 s<>, chaque attaque de base inflige <#ffb900ff>6<> dégâts physiques supplémentaires à sa cible principale et décoche jusqu’à <#ffb900ff>2<> flèches vers des ennemis proches distincts. Chaque flèche supplémentaire inflige <#ffb900ff>30 %<> des dégâts de l’attaque principale renforcée. Recharge <#ffb900ff>11 s<>.",
         "skill2": "<#5ad0e6ff>Flèche de l’éclipse<> — Après un bref délai, frappe la zone choisie, inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45 % de l’attaque<> en dégâts physiques et immobilise les ennemis pendant <#ffb900ff>0,8 s<>. Projette ensuite <#ffb900ff>6<> éclats. Chacun inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16 % de l’attaque<> en dégâts physiques au premier ennemi qu’il touche et le ralentit de <#ffb900ff>25 %<> pendant <#ffb900ff>1,2 s<>. Chaque ennemi ne peut être touché que par un seul éclat par lancer. Recharge <#ffb900ff>9 s<>.",
         "ult": "<#e64a6aff>Clair de lune caché<> — Miya se libère des effets de contrôle qu’elle peut dissiper. Elle se dissimule et gagne <#ffb900ff>+35 %<> de vitesse de déplacement pendant au plus <#ffb900ff>1,5 s<>. Décocher une attaque de base ou utiliser une autre compétence la révèle plus tôt. En réapparaissant, elle récupère le maximum de cumuls de Bénédiction lunaire. Recharge <#ffb900ff>30 s<>."
+      },
+      "mlbb_nana": {
+        "name": "Nana",
+        "attack": "Lance un petit boomerang qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> dégâts physiques à l’impact.",
+        "passive": "<#5ad0e6ff>Don de Molina<> — Un coup fatal libère Nana des effets de contrôle, la transforme pendant <#ffb900ff>1,5 s<> et lui permet de survivre. Elle se déplace <#ffb900ff>30%<> plus vite et récupère <#76df9cff>10%<> de ses PV max. Elle ne peut ni attaquer ni lancer de compétence sous cette forme. Temps de recharge de <#ffb900ff>90 s<>.",
+        "skill": "<#5ad0e6ff>Boomerang magique<> — Lance un boomerang qui revient vers Nana même si elle se déplace. Il inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<> dégâts magiques au premier ennemi. Chaque ennemi supplémentaire réduit les dégâts de <#ffb900ff>10%<>, jusqu’à <#ffb900ff>30%<> de réduction. Chaque ennemi ne subit qu’un coup par lancer. Temps de recharge de <#ffb900ff>8 s<>.",
+        "skill2": "<#5ad0e6ff>Baiser de Molina<> — Lance Molina, qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<> dégâts magiques en retombant et métamorphose les champions ennemis dans la zone. Si aucun champion n’est touché à l’atterrissage, Molina attend puis poursuit un champion ennemi à sa portée. La métamorphose dure <#ffb900ff>1 s<>. Les cibles peuvent se déplacer, mais ne peuvent ni attaquer ni lancer de compétence. Leur vitesse de déplacement baisse de <#ef5350ff>40%<> et leur résistance magique de <#ef5350ff>15%<>. Temps de recharge de <#ffb900ff>12 s<>.",
+        "ult": "<#5ad0e6ff>Assaut de Molina<> — Déclenche <#ffb900ff>3<> frappes. Chacune inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<> dégâts magiques et ralentit les champions ennemis de <#ef5350ff>20%<> pendant <#ffb900ff>0,6 s<>. Deux frappes consécutives étourdissent le même champion pendant <#ffb900ff>0,7 s<>, une fois par lancement. Temps de recharge de <#ffb900ff>36 s<>."
+      },
+      "mlbb_layla": {
+        "name": "Layla",
+        "attack": "Tire un projectile qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Canon maléfique<> — Les attaques de base et les compétences directes infligent jusqu’à <#ffb900ff>12%<> de dégâts physiques supplémentaires à longue portée. Le bonus ne s’applique pas aux structures.",
+        "skill": "<#5ad0e6ff>Bombe maléfique<> — Tire un projectile qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<> de dégâts physiques au premier ennemi touché et peut infliger un coup critique. À l’impact, la portée des attaques de base et de Projectile du Néant augmente de <#ffb900ff>8<> pendant <#ffb900ff>3 s<>. Layla gagne jusqu’à <#ffb900ff>35%<> de vitesse de déplacement, avec un bonus qui décroît sur <#ffb900ff>1,2 s<>, ou <#ffb900ff>2,4 s<> si elle touche un champion. Recharge <#ffb900ff>7 s<>.",
+        "skill2": "<#5ad0e6ff>Projectile du Néant<> — Tire un orbe qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<> de dégâts physiques à la cible et aux ennemis proches. La cible principale est marquée pendant <#ffb900ff>3 s<>. La prochaine frappe directe de Layla sur cette cible fait exploser la marque, inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<> de dégâts physiques autour d’elle et étourdit les champions pendant <#ffb900ff>0,25 s<>. Recharge <#ffb900ff>9 s<>.",
+        "ult": "<#5ad0e6ff>Rayon destructeur<> — Charge puis tire un rayon perforant qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<> de dégâts physiques. La portée des attaques de base et de Projectile du Néant augmente aux niveaux <#ffb900ff>5, 9 et 12<>. Recharge <#ffb900ff>46 s<>."
+      },
+      "mlbb_moskov": {
+        "name": "Moskov",
+        "attack": "Lance une javeline qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Lance du silence<> — Les attaques de base traversent la première unité et touchent jusqu’à <#ffb900ff>2<> ennemis derrière elle. Elles leur infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<> de dégâts physiques selon le niveau. Blesser la première cible réduit de <#ffb900ff>0,3 s<> la recharge de Marcheur des abysses et de Lance du tourment, une fois par attaque. Les structures subissent seulement l’attaque de base.",
+        "skill": "<#5ad0e6ff>Marcheur des abysses<> — Se téléporte sur une courte distance et gagne <#ffb900ff>25 %<> de vitesse d’attaque pendant <#ffb900ff>2,5 s<>. Les javelines lancées pendant cet effet infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<> de dégâts physiques supplémentaires derrière la première cible. Recharge <#ffb900ff>8 s<>.",
+        "skill2": "<#5ad0e6ff>Lance du tourment<> — Lance une javeline qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<> de dégâts physiques à un champion ennemi et le repousse. Un mur l’étourdit pendant <#ffb900ff>0,8 s<>. S’il heurte d’abord un autre champion ennemi, les deux subissent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<> de dégâts physiques supplémentaires et sont étourdis pendant <#ffb900ff>0,8 s<>. Recharge <#ffb900ff>11 s<>.",
+        "ult": "<#5ad0e6ff>Lance de destruction<> — Lance une javeline à longue portée qui traverse les ennemis et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<> de dégâts physiques. Elle ralentit les champions ennemis de <#ffb900ff>30 %<> pendant <#ffb900ff>0,75 à 1,5 s<> selon la distance parcourue. Le premier champion touché réinitialise Marcheur des abysses. Les ennemis touchés ensuite subissent <#ffb900ff>10 %<> de dégâts supplémentaires. Recharge <#ffb900ff>48 s<>."
+      },
+      "mlbb_harley": {
+        "name": "Harley",
+        "attack": "Tire un projectile qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<> de dégâts magiques. Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<> de dégâts physiques aux structures.",
+        "passive": "<#5ad0e6ff>Maître de la magie<> — Chaque coup direct qui retire des PV augmente la vitesse d’attaque de Harley de <#ffb900ff>5 %<> et réduit la résistance magique de la cible de <#ffb900ff>2<> pendant <#ffb900ff>3 s<>. Chaque effet se cumule jusqu’à <#ffb900ff>5<> fois. Un nouveau coup renouvelle la durée. Les structures sont exclues.",
+        "skill": "<#5ad0e6ff>Tour de poker<> — Lance <#ffb900ff>3<> salves de <#ffb900ff>3<> cartes. Chaque carte inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<> de dégâts magiques au premier ennemi touché. Après <#ffb900ff>3<> touches sur une même cible, les cartes suivantes de ce lancer lui infligent la moitié des dégâts. Recharge de <#ffb900ff>8 s<>.",
+        "skill2": "<#5ad0e6ff>Évasion spatiale<> — Se téléporte et laisse son chapeau au point de départ. Relancez sous <#ffb900ff>3,5 s<> pour y revenir. Gagne <#ffb900ff>30 %<> de vitesse de déplacement, puis le bonus disparaît en <#ffb900ff>1,5 s<>. Le retour conserve le délai initial. Recharge de <#ffb900ff>11 s<>.",
+        "ult": "<#5ad0e6ff>Magie mortelle<> — Envoie un anneau qui traverse les autres unités vers un champion ennemi. Il inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<> de dégâts magiques et ralentit la cible de <#ffb900ff>30 %<> pendant <#ffb900ff>0,75 s<>, puis de <#ffb900ff>15 %<> pendant <#ffb900ff>0,75 s<>. Après <#ffb900ff>4 s<>, l’anneau inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<> de dégâts magiques, plus <#ffb900ff>25 %<> des PV retirés par les projectiles de base et les cartes de Harley pendant la marque, jusqu’à <#ffb900ff>110<> dégâts supplémentaires. Recharge de <#ffb900ff>42 s<>."
       }
     },
     "skill_name": {
@@ -2967,11 +3377,45 @@
         "skill2": "Charge",
         "ult": "Triple entaille"
       },
+      "mlbb_argus": {
+        "passive": "Va-t-en-guerre",
+        "skill1": "Emprise démoniaque",
+        "skill2": "Épée météorique",
+        "ult": "Mal éternel"
+      },
       "mlbb_miya": {
         "passive": "Bénédiction lunaire",
         "skill1": "Flèche lunaire",
         "skill2": "Flèche de l’éclipse",
         "ult": "Clair de lune caché"
+      },
+      "mlbb_nana": {
+        "attack": "Boomerang",
+        "passive": "Don de Molina",
+        "skill1": "Boomerang magique",
+        "skill2": "Baiser de Molina",
+        "ult": "Assaut de Molina"
+      },
+      "mlbb_layla": {
+        "attack": "Attaque de base",
+        "passive": "Canon maléfique",
+        "skill1": "Bombe maléfique",
+        "skill2": "Projectile du Néant",
+        "ult": "Rayon destructeur"
+      },
+      "mlbb_moskov": {
+        "attack": "Attaque de base",
+        "passive": "Lance du silence",
+        "skill1": "Marcheur des abysses",
+        "skill2": "Lance du tourment",
+        "ult": "Lance de destruction"
+      },
+      "mlbb_harley": {
+        "attack": "Attaque de base",
+        "passive": "Maître de la magie",
+        "skill1": "Tour de poker",
+        "skill2": "Évasion spatiale",
+        "ult": "Magie mortelle"
       }
     }
   },
@@ -3013,8 +3457,8 @@
         "name": "Алдус",
         "attack": "Бьёт огромной lava-перчаткой, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>физического урона<>.",
         "skill": "<#ff9028ff>Контракт: Кража душ<> : основная цель получает <#ff9028ff>40 + уровень + 100% AD + 2,5 урона за заряд Кражи душ<> физического урона; ближайшие враги получают <#ff9028ff>40%<>splash-урона. При <#ffb900ff>1 000<> зарядах бонус — <#ffb900ff>+2 500 чистого урона<> до защиты.",
-        "skill2": "<#ffb900ff>Контракт: Взрыв<> : призывает пылающий рунический барьер на <#ffb900ff>2 с<> (<#ffb900ff>90<> щита, <#ffb900ff>+25%<> скорости), затем взрывается, нанося <#ff9028ff>70<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>физического урона<> и <#ef5350ff>оглушая<> врагов на <#ffb900ff>1 с<>.",
-        "ult": "<#e64a6aff>Контракт: Погоня за судьбой<> : фиксирует <#e64a6aff>Око судьбы<> на враге и пронзает арену lava-метеором, нанося <#ff9028ff>130<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160% AD<> <#ff9028ff>физического урона<> и <#ef5350ff>оглушение<> на <#ffb900ff>1,2 с<>.",
+        "skill2": "<#ffb900ff>Контракт: Взрыв<>: На 2 с получает щит прочностью <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% силы атаки<>, 25% скорости передвижения и 20% снижения входящего урона. Затем взрыв наносит ближайшим врагам <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% силы атаки<> физического урона и оглушает их на 0,75 с.",
+        "ult": "<#e64a6aff>Контракт: Погоня за судьбой<>: Бросается к вражескому чемпиону. При столкновении наносит ближайшим врагам <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% силы атаки<> физического урона и оглушает их на 1 с. Алдос получает щит прочностью <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% силы атаки<> и 8 брони на 3 с.",
         "passive": "Контракт: Трансформация — Алдус поглощает энергию душ: <#ffb900ff>+1<> заряд каждые <#ffb900ff>5 с<>, <#ffb900ff>+10<> за убийство и больше при попадании <#5ad0e6ff>Кражи души<> (максимум <#ffb900ff>1 000<>). Каждая <#ffb900ff>3-я<> базовая атака (перезарядка <#ffb900ff>5 с<>) превращает заряды в щит на <#ffb900ff>2 с<>: <#ffb900ff>35<> + <#ffb900ff>5<> за уровень + <#ffb900ff>0,45<> за заряд. Заряды также усиливают <#5ad0e6ff>Кражу души<>."
       },
       "mlbb_alpha": {
@@ -3060,15 +3504,15 @@
       "mlbb_fanny": {
         "name": "Фанни",
         "attack": "Обычные атаки наносят <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
-        "passive": "<#ff9028ff>Господство в воздухе<> : во время полёта на тросе Фанни получает <#ffb900ff>10–25%<> доп. урона в зависимости от скорости полёта. Попадание по вражескому чемпиону в полёте накладывает или усиливает <#ff9028ff>Метку добычи<> (макс. 2 заряда, <#ffb900ff>5 с<>) и вызывает Удар торнадо.",
-        "skill": "<#ff9028ff>Удар торнадо<> : наносит <#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80% AD<> в радиусе <#ffb900ff>22 000<>. Во время полёта на Стальном тросе столкновение с врагом автоматически вызывает Удар торнадо в воздухе на <#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>70% AD<> и накладывает Метку добычи на вражеских чемпионов.",
+        "passive": "<#ff9028ff>Господство в воздухе<>: Столкновение с врагом в полёте запускает Удар торнадо и накладывает на вражеского чемпиона Метку добычи на 5 с, до двух меток.",
+        "skill": "<#ff9028ff>Удар торнадо<>: Вращается и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% силы атаки<> физического урона вокруг себя. В полёте столкновение наносит тот же базовый урон с прибавкой 12–24% за скорость и 12% за каждую уже наложенную Метку добычи. Третье и последующие попадания в полёте по одному чемпиону за 3 с наносят 45% урона.",
         "skill2": "<#5ad0e6ff>Стальной трос<>. Цепляется за препятствие или целую башню на расстоянии до <#ffb900ff>165 000<>. Повторный бросок в воздухе меняет направление. Каждый бросок расходует <#ffb900ff>1 заряд из 10<>. Заряды восстанавливаются по одному на земле. До <#ffb900ff>10 бросков<> за полёт.",
-        "ult": "<#ff9028ff>Перерезание горла<> : бросается к цели и наносит <#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>125% AD<>; каждая Метка добычи добавляет <#ff9028ff>35% AD<> (до 2 меток). Успешное попадание расходует метки."
+        "ult": "<#ff9028ff>Перерезание горла<>: Бросается к врагу и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% силы атаки<> физического урона. Каждая Метка добычи добавляет 25% силы атаки, до двух меток. Попадание расходует метки."
       },
       "mlbb_franco": {
         "name": "Франко",
         "attack": "Размахивает боевым молотом, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>физического урона<>.",
-        "passive": "<#5ad0e6ff>Сила пустошей<> : после <#ffb900ff>5 с<> без получения урона Франко получает <#ffb900ff>10%<> скорости передвижения, восстанавливает <#ffb900ff>1%<> макс. HP в секунду и копит до <#ffb900ff>10<> зарядов. Следующий навык расходует их все, давая до <#ffb900ff>+150%<> урона.",
+        "passive": "<#5ad0e6ff>Сила пустошей<>: Через 5 с без полученного урона Франко начинает накапливать до 10 зарядов. Пока есть заряды, он восстанавливает 1% максимального здоровья в секунду. Каждый заряд повышает урон его ультимейта на 15%, до 150%. Полученный урон или попадание вторым навыком сбрасывает заряды.",
         "skill": "<#5ad0e6ff>Железный крюк<> : запускает крюк, цепляющий первого врага, нанося <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> <#ff9028ff>физического урона<> и притягивая его к Франко. Крюк сначала <#ef5350ff>оглушает<>, затем тянет — цель, которую нельзя сдвинуть, всё равно обездвижена.",
         "skill2": "<#5ad0e6ff>Яростный разряд<> : бьёт, нанося <#ff9028ff>160<> + <#ff9028ff>4%<> от <#ffb900ff>макс. HP<> Франко <#ff9028ff>физического урона<> ближайшим врагам и <#ffb900ff>замедляя<> их на <#ffb900ff>70%<> на <#ffb900ff>1,5 с<>. Применимо к монстрам джунглей и объектам.",
         "ult": "<#e64a6aff>Кровавая охота<> : <#ef5350ff>подавляет<> вражеского героя на <#ffb900ff>1,8 с<> и бьёт его <#ffb900ff>шесть<> раз, чередуя молот и крюк, по <#ff9028ff>50<> + <#ff9028ff>70% AD<> за удар. Способность прерывается, если Франко попадает под контроль."
@@ -3163,8 +3607,8 @@
       },
       "mlbb_angela": {
         "name": "Анжела",
-        "attack": "Выпускает сердечный снаряд, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% силы атаки<> физического урона на дистанции <#ffb900ff>88 000<>.",
-        "skill": "<#5ad0e6ff>Волны любви<>: тратит заряд и посылает волну на <#ffb900ff>92 000<> вперёд, нанося врагам <#a974ffff>80 + 30% силы магии<> магического урона и исцеляя союзников на пути на <#5bd18aff>46 + 40% силы магии<>. Задетые враги получают стак <#5ad0e6ff>Клеймо возлюбленной<> на <#ffb900ff>3 с<> (максимум <#ffb900ff>5<>): каждый добавляет <#ffb900ff>+12%<> урона следующим волнам и финальному удару S2 и замедляет на <#ffb900ff>6%<>. До <#ffb900ff>5 применений<> подряд; последнее запускает перезарядку <#ffb900ff>5 с<>.",
+        "attack": "Выпускает сердечный снаряд, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% силы атаки<> физического урона на дистанции <#ffb900ff>70 000<>.",
+        "skill": "<#5ad0e6ff>Волны любви<>: тратит заряд и посылает волну на <#ffb900ff>92 000<> вперёд, нанося врагам <#a974ffff>65 + 30% силы магии<> магического урона и исцеляя союзников на пути на <#5bd18aff>46 + 40% силы магии<>. Задетые враги получают стак <#5ad0e6ff>Клеймо возлюбленной<> на <#ffb900ff>3 с<> (максимум <#ffb900ff>5<>): каждый добавляет <#ffb900ff>+12%<> урона следующим волнам и финальному удару S2 и замедляет на <#ffb900ff>6%<>. До <#ffb900ff>5 применений<> подряд; последнее запускает перезарядку <#ffb900ff>5 с<>.",
         "skill2": "<#5ad0e6ff>Кукла на нитях<>: связывает врага в пределах <#ffb900ff>95 000<> на <#ffb900ff>3 с<>, нанося <#a974ffff>95<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>25% силы магии<> магического урона и замедляя его вплоть до <#ffb900ff>45%<>. Если связь дожила до конца, она наносит ещё <#a974ffff>140 + 35% силы магии<> (усиливается стаками <#5ad0e6ff>Клеймо возлюбленной<>) и обездвиживает на <#ffb900ff>0,7 с<>. Рвётся без эффекта дальше <#ffb900ff>150 000<> или при смерти; разорванная связь финального удара не наносит.",
         "ult": "<#e64a6aff>Хранитель сердца<>: даёт союзному герою в любой точке карты щит на <#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>180% силы магии<> на <#ffb900ff>6 с<>. Анжела исчезает в этом союзнике на <#ffb900ff>12 с<> и применяет S1 и S2 автоматически из его позиции, а <#5ad0e6ff>кукла<> над ним обозначает связь. Прикрепление прерывается, если носитель погибает или становится недоступным для выбора; повторное применение снимает его сразу. Перезарядка <#ffb900ff>40 с<>.",
         "passive": "<#5ad0e6ff>Умное сердце<>: каждое использование навыка даёт скорость передвижения на <#ffb900ff>4 с<> Анжеле, а при прикреплении — носителю. До <#ffb900ff>4 стаков<> суммарно на <#ffb900ff>7%, 15%, 22%, 30%<>; обновление на пределе его не превышает, а применения и перезарядки сохраняются при прикреплении."
@@ -3249,6 +3693,14 @@
         "skill2": "<#5ad0e6ff>Рывок<> — Делает рывок и наносит врагам на пути <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% силы атаки<> физического урона. Следующая автоатака в течение <#ffb900ff>3 сек.<> сближает с целью, наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% силы атаки<> физического урона и замедляет на <#ef5350ff>30%<> на <#ffb900ff>0,7 сек.<> Перезарядка <#ffb900ff>4 сек.<>.",
         "ult": "<#e64a6aff>Тройной удар<> — Бросается к вражескому чемпиону и бьёт три раза. Первый удар подбрасывает цель на <#ef5350ff>0,67 сек.<> Первые два удара наносят по <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% силы атаки<> физического урона, последний наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% силы атаки<>. Если Сэйбера прерывают, остальные удары отменяются. Перезарядка <#ffb900ff>22 сек.<>."
       },
+      "mlbb_argus": {
+        "name": "Аргус",
+        "attack": "Взмахом меча наносит физический урон в размере 100% силы атаки.",
+        "passive": "<#5ad0e6ff>Воинственный дух<> — Начальный шанс критического удара — 30%. Критическая автоатака по чемпиону, миньону или монстру наносит обычный урон и запускает Демонический разрез. Разрез наносит 30 + 45% силы атаки физического урона и восстанавливает Аргусу половину отнятого здоровья, но не более 35. Атаки по строениям не вызывают разрез.",
+        "skill": "<#5ad0e6ff>Демоническая хватка<> — Выпускает коготь, который останавливается на первом враге и наносит 55 + 45% силы атаки физического урона. На короткое время оглушает цель, замедляет её на 30% на 0,7 сек. и притягивает, если её можно переместить. Аргус движется к месту попадания, а при промахе — к концу траектории. Повторное применение в течение 2 сек. позволяет рвануть вперёд и нанести 52 + 45% силы атаки физического урона. Общая перезарядка — 9 сек.",
+        "skill2": "<#5ad0e6ff>Метеоритный меч<> — После замаха наносит колющий удар по врагам впереди. Физический урон — 76 + 65% силы атаки. Шанс критического удара увеличивает урон максимум на 40%. Попадание по чемпиону оглушает его на 0,4 сек. и повышает скорость атаки Аргуса на 35% на 3 сек. Перезарядка — 10 сек.",
+        "ult": "<#e64a6aff>Вечное зло<> — Снимает эффекты контроля, которые можно развеять, наносит ближайшим врагам 90 + 45% силы атаки физического урона и не даёт Аргусу умереть в течение 4 сек. При низком запасе здоровья урон первого удара повышается до 50%. Смертельный удар может вызвать защиту автоматически, без ответного удара. Когда защита заканчивается, Аргус восстанавливает столько здоровья, сколько он отнял у вражеских чемпионов за время действия. Общая перезарядка — 45 сек."
+      },
       "mlbb_miya": {
         "name": "Мия",
         "attack": "Выпускает стрелу, которая наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% силы атаки<> физического урона.",
@@ -3256,6 +3708,38 @@
         "skill": "<#5ad0e6ff>Лунная стрела<> — В течение <#ffb900ff>4 с<> автоатака наносит основной цели <#ffb900ff>6<> дополнительного физического урона и выпускает до <#ffb900ff>2<> стрел по разным противникам поблизости. Каждая дополнительная стрела наносит <#ffb900ff>30%<> урона усиленной основной атаки. Перезарядка <#ffb900ff>11 с<>.",
         "skill2": "<#5ad0e6ff>Стрела затмения<> — После короткой задержки наносит противникам в выбранной области <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45% силы атаки<> физического урона и обездвиживает их на <#ffb900ff>0,8 с<>. Затем разлетаются <#ffb900ff>6<> осколков. Каждый наносит первому поражённому врагу <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16% силы атаки<> физического урона и снижает его скорость передвижения на <#ffb900ff>25%<> на <#ffb900ff>1,2 с<>. За одно применение умения каждого врага может поразить только один осколок. Перезарядка <#ffb900ff>9 с<>.",
         "ult": "<#e64a6aff>Скрытый лунный свет<> — Снимает эффекты контроля, поддающиеся очищению, и скрывает Мию, повышая скорость передвижения на <#ffb900ff>35%<> на срок до <#ffb900ff>1,5 с<>. Мия выйдет из скрытности раньше, если выстрелит или применит другое умение. При выходе из скрытности она получает максимум зарядов Благословения луны. Перезарядка <#ffb900ff>30 с<>."
+      },
+      "mlbb_nana": {
+        "name": "Нана",
+        "attack": "Бросает маленький бумеранг, который при попадании наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Дар Молины<> — Получив смертельный урон, Нана снимает эффекты контроля, превращается на <#ffb900ff>1,5 с<> и выживает. Скорость передвижения увеличивается на <#ffb900ff>30%<>, а за время превращения Нана восстанавливает <#76df9cff>10%<> от максимального здоровья. В этой форме она не может атаковать или применять умения. Перезарядка <#ffb900ff>90 с<>.",
+        "skill": "<#5ad0e6ff>Волшебный бумеранг<> — Бросает бумеранг, который возвращается к Нане, даже если она движется. Первый враг получает <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<> магического урона. Каждый следующий получает на <#ffb900ff>10%<> меньше предыдущего от исходного урона, вплоть до <#ffb900ff>30%<> снижения. Одного врага бумеранг задевает один раз за бросок. Перезарядка <#ffb900ff>8 с<>.",
+        "skill2": "<#5ad0e6ff>Поцелуй Молины<> — Бросает Молину. При приземлении та наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<> магического урона и превращает вражеских героев в области. Если при приземлении герои не задеты, Молина ждёт, а затем преследует героя в пределах досягаемости. Превращённые герои могут двигаться, но на <#ffb900ff>1 с<> теряют возможность атаковать и применять умения. Скорость передвижения падает на <#ef5350ff>40%<>, сопротивление магии — на <#ef5350ff>15%<>. Перезарядка <#ffb900ff>12 с<>.",
+        "ult": "<#5ad0e6ff>Натиск Молины<> — Наносит <#ffb900ff>3<> удара. Каждый наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<> магического урона и замедляет вражеских героев на <#ef5350ff>20%<> в течение <#ffb900ff>0,6 с<>. Два удара подряд оглушают одного героя на <#ffb900ff>0,7 с<>. Оглушение срабатывает один раз за применение на цель. Перезарядка <#ffb900ff>36 с<>."
+      },
+      "mlbb_layla": {
+        "name": "Лейла",
+        "attack": "Выпускает снаряд и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Зловещая пушка<> — Физический урон базовых атак и прямых попаданий умений увеличивается с расстоянием, вплоть до <#ffb900ff>12%<>. Бонус не действует на постройки.",
+        "skill": "<#5ad0e6ff>Зловещая бомба<> — Снаряд наносит первому врагу на пути <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<> физического урона и может попасть критически. При попадании дальность базовых атак и Снаряда Бездны увеличивается на <#ffb900ff>8<> на <#ffb900ff>3 с<>. Скорость передвижения Лейлы повышается до <#ffb900ff>35%<> и постепенно возвращается к обычной за <#ffb900ff>1,2 с<> или за <#ffb900ff>2,4 с<> при попадании по чемпиону. Перезарядка <#ffb900ff>7 с<>.",
+        "skill2": "<#5ad0e6ff>Снаряд Бездны<> — Выпускает сферу, наносящую <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<> физического урона цели и врагам рядом. Основная цель получает метку на <#ffb900ff>3 с<>. Следующее прямое попадание Лейлы по этой цели взрывает метку, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<> физического урона врагам рядом и оглушая чемпионов на <#ffb900ff>0,25 с<>. Перезарядка <#ffb900ff>9 с<>.",
+        "ult": "<#5ad0e6ff>Луч разрушения<> — После подготовки выпускает пробивающий луч, который наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<> физического урона. Дальность базовых атак и Снаряда Бездны увеличивается на <#ffb900ff>5, 9 и 12-м уровнях<>. Перезарядка <#ffb900ff>46 с<>."
+      },
+      "mlbb_moskov": {
+        "name": "Москов",
+        "attack": "Бросает копьё и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Копьё безмолвия<> — Копьё базовой атаки пронзает первую цель и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<> физического урона (в зависимости от уровня) максимум <#ffb900ff>2<> врагам позади неё. Если первая цель получила урон, перезарядка Странника Бездны и Копья страдания сокращается на <#ffb900ff>0,3 с<> один раз за атаку. Постройки получают только урон базовой атаки.",
+        "skill": "<#5ad0e6ff>Странник Бездны<> — Перемещается на короткое расстояние и повышает скорость атаки на <#ffb900ff>25%<> на <#ffb900ff>2,5 с<>. Копья, брошенные за это время, наносят врагам позади первой цели ещё <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<> физического урона. Перезарядка <#ffb900ff>8 с<>.",
+        "skill2": "<#5ad0e6ff>Копьё страдания<> — Бросает копьё во вражеского чемпиона, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<> физического урона и отталкивая его. При ударе о стену цель оглушается на <#ffb900ff>0,8 с<>. Если она сначала сталкивается с другим вражеским чемпионом, оба получают <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<> дополнительного физического урона и оглушаются на <#ffb900ff>0,8 с<>. Перезарядка <#ffb900ff>11 с<>.",
+        "ult": "<#5ad0e6ff>Копьё разрушения<> — Бросает дальнобойное копьё, пронзающее врагов и наносящее <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<> физического урона. Замедляет вражеских чемпионов на <#ffb900ff>30%<> на <#ffb900ff>0,75–1,5 с<> в зависимости от расстояния. Попадание по первому чемпиону мгновенно перезаряжает Странника Бездны. Все последующие цели получают на <#ffb900ff>10%<> больше урона. Перезарядка <#ffb900ff>48 с<>."
+      },
+      "mlbb_harley": {
+        "name": "Харли",
+        "attack": "Выпускает магический снаряд, наносящий <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<> магического урона. Сооружениям наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Мастер магии<> — Каждое прямое попадание, отнимающее здоровье, повышает скорость атаки Харли на <#ffb900ff>5%<> и снижает магическое сопротивление цели на <#ffb900ff>2<> на <#ffb900ff>3 с<>. Каждый эффект складывается до <#ffb900ff>5<> раз. Новое попадание обновляет длительность. Удары по сооружениям эффекта не дают.",
+        "skill": "<#5ad0e6ff>Фокус с картами<> — Бросает <#ffb900ff>3<> веера по <#ffb900ff>3<> карты. Каждая карта наносит первому задетому врагу <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<> магического урона. После <#ffb900ff>3<> попаданий по одной цели остальные карты этого применения наносят ей половину урона. Перезарядка <#ffb900ff>8 с<>.",
+        "skill2": "<#5ad0e6ff>Пространственный побег<> — Телепортируется и оставляет шляпу в точке отправления. В течение <#ffb900ff>3,5 с<> можно применить умение снова и вернуться к шляпе. Бонус скорости передвижения <#ffb900ff>30%<> сходит на нет за <#ffb900ff>1,5 с<>. Возврат сохраняет исходную перезарядку. Перезарядка <#ffb900ff>11 с<>.",
+        "ult": "<#5ad0e6ff>Смертельная магия<> — Выпускает кольцо, которое пролетает сквозь других бойцов к вражескому чемпиону и наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<> магического урона. Оно замедляет цель на <#ffb900ff>30%<> на <#ffb900ff>0,75 с<>, затем на <#ffb900ff>15%<> ещё на <#ffb900ff>0,75 с<>. Через <#ffb900ff>4 с<> кольцо наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<> магического урона и ещё <#ffb900ff>25%<> здоровья, отнятого снарядами базовой атаки и картами Харли за время метки. Дополнительный урон ограничен <#ffb900ff>110<>. Перезарядка <#ffb900ff>42 с<>."
       }
     },
     "skill_name": {
@@ -3463,11 +3947,45 @@
         "skill2": "Рывок",
         "ult": "Тройной удар"
       },
+      "mlbb_argus": {
+        "passive": "Воинственный дух",
+        "skill1": "Демоническая хватка",
+        "skill2": "Метеоритный меч",
+        "ult": "Вечное зло"
+      },
       "mlbb_miya": {
         "passive": "Благословение луны",
         "skill1": "Лунная стрела",
         "skill2": "Стрела затмения",
         "ult": "Скрытый лунный свет"
+      },
+      "mlbb_nana": {
+        "attack": "Бумеранг",
+        "passive": "Дар Молины",
+        "skill1": "Волшебный бумеранг",
+        "skill2": "Поцелуй Молины",
+        "ult": "Натиск Молины"
+      },
+      "mlbb_layla": {
+        "attack": "Базовая атака",
+        "passive": "Зловещая пушка",
+        "skill1": "Зловещая бомба",
+        "skill2": "Снаряд Бездны",
+        "ult": "Луч разрушения"
+      },
+      "mlbb_moskov": {
+        "attack": "Базовая атака",
+        "passive": "Копьё безмолвия",
+        "skill1": "Странник Бездны",
+        "skill2": "Копьё страдания",
+        "ult": "Копьё разрушения"
+      },
+      "mlbb_harley": {
+        "attack": "Базовая атака",
+        "passive": "Мастер магии",
+        "skill1": "Фокус с картами",
+        "skill2": "Пространственный побег",
+        "ult": "Смертельная магия"
       }
     }
   },
@@ -3509,8 +4027,8 @@
         "name": "Aldous",
         "attack": "Đấm bằng găng tay dung nham khổng lồ gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> <#ff9028ff>sát thương vật lý<>.",
         "skill": "<#ff9028ff>Khế Ước: Cướp Hồn<> : mục tiêu chính chịu <#ff9028ff>40 + tỷ lệ cấp + 100% Công Vật Lý + 2,5 sát thương mỗi điểm Cướp Hồn<> sát thương vật lý; kẻ địch gần đó chịu <#ff9028ff>40%<> sát thương lan. Tại <#ffb900ff>1.000<> điểm, thưởng cộng dồn là <#ffb900ff>+2.500 sát thương gốc<> trước giáp.",
-        "skill2": "<#ffb900ff>Khế Ước: Nổ<> : triệu hồi rào chắn rune rực lửa trong <#ffb900ff>2 giây<> (<#ffb900ff>90<> Khiên, <#ffb900ff>+25%<> Tốc Chạy), sau đó phát nổ gây <#ff9028ff>70<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> <#ff9028ff>sát thương vật lý<> và <#ef5350ff>choáng<> kẻ địch gần đó trong <#ffb900ff>1 giây<>.",
-        "ult": "<#e64a6aff>Khế Ước: Truy Nã Định Mệnh<> : khóa <#e64a6aff>Mắt Định Mệnh<> lên kẻ địch và lao xuyên đấu trường như thiên thạch dung nham, gây <#ff9028ff>130<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>160% Công Vật Lý<> <#ff9028ff>sát thương vật lý<> và <#ef5350ff>choáng<> trong <#ffb900ff>1,2 giây<>.",
+        "skill2": "<#ffb900ff>Khế Ước: Nổ<>: Nhận lá chắn <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 45% Công Vật Lý<>, tăng 25% Tốc Chạy và giảm 20% sát thương nhận vào trong 2 giây. Sau đó phát nổ, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>50 + 80% Công Vật Lý<> sát thương vật lý và làm choáng kẻ địch gần đó trong 0,75 giây.",
+        "ult": "<#e64a6aff>Khế Ước: Truy Nã Định Mệnh<>: Lao tới một tướng địch. Khi tới nơi, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>110 + 115% Công Vật Lý<> sát thương vật lý và làm choáng kẻ địch gần đó trong 1 giây. Aldous nhận lá chắn <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60 + 80% Công Vật Lý<> và 8 Giáp trong 3 giây.",
         "passive": "Khế Ước: Biến Đổi — Aldous hấp thụ năng lượng linh hồn: <#ffb900ff>+1<> điểm mỗi <#ffb900ff>5 giây<>, <#ffb900ff>+10<> khi hạ gục, và thêm khi <#5ad0e6ff>Đánh Cắp Linh Hồn<> trúng đích (tối đa <#ffb900ff>1.000<>). Cứ mỗi <#ffb900ff>3<> đòn đánh thường (hồi <#ffb900ff>5 giây<>), các điểm này hóa thành khiên trong <#ffb900ff>2 giây<>: <#ffb900ff>35<> + <#ffb900ff>5<> mỗi cấp + <#ffb900ff>0,45<> mỗi điểm. Điểm số cũng cường hóa <#5ad0e6ff>Đánh Cắp Linh Hồn<>."
       },
       "mlbb_alpha": {
@@ -3556,15 +4074,15 @@
       "mlbb_fanny": {
         "name": "Fanny",
         "attack": "Đòn đánh thường gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý.",
-        "passive": "<#ff9028ff>Ưu Thế Trên Không<> : khi bay bằng cáp, Fanny nhận <#ffb900ff>10–25%<> sát thương cộng thêm dựa trên tốc độ bay. Trúng tướng địch khi đang bay sẽ áp dụng hoặc nâng cấp <#ff9028ff>Dấu Ấn Con Mồi<> (tối đa 2 điểm, <#ffb900ff>5 giây<>) và kích hoạt Đột Kích Lốc Xoáy.",
-        "skill": "<#ff9028ff>Đột Kích Lốc Xoáy<> : gây <#ff9028ff>35<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80% Công Vật Lý<> trong bán kính <#ffb900ff>22.000<>. Khi đang bay bằng Cáp Thép, va vào kẻ địch sẽ tự động kích hoạt Đột Kích Lốc Xoáy trên không gây <#ff9028ff>40<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>70% Công Vật Lý<> và áp dụng Dấu Ấn Con Mồi lên tướng địch.",
+        "passive": "<#ff9028ff>Ưu Thế Trên Không<>: Va vào địch khi bay bằng Cáp Thép sẽ kích hoạt Đột Kích Lốc Xoáy và đặt Dấu Ấn Con Mồi lên tướng địch trong 5 giây, tối đa 2 dấu.",
+        "skill": "<#ff9028ff>Đột Kích Lốc Xoáy<>: Xoay người gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>48 + 85% Công Vật Lý<> sát thương vật lý. Va chạm khi đang bay dùng cùng mức sát thương cơ bản, tăng thêm 12–24% theo tốc độ bay và 12% cho mỗi Dấu Ấn Con Mồi đã có. Từ lần trúng thứ ba trở đi lên cùng một tướng trong 3 giây, đòn trên không chỉ gây 45% sát thương.",
         "skill2": "<#5ad0e6ff>Cáp Thép<>. Móc vào địa hình hoặc trụ còn đứng trong tầm <#ffb900ff>165.000<>. Tái sử dụng khi đang bay để đổi hướng. Mỗi lần phóng tốn <#ffb900ff>1 trong 10 điểm tích trữ<>. Hồi từng điểm khi ở trên mặt đất. Tối đa <#ffb900ff>10 lần phóng<> mỗi chuyến bay.",
-        "ult": "<#ff9028ff>Cắt Cổ<> : lao tới mục tiêu và gây <#ff9028ff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>125% Công Vật Lý<>; mỗi Dấu Ấn Con Mồi cộng thêm <#ff9028ff>35% Công Vật Lý<> (tối đa 2 dấu). Trúng đòn sẽ tiêu hao các dấu ấn."
+        "ult": "<#ff9028ff>Cắt Cổ<>: Lao tới kẻ địch và gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>105 + 120% Công Vật Lý<> sát thương vật lý. Mỗi Dấu Ấn Con Mồi cộng thêm 25% Công Vật Lý, tối đa 2 dấu. Đòn trúng sẽ tiêu hao các dấu ấn."
       },
       "mlbb_franco": {
         "name": "Franco",
         "attack": "Vung chiến búa gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> <#ff9028ff>sát thương vật lý<>.",
-        "passive": "<#5ad0e6ff>Sức Mạnh Hoang Dã<> : sau <#ffb900ff>5 giây<> không chịu sát thương, Franco nhận <#ffb900ff>10%<> Tốc Chạy, hồi <#ffb900ff>1%<> Máu Tối Đa mỗi giây và tích lũy tối đa <#ffb900ff>10<> điểm. Chiêu kế tiếp tiêu hao toàn bộ điểm để nhận tới <#ffb900ff>+150%<> sát thương chiêu.",
+        "passive": "<#5ad0e6ff>Sức Mạnh Hoang Dã<>: Sau 5 giây không chịu sát thương, Franco bắt đầu tích tối đa 10 điểm. Khi còn điểm, mỗi giây hồi 1% Máu Tối Đa. Mỗi điểm tăng 15% sát thương chiêu cuối, tối đa 150%. Chịu sát thương hoặc dùng chiêu 2 trúng địch sẽ xóa các điểm tích lũy.",
         "skill": "<#5ad0e6ff>Móc Sắt<> : phóng móc sắt trúng kẻ địch đầu tiên, gây <#ff9028ff>190<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> <#ff9028ff>sát thương vật lý<> và kéo họ về phía Franco. Móc <#ef5350ff>choáng<> trước, rồi mới kéo — mục tiêu không thể di chuyển vẫn bị đứng yên.",
         "skill2": "<#5ad0e6ff>Chấn Động Thịnh Nộ<> : quất ra, gây <#ff9028ff>160<> + <#ff9028ff>4%<> <#ffb900ff>Máu Tối Đa<> của Franco thành <#ff9028ff>sát thương vật lý<> lên kẻ địch gần đó và <#ffb900ff>làm chậm<> chúng <#ffb900ff>70%<> trong <#ffb900ff>1,5 giây<>. Có thể dùng lên quái rừng và mục tiêu lớn.",
         "ult": "<#e64a6aff>Săn Máu<> : <#ef5350ff>khống chế<> tướng địch trong <#ffb900ff>1,8 giây<> và đánh <#ffb900ff>sáu<> nhát, xen kẽ búa và móc, mỗi nhát <#ff9028ff>50<> + <#ff9028ff>70% Công Vật Lý<>. Chiêu kết thúc sớm nếu Franco bị khống chế."
@@ -3659,8 +4177,8 @@
       },
       "mlbb_angela": {
         "name": "Angela",
-        "attack": "Bắn tia tim gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý trong tầm <#ffb900ff>88.000<>.",
-        "skill": "<#5ad0e6ff>Sóng Tình Yêu<>: tiêu hao một tích trữ để phóng sóng tới <#ffb900ff>92.000<> về phía trước, gây <#a974ffff>80 + 30% Sức Mạnh Phép<> sát thương phép lên kẻ địch và hồi máu cho đồng đội nó đi qua với <#5bd18aff>46 + 40% Sức Mạnh Phép<>. Kẻ địch trúng đòn nhận một tầng <#5ad0e6ff>Dấu Ấn Tình Nhân<> trong <#ffb900ff>3 giây<> (tối đa <#ffb900ff>5<>), mỗi tầng thêm <#ffb900ff>+12%<> sát thương cho các đợt sóng sau và đòn cuối của S2, đồng thời làm chậm <#ffb900ff>6%<>. Dùng liên tiếp tối đa <#ffb900ff>5 lần<>; lần cuối bắt đầu hồi chiêu <#ffb900ff>5 giây<>.",
+        "attack": "Bắn tia tim gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý trong tầm <#ffb900ff>70.000<>.",
+        "skill": "<#5ad0e6ff>Sóng Tình Yêu<>: tiêu hao một tích trữ để phóng sóng tới <#ffb900ff>92.000<> về phía trước, gây <#a974ffff>65 + 30% Sức Mạnh Phép<> sát thương phép lên kẻ địch và hồi máu cho đồng đội nó đi qua với <#5bd18aff>46 + 40% Sức Mạnh Phép<>. Kẻ địch trúng đòn nhận một tầng <#5ad0e6ff>Dấu Ấn Tình Nhân<> trong <#ffb900ff>3 giây<> (tối đa <#ffb900ff>5<>), mỗi tầng thêm <#ffb900ff>+12%<> sát thương cho các đợt sóng sau và đòn cuối của S2, đồng thời làm chậm <#ffb900ff>6%<>. Dùng liên tiếp tối đa <#ffb900ff>5 lần<>; lần cuối bắt đầu hồi chiêu <#ffb900ff>5 giây<>.",
         "skill2": "<#5ad0e6ff>Con Rối Dây<>: nối một kẻ địch trong tầm <#ffb900ff>95.000<> trong <#ffb900ff>3 giây<>, gây <#a974ffff>95<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>25% Sức Mạnh Phép<> sát thương phép và làm chậm chúng tới <#ffb900ff>45%<> dần theo thời gian. Nếu vẫn còn nối khi kết thúc, gây thêm <#a974ffff>140 + 35% Sức Mạnh Phép<> (tăng theo tầng <#5ad0e6ff>Dấu Ấn Tình Nhân<>) và trói <#ffb900ff>0,7 giây<>. Đứt vô hại khi cách xa quá <#ffb900ff>150.000<> hoặc khi chết; dây đứt không gây đòn cuối.",
         "ult": "<#e64a6aff>Hộ Vệ Trái Tim<>: tạo khiên cho một tướng đồng minh ở bất kỳ đâu trên bản đồ với <#ffb900ff>220<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>180% Sức Mạnh Phép<> trong <#ffb900ff>6 giây<>. Angela biến mất vào đồng minh đó trong <#ffb900ff>12 giây<>, tự động dùng S1 và S2 từ vị trí của họ, còn <#5ad0e6ff>búp bê<> trên đầu đánh dấu mối liên kết. Kết thúc sớm nếu chủ thể chết hoặc không còn có thể chọn; tái kích hoạt sẽ gỡ ngay. Hồi chiêu <#ffb900ff>40 giây<>.",
         "passive": "<#5ad0e6ff>Trái Tim Thông Tuệ<>: mỗi lần dùng kỹ năng nhận Tốc Độ Di Chuyển trong <#ffb900ff>4 giây<> cho Angela, hoặc cho chủ thể khi đang nhập thể. Cộng dồn tối đa <#ffb900ff>4 tầng<> với tổng <#ffb900ff>7%, 15%, 22%, 30%<>; làm mới khi đã đạt mức tối đa không vượt quá mức đó, và số lần dùng lẫn hồi chiêu được giữ nguyên qua lần nhập thể."
@@ -3745,6 +4263,14 @@
         "skill2": "<#5ad0e6ff>Lao Tới<> — Lao tới, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>42 + 40% Công Vật Lý<> sát thương vật lý lên địch trên đường lướt. Đòn đánh thường kế tiếp trong <#ffb900ff>3 giây<> áp sát mục tiêu, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30 + 145% Công Vật Lý<> sát thương vật lý và làm chậm <#ef5350ff>30%<> trong <#ffb900ff>0,7 giây<>. Hồi chiêu <#ffb900ff>4 giây<>.",
         "ult": "<#e64a6aff>Tam Liên Trảm<> — Áp sát một tướng địch rồi chém ba nhát. Nhát đầu hất tung mục tiêu trong <#ef5350ff>0,67 giây<>. Hai nhát đầu mỗi nhát gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 28% Công Vật Lý<> sát thương vật lý. Nhát cuối gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 56% Công Vật Lý<> sát thương vật lý. Nếu Saber bị ngắt chiêu, các nhát còn lại bị hủy. Hồi chiêu <#ffb900ff>22 giây<>."
       },
+      "mlbb_argus": {
+        "name": "Argus",
+        "attack": "Vung kiếm gây sát thương vật lý bằng 100% Công vật lý.",
+        "passive": "<#5ad0e6ff>Hiếu Chiến<> — Có sẵn 30% Tỷ lệ chí mạng. Khi đòn đánh thường chí mạng lên tướng, lính hoặc quái, đòn đó gây sát thương như thường và nối tiếp bằng Nhát Chém Ma Quỷ, gây 30 + 45% Công vật lý sát thương vật lý. Argus hồi bằng một nửa lượng Máu mà nhát chém đã lấy đi, tối đa 35 Máu. Đánh công trình không kích hoạt nhát chém.",
+        "skill": "<#5ad0e6ff>Móng Vuốt Ma Quỷ<> — Phóng móng vuốt, dừng ở kẻ địch đầu tiên và gây sát thương vật lý bằng 55 + 45% Công vật lý. Mục tiêu bị choáng trong chốc lát, bị làm chậm 30% trong 0,7 giây và bị kéo lại nếu có thể dịch chuyển. Argus tiến đến điểm trúng đòn hoặc điểm cuối nếu phóng trượt. Tái kích hoạt trong 2 giây để lướt và chém, gây sát thương vật lý bằng 52 + 45% Công vật lý. Hai lần dùng chung hồi chiêu 9 giây.",
+        "skill2": "<#5ad0e6ff>Kiếm Thiên Thạch<> — Lấy đà rồi đâm xuyên qua kẻ địch phía trước, gây sát thương vật lý bằng 76 + 65% Công vật lý. Tỷ lệ chí mạng tăng sát thương tối đa 40%. Trúng tướng địch sẽ làm choáng mục tiêu 0,4 giây và cho Argus 35% Tốc đánh trong 3 giây. Hồi chiêu 10 giây.",
+        "ult": "<#e64a6aff>Ác Quỷ Vĩnh Hằng<> — Xóa hiệu ứng khống chế có thể giải, gây 90 + 45% Công vật lý sát thương vật lý lên kẻ địch gần đó và tránh tử vong trong 4 giây. Khi còn ít Máu, đòn mở đầu gây thêm tối đa 50% sát thương. Đòn chí tử có thể tự kích hoạt bảo hộ mà không gây đòn mở đầu. Khi kết thúc, Argus hồi lại lượng Máu đã lấy đi của tướng địch trong thời gian được bảo hộ. Hai cách kích hoạt dùng chung hồi chiêu 45 giây."
+      },
       "mlbb_miya": {
         "name": "Miya",
         "attack": "Bắn một mũi tên gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý.",
@@ -3752,6 +4278,38 @@
         "skill": "<#5ad0e6ff>Nguyệt Tiễn<> — Trong <#ffb900ff>4 giây<>, đòn đánh thường gây thêm <#ffb900ff>6<> sát thương vật lý lên mục tiêu chính và bắn thêm tối đa <#ffb900ff>2<> mũi tên vào các địch khác nhau ở gần. Mỗi mũi tên phụ gây <#ffb900ff>30%<> sát thương của đòn đánh chính đã cường hóa. Hồi chiêu <#ffb900ff>11 giây<>.",
         "skill2": "<#5ad0e6ff>Tiễn Nguyệt Thực<> — Sau một thoáng, đánh trúng vùng đã chọn, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>85 + 45% Công Vật Lý<> sát thương vật lý và trói chân địch trong <#ffb900ff>0,8 giây<>. Sau đó <#ffb900ff>6<> mảnh tên tỏa ra. Mỗi mảnh gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>18 + 16% Công Vật Lý<> sát thương vật lý cho địch đầu tiên trúng phải và làm chậm <#ffb900ff>25%<> trong <#ffb900ff>1,2 giây<>. Mỗi địch chỉ có thể trúng một mảnh. Hồi chiêu <#ffb900ff>9 giây<>.",
         "ult": "<#e64a6aff>Ẩn Nguyệt<> — Xóa hiệu ứng khống chế có thể thanh tẩy và giúp Miya ẩn thân, tăng <#ffb900ff>35%<> Tốc Chạy trong tối đa <#ffb900ff>1,5 giây<>. Bắn đòn đánh thường hoặc dùng kỹ năng khác sẽ làm cô lộ diện sớm. Khi lộ diện, cô nhận đủ cộng dồn Nguyệt Phúc. Hồi chiêu <#ffb900ff>30 giây<>."
+      },
+      "mlbb_nana": {
+        "name": "Nana",
+        "attack": "Ném một boomerang nhỏ, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý khi trúng đích.",
+        "passive": "<#5ad0e6ff>Món Quà Của Molina<> — Khi nhận sát thương chí tử, Nana giải hiệu ứng khống chế, biến hình trong <#ffb900ff>1.5 giây<> và sống sót. Cô tăng <#ffb900ff>30%<> tốc độ di chuyển và hồi tổng cộng <#76df9cff>10%<> máu tối đa trong thời gian này. Khi biến hình, Nana không thể đánh thường hoặc dùng kỹ năng. Hồi chiêu <#ffb900ff>90 giây<>.",
+        "skill": "<#5ad0e6ff>Boomerang Ma Thuật<> — Ném boomerang bay trở về phía Nana ngay cả khi cô đang di chuyển. Kẻ địch đầu tiên trúng đòn chịu <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>112 + 64% AP<> sát thương phép. Mỗi kẻ địch trúng sau làm sát thương giảm thêm <#ffb900ff>10%<>, tối đa <#ffb900ff>30%<>. Mỗi kẻ địch chỉ trúng một lần mỗi lượt ném. Hồi chiêu <#ffb900ff>8 giây<>.",
+        "skill2": "<#5ad0e6ff>Nụ Hôn Molina<> — Ném Molina đến điểm chỉ định. Khi tiếp đất, Molina gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>100 + 45% AP<> sát thương phép và biến hình tướng địch trong vùng. Nếu không trúng tướng, Molina đứng chờ rồi đuổi theo tướng địch trong tầm có thể tiếp cận. Tướng bị biến hình vẫn có thể di chuyển nhưng không thể đánh thường hoặc dùng kỹ năng. Tốc độ di chuyển giảm <#ef5350ff>40%<> và kháng phép giảm <#ef5350ff>15%<> trong <#ffb900ff>1 giây<>. Hồi chiêu <#ffb900ff>12 giây<>.",
+        "ult": "<#5ad0e6ff>Molina Tấn Công<> — Tạo <#ffb900ff>3<> đợt tấn công. Mỗi đợt gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>76 + 36% AP<> sát thương phép và làm chậm tướng địch <#ef5350ff>20%<> trong <#ffb900ff>0.6 giây<>. Trúng hai đợt liên tiếp khiến cùng một tướng choáng trong <#ffb900ff>0.7 giây<>, tối đa một lần mỗi lượt dùng. Hồi chiêu <#ffb900ff>36 giây<>."
+      },
+      "mlbb_layla": {
+        "name": "Layla",
+        "attack": "Bắn một viên đạn gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Súng Hắc Ám<> — Đòn đánh thường và kỹ năng trúng trực tiếp gây thêm tối đa <#ffb900ff>12%<> sát thương vật lý theo khoảng cách. Hiệu ứng này không áp dụng lên công trình.",
+        "skill": "<#5ad0e6ff>Bom Hắc Ám<> — Bắn một viên đạn có thể chí mạng, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>72 + 70% AD<> sát thương vật lý cho kẻ địch đầu tiên trúng đạn. Khi trúng, tầm đánh thường và Đạn Hư Không tăng <#ffb900ff>8<> trong <#ffb900ff>3 giây<>. Layla nhận tối đa <#ffb900ff>35%<> tốc độ di chuyển, giảm dần trong <#ffb900ff>1,2 giây<> hoặc <#ffb900ff>2,4 giây<> nếu trúng tướng. Hồi chiêu <#ffb900ff>7 giây<>.",
+        "skill2": "<#5ad0e6ff>Đạn Hư Không<> — Bắn một quả cầu gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>58 + 55% AD<> sát thương vật lý lên mục tiêu và kẻ địch xung quanh. Mục tiêu chính bị đánh dấu trong <#ffb900ff>3 giây<>. Lần tiếp theo Layla đánh trúng trực tiếp mục tiêu có dấu ấn, dấu ấn phát nổ, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>32 + 30% AD<> sát thương vật lý xung quanh và làm choáng tướng trong <#ffb900ff>0,25 giây<>. Hồi chiêu <#ffb900ff>9 giây<>.",
+        "ult": "<#5ad0e6ff>Hủy Diệt Cuồng Phong<> — Tụ lực rồi bắn một luồng năng lượng xuyên qua kẻ địch, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>130 + 105% AD<> sát thương vật lý. Tầm đánh thường và Đạn Hư Không tăng ở cấp <#ffb900ff>5, 9 và 12<>. Hồi chiêu <#ffb900ff>46 giây<>."
+      },
+      "mlbb_moskov": {
+        "name": "Moskov",
+        "attack": "Ném thương, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Thương Tĩnh Lặng<> — Thương từ đòn đánh thường xuyên qua mục tiêu đầu tiên, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–88% AD<> sát thương vật lý theo cấp lên tối đa <#ffb900ff>2<> kẻ địch phía sau. Mỗi đòn gây sát thương cho mục tiêu đầu tiên giảm <#ffb900ff>0,3 giây<> hồi chiêu của Vực Sâu Dịch Chuyển và Thương Đau Khổ. Công trình chỉ chịu sát thương đòn đánh thường.",
+        "skill": "<#5ad0e6ff>Vực Sâu Dịch Chuyển<> — Dịch chuyển một đoạn ngắn và tăng <#ffb900ff>25%<> tốc đánh trong <#ffb900ff>2,5 giây<>. Thương ném trong thời gian này gây thêm <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10% AD<> sát thương vật lý lên kẻ địch phía sau mục tiêu đầu tiên. Hồi chiêu <#ffb900ff>8 giây<>.",
+        "skill2": "<#5ad0e6ff>Thương Đau Khổ<> — Ném thương vào tướng địch, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>80 + 65% AD<> sát thương vật lý và đẩy lùi. Nếu va vào tường, mục tiêu bị choáng trong <#ffb900ff>0,8 giây<>. Nếu va vào một tướng địch khác trước, cả hai chịu thêm <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>38 + 35% AD<> sát thương vật lý và bị choáng trong <#ffb900ff>0,8 giây<>. Hồi chiêu <#ffb900ff>11 giây<>.",
+        "ult": "<#5ad0e6ff>Thương Hủy Diệt<> — Ném thương tầm xa xuyên qua kẻ địch, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>150 + 100% AD<> sát thương vật lý. Tướng địch bị làm chậm <#ffb900ff>30%<> trong <#ffb900ff>0,75–1,5 giây<> tùy theo quãng đường thương bay. Trúng tướng đầu tiên sẽ hồi ngay Vực Sâu Dịch Chuyển. Kẻ địch trúng sau đó chịu thêm <#ffb900ff>10%<> sát thương. Hồi chiêu <#ffb900ff>48 giây<>."
+      },
+      "mlbb_harley": {
+        "name": "Harley",
+        "attack": "Bắn một viên đạn phép gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>40 + 40% AD + 45% AP<> sát thương phép. Gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ffb900ff>100% AD<> sát thương vật lý lên công trình.",
+        "passive": "<#5ad0e6ff>Bậc Thầy Ma Thuật<> — Mỗi đòn đánh trúng trực tiếp làm mất máu giúp Harley tăng <#ffb900ff>5%<> tốc đánh và giảm <#ffb900ff>2<> kháng phép của mục tiêu trong <#ffb900ff>3 giây<>. Mỗi hiệu ứng cộng dồn tối đa <#ffb900ff>5<> lần. Đòn trúng tiếp theo làm mới thời gian hiệu lực. Không kích hoạt khi đánh công trình.",
+        "skill": "<#5ad0e6ff>Ảo Thuật Bài<> — Ném <#ffb900ff>3<> đợt, mỗi đợt <#ffb900ff>3<> lá bài. Mỗi lá gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>38 + 20% AP<> sát thương phép lên kẻ địch đầu tiên trúng phải. Khi cùng một mục tiêu đã trúng <#ffb900ff>3<> lá, các lá còn lại của lần tung chiêu đó chỉ gây nửa sát thương lên mục tiêu này. Hồi chiêu <#ffb900ff>8 giây<>.",
+        "skill2": "<#5ad0e6ff>Thoát Hiểm Không Gian<> — Lướt tức thời và để lại mũ ở điểm xuất phát. Tái kích hoạt trong <#ffb900ff>3,5 giây<> để quay về vị trí chiếc mũ. Tăng <#ffb900ff>30%<> tốc chạy rồi giảm dần về mức cũ trong <#ffb900ff>1,5 giây<>. Quay về vẫn giữ thời gian hồi từ lần dùng đầu. Hồi chiêu <#ffb900ff>11 giây<>.",
+        "ult": "<#5ad0e6ff>Ma Thuật Chết Chóc<> — Phóng một vòng lửa xuyên qua các đơn vị khác tới tướng địch, gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>85 + 55% AP<> sát thương phép. Mục tiêu bị làm chậm <#ffb900ff>30%<> trong <#ffb900ff>0,75 giây<>, sau đó <#ffb900ff>15%<> trong <#ffb900ff>0,75 giây<>. Sau <#ffb900ff>4 giây<>, vòng lửa gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#ffb900ff>65 + 40% AP<> sát thương phép cộng thêm <#ffb900ff>25%<> lượng máu mà đạn đánh thường và bài của Harley đã lấy đi khi mục tiêu bị đánh dấu. Sát thương cộng thêm tối đa <#ffb900ff>110<>. Hồi chiêu <#ffb900ff>42 giây<>."
       }
     },
     "skill_name": {
@@ -3959,11 +4517,45 @@
         "skill2": "Lao Tới",
         "ult": "Tam Liên Trảm"
       },
+      "mlbb_argus": {
+        "passive": "Hiếu Chiến",
+        "skill1": "Móng Vuốt Ma Quỷ",
+        "skill2": "Kiếm Thiên Thạch",
+        "ult": "Ác Quỷ Vĩnh Hằng"
+      },
       "mlbb_miya": {
         "passive": "Nguyệt Phúc",
         "skill1": "Nguyệt Tiễn",
         "skill2": "Tiễn Nguyệt Thực",
         "ult": "Ẩn Nguyệt"
+      },
+      "mlbb_nana": {
+        "attack": "Boomerang",
+        "passive": "Món Quà Của Molina",
+        "skill1": "Boomerang Ma Thuật",
+        "skill2": "Nụ Hôn Molina",
+        "ult": "Molina Tấn Công"
+      },
+      "mlbb_layla": {
+        "attack": "Đòn đánh thường",
+        "passive": "Súng Hắc Ám",
+        "skill1": "Bom Hắc Ám",
+        "skill2": "Đạn Hư Không",
+        "ult": "Hủy Diệt Cuồng Phong"
+      },
+      "mlbb_moskov": {
+        "attack": "Đòn đánh thường",
+        "passive": "Thương Tĩnh Lặng",
+        "skill1": "Vực Sâu Dịch Chuyển",
+        "skill2": "Thương Đau Khổ",
+        "ult": "Thương Hủy Diệt"
+      },
+      "mlbb_harley": {
+        "attack": "Đòn đánh thường",
+        "passive": "Bậc Thầy Ma Thuật",
+        "skill1": "Ảo Thuật Bài",
+        "skill2": "Thoát Hiểm Không Gian",
+        "ult": "Ma Thuật Chết Chóc"
       }
     }
   }

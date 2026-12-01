@@ -30,7 +30,7 @@
     "attack": 4,
     "magic_power": 4,
     "hp": 115,
-    "defence": 4,
+    "defence": 6,
     "magic_resistance": 3,
     "move_speed": 0,
     "hp_regen": 0,

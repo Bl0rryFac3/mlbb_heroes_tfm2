@@ -1,0 +1,350 @@
+{
+  "facing": "right",
+  "source_foot_pivot": [
+    34,
+    58
+  ],
+  "body_pivot": [
+    47,
+    65
+  ],
+  "body_ticks": {
+    "idle": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "run": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "hit": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dead": [
+      3,
+      4,
+      5,
+      5,
+      6,
+      6,
+      5,
+      5,
+      30
+    ],
+    "attack": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      5
+    ],
+    "skill": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      7
+    ],
+    "skill2": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      5
+    ],
+    "ult": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      4,
+      8
+    ]
+  },
+  "owner_filenames": {
+    "moskov-hit.png": "pixellab-Animate-a-quick-hit-reaction-u-1796110375719.png",
+    "moskov-death.png": "pixellab-Animate-a-one-shot-defeat-usin-1796110403121.png"
+  },
+  "release_ticks": {
+    "attack": 20,
+    "skill": 14,
+    "skill2": 13,
+    "ult": 25
+  },
+  "basic_spear": {
+    "source": "skill2-projectile.png",
+    "cel": 1,
+    "crop": [
+      13,
+      33,
+      70,
+      44
+    ],
+    "release_hand": [
+      59,
+      34
+    ],
+    "tip_pivot": [
+      30,
+      4
+    ]
+  },
+  "recovery": {
+    "attack": 30,
+    "skill": 24,
+    "skill2": 24,
+    "ult": 40
+  },
+  "unshipped": {
+    "shadow": "pixellab-Use-the-master-silhouette-with-1796100673819.png",
+    "recast": "moskov-ultrecast.png",
+    "recast_cels": 9
+  },
+  "moskov-idle": {
+    "sha256": "93bc3ecdcec5fb91a7c9ea9c8dc26caa5ac83b39373b37f12596bbcb5375a59a",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "moskov-walk": {
+    "sha256": "725b800cf40fb293b1c77138970245c14346679b8eaf9e55cdab9d3ba013a012",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "moskov-hit": {
+    "sha256": "3061e26cbba63db14be9504ddd726f6138a5a38f0a21acaff4d53592801b3362",
+    "sheet": [
+      216,
+      144
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "moskov-death": {
+    "sha256": "8f910e4f8dd5f72cfcb10b57d22f742a86a6c8faa581449a0af0fac6997bfc5c",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "moskov-basic": {
+    "sha256": "b2a90560b51907ed0b209276a633647cee82ee63a4e3bdfeb57433e5e9f83fc2",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "moskov-skill1": {
+    "sha256": "dbb4dcd8c158550c2bd62b3ef0951f51864210c1aadea3840ddc4a0ffe9746a8",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "moskov-skill2": {
+    "sha256": "a3490e609dfb89659e8708dcb114769c38e8b7b64cdd7741ce129387f52aa738",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "moskov-ult": {
+    "sha256": "6e7a31791004798eb70ce818d062c809442d3a1962f166acc42dbf75f07fc3f1",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "skill2-projectile": {
+    "sha256": "d25cb54a2b57316189ab33b7f8392f3f70e41f2431b49e42d5509be5f4384b34",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied_cels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "ult-vfx": {
+    "sha256": "76a8664de733c97c174678a2edf0339b4a84600e41ffe2d3198f425be59c20c0",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied_cels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "skill2-collision": {
+    "sha256": "e341e11eac2e551ddc5557d7da0009f41b9af1c8f8a2b2524f2633a700ea9ffc",
+    "sheet": [
+      72,
+      72
+    ],
+    "cell": [
+      24,
+      24
+    ],
+    "occupied_cels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "skill1-trail": {
+    "sha256": "d0721e0494c7c7ef96d3651fc81acd627f50e9cab73cc818d173512759d13e31",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied_cels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ]
+  },
+  "icon_sources": {
+    "passive": "https://mobile-legends.fandom.com/wiki/File:Spear_of_Quiescence.png",
+    "skill": "https://mobile-legends.fandom.com/wiki/File:Abyss_Walker.png",
+    "skill2": "https://mobile-legends.fandom.com/wiki/File:Spear_of_Misery.png",
+    "ult": "https://mobile-legends.fandom.com/wiki/File:Spear_of_Destruction.png"
+  },
+  "voice_sources": {
+    "basic": "https://mobile-legends.fandom.com/wiki/File:Audio311-basic03.ogg",
+    "skill": "https://mobile-legends.fandom.com/wiki/File:Audio311-skill01.ogg",
+    "skill2": "https://mobile-legends.fandom.com/wiki/File:Audio311-skill02.ogg",
+    "ult": "https://mobile-legends.fandom.com/wiki/File:Audio311-ult01.ogg"
+  }
+}

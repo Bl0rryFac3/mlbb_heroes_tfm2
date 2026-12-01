@@ -2,11 +2,11 @@
   "mod_id": "mlbb_heroes",
   "name": "MLBB Heroes",
   "author": "Bl0rryFac3",
-  "version": "1.1.213",
+  "version": "1.1.227",
   "mod_type": "native",
   "contains_code": true,
-  "last_updated": "2026-11-30",
-  "description": "Adds 35 Mobile Legends heroes to Teamfight Manager 2, including Miya the Moonlight Archer.",
+  "last_updated": "2026-12-01",
+  "description": "Adds 40 Mobile Legends heroes to Teamfight Manager 2 with animated sprites, skill effects, and tooltips in eight languages.",
   "dependencies": [
     {
       "mod_id": "base",

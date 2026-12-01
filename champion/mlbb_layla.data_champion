@@ -1,0 +1,617 @@
+{
+  "id": "mlbb_layla",
+  "category": "Range",
+  "tags": [
+    "AD",
+    "Range",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/layla",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 780,
+    "attack": 94,
+    "magic_power": 0,
+    "defence": 19,
+    "magic_resistance": 18,
+    "move_speed": 1080,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 90,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 3,
+    "magic_resistance": 2,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_layla_skill",
+    "asset/mlbb_heroes/icons/mlbb_layla_skill2",
+    "asset/mlbb_heroes/icons/mlbb_layla_ult"
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_layla_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_spark",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_spark",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_impact",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_impact",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_burst",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_burst",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_5",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_6",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_7",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_mark_8",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_mark",
+      "tag": "8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_5",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_6",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_7",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_8",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_9",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_10",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_11",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_12",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_13",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "13",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_14",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "14",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_15",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "15",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_16",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "16",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_17",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "17",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_18",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "18",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_19",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "19",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_20",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "20",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_21",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "21",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_22",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "22",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_aim_23",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_aim",
+      "tag": "23",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_5",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_6",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_7",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_8",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_9",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_10",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_11",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_12",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_13",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_14",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_15",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_16",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "16",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_17",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "17",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_18",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "18",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_19",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "19",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_20",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "20",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_21",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "21",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_22",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "22",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_layla_beam_23",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_beam",
+      "tag": "23",
+      "z": 3,
+      "is_follow": false
+    }
+  ],
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "mlbb_layla_bolt",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_bolt",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_layla_slug",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_slug",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_layla_orb",
+      "anim": "asset/mlbb_heroes/effects/mlbb_layla_orb",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    }
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_layla.attack",
+    "start_timing": 8,
+    "duration": 24,
+    "cooltime": 63,
+    "range": 68000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_layla_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_layla.skill",
+    "start_timing": 10,
+    "duration": 28,
+    "cooltime": 420,
+    "range": 96000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_layla_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_layla.skill2",
+    "start_timing": 13,
+    "duration": 31,
+    "cooltime": 540,
+    "range": 68000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_layla_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_layla.ult",
+    "start_timing": 0,
+    "duration": 44,
+    "cooltime": 2760,
+    "range": 125000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyChampion",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_layla_ult"
+    }
+  }
+}

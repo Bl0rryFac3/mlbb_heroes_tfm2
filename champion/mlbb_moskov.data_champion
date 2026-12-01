@@ -1,0 +1,345 @@
+{
+  "id": "mlbb_moskov",
+  "category": "Range",
+  "tags": [
+    "AD",
+    "Range",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/moskov",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 820,
+    "attack": 92,
+    "magic_power": 0,
+    "defence": 19,
+    "magic_resistance": 18,
+    "move_speed": 1080,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 90,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 3,
+    "magic_resistance": 2,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_moskov_skill",
+    "asset/mlbb_heroes/icons/mlbb_moskov_skill2",
+    "asset/mlbb_heroes/icons/mlbb_moskov_ult"
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_moskov_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_collision",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_collision",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_arrival",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_arrival",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_5",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_6",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_7",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_8",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_9",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_10",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_11",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_12",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_13",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_14",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_15",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_16",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "16",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_17",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "17",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_18",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "18",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_19",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "19",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_20",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "20",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_21",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "21",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_22",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "22",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_moskov_departure_23",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_departure",
+      "tag": "23",
+      "z": 2,
+      "is_follow": false
+    }
+  ],
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "mlbb_moskov_spear",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_spear",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_moskov_misery_spear",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_misery_spear",
+      "tag": "play",
+      "z": 2,
+      "repeat": false
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_moskov_destruction_spear",
+      "anim": "asset/mlbb_heroes/effects/mlbb_moskov_destruction_spear",
+      "tag": "play",
+      "z": 2,
+      "repeat": false
+    }
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_moskov.attack",
+    "start_timing": 20,
+    "duration": 30,
+    "cooltime": 56,
+    "range": 60000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_moskov_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_moskov.skill",
+    "start_timing": 14,
+    "duration": 24,
+    "cooltime": 480,
+    "range": 33000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyChampion",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_moskov_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_moskov.skill2",
+    "start_timing": 13,
+    "duration": 24,
+    "cooltime": 660,
+    "range": 57000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyChampion",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_moskov_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_moskov.ult",
+    "start_timing": 25,
+    "duration": 40,
+    "cooltime": 2880,
+    "range": 200000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_moskov_ult"
+    }
+  }
+}
