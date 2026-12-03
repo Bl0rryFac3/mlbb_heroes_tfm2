@@ -1,9 +1,18 @@
 {
   "entries": {
     "mlbb_minotaur": {
-      "face": {"x": 0, "y": -38},
-      "center": {"x": 0, "y": -16},
-      "banpick_center": {"x": 0, "y": -11}
+      "face": {
+        "x": 0,
+        "y": -38
+      },
+      "center": {
+        "x": 0,
+        "y": -16
+      },
+      "banpick_center": {
+        "x": 0,
+        "y": -11
+      }
     },
     "mlbb_aldous": {
       "face": {
@@ -370,9 +379,18 @@
       }
     },
     "mlbb_xborg": {
-      "face": {"x": 0, "y": -38},
-      "center": {"x": 0, "y": -20},
-      "banpick_center": {"x": 0, "y": -18}
+      "face": {
+        "x": 0,
+        "y": -38
+      },
+      "center": {
+        "x": 0,
+        "y": -20
+      },
+      "banpick_center": {
+        "x": 0,
+        "y": -18
+      }
     },
     "mlbb_yu_zhong": {
       "face": {
@@ -428,6 +446,20 @@
       "banpick_center": {
         "x": 0,
         "y": -12
+      }
+    },
+    "mlbb_nolan": {
+      "face": {
+        "x": 0,
+        "y": -38
+      },
+      "center": {
+        "x": 0,
+        "y": -16
+      },
+      "banpick_center": {
+        "x": 0,
+        "y": -11
       }
     }
   }

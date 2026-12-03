@@ -1,0 +1,335 @@
+{
+  "id": "mlbb_nolan",
+  "category": "Assassin",
+  "tags": [
+    "AD",
+    "Melee",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/nolan",
+  "anim_prefix": "",
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_0",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_1",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_2",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_3",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_4",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_5",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_6",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_7",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_8",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_9",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_10",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_open_11",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_open",
+      "tag": "11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_0",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_1",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_2",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_3",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_4",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_5",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_6",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_7",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_8",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_9",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_10",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_idle_11",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_idle",
+      "tag": "11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_arm",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_arm",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_rift_burst",
+      "anim": "asset/mlbb_heroes/effects/nolan_rift_burst",
+      "tag": "play",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_leap_right",
+      "anim": "asset/mlbb_heroes/effects/nolan_leap",
+      "tag": "right",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_nolan_leap_left",
+      "anim": "asset/mlbb_heroes/effects/nolan_leap",
+      "tag": "left",
+      "z": 0,
+      "is_follow": false
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_nolan_passive"
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_nolan_skill",
+    "asset/mlbb_heroes/icons/mlbb_nolan_skill2",
+    "asset/mlbb_heroes/icons/mlbb_nolan_ult"
+  ],
+  "stat": {
+    "hp": 820,
+    "attack": 94,
+    "magic_power": 0,
+    "defence": 24,
+    "magic_resistance": 21,
+    "move_speed": 1085,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 100,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "start_timing": 10,
+    "duration": 26,
+    "cooltime": 58,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "description": "#asset/base/text/champion?description.mlbb_nolan.attack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nolan_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "start_timing": 10,
+    "duration": 25,
+    "cooltime": 300,
+    "range": 32000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_nolan.skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nolan_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "start_timing": 7,
+    "duration": 26,
+    "cooltime": 390,
+    "range": 30000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_nolan.skill2",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nolan_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "start_timing": 8,
+    "duration": 38,
+    "cooltime": 1680,
+    "range": 29000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_nolan.ult",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nolan_ult"
+    }
+  }
+}

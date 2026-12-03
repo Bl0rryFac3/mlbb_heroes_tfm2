@@ -1,0 +1,455 @@
+{
+  "source_facing": "right",
+  "source_foot_pivot": [
+    35,
+    61
+  ],
+  "packed_pivot": [
+    48,
+    67
+  ],
+  "basic": "Wand poses from S1 plus separate projectile from harley-basic attack.png",
+  "anchors": {
+    "wand_world": 9000,
+    "hat": "original foot position",
+    "ring": "target ground"
+  },
+  "release_ticks": {
+    "attack": 8,
+    "cards": [
+      8,
+      19,
+      30
+    ],
+    "blink": 6,
+    "ring": 12
+  },
+  "impact": "first swept collision for cards; native target contact for bolt and ring",
+  "detonation_after_contact": 240,
+  "removed": {
+    "skill": "baked card groups in cels 5–7",
+    "skill2": "particle-only cels 6–7",
+    "skill2_return": "three hat-only cels, two blanks",
+    "ult": "airborne ring in cels 8–9",
+    "card_vfx": "grouped cards and flash cels"
+  },
+  "harley-idle.png": {
+    "sha256": "d9d6fa9def544a3eb555d0760103944a273fe3668ad2b2709e817e61db8e8b0f",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "harley-walk.png": {
+    "sha256": "64500e67304384ee50ca273440d8ee3be491facd316f41846b207a13556ae533",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "Harley-hit.png": {
+    "sha256": "90a04b54ebf212698e1d9651fff2a450020b85d000c35b5dc32f5f7b42ecd983",
+    "sheet": [
+      216,
+      144
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "harley-death.png": {
+    "sha256": "e8a3667c8f54e9ad6d819114d43c7eb6e41a48031e64a7063ddc4c8934d3fc64",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "harley-skill1.png": {
+    "sha256": "0964d983f7cb7715b110a9dd0ff7b594105aeaa784d13e8b1af22a2ad9fe373a",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "harley -skill2.png": {
+    "sha256": "7708f6273fa3a72e560c423cb8462849a035972c870168758411d29f0296bba0",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "harley-ult.png": {
+    "sha256": "56242640549b6c4ad130331b9431b99cbc9f613fce7ce4abd02034f1cb93f097",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "harley-skill2recast.png": {
+    "sha256": "6290819865504d69d6ae5b0c074da27d1ea79efcecfed96d75ce83f927a41a42",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9
+    ]
+  },
+  "body_timing_ticks": {
+    "idle": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "run": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "hit": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dead": [
+      4,
+      4,
+      5,
+      5,
+      5,
+      6,
+      6,
+      5,
+      24
+    ],
+    "skill": [
+      2,
+      2,
+      2,
+      2,
+      11,
+      11,
+      5,
+      3,
+      4
+    ],
+    "skill2": [
+      2,
+      2,
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      3
+    ],
+    "ult": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      7
+    ],
+    "attack": [
+      3,
+      3,
+      2,
+      4,
+      4,
+      4
+    ],
+    "skill2_return": [
+      3,
+      4,
+      3,
+      6
+    ]
+  },
+  "harley-basic attack.png": {
+    "sha256": "1deae2ec55fa6a6dcdf810474b6d73aff11c3fd908bec385edd88ff2da667e5b",
+    "sheet": [
+      72,
+      48
+    ],
+    "cell": [
+      24,
+      24
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "contact-vfx.png": {
+    "sha256": "d5a0a71b06e30880b5c76cae19cfcf888083db78c48f2352383175789aa88c89",
+    "sheet": [
+      72,
+      48
+    ],
+    "cell": [
+      24,
+      24
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "smoke-vfx.png": {
+    "sha256": "4ccad4a1c379c324717db7a1858ee7293f849f77cfda7841fdf04403e4093848",
+    "sheet": [
+      72,
+      48
+    ],
+    "cell": [
+      24,
+      24
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "skill2-vfx.png": {
+    "sha256": "158c995495cdf125f3a1f7dce02e443318e3900e5ad8b1d2b089fb8ace7a03bb",
+    "sheet": [
+      120,
+      48
+    ],
+    "cell": [
+      40,
+      24
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "skill1card-vfx.png": {
+    "sha256": "12b8d4ba4404bd63ac1f4eba551d48718e485d7153f55959912641517ad4f8fe",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "ult flight-vfx.png": {
+    "sha256": "20a846e20938e76d1d63f58ddd28917b0424939acce0626b71648f8a90ceef70",
+    "sheet": [
+      192,
+      96
+    ],
+    "cell": [
+      64,
+      32
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "ult detonation-vfx.png": {
+    "sha256": "9d67058fe085981ef0347ab52f26475ccb1ff2d8532618053f21652e37578a6c",
+    "sheet": [
+      192,
+      96
+    ],
+    "cell": [
+      64,
+      32
+    ],
+    "occupied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "icon_media": {
+    "passive": "harley-4240.webp",
+    "skill": "harley-4210.webp",
+    "skill2": "harley-4220.webp",
+    "ult": "harley-4230.webp"
+  },
+  "effect_sounds": {
+    "card_wave": [
+      "mlbb_gusion_sfx_s1_throw",
+      0.24
+    ],
+    "card_contact": [
+      "mlbb_gusion_sfx_attack",
+      0.16
+    ],
+    "ring_pulse": [
+      "mlbb_gusion_sfx_s1_recast",
+      0.1
+    ]
+  }
+}

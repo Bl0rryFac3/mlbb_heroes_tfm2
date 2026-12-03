@@ -1,0 +1,528 @@
+{
+  "id": "mlbb_harley",
+  "category": "Magician",
+  "tags": [
+    "AP",
+    "Range"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/harley",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 760,
+    "attack": 72,
+    "magic_power": 62,
+    "defence": 20,
+    "magic_resistance": 20,
+    "move_speed": 1100,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 95,
+    "attack": 4,
+    "magic_power": 8,
+    "defence": 3,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_harley_skill",
+    "asset/mlbb_heroes/icons/mlbb_harley_skill2",
+    "asset/mlbb_heroes/icons/mlbb_harley_ult"
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_harley_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_contact",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_contact",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_smoke",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_smoke",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_hat_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_hat",
+      "tag": "0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_hat_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_hat",
+      "tag": "1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_hat_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_hat",
+      "tag": "2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_hat_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_hat",
+      "tag": "3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_hat_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_hat",
+      "tag": "4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_5",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_6",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_7",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_8",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_9",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_10",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_11",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_12",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_13",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_14",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_15",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_16",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "16",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_17",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "17",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_18",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "18",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_19",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "19",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_20",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "20",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_21",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "21",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_22",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "22",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_23",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "23",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_24",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "24",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_25",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "25",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_26",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "26",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_27",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "27",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_28",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "28",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_29",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "29",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_30",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "30",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_31",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "31",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_32",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "32",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_33",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "33",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_34",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "34",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_card_35",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_card",
+      "tag": "35",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_ring_attached_0",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_attached",
+      "tag": "0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_ring_attached_1",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_attached",
+      "tag": "1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_ring_attached_2",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_attached",
+      "tag": "2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_ring_attached_3",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_attached",
+      "tag": "3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_ring_attached_4",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_attached",
+      "tag": "4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_ring_attached_5",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_attached",
+      "tag": "5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_harley_detonation",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_detonation",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    }
+  ],
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "mlbb_harley_bolt",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_bolt",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_harley_ring_flight",
+      "anim": "asset/mlbb_heroes/effects/mlbb_harley_ring_flight",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    }
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_harley.attack",
+    "start_timing": 8,
+    "duration": 20,
+    "cooltime": 76,
+    "range": 52000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_harley_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_harley.skill",
+    "start_timing": 8,
+    "duration": 42,
+    "cooltime": 480,
+    "range": 64000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_harley_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_harley.skill2",
+    "start_timing": 6,
+    "duration": 24,
+    "cooltime": 660,
+    "range": 36000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyChampion",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_harley_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_harley.ult",
+    "start_timing": 12,
+    "duration": 27,
+    "cooltime": 2520,
+    "range": 72000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyChampion",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_harley_ult"
+    }
+  }
+}

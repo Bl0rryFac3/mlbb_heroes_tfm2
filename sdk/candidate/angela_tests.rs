@@ -379,7 +379,7 @@ fn wave_travels_heals_and_hits_once_with_mark_slow() {
     h.step(10);
     assert!(h.damage.is_empty());
     h.step(18);
-    assert_eq!(h.damage, [(1, 2, 97)]);
+    assert_eq!(h.damage, [(1, 2, 82)]);
     assert!(h.heals.contains(&(3, 69)));
     assert!(h.e[&2]
         .buffs
@@ -423,7 +423,7 @@ fn attach_shields_once_banishes_and_casts_from_the_host_without_moving_angela() 
     assert!(h
         .damage
         .iter()
-        .any(|&(c, t, n)| c == 1 && t == 2 && n == 97));
+        .any(|&(c, t, n)| c == 1 && t == 2 && n == 82));
     assert!(h.heals.contains(&(3, 69)));
     assert!(h.e[&3].buffs.iter().any(|b| b.name() == smart_name(1)));
     assert!(h.views.iter().any(|(n, _)| n == "angela_attached_doll"));

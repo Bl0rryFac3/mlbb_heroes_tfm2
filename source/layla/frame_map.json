@@ -1,0 +1,376 @@
+{
+  "body_facing": "right",
+  "body_pivot": [
+    48,
+    65
+  ],
+  "source_muzzle": [
+    62,
+    38
+  ],
+  "body_ticks": {
+    "idle": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "run": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "hit": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dead": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      24
+    ],
+    "attack": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    "skill": [
+      5,
+      5,
+      3,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "skill2": [
+      6,
+      7,
+      3,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "ult": [
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      4,
+      5,
+      14
+    ]
+  },
+  "release_ticks": {
+    "attack": 8,
+    "skill": 10,
+    "skill2": 13,
+    "ult": 25
+  },
+  "layla-idle": {
+    "sha256": "40e75df6a4bdadc1dd8e8dd48653747eaf497bdf9e9ccaac0a548a4aa404c570",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "layla-walk": {
+    "sha256": "4cec14d23a0353c10b29c462874e1b72995acefded26ce7a46aceaa1c252e4dd",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "layla-hit": {
+    "sha256": "5b90b492d94dafae189a936fd2a8965c6fa5e83498400f1dfa50ad1f1e04c8c3",
+    "sheet": [
+      216,
+      144
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "layla-death": {
+    "sha256": "b5274640301b612f7e842a6265b60b0f4038ddfce8f48e77ae09732ba58fbdb0",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "layla-basic": {
+    "sha256": "d4977819c9f2fb500a8dd355cfdd739530614332847768b4f19a2fd957e0353e",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "layla-skill1": {
+    "sha256": "2bfac9f9e5f7686134f9e92fd326bb3deaaff6cea9fb614a443dfaf258edfb41",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "layla-skill2": {
+    "sha256": "2bfac9f9e5f7686134f9e92fd326bb3deaaff6cea9fb614a443dfaf258edfb41",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "layla-ult": {
+    "sha256": "a33a934edeb4f2bd157597725c0afd5a1fbffbbcd55b11099161cc6bc0c6a725",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "Basic bolt-vfx": {
+    "sha256": "bab5f9bd6ea592bdb7f933d200f80178023db022d1b9b10ba890cc39ca5927b2",
+    "sheet": [
+      72,
+      32
+    ],
+    "cell": [
+      24,
+      16
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "S1 slug  impact-vfx": {
+    "sha256": "45558fb663dca728ba2920fb9ba1e795bbe327c5e3b2fcffcc594b727179185c",
+    "sheet": [
+      96,
+      40
+    ],
+    "cell": [
+      32,
+      20
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "S2 orb-vfx": {
+    "sha256": "ec463b4a3858e21d7952eda194f60727b06aca1a3c95cd66fadb6e5628fa915e",
+    "sheet": [
+      72,
+      48
+    ],
+    "cell": [
+      24,
+      24
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "basic contact-vfx": {
+    "sha256": "7a3f024f791ff3c8ce3728196cef245637983daaee130c3b86bdcd67c10f0160",
+    "sheet": [
+      60,
+      40
+    ],
+    "cell": [
+      20,
+      20
+    ],
+    "occupied": 3,
+    "blank": 3
+  },
+  "layla_s1_impact-vfx": {
+    "sha256": "271e56b01f9eee59796dba630f0f8866d70fecbd57660cd5fd2843b3b01d1733",
+    "sheet": [
+      96,
+      64
+    ],
+    "cell": [
+      32,
+      32
+    ],
+    "occupied": 4,
+    "blank": 2
+  },
+  "S2 follow-up burst-vfx": {
+    "sha256": "79d09dac9929ed404c3e558df1a427e746663873ad1cf66a55444fa72b4b3de0",
+    "sheet": [
+      96,
+      64
+    ],
+    "cell": [
+      32,
+      32
+    ],
+    "occupied": 4,
+    "blank": 2
+  },
+  "s2 mark-vfx": {
+    "sha256": "19029381a702ffe06ba26a14165c6d65e4f671335d52c704a3a351100825cdf4",
+    "sheet": [
+      72,
+      72
+    ],
+    "cell": [
+      24,
+      24
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "Ult aim lane-vfx": {
+    "sha256": "dded27fd74eab0f49732b66b71bd76536b83f62b03d33fa934a8adb98d0fc047",
+    "sheet": [
+      192,
+      72
+    ],
+    "cell": [
+      64,
+      24
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "ult beam-vfx": {
+    "sha256": "91e68e0946bcb318eea346848b35ed754aed03ca5ca97a152f52f428d011cebf",
+    "sheet": [
+      192,
+      72
+    ],
+    "cell": [
+      64,
+      24
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "beam_vfx": {
+    "source": "ult beam-vfx.png",
+    "source_frames": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "duration_ticks": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "width_pixels": [
+      18,
+      25,
+      30,
+      27,
+      20,
+      9,
+      3
+    ],
+    "horizontal_strip": [
+      4,
+      50,
+      129,
+      82
+    ]
+  },
+  "icon_sources": {
+    "passive": "https://metammo.com/images/mlbb/skills/layla-1840.webp",
+    "skill": "https://mobile-legends.fandom.com/wiki/File:Malefic_Bomb.png",
+    "skill2": "https://mobile-legends.fandom.com/wiki/File:Void_Projectile.png",
+    "ult": "https://mobile-legends.fandom.com/wiki/File:Destruction_Rush.png"
+  },
+  "voice_sources": {
+    "basic": "https://mobile-legends.fandom.com/wiki/File:Audio181-basic01.ogg",
+    "skill": "https://mobile-legends.fandom.com/wiki/File:Audio181-skill01.ogg",
+    "skill2": "https://mobile-legends.fandom.com/wiki/File:Audio181-skill02.ogg",
+    "ult": "https://mobile-legends.fandom.com/wiki/File:Audio181-ult02.ogg"
+  }
+}

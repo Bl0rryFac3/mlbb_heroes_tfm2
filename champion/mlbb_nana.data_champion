@@ -1,0 +1,788 @@
+{
+  "id": "mlbb_nana",
+  "category": "Magician",
+  "sprite": "asset/mlbb_heroes/sprite/nana_carrier",
+  "anim_prefix": "",
+  "tags": [
+    "AP",
+    "Magic",
+    "Range",
+    "CC"
+  ],
+  "stat": {
+    "attack": 76,
+    "magic_power": 60,
+    "hp": 800,
+    "defence": 20,
+    "magic_resistance": 24,
+    "move_speed": 1040,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "attack": 3,
+    "magic_power": 8,
+    "hp": 95,
+    "defence": 3,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_nana_skill",
+    "asset/mlbb_heroes/icons/mlbb_nana_skill2",
+    "asset/mlbb_heroes/icons/mlbb_nana_ult"
+  ],
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "nana_boom_0",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_1",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_2",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_3",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_4",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_5",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_6",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_7",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_boom_8",
+      "anim": "asset/mlbb_heroes/effects/nana_boom",
+      "tag": "f8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_smooch_warning",
+      "anim": "asset/mlbb_heroes/effects/nana_smooch_warning",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_landing",
+      "anim": "asset/mlbb_heroes/effects/nana_landing",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_blitz_warning",
+      "anim": "asset/mlbb_heroes/effects/nana_blitz_warning",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_blitz_paw",
+      "anim": "asset/mlbb_heroes/effects/nana_blitz_paw",
+      "tag": "play",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_0",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_1",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_2",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_3",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_4",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_5",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_6",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_7",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_idle_8",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_idle",
+      "tag": "f8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_0",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_1",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_2",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_3",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_4",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_5",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_6",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_7",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_right_8",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_right",
+      "tag": "f8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_0",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_1",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_2",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_3",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_4",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_5",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_6",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_7",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_seed_left_8",
+      "anim": "asset/mlbb_heroes/effects/nana_seed_left",
+      "tag": "f8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_0",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_1",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_2",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_3",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_4",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_5",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_6",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_7",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_morph_8",
+      "anim": "asset/mlbb_heroes/effects/nana_morph",
+      "tag": "f8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_0",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_1",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_2",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_3",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_4",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_5",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_6",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_7",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_toss_8",
+      "anim": "asset/mlbb_heroes/effects/nana_toss",
+      "tag": "f8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_transform",
+      "anim": "asset/mlbb_heroes/effects/nana_transform",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "nana_contact",
+      "anim": "asset/mlbb_heroes/effects/nana_contact",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    }
+  ],
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "nana_basic_projectile",
+      "anim": "asset/mlbb_heroes/effects/nana_basic_projectile",
+      "tag": "play",
+      "z": 2,
+      "repeat": true
+    }
+  ],
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_gift_ready",
+      "anim": "asset/mlbb_heroes/effects/nana_ready",
+      "tag": "play",
+      "z": 3
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_idle",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "idle",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_run",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "run",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_hit",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "hit",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_attack",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "attack",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_attack_release",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "attack_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill_release",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill2",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill2",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill2_release",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill2_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_ult",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "ult",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_ult_release",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "ult_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_idle_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "idle_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_run_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "run_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_hit_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "hit_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_attack_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "attack_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_attack_release_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "attack_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill_release_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill2_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill2_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_skill2_release_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "skill2_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_ult_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "ult_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_body_ult_release_left",
+      "anim": "asset/mlbb_heroes/effects/nana_body",
+      "tag": "ult_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_gift_idle",
+      "anim": "asset/mlbb_heroes/effects/nana_molina_body",
+      "tag": "idle",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_gift_left",
+      "anim": "asset/mlbb_heroes/effects/nana_molina_body",
+      "tag": "left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_nana_gift_right",
+      "anim": "asset/mlbb_heroes/effects/nana_molina_body",
+      "tag": "right",
+      "z": 1
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_nana_passive",
+    "params": {}
+  },
+  "stack_skill_index": 0,
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_nana.attack",
+    "duration": 26,
+    "cooltime": 90,
+    "range": 64000,
+    "start_timing": 8,
+    "cancelable": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nana_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_nana.skill",
+    "duration": 26,
+    "cooltime": 480,
+    "range": 78000,
+    "start_timing": 12,
+    "cancelable": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nana_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_nana.skill2",
+    "duration": 27,
+    "cooltime": 720,
+    "range": 72000,
+    "start_timing": 18,
+    "cancelable": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nana_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_nana.ult",
+    "duration": 27,
+    "cooltime": 2160,
+    "range": 83000,
+    "start_timing": 12,
+    "cancelable": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_nana_ult"
+    }
+  }
+}

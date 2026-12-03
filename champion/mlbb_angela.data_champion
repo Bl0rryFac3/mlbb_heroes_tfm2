@@ -37,7 +37,7 @@
   "cooltime": 90,
   "start_timing": 6,
   "cancelable": true,
-  "range": 80000,
+  "range": 70000,
   "casting_type": "Targeting",
   "casting_target": "Enemy",
   "attack_type": "BaseAttack",

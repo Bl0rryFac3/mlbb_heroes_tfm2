@@ -1,5 +1,8 @@
 //! Bounded paired-hit bookkeeping and live companion stats. No rendering decisions.
 use super::*;
+
+const POPOL_BASE_HP: usize = 730;
+const POPOL_HP_GROWTH: usize = 90;
 pub(super) const BUFF: &str = "mlbb_popol_cooperation";
 #[derive(Clone, Copy)]
 struct Exchange {
@@ -135,7 +138,7 @@ pub(super) fn companion_stat(sim: &StableSim<'_>, owner: usize) -> StatV1 {
     let level = e.level().saturating_sub(1);
     let stat = e.stat();
     StatV1 {
-        hp: 560 + level * 80 + stat.hp.saturating_sub(700 + level * 90) / 2,
+        hp: 560 + level * 80 + stat.hp.saturating_sub(POPOL_BASE_HP + level * POPOL_HP_GROWTH) / 2,
         defence: stat.defence,
         magic_resistance: stat.magic_resistance,
         ..Default::default()

@@ -4,6 +4,8 @@ use std::{ffi::c_void, mem::size_of, ptr};
 struct Unit {
     pos: (u64, u64),
     health: usize,
+    shield: usize,
+    radius: usize,
     kind: EntityKindV1,
     buffs: Vec<BuffV1>,
     visible: bool,
@@ -14,6 +16,8 @@ impl Unit {
         Self {
             pos,
             health: 2000,
+            shield: 0,
+            radius: 0,
             kind,
             buffs: Vec::new(),
             visible: true,
@@ -28,11 +32,13 @@ struct Host {
     immune: bool,
     origin: SimOriginKindV1,
     damage: Vec<(usize, usize, usize)>,
+    queued_damage: Vec<(usize, usize, usize)>,
     refund: Vec<(u32, usize)>,
     clips: Vec<(usize, String)>,
     control: Vec<(usize, usize, u32, u64)>,
     sounds: Vec<String>,
     queued: Vec<String>,
+    visuals: Vec<String>,
 }
 
 impl Host {
@@ -47,11 +53,13 @@ impl Host {
             immune: false,
             origin: SimOriginKindV1::ClientMatchView,
             damage: Vec::new(),
+            queued_damage: Vec::new(),
             refund: Vec::new(),
             clips: Vec::new(),
             control: Vec::new(),
             sounds: Vec::new(),
             queued: Vec::new(),
+            visuals: Vec::new(),
         }
     }
 
@@ -71,6 +79,8 @@ impl Host {
         table.entity_set_pos = Some(set_position);
         table.entity_kind = Some(kind);
         table.entity_hp = Some(health);
+        table.entity_shield = Some(shield);
+        table.entity_radius = Some(radius);
         table.entity_stat = Some(stat);
         table.entity_buff_count = Some(buff_count);
         table.entity_buff_at = Some(buff_at);
@@ -85,6 +95,7 @@ impl Host {
         table.apply_cc = Some(animate);
         table.sim_origin = Some(origin);
         table.play_sfx = Some(sound);
+        table.play_view_effect = Some(view_effect);
         table.queue_effect = Some(queue);
         let mut context = SimCtxV1 {
             size: size_of::<SimCtxV1>(),
@@ -93,6 +104,46 @@ impl Host {
             frame: ptr::null(),
         };
         f(&mut unsafe { StableSim::from_raw(&mut context).unwrap() })
+    }
+
+    fn edit_state<T>(&mut self, f: impl FnOnce(&mut StableSim<'_>, &mut State) -> T) -> T {
+        self.sim(|sim| {
+            let key = entity_key(sim, 0);
+            let mut state = take(key);
+            let result = f(sim, &mut state);
+            submit_strikes(sim, key, state);
+            result
+        })
+    }
+
+    fn step(&mut self, tick: usize) {
+        self.now = tick;
+        for (submitted, target, raw) in std::mem::take(&mut self.queued_damage) {
+            if submitted >= tick {
+                self.queued_damage.push((submitted, target, raw));
+            } else if self.units[target].health > 0 {
+                let mut damage = raw;
+                self.sim(|sim| Passive.on_attack(sim, 0, 0, target, &mut damage));
+                let unit = &mut self.units[target];
+                let absorbed = unit.shield.min(damage);
+                unit.shield -= absorbed;
+                unit.health = unit.health.saturating_sub(damage - absorbed);
+            }
+        }
+        self.sim(|sim| Passive.on_update(sim, 0, 0, 0));
+    }
+
+    fn bane(&self, index: usize) -> impl Iterator<Item = &BuffV1> {
+        self.units[index]
+            .buffs
+            .iter()
+            .filter(|buff| buff.name() == BANE)
+    }
+}
+
+impl Drop for Host {
+    fn drop(&mut self) {
+        self.sim(|sim| take(entity_key_ro(sim, 0)));
     }
 }
 
@@ -159,6 +210,12 @@ unsafe extern "C" fn health(
 ) -> bool {
     (*hp, *max) = (unit(p, id).health, 2000);
     true
+}
+unsafe extern "C" fn shield(p: *const c_void, id: EntityHandleV1) -> usize {
+    unit(p, id).shield
+}
+unsafe extern "C" fn radius(p: *const c_void, id: EntityHandleV1) -> usize {
+    unit(p, id).radius
 }
 unsafe extern "C" fn stat(_: *const c_void, _: EntityHandleV1, out: *mut StatV1) -> bool {
     *out = StatV1 {
@@ -236,8 +293,8 @@ unsafe extern "C" fn remove_buff(
 unsafe extern "C" fn hurt(p: *mut c_void, _: usize, id: usize, raw: usize, _: usize, _: u32) {
     let h = edit(p);
     if !h.immune {
-        h.units[id].health = h.units[id].health.saturating_sub(raw);
         h.damage.push((h.now, id, raw));
+        h.queued_damage.push((h.now, id, raw));
     }
 }
 unsafe extern "C" fn animate(p: *mut c_void, target: usize, value: *const CcV1) {
@@ -265,6 +322,21 @@ unsafe extern "C" fn sound(
 ) -> bool {
     edit(p)
         .sounds
+        .push(String::from_utf8_lossy(std::slice::from_raw_parts(name, len)).into_owned());
+    true
+}
+unsafe extern "C" fn view_effect(
+    p: *mut c_void,
+    name: *const u8,
+    len: usize,
+    _: usize,
+    _: *const InputTargetV1,
+    _: u64,
+    _: u64,
+    _: u64,
+) -> bool {
+    edit(p)
+        .visuals
         .push(String::from_utf8_lossy(std::slice::from_raw_parts(name, len)).into_owned());
     true
 }
@@ -312,31 +384,136 @@ fn the_wider_orbit_hits_at_its_render_position_and_misses_inside_the_ring() {
     h.units[1].pos = (102_000, 72_000);
     h.units
         .push(Unit::new((92_000, 72_000), EntityKindV1::Champion));
-    let mut ring = Orbit::new(0);
-    h.sim(|sim| assert!(tick_orbit(sim, 0, &mut ring, (72_000., 72_000.))));
+    h.edit_state(|_, state| state.orbit = Some(Orbit::new(0)));
+    h.step(0);
+    assert_eq!(h.units[1].health, 2000);
     assert_eq!(h.damage, [(0, 1, 31)]);
-    assert_eq!(ring.contacts.get(&1), Some(&1));
-    assert!(!ring.contacts.contains_key(&2));
+    h.step(1);
+    assert_eq!(h.units[1].health, 1969);
+    assert_eq!(h.units[2].health, 2000);
+}
+
+#[test]
+fn orbit_reserves_two_hits_before_the_host_resolves_any_damage() {
+    let mut h = Host::new();
+    h.units[1].pos = (72_000, 72_000);
+    h.units[1].radius = 30_000;
+    h.units[1].shield = 100;
+    h.edit_state(|_, state| state.orbit = Some(Orbit::new(0)));
+    h.step(0);
+    assert_eq!(h.damage, [(0, 1, 31); 2]);
+    assert_eq!(h.units[1].shield, 100);
+    h.step(1);
+    assert_eq!(h.units[1].shield, 38);
+    assert_eq!(h.units[1].health, 2000);
+    assert_eq!(h.bane(1).count(), 2);
+    for t in 2..120 {
+        h.step(t);
+    }
+    assert_eq!(h.damage.len(), 2);
+}
+
+#[test]
+fn missing_orbit_receipts_release_only_the_unspent_slots() {
+    let mut h = Host::new();
+    h.units[1].pos = (72_000, 72_000);
+    h.units[1].radius = 30_000;
+    h.immune = true;
+    h.edit_state(|_, state| state.orbit = Some(Orbit::new(0)));
+    h.step(0);
+    h.immune = false;
+    h.step(1);
+    assert!(h.damage.is_empty());
+    h.step(2);
+    h.step(3);
+    assert_eq!(h.damage, [(2, 1, 31); 2]);
+    assert_eq!(h.bane(1).count(), 2);
+}
+
+#[test]
+fn only_the_confirmed_basic_spends_a_blade_amid_other_same_tick_damage() {
+    let mut h = Host::new();
+    h.edit_state(|sim, state| {
+        state.orbit = Some(Orbit::new(0));
+        for kind in [
+            HitKind::Charge,
+            HitKind::Basic { empowered: true },
+            HitKind::SwordSplash,
+        ] {
+            state.strikes.push(Strike::new(sim, 1, 31, kind));
+        }
+    });
+    h.edit_state(|_, state| assert!(state.shots.is_empty()));
+    h.step(1);
+    h.edit_state(|_, state| {
+        assert_eq!(
+            state
+                .orbit
+                .as_ref()
+                .unwrap()
+                .live
+                .iter()
+                .filter(|&&live| live)
+                .count(),
+            4
+        );
+        assert_eq!(state.shots.len(), 1);
+        assert!(state.pending_hits.is_empty());
+    });
+    assert_eq!(h.bane(1).count(), 3);
+    assert_eq!(
+        h.units[1]
+            .buffs
+            .iter()
+            .filter(|b| b.name() == "mlbb_saber_charge_slow")
+            .count(),
+        1
+    );
+    assert!(h.refund.is_empty());
+}
+
+#[test]
+fn orbit_visuals_include_lane_replay_without_requesting_headless_draws() {
+    let mut h = Host::new();
+    for origin in [
+        SimOriginKindV1::Unknown,
+        SimOriginKindV1::ClientMatchView,
+        SimOriginKindV1::ClientSpectate,
+        SimOriginKindV1::ClientReplay,
+        SimOriginKindV1::ServerPresim,
+        SimOriginKindV1::Tool,
+    ] {
+        h.origin = origin;
+        h.sim(|sim| visual(sim, 0, "orbit_front_0", (72_000., 72_000.)));
+    }
+    assert_eq!(h.visuals, ["mlbb_saber_orbit_front_0"; 4]);
+    assert!(h.sounds.is_empty());
 }
 
 #[test]
 fn damage_receipt_caps_and_refreshes_bane_but_immunity_does_not() {
     let mut h = Host::new();
-    for _ in 0..6 {
-        h.sim(|sim| assert!(physical(sim, 0, 1, 20, AttackTypeV1::Skill)));
+    fn charge_hit(h: &mut Host) {
+        h.edit_state(|sim, state| state.strikes.push(Strike::new(sim, 1, 20, HitKind::Charge)));
+        h.step(h.now + 1);
     }
-    assert_eq!(h.units[1].buffs.len(), 5);
-    assert!(h.units[1]
+    for _ in 0..6 {
+        charge_hit(&mut h);
+    }
+    assert_eq!(h.bane(1).count(), 5);
+    assert!(h.bane(1).all(|b| b.defence == -2 && b.duration_tick == 300));
+    h.units[1]
         .buffs
-        .iter()
-        .all(|b| b.defence == -2 && b.duration_tick == 300));
-    h.units[1].buffs[0].duration_tick = 9;
+        .iter_mut()
+        .find(|b| b.name() == BANE)
+        .unwrap()
+        .duration_tick = 9;
     h.immune = true;
-    h.sim(|sim| assert!(!physical(sim, 0, 1, 20, AttackTypeV1::Skill)));
-    assert_eq!(h.units[1].buffs[0].duration_tick, 9);
+    charge_hit(&mut h);
+    assert_eq!(h.bane(1).next().unwrap().duration_tick, 9);
     h.immune = false;
-    h.sim(|sim| assert!(physical(sim, 0, 1, 20, AttackTypeV1::Skill)));
-    assert_eq!(h.units[1].buffs[0].duration_tick, 300);
+    charge_hit(&mut h);
+    assert_eq!(h.bane(1).next().unwrap().duration_tick, 300);
 }
 
 #[test]
@@ -345,24 +522,17 @@ fn launched_sword_refunds_only_for_confirmed_primary_and_never_from_orbit() {
     h.units[1].pos = (102_000, 72_000);
     h.units
         .push(Unit::new((87_000, 72_000), EntityKindV1::Minion));
-    let mut state = field();
-    let mut orbit = Orbit::new(0);
+    h.edit_state(|_, state| state.orbit = Some(Orbit::new(0)));
     for t in 0..120 {
-        h.now = t;
-        h.sim(|sim| assert!(tick_orbit(sim, 0, &mut orbit, (72_000., 72_000.))));
+        h.step(t);
     }
-    assert_eq!(orbit.contacts.get(&1), Some(&2));
+    assert_eq!(h.damage.iter().filter(|(_, id, _)| *id == 1).count(), 2);
     assert!(h.refund.is_empty());
-    state.orbit = Some(orbit);
     h.units[1].pos = (108_000, 72_000);
     h.units[2].pos = (104_000, 72_000);
-    h.sim(|sim| launch(sim, &mut state, 0, 1, (108_000., 72_000.)));
-    let mut sword = state.shots.pop().unwrap();
+    h.edit_state(|sim, state| launch(sim, state, 0, 1, (108_000., 72_000.)));
     for t in 120..145 {
-        h.now = t;
-        if !h.sim(|sim| tick_sword(sim, 0, &mut sword)) {
-            break;
-        }
+        h.step(t);
     }
     assert_eq!(
         h.refund,
@@ -379,14 +549,9 @@ fn launched_sword_refunds_only_for_confirmed_primary_and_never_from_orbit() {
         1
     );
     h.immune = true;
-    h.sim(|sim| launch(sim, &mut state, 0, 1, (108_000., 72_000.)));
-    let mut sword = state.shots.pop().unwrap();
-    h.now += 1;
-    for _ in 0..24 {
-        if !h.sim(|sim| tick_sword(sim, 0, &mut sword)) {
-            break;
-        }
-        h.now += 1;
+    h.edit_state(|sim, state| launch(sim, state, 0, 1, (108_000., 72_000.)));
+    for t in 145..170 {
+        h.step(t);
     }
     assert_eq!(h.refund.len(), 2);
 }
@@ -395,14 +560,13 @@ fn launched_sword_refunds_only_for_confirmed_primary_and_never_from_orbit() {
 fn ultimate_clips_and_damage_share_ticks_and_interruption_cancels_both() {
     for stop in [None, Some(20), Some(36)] {
         let mut h = Host::new();
-        let mut state = field();
-        let mut ult = Ultimate::new(0, 1);
+        h.edit_state(|_, state| {
+            *state = field();
+            state.ultimate = Some(Ultimate::new(0, 1));
+        });
         for t in 1..45 {
-            h.now = t;
             h.block = stop == Some(t);
-            if !h.sim(|sim| ultimate_tick(sim, &mut state, 0, &mut ult)) {
-                break;
-            }
+            h.step(t);
         }
         let count = match stop {
             None => 3,
@@ -410,7 +574,7 @@ fn ultimate_clips_and_damage_share_ticks_and_interruption_cancels_both() {
             _ => 2,
         };
         assert_eq!(h.damage, [(8, 1, 64), (23, 1, 64), (40, 1, 125)][..count]);
-        assert_eq!(h.control, [(8, 1, CcKindV1::Airborne.code(), 40)]);
+        assert_eq!(h.control, [(9, 1, CcKindV1::Airborne.code(), 40)]);
         assert_eq!(
             h.clips
                 .iter()
@@ -425,11 +589,13 @@ fn ultimate_clips_and_damage_share_ticks_and_interruption_cancels_both() {
 #[test]
 fn an_unconfirmed_first_cut_does_not_apply_the_hold() {
     let mut h = Host::new();
-    let mut state = field();
-    let mut ult = Ultimate::new(0, 1);
-    h.now = 8;
     h.immune = true;
-    h.sim(|sim| assert!(ultimate_tick(sim, &mut state, 0, &mut ult)));
+    h.edit_state(|_, state| {
+        *state = field();
+        state.ultimate = Some(Ultimate::new(0, 1));
+    });
+    h.step(8);
+    h.step(9);
     assert!(h.control.is_empty());
 }
 
@@ -438,30 +604,32 @@ fn charge_stops_at_wall_and_armed_basic_uses_one_lunge() {
     let mut h = Host::new();
     h.units[0].pos = (42_000, 48_000);
     h.units[1].pos = (78_000, 48_000);
-    let mut state = State {
-        grid: Some(Arc::new(Grid::from_rows(&[".....", "..#..", "....."]))),
-        ..State::default()
-    };
-    let mut dash = Charge {
-        start: 0,
-        aim: (1., 0.),
-        length: 0.,
-        elapsed: 0,
-        duration: 0,
-        hit: BTreeSet::new(),
-    };
+    h.edit_state(|_, state| {
+        state.grid = Some(Arc::new(Grid::from_rows(&[".....", "..#..", "....."])));
+        state.charge = Some(Charge {
+            start: 0,
+            aim: (1., 0.),
+            length: 0.,
+            elapsed: 0,
+            duration: 0,
+            hit: BTreeSet::new(),
+        });
+    });
     for t in 1..18 {
-        h.now = t;
-        let (x, y) = h.units[0].pos;
-        if !h.sim(|sim| charge_tick(sim, &mut state, 0, &mut dash, (x as f64, y as f64))) {
-            break;
-        }
+        h.step(t);
     }
     assert!(h.units[0].pos.0 < 60_000);
     assert!(h.damage.is_empty());
-    assert_eq!(h.units[0].buffs[0].range, 13_000);
+    assert_eq!(
+        h.units[0]
+            .buffs
+            .iter()
+            .find(|b| b.name() == EMPOWER)
+            .unwrap()
+            .range,
+        13_000
+    );
 
-    let mut state = field();
     h.units[0].pos = (72_000, 72_000);
     h.units[1].pos = (105_000, 72_000);
     let basic = Basic {
@@ -469,15 +637,12 @@ fn charge_stops_at_wall_and_armed_basic_uses_one_lunge() {
         target: 1,
         empowered: true,
     };
-    for t in 1..=8 {
-        h.now = basic.start + t;
-        let (x, y) = h.units[0].pos;
-        h.sim(|sim| {
-            assert_eq!(
-                basic_tick(sim, &mut state, 0, basic, (x as f64, y as f64)),
-                t < 8
-            )
-        });
+    h.edit_state(|_, state| {
+        *state = field();
+        state.basic = Some(basic);
+    });
+    for t in 1..=9 {
+        h.step(basic.start + t);
     }
     assert_eq!(h.units[0].pos, (85_000, 72_000));
     assert_eq!(h.damage.last().map(|hit| hit.2), Some(169));
@@ -522,23 +687,22 @@ fn shared_audio_gate_drops_basic_overlap_and_never_queues_headless_priority() {
 fn triple_sweep_waits_for_a_retreating_target_at_the_cast_range_edge() {
     let mut h = Host::new();
     h.units[1].pos = (122_000, 72_000);
-    let mut state = field();
-    let mut ult = Ultimate::new(0, 1);
+    h.edit_state(|_, state| {
+        *state = field();
+        state.ultimate = Some(Ultimate::new(0, 1));
+    });
     for t in 1..50 {
-        h.now = t;
         if h.control.is_empty() {
             h.units[1].pos.0 += 1_800;
         }
-        if !h.sim(|sim| ultimate_tick(sim, &mut state, 0, &mut ult)) {
-            break;
-        }
+        h.step(t);
         if t == 8 {
             assert!(h.damage.is_empty());
             assert!(h.control.is_empty());
         }
     }
     assert_eq!(h.damage, [(9, 1, 64), (24, 1, 64), (41, 1, 125)]);
-    assert_eq!(h.control, [(9, 1, CcKindV1::Airborne.code(), 40)]);
+    assert_eq!(h.control, [(10, 1, CcKindV1::Airborne.code(), 40)]);
     assert_eq!(
         h.clips
             .iter()
@@ -547,7 +711,7 @@ fn triple_sweep_waits_for_a_retreating_target_at_the_cast_range_edge() {
             .collect::<Vec<_>>(),
         [9, 24, 41]
     );
-    assert!(ult.traveled <= ULT_RANGE);
+    assert!(h.units[0].pos.0 <= 122_000);
 }
 
 #[test]
@@ -599,12 +763,52 @@ fn native_triple_sweep_cancels_if_its_original_target_disappears_after_contact()
         if t == 12 {
             h.units[1].visible = false;
         }
-        h.sim(|sim| saber.on_update(sim, 0, 0, 0));
+        h.step(t);
     }
     assert_eq!(h.damage, [(8, 1, 64)]);
-    assert_eq!(h.control, [(8, 1, CcKindV1::Airborne.code(), 40)]);
+    assert_eq!(h.control, [(9, 1, CcKindV1::Airborne.code(), 40)]);
     assert!(h
         .clips
         .iter()
         .all(|(_, tag)| !matches!(tag.as_str(), "ult_hit2" | "ult_hit3")));
+}
+
+#[test]
+fn jungle_basic_hits_at_the_monster_edge_without_extending_lane_reach() {
+    for (kind, distance, should_hit) in [
+        (EntityKindV1::Jungle, 39_584, true),
+        (EntityKindV1::Jungle, 40_001, false),
+        (EntityKindV1::Champion, 23_001, false),
+        (EntityKindV1::Minion, 23_001, false),
+    ] {
+        let mut host = Host::new();
+        host.units[1].kind = kind;
+        host.units[1].radius = 15_000;
+        host.units[1].pos = (72_000 + distance, 72_000);
+        host.sim(|sim| Move::Basic.apply(sim, 0, 0, InputTargetV1::target(1)));
+        for tick in 1..=9 {
+            host.step(tick);
+        }
+        assert_eq!(host.units[1].health, if should_hit { 1904 } else { 2000 }, "{kind:?} at {distance}");
+    }
+}
+
+#[test]
+fn jungle_basic_rechecks_range_and_visibility_when_the_hit_is_due() {
+    for hides in [false, true] {
+        let mut host = Host::new();
+        host.units[1].kind = EntityKindV1::Jungle;
+        host.units[1].radius = 15_000;
+        host.units[1].pos = (112_000, 72_000);
+        host.sim(|sim| Move::Basic.apply(sim, 0, 0, InputTargetV1::target(1)));
+        if hides {
+            host.units[1].visible = false;
+        } else {
+            host.units[1].pos.0 += 1;
+        }
+        for tick in 1..=9 {
+            host.step(tick);
+        }
+        assert_eq!(host.units[1].health, 2000);
+    }
 }

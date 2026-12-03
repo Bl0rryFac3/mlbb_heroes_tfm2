@@ -1,0 +1,295 @@
+{
+  "source_facing": "right",
+  "foot": [
+    34,
+    58
+  ],
+  "packed_pivot": [
+    48,
+    65
+  ],
+  "body": {
+    "idle": [
+      "nolan-idle",
+      [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    ],
+    "run": [
+      "nolan-walk",
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "attack": [
+      "nolan-basic attack",
+      [
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        6
+      ]
+    ],
+    "hit": [
+      "nolan-hit",
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    ],
+    "dead": [
+      "nolan-death",
+      [
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        24
+      ]
+    ],
+    "skill": [
+      "nolan-skill1",
+      [
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "skill2": [
+      "nolan-skill2",
+      [
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4
+      ]
+    ],
+    "ult": [
+      "nolan-ult",
+      [
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        4,
+        4,
+        6
+      ]
+    ]
+  },
+  "release_ticks": {
+    "attack": 10,
+    "expansion": 10,
+    "gauge_start": 7,
+    "gauge_arrival": 17,
+    "fracture": [
+      8,
+      13,
+      18
+    ],
+    "retreat": 29,
+    "rift_fuse": 18
+  },
+  "baked_effects": "Body clips retain their sword and travel streaks. The separate sheets provide ground rifts and bursts.",
+  "leap": "The passive sheet supplies a translucent afterimage at departure. The native basic remains the contact pose.",
+  "nolan-idle": {
+    "sha256": "b1635c349099834bf4ca96ba4b47e9353c85b88789539f0dd035378b63d15cb8",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "nolan-walk": {
+    "sha256": "edd4f8465a406efa375ba26394a3a5699d06973d6d2414f5950c7407e6c93b6d",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "nolan-basic attack": {
+    "sha256": "0b0f3b5cabd5ad8553a4e7c7cee17800908a84acb409df12597d9f2c5adf1064",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "nolan-hit": {
+    "sha256": "a911de124f7a0e646e1023d8a8189cd7bdcd6a5dac7cdccf9e13d6abc23d96d4",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "nolan-death": {
+    "sha256": "ec6fd6920e407c60ce489f6d79f1fab625213efa3583d8a93652cad0c2d8f830",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "nolan-skill1": {
+    "sha256": "07c82449a1abf26de50ac9dc7b71a3e1bf24b716cf4b33109bfddedac2c7c8cb",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "nolan-skill2": {
+    "sha256": "51b068d8e04b25629cea91adcc1ad4690b01fd26c5bffe1187b4b813859ca598",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "nolan-ult": {
+    "sha256": "0f67adaf43f214f3bb39b99649c9f0dc0619375c97d1ae209ccd3964dda4ada3",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "Shared rift · Passive, S1, and S2": {
+    "sha256": "de84cef1a85701f0c79df5f325e24b1b6ec9519a69efc8976386f1c44f3218f3",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "Fracture · Ultimate": {
+    "sha256": "e4463340d4cd99876a65b899c6e926f5086a3b60507a203d3f91051f1b1e4b98",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 12,
+    "blank": 4
+  },
+  "nolan-passive": {
+    "sha256": "6697ed336356c263f34d122f2385e915ef47e9fa7cbf516581ce725b94d7afcd",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  }
+}

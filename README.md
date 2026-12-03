@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 40 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 41 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.6.0.** Argus, Nana, Layla, Moskov, and Harley join the roster. This update also includes Saber’s sword fixes, a balance pass, and Nana’s full Molina transformation.
+**New in v3.7.0.** Nolan joins the roster. Nana’s passive heals in six pulses, Harley has new combat voice clips, and Saber’s basic attacks connect more reliably against jungle monsters.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.227**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.230**.
 
 ---
 
@@ -52,6 +52,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Layla** | `mlbb_layla` | Range | Data + native Rust | **Malefic Gun** deals more damage at long range. **Destruction Rush** fires a piercing beam. |
 | **Moskov** | `mlbb_moskov` | Range | Data + native Rust | Basic spears pierce, **Spear of Misery** can pin a champion to a wall, and his ultimate can refresh **Abyss Walker**. |
 | **Harley** | `mlbb_harley` | Magician | Data + native Rust | Three waves of cards, a blink with a return to his hat, and a ring that bursts after four seconds. |
+| **Nolan** *(Cosmic Wayfinder)* | `mlbb_nolan` | Assassin | Data + native Rust | Slashes and dashes leave rifts. Touching rifts pull enemies in and burst. **Fracture** activates three rifts as Nolan retreats. |
 
 ---
 
@@ -401,6 +402,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 
 ### Saber — Wandering Sword (`mlbb_saber`)
 
+- **Basic attack.** His basic attacks reach the edge of jungle monsters’ hitboxes.
 - **Enemy’s Bane.** Damage to champions, minions, and jungle monsters removes 2 Defense for five seconds. The effect stacks up to five times and refreshes on hit.
 - **Orbiting Swords.** Five swords orbit at 30,000 range for four seconds. Each enemy can take two orbit hits for 18 + 14% AD each. A landed basic or Triple Sweep cut launches a sword for 18 + 18% AD. Minions and enemies along the blade’s path take half damage. A hit on the main target cuts Orbiting Swords’ cooldown by 0.25 seconds and Charge’s by 0.5 seconds. Cooldown 5 seconds.
 - **Charge.** Dashes forward for 42 + 40% AD physical damage along the path. His next basic within three seconds lunges, hits for 30 + 145% AD, and slows by 30% for 0.7 seconds. Cooldown 4 seconds.
@@ -423,7 +425,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 
 ### Nana (`mlbb_nana`)
 
-- **Molina’s Gift.** A lethal hit turns Nana into Molina for 1.5 seconds. She moves faster and recovers HP during the transformation, then changes back.
+- **Molina’s Gift.** A lethal hit turns Nana into Molina for 1.5 seconds. She moves faster and recovers 10% of her max HP in six pulses during the transformation, then changes back.
 - **Magic Boomerang.** The boomerang returns toward Nana as she moves. It deals less damage to additional targets.
 - **Molina Smooch.** Transforms champions caught on landing. Molina chases a nearby champion if the throw misses.
 - **Molina Blitz.** Calls down three strikes. Two consecutive hits stun a champion.
@@ -448,15 +450,24 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 - **Poker Trick.** Throws three waves of cards. After the third hit on a target, further cards from that cast deal half damage to it.
 - **Space Escape.** Blinks and leaves a hat behind. Cast again within 3.5 seconds to return.
 - **Deadly Magic.** Marks an enemy champion with a ring that bursts four seconds after contact. Harley’s bolts and cards increase the burst damage.
+- **Combat voices.** English clips play on his basic attack and each skill. Space Escape uses its voice cue on the outward blink.
+
+### Nolan — Cosmic Wayfinder (`mlbb_nolan`)
+
+- **Cosmic Leap.** After 5 seconds outside champion combat, Nolan’s next landed basic against an enemy unit lunges, deals 120% AD physical damage, and leaves a rift. Structures take a normal basic.
+- **Dimensional Rift.** Rifts last 4 seconds. When two touch, they pull enemies to the crossing and burst 0.3 seconds later. A second burst against the same enemy within a second deals reduced damage. Bursts that remove enemy HP restore Energy.
+- **Expansion.** Slashes ahead for physical damage and leaves a rift at the first enemy hit or at the end of the slash on a miss. Costs 30 Energy. Cooldown 5 seconds.
+- **Gauge.** Dashes through enemies, hitting each once, and leaves a rift at the endpoint. Costs 30 Energy. Cooldown 6.5 seconds.
+- **Fracture.** Slashes three times and slows enemy champions. The last cut activates three rifts and Nolan dashes backward. Cooldown 28 seconds.
 
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.6.0.zip` into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.7.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.227**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.230**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -474,7 +485,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 40 hero definitions
+│   └── …                            # 41 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -489,6 +500,13 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.7.0
+
+- Added Nolan, bringing the roster to 41 heroes.
+- Nana’s Molina’s Gift now restores 10% max HP in six pulses over 1.5 seconds.
+- Added Harley’s English basic attack and skill voice clips. Space Escape uses its voice cue on departure.
+- Fixed missed Saber basics at the edge of jungle monster hitboxes.
 
 ## v3.6.0
 

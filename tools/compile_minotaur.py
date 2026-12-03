@@ -32,8 +32,8 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
-def split(name, cell, count, audit):
-    path = SOURCE / 'received' / (name + '.png')
+def split(name, cell, count, audit, *, source=SOURCE):
+    path = source / 'received' / (name + '.png')
     image = Image.open(path).convert('RGBA')
     w, h = cell
     assert image.width % w == image.height % h == 0, name

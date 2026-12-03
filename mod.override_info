@@ -2126,5 +2126,205 @@
   "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_miya_voice_ult": {
     "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_miya_voice_ult",
     "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_argus_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_argus_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_argus_voice_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_argus_voice_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_argus_voice_skill": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_argus_voice_skill",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_skill": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_skill",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_argus_voice_skill2": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_argus_voice_skill2",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_skill2": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_argus_voice_skill2",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_nana_voice_skill": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nana_voice_skill",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nana_voice_skill": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nana_voice_skill",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_nana_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nana_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nana_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nana_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_nana_sfx_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nana_sfx_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_nana_sfx_smooch": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nana_sfx_smooch",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_nana_sfx_gift": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nana_sfx_gift",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_layla_voice_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_layla_voice_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_basic": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_basic",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_layla_voice_skill": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_layla_voice_skill",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_skill": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_skill",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_layla_voice_skill2": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_layla_voice_skill2",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_skill2": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_skill2",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_layla_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_layla_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_ult": {
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_layla_voice_ult",
+    "type": "override"
+  },
+  "asset/base/sound/sfx/mlbb_moskov_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_moskov_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_moskov_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_moskov_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_moskov_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_moskov_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_moskov_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_moskov_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_moskov_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_harley_sfx_card_wave": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_sfx_card_wave"
+  },
+  "asset/base/sound/sfx/mlbb_harley_sfx_card_contact": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_sfx_card_contact"
+  },
+  "asset/base/sound/sfx/mlbb_harley_sfx_ring_pulse": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_sfx_ring_pulse"
+  },
+  "asset/base/sound/sfx/mlbb_harley_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_harley_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_harley_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_harley_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_harley_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_harley_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_nolan_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nolan_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_nolan_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nolan_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_nolan_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nolan_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_nolan_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_nolan_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_ult"
   }
 }

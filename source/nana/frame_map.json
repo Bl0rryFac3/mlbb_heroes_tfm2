@@ -1,0 +1,386 @@
+{
+  "sources": {
+    "nana-idle": {
+      "sha256": "695bde0f95eb1119685e3be44ef250bfc19623d5e3c70268aa662cef2b94e401",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana-walk": {
+      "sha256": "b863baecf49320e7909317c454a7f2f7e4703947c3bf4abd0706e7c49230a7de",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3
+    },
+    "nana-hit": {
+      "sha256": "ccb886dfdff3ab175d68e24edc7fd56693e13707deaff689454e180625641e18",
+      "sheet": [
+        216,
+        144
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 5,
+      "blank": 1
+    },
+    "nana-death": {
+      "sha256": "630f7cc11da5c5c3733b98b36cb17d68b7a5c52508470a64560e8cd9ae598112",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana-basic": {
+      "sha256": "9980f4150367c92eaae5747f180f2c9ec1c730a6541462cf00293cfa224cbcbd",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3
+    },
+    "nana-skill1": {
+      "sha256": "44449d0bc88bf06ba2bdef994a79a39b85bcdd6a7925a6e4c0f6b1b4c39b85b3",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana-skill2": {
+      "sha256": "42bcb99f16c2d4effcd2473b4b950ba7680234efa73bcef749a777fb557c3f79",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana-ult": {
+      "sha256": "a40bec19fdb0c5c51681e5e01325073f6fd8a2e07e30a6437ef777773d5102c6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "Basic attack · small boomerang": {
+      "sha256": "0edd4730baeac54e5f63bfcab1b97a74ddf49769c268b52209dd3189bad37bff",
+      "sheet": [
+        48,
+        32
+      ],
+      "cell": [
+        16,
+        16
+      ],
+      "occupied": 5,
+      "blank": 1
+    },
+    "S1 · Magic Boomerang": {
+      "sha256": "63bdca215f320d5e5e557c2e7eea02e8391fbe7bd9383510590564fa5e3ff41c",
+      "sheet": [
+        96,
+        96
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana_s2_warning": {
+      "sha256": "de2b667ff0385372a9e27678f13cc86aee8125a82e014ded543b14308c34c09c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana_s2_landing": {
+      "sha256": "3c73f17e0af0a79918dae550be0f4de40a2afcc1b916ddbb9e9d162edc0707a5",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana_ult_warning": {
+      "sha256": "ee37c550a77713d8a4ab289daf31c90f9dc90de1df88d75787c871845d3c6aa2",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana_ult_paw": {
+      "sha256": "9faa922349c5654167b4efee34c3e391bf89dedad34d548c45e2d4fdcdb7d1fd",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "molina-idle": {
+      "sha256": "fa00f18a39e1b94f8deb1f2fe23002257175fafd4415c3b84f0f838fb00a480a",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "molina-chase": {
+      "sha256": "b633dcd52de4b973ea56b83a9cfa499ed00e98a667322967283bca6aa0047e5d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "nana_s2_enemy_morph": {
+      "sha256": "5b4cf38b6bf407a9822c8b60171ebf947e63440a352af28321db39eaf48ec297",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "molina-toss": {
+      "sha256": "479d8e9cf97953a59637c4f33577c30210db6a58ec912c499a65db4f12d2e9ed",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    }
+  },
+  "body_facing": "right",
+  "body_anchor": [
+    48,
+    65
+  ],
+  "body_tracks": {
+    "idle": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "run": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "hit": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dead": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      24
+    ],
+    "attack": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "skill": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "skill2": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "ult": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "cast_ticks": {
+    "basic": 8,
+    "skill1": 12,
+    "skill2_toss": 18,
+    "skill2_land": 30,
+    "ult": [
+      24,
+      48,
+      72
+    ]
+  },
+  "notes": {
+    "basic": "Frames 5–11 have detached source pixels. Removed from runtime body after release.",
+    "skill1": "Frame 6 contains the connected swing. The independent boomerang begins at release.",
+    "skill2": "Frames 8–9 contain a detached blade. Removed from runtime body.",
+    "molina_gift": "The match carrier is transparent. A single body uses Nana art normally and ground-aligned Molina art throughout the passive. Entry and exit retain the original effect.",
+    "molina_pivot": [
+      36,
+      46
+    ]
+  },
+  "icons": {
+    "passive": "Molina's_Gift.webp",
+    "skill": "Magic_Boomerang.webp",
+    "skill2": "Molina_Smooch.webp",
+    "ult": "Molina_Blitz.webp"
+  },
+  "audio": {
+    "skill": {
+      "source": "https://mobile-legends.fandom.com/wiki/File:Audio051-skill.ogg",
+      "lock_ticks": 110
+    },
+    "ult": {
+      "source": "https://mobile-legends.fandom.com/wiki/File:Audio051-ult.ogg",
+      "lock_ticks": 126
+    },
+    "basic": {
+      "source": "mlbb_gusion_sfx_attack",
+      "kind": "existing combat SFX"
+    },
+    "smooch": {
+      "source": "mlbb_gusion_sfx_s2_throw",
+      "kind": "existing combat SFX"
+    },
+    "gift": {
+      "source": "mlbb_atlas_reunion",
+      "kind": "existing combat SFX"
+    }
+  }
+}
