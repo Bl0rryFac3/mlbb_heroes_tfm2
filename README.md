@@ -2,9 +2,9 @@
 
 Adds 41 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.7.0.** Nolan joins the roster. Nana’s passive heals in six pulses, Harley has new combat voice clips, and Saber’s basic attacks connect more reliably against jungle monsters.
+**New in v3.7.0.** Nolan joins the roster. In build **1.1.231**, overlapping rifts activate reliably, Nolan chains skills faster, and Fracture has a 20-second cooldown. Nana’s passive heals in six pulses, Harley has new combat voice clips, and Saber’s basic attacks connect more reliably against jungle monsters.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.230**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.231**.
 
 ---
 
@@ -52,7 +52,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Layla** | `mlbb_layla` | Range | Data + native Rust | **Malefic Gun** deals more damage at long range. **Destruction Rush** fires a piercing beam. |
 | **Moskov** | `mlbb_moskov` | Range | Data + native Rust | Basic spears pierce, **Spear of Misery** can pin a champion to a wall, and his ultimate can refresh **Abyss Walker**. |
 | **Harley** | `mlbb_harley` | Magician | Data + native Rust | Three waves of cards, a blink with a return to his hat, and a ring that bursts after four seconds. |
-| **Nolan** *(Cosmic Wayfinder)* | `mlbb_nolan` | Assassin | Data + native Rust | Slashes and dashes leave rifts. Touching rifts pull enemies in and burst. **Fracture** activates three rifts as Nolan retreats. |
+| **Nolan** *(Cosmic Wayfinder)* | `mlbb_nolan` | Assassin | Data + native Rust | Slashes and dashes leave rifts. Touching rifts pull enemies in and burst. Damaging bursts shorten his first two skill cooldowns. |
 
 ---
 
@@ -455,10 +455,10 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 ### Nolan — Cosmic Wayfinder (`mlbb_nolan`)
 
 - **Cosmic Leap.** After 5 seconds outside champion combat, Nolan’s next landed basic against an enemy unit lunges, deals 120% AD physical damage, and leaves a rift. Structures take a normal basic.
-- **Dimensional Rift.** Rifts last 4 seconds. When two touch, they pull enemies to the crossing and burst 0.3 seconds later. A second burst against the same enemy within a second deals reduced damage. Bursts that remove enemy HP restore Energy.
-- **Expansion.** Slashes ahead for physical damage and leaves a rift at the first enemy hit or at the end of the slash on a miss. Costs 30 Energy. Cooldown 5 seconds.
-- **Gauge.** Dashes through enemies, hitting each once, and leaves a rift at the endpoint. Costs 30 Energy. Cooldown 6.5 seconds.
-- **Fracture.** Slashes three times and slows enemy champions. The last cut activates three rifts and Nolan dashes backward. Cooldown 28 seconds.
+- **Dimensional Rift.** Rifts last 4 seconds. When two touch, they pull enemies toward the overlap and burst 0.3 seconds later. A second burst against the same enemy within a second deals reduced damage. Each burst that removes HP from a champion, minion, or monster takes 0.5 seconds off the remaining cooldowns of Expansion and Gauge.
+- **Expansion.** Slashes ahead for physical damage and leaves a rift at the first enemy hit or at the end of the slash on a miss. Cooldown 5 seconds.
+- **Gauge.** Dashes through enemies, hitting each once, and leaves a rift at the endpoint. Cooldown 6.5 seconds.
+- **Fracture.** Slashes three times and slows enemy champions. The last cut activates three rifts and Nolan dashes backward. Cooldown 20 seconds.
 
 ## Installation
 
@@ -467,7 +467,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.230**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.231**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -503,7 +503,7 @@ mlbb_heroes/
 
 ## v3.7.0
 
-- Added Nolan, bringing the roster to 41 heroes.
+- Added Nolan, bringing the roster to 41 heroes. Build 1.1.231 fixes rift overlaps, shortens the gaps between his skills, and replaces Energy costs with cooldown refunds from damaging rift bursts. Fracture now has a 20-second cooldown.
 - Nana’s Molina’s Gift now restores 10% max HP in six pulses over 1.5 seconds.
 - Added Harley’s English basic attack and skill voice clips. Space Escape uses its voice cue on departure.
 - Fixed missed Saber basics at the edge of jungle monster hitboxes.

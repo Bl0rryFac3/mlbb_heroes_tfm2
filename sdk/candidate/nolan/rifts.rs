@@ -2,8 +2,15 @@
 use std::collections::BTreeMap;
 
 pub(super) type Point = (f64, f64);
-const HALF_LENGTH: f64 = 8_000.;
-const CONTACT: f64 = 2_500.;
+// The dormant sprite is a diamond, with its luminous tips offset from the atlas pivot.
+// TFM2 uses 1,000 world units per art pixel at native scale.
+const FOOTPRINT: [Point; 4] = [
+    (-21_000., 0.),
+    (4_000., -8_000.),
+    (29_000., 0.),
+    (4_000., 8_000.),
+];
+const CONTACT_EPSILON: f64 = 0.001;
 pub(super) const LIFE: usize = 240;
 pub(super) const FUSE: usize = 18;
 pub(super) const RADIUS: f64 = 17_000.;
@@ -59,54 +66,75 @@ impl Rift {
         (rad.cos(), rad.sin())
     }
 
-    fn nearest(self, p: Point) -> Point {
-        let d = self.direction();
-        step(
-            self.at,
-            d,
-            dot(sub(p, self.at), d).clamp(-HALF_LENGTH, HALF_LENGTH),
-        )
+    fn outline(self) -> [Point; 4] {
+        let (cos, sin) = self.direction();
+        FOOTPRINT.map(|(x, y)| (self.at.0 + x * cos - y * sin, self.at.1 + x * sin + y * cos))
     }
 
     pub fn touches(self, other: Self) -> Option<Point> {
-        let a = self.direction();
-        let b = other.direction();
-        let offset = sub(other.at, self.at);
-        let det = cross(a, b);
-        if det.abs() > 1e-6 {
-            let t = cross(offset, b) / det;
-            let u = cross(offset, a) / det;
-            if t.abs() <= HALF_LENGTH && u.abs() <= HALF_LENGTH {
-                return Some(step(self.at, a, t));
+        if crate::distance(self.at, other.at) > 58_000. {
+            return None;
+        }
+        let footprint = self.outline();
+        let other_footprint = other.outline();
+        let mut overlap = footprint.to_vec();
+        for (start, end) in edges(&other_footprint) {
+            overlap = clip_to_edge(&overlap, start, end);
+            if overlap.is_empty() {
+                return None;
             }
         }
-        // Candidate closest points include segment ends and the centers of
-        // nearly parallel, overlapping segments.
-        [
-            (self.at, other.nearest(self.at)),
-            (other.at, self.nearest(other.at)),
-            (
-                step(self.at, a, HALF_LENGTH),
-                other.nearest(step(self.at, a, HALF_LENGTH)),
-            ),
-            (
-                step(self.at, a, -HALF_LENGTH),
-                other.nearest(step(self.at, a, -HALF_LENGTH)),
-            ),
-            (
-                step(other.at, b, HALF_LENGTH),
-                self.nearest(step(other.at, b, HALF_LENGTH)),
-            ),
-            (
-                step(other.at, b, -HALF_LENGTH),
-                self.nearest(step(other.at, b, -HALF_LENGTH)),
-            ),
-        ]
-        .into_iter()
-        .map(|(p, q)| (crate::distance(p, q), midpoint(p, q)))
-        .min_by(|a, b| a.0.total_cmp(&b.0))
-        .and_then(|(gap, at)| (gap <= CONTACT).then_some(at))
+
+        // Prefer the actual crossing of the bright centerlines when it lies in both diamonds.
+        let a = self.direction();
+        let b = other.direction();
+        let det = cross(a, b);
+        if det.abs() > 1e-6 {
+            let at = step(self.at, a, cross(sub(other.at, self.at), b) / det);
+            if contains(&footprint, at) && contains(&other_footprint, at) {
+                return Some(at);
+            }
+        }
+        let middle = midpoint(self.at, other.at);
+        if contains(&footprint, middle) && contains(&other_footprint, middle) {
+            return Some(middle);
+        }
+        let sum = overlap
+            .iter()
+            .fold((0., 0.), |sum, p| (sum.0 + p.0, sum.1 + p.1));
+        Some((sum.0 / overlap.len() as f64, sum.1 / overlap.len() as f64))
     }
+}
+
+fn edges(outline: &[Point]) -> impl Iterator<Item = (Point, Point)> + '_ {
+    outline
+        .iter()
+        .copied()
+        .zip(outline.iter().copied().cycle().skip(1))
+}
+
+fn contains(outline: &[Point], point: Point) -> bool {
+    edges(outline).all(|(a, b)| cross(sub(b, a), sub(point, a)) >= -CONTACT_EPSILON)
+}
+
+fn clip_to_edge(outline: &[Point], start: Point, end: Point) -> Vec<Point> {
+    let direction = sub(end, start);
+    let side = |point| cross(direction, sub(point, start));
+    let mut clipped = Vec::with_capacity(outline.len() + 1);
+    for (from, to) in edges(outline) {
+        let from_side = side(from);
+        let to_side = side(to);
+        let from_inside = from_side >= -CONTACT_EPSILON;
+        let to_inside = to_side >= -CONTACT_EPSILON;
+        if from_inside != to_inside {
+            let fraction = (from_side / (from_side - to_side)).clamp(0., 1.);
+            clipped.push(step(from, sub(to, from), fraction));
+        }
+        if to_inside {
+            clipped.push(to);
+        }
+    }
+    clipped
 }
 
 pub(super) struct Burst {
@@ -220,13 +248,28 @@ mod tests {
     fn separated_and_expired_rifts_cannot_arm() {
         let mut s = Rifts::default();
         let a = Rift::new((100_000., 100_000.), (1., 0.), 10);
-        let b = Rift::new((100_000., 102_600.), (1., 0.), 11);
+        let b = Rift::new((100_000., 116_001.), (1., 0.), 11);
         let c = Rift::new((100_000., 100_000.), (0., 1.), 251);
         assert!(a.touches(b).is_none());
         s.plant(10, 94, vec![a], false);
         s.plant(11, 94, vec![b], false);
         assert_eq!(s.dormant.len(), 2);
         assert_eq!(s.plant(251, 94, vec![c], false), None);
+    }
+
+    #[test]
+    fn the_visible_sides_and_tips_can_touch_in_both_facings() {
+        for direction in [(1., 0.), (-1., 0.)] {
+            let rift = Rift::new((100_000., 100_000.), direction, 10);
+            for offset in [(0., 0.), (0., 7_000.), (50_000., 0.)] {
+                let other = Rift::new(step(rift.at, offset, 1.), direction, 11);
+                let at = rift.touches(other).expect("the visible rifts touch");
+                assert!(contains(&rift.outline(), at) && contains(&other.outline(), at));
+            }
+            assert!(rift
+                .touches(Rift::new((150_001., 100_000.), direction, 11))
+                .is_none());
+        }
     }
 
     #[test]

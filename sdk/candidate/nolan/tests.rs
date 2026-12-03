@@ -6,10 +6,9 @@ fn overlap_pulls_toward_rift_instead_of_caster_and_bursts_once() {
     let mut host = Host::new();
     host.set_unit_position(2, (214_000, 201_000));
     host.now = 20;
-    let mut state = State {
-        energy: 0,
-        ..State::default()
-    };
+    host.set_test_skill1_remaining(200);
+    host.set_test_skill2_clock(390, 300);
+    let mut state = State::default();
     host.sim(|sim| {
         let a = Rift::new((218_000., 200_000.), (1., 0.), 20);
         let b = Rift::new((219_000., 201_000.), (0., 1.), 20);
@@ -23,8 +22,65 @@ fn overlap_pulls_toward_rift_instead_of_caster_and_bursts_once() {
     let group = state.rifts.bursts.pop().unwrap();
     host.sim(|sim| burst(sim, &mut state, 1, 0, group));
     assert_eq!(host.damage_packets().len(), 2);
-    assert_eq!(state.energy, 18 * 60);
+    assert_eq!(
+        host.cooldown_reductions,
+        [
+            (1, SkillSlotV1::Skill.code(), 30),
+            (1, SkillSlotV1::Skill2.code(), 30)
+        ]
+    );
     assert!(state.rifts.dormant.is_empty() && state.rifts.bursts.is_empty());
+}
+
+#[test]
+fn leap_then_expansion_arms_when_the_target_moves_across_the_visible_rift() {
+    for sign in [1., -1.] {
+        let mut host = Host::new();
+        let mut state = State::default();
+        host.now = LEAP_DELAY;
+        let target_x = world_u64(200_000. + sign * 20_000.);
+        host.set_unit_position(2, (target_x, 200_000));
+        host.sim(|sim| basic(sim, &mut state, 1, 0, (200_000., 200_000.), 94, 2));
+        assert_eq!(state.rifts.dormant.len(), 1);
+        host.now += 25;
+        host.set_unit_position(2, (target_x, 207_000));
+        host.sim(|sim| cut(sim, &mut state, 1, 0, (200_000., 207_000.), (sign, 0.), 94));
+        assert!(state.rifts.dormant.is_empty());
+        assert_eq!(state.rifts.bursts.len(), 1);
+        assert!(host.cc.iter().any(|(id, cc)| *id == 2 && cc.dy < 0));
+    }
+}
+
+#[test]
+fn the_visible_tip_crossing_can_damage_a_target_outside_both_old_centers() {
+    let mut host = Host::new();
+    host.now = 20;
+    host.set_unit_position(2, (244_000, 205_000));
+    let mut state = State::default();
+    host.sim(|sim| {
+        for x in [215_000., 265_000.] {
+            plant(
+                sim,
+                &mut state,
+                1,
+                0,
+                94,
+                vec![Rift::new((x, 200_000.), (1., 0.), 20)],
+                false,
+            );
+        }
+        assert_eq!(state.rifts.bursts.len(), 1);
+        assert!(state.rifts.bursts[0]
+            .rifts
+            .iter()
+            .all(|r| distance(r.at, (244_000., 205_000.)) > RADIUS));
+    });
+    host.now = 38;
+    host.sim(|sim| {
+        let group = state.rifts.bursts.pop().unwrap();
+        burst(sim, &mut state, 1, 0, group);
+    });
+    assert_eq!(host.damage_packets().len(), 1);
 }
 
 #[test]
@@ -42,15 +98,136 @@ fn a_charged_melee_leap_deals_one_native_basic_and_arms_one_rift() {
 }
 
 #[test]
-fn spending_and_regeneration_are_bounded() {
+fn deferred_rift_damage_can_refund_only_once_after_the_routed_hp_hit() {
+    let mut host = Host::new();
+    let mut passive = Passive::default();
     let mut state = State::default();
-    assert!(state.spend() && state.spend() && state.spend());
-    assert!(!state.spend());
-    assert_eq!(state.energy, 600);
-    state.replenish(150 * REGEN);
-    assert!(state.spend());
-    state.replenish(7_000);
-    assert_eq!(state.energy, CAPACITY);
+    host.now = 18;
+    host.set_test_skill1_remaining(80);
+    host.set_test_deferred_damage(true);
+    host.sim(|sim| {
+        let at = (215_000., 200_000.);
+        let group = Burst {
+            at,
+            rifts: vec![Rift::new(at, (1., 0.), 0); 2],
+            tick: 18,
+            ad: 94,
+        };
+        burst(sim, &mut state, 1, 0, group);
+        assert_eq!(state.refunds.len(), 1);
+    });
+    assert!(host.cooldown_reductions.is_empty());
+    host.now += 1;
+    host.sim(|sim| {
+        passive.on_attack(sim, 0, 1, 2, &mut 89);
+        passive.on_attack(sim, 0, 1, 2, &mut 53);
+        sim.entity_set_hp(2, 558);
+        settle(sim, &mut state, 1, 0);
+        settle(sim, &mut state, 1, 0);
+    });
+    assert_eq!(
+        host.cooldown_reductions,
+        [(1, SkillSlotV1::Skill.code(), 30)]
+    );
+}
+
+#[test]
+fn shields_and_whiffs_leave_both_cooldowns_alone() {
+    for whiff in [false, true] {
+        let mut host = Host::new();
+        let mut state = State::default();
+        host.now = 18;
+        host.set_test_skill1_remaining(80);
+        host.set_test_skill2_clock(390, 80);
+        host.set_test_shield(2, 500);
+        if whiff {
+            host.set_unit_position(2, (300_000, 200_000));
+        }
+        host.sim(|sim| {
+            let at = (215_000., 200_000.);
+            let group = Burst {
+                at,
+                rifts: vec![Rift::new(at, (1., 0.), 0); 2],
+                tick: 18,
+                ad: 94,
+            };
+            burst(sim, &mut state, 1, 0, group);
+            sim.entity_set_hp(2, 500); // Unrelated damage cannot confirm a rift receipt.
+            settle(sim, &mut state, 1, 0);
+        });
+        assert!(host.cooldown_reductions.is_empty());
+    }
+}
+
+#[test]
+fn airborne_target_stays_put_while_the_group_arms() {
+    let mut host = Host::new();
+    let mut state = State::default();
+    host.set_test_actor_cc(2, Some(CcV1::of_kind(CcKindV1::Airborne, 30)));
+    host.sim(|sim| {
+        let at = (221_000., 200_000.);
+        for _ in 0..2 {
+            plant(
+                sim,
+                &mut state,
+                1,
+                0,
+                94,
+                vec![Rift::new(at, (1., 0.), 0)],
+                false,
+            );
+        }
+    });
+    assert!(host.cc.is_empty());
+    assert_eq!(state.rifts.bursts.len(), 1);
+}
+
+#[test]
+fn gauge_moves_at_most_once_per_tick_and_plants_only_at_arrival() {
+    let mut host = Host::new();
+    let mut state = State {
+        motion: Some(Motion {
+            end: (230_000., 200_000.),
+            windup_end: 4,
+            remaining: DASH_TICKS,
+            last_step: None,
+            aim: (1., 0.),
+            ad: Some(94),
+            struck: BTreeSet::new(),
+        }),
+        ..State::default()
+    };
+    for tick in 4..=12 {
+        host.now = tick;
+        host.sim(|sim| {
+            advance_motion(sim, &mut state, 1, 0);
+            let at = sim.get_entity(1).unwrap().pos();
+            advance_motion(sim, &mut state, 1, 0);
+            assert_eq!(at, sim.get_entity(1).unwrap().pos());
+        });
+        assert_eq!(state.rifts.dormant.len(), usize::from(tick == 12));
+    }
+    assert!(state.motion.is_none());
+    assert_eq!(state.rifts.dormant[0].at, (230_000., 200_000.));
+}
+
+#[test]
+fn a_duplicate_expansion_callback_does_not_create_its_own_overlap() {
+    let mut host = Host::new();
+    let mut passive = Passive::default();
+    host.now = 80;
+    host.sim(|sim| {
+        passive.on_spawn(sim, 0, 1);
+        Cast::Expansion.apply(sim, 0, 1, InputTargetV1::dir(100_000, 0));
+    });
+    host.now += 2;
+    host.sim(|sim| {
+        Cast::Expansion.apply(sim, 0, 1, InputTargetV1::dir(100_000, 0));
+        let state = take(entity_key_ro(sim, 1));
+        assert_eq!(state.rifts.dormant.len(), 1);
+        assert!(state.rifts.bursts.is_empty());
+    });
+    assert_eq!(host.damage_packets().len(), 1);
 }
 
 #[test]

@@ -39,6 +39,7 @@ pub(crate) struct Host {
     pub(crate) pulls: Vec<(usize, usize, usize)>,
     skill_cycle: usize,
     test_cc: Vec<(usize, CcV1)>,
+    slot_one_remaining: usize,
     slot_two_remaining: usize,
     origin_kind: u32,
     seen: bool,
@@ -78,6 +79,7 @@ impl Host {
             pulls: vec![],
             skill_cycle: 30,
             test_cc: vec![],
+            slot_one_remaining: 0,
             slot_two_remaining: 0,
             origin_kind: 0,
             seen: true,
@@ -189,6 +191,14 @@ impl Host {
     pub(crate) fn set_test_skill2_clock(&mut self, cycle: usize, remaining: usize) {
         self.skill_cycle = cycle;
         self.slot_two_remaining = remaining;
+    }
+
+    pub(crate) fn set_test_skill1_remaining(&mut self, remaining: usize) {
+        self.slot_one_remaining = remaining;
+    }
+
+    pub(crate) fn set_test_deferred_damage(&mut self, deferred: bool) {
+        self.deferred_damage = deferred;
     }
 
     pub(crate) fn set_test_origin(&mut self, origin: SimOriginKindV1) {
@@ -466,7 +476,10 @@ unsafe extern "C" fn reduce_cooldown(
     ticks: usize,
 ) -> bool {
     h(state).cooldown_reductions.push((id(entity), slot, ticks));
-    if slot == SkillSlotV1::Skill2.code() {
+    if slot == SkillSlotV1::Skill.code() {
+        let host = h(state);
+        host.slot_one_remaining = host.slot_one_remaining.saturating_sub(ticks);
+    } else if slot == SkillSlotV1::Skill2.code() {
         let host = h(state);
         host.slot_two_remaining = host.slot_two_remaining.saturating_sub(ticks);
     }
@@ -1077,6 +1090,8 @@ unsafe extern "C" fn cooldown(
         cooltime: h(s).skill_cycle,
         remaining: if slot == SkillSlotV1::Attack.code() {
             h(s).attack_remaining
+        } else if slot == SkillSlotV1::Skill.code() {
+            h(s).slot_one_remaining
         } else if slot == SkillSlotV1::Skill2.code() {
             h(s).slot_two_remaining
         } else {

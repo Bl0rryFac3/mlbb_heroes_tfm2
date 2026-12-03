@@ -44,18 +44,18 @@
     "attack": [
       "nolan-basic attack",
       [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
         2,
         1,
         1,
-        2,
         1,
-        1,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
         6
       ]
     ],
@@ -90,61 +90,61 @@
     "skill": [
       "nolan-skill1",
       [
-        3,
         2,
-        3,
+        1,
         2,
-        3,
-        3,
-        3,
-        3,
+        1,
+        2,
+        2,
+        2,
+        2,
         3
       ]
     ],
     "skill2": [
       "nolan-skill2",
       [
+        1,
+        1,
+        2,
+        1,
         2,
         2,
-        3,
         2,
-        3,
-        3,
-        3,
-        4,
-        4
+        2,
+        3
       ]
     ],
     "ult": [
       "nolan-ult",
       [
-        3,
-        3,
-        2,
-        2,
-        3,
-        2,
-        3,
         2,
         2,
         2,
-        4,
-        4,
-        6
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
       ]
     ]
   },
   "release_ticks": {
-    "attack": 10,
-    "expansion": 10,
-    "gauge_start": 7,
-    "gauge_arrival": 17,
+    "attack": 7,
+    "expansion": 6,
+    "gauge_start": 4,
+    "gauge_arrival": 12,
     "fracture": [
-      8,
-      13,
-      18
+      6,
+      10,
+      14
     ],
-    "retreat": 29,
+    "retreat": 23,
     "rift_fuse": 18
   },
   "baked_effects": "Body clips retain their sword and travel streaks. The separate sheets provide ground rifts and bursts.",

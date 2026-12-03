@@ -1,33 +1,40 @@
-//! Nolan's deterministic rifts, energy, and physical attack sequence.
+//! Nolan's deterministic rifts, cooldown refunds, and physical attack sequence.
 mod rifts;
 
 use crate::{audio, distance, entity_key, entity_key_ro, granger, units, world_u64, EntityKey};
 use mod_api_stable::*;
 use rifts::{axis, dot, step, sub, Burst, Point, Rift, Rifts, RADIUS};
-use std::collections::{BTreeSet, HashMap};
-use std::sync::{LazyLock, Mutex, MutexGuard};
+use std::collections::{BTreeSet, HashMap, VecDeque};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 
 const ID: &str = "mlbb_nolan";
-const CAPACITY: usize = 6_000; // 60 subunits per point of Energy.
-const COST: usize = 30 * 60;
-const REGEN: usize = 8;
+const RIFT_REFUND: usize = 30;
 const LEAP_DELAY: usize = 300;
 const EXPANSION_REACH: f64 = 32_000.;
 const GAUGE_REACH: f64 = 30_000.;
 const RETREAT_REACH: f64 = 22_000.;
 const FRACTURE_REACH: f64 = 29_000.;
+const DASH_TICKS: usize = 9;
+const CUT_SPACING: usize = 4;
+const SAME_CAST_WINDOW: usize = 6;
 static TRACE: LazyLock<bool> = LazyLock::new(|| std::env::var_os("MLBB_NOLAN_TRACE").is_some());
 
 fn trace(sim: &StableSim<'_>, owner: usize, message: std::fmt::Arguments<'_>) {
     if *TRACE {
-        crate::wlog(format!("NOLAN tick={} owner={owner} {message}", sim.tick()));
+        trace_tick(sim.tick(), owner, message);
     }
+}
+
+fn trace_tick(tick: usize, owner: usize, message: std::fmt::Arguments<'_>) {
+    crate::wlog(format!("NOLAN tick={tick} owner={owner} {message}"));
 }
 
 struct Motion {
     end: Point,
     windup_end: usize,
     remaining: usize,
+    last_step: Option<usize>,
     aim: Point,
     ad: Option<usize>,
     struck: BTreeSet<usize>,
@@ -71,55 +78,61 @@ struct PendingLeap {
     tick: usize,
 }
 struct PendingRefund {
-    hits: Vec<(Receipt, usize)>,
-    paid: usize,
+    hits: Vec<(Receipt, Arc<AtomicBool>)>,
+    tick: usize,
+}
+
+struct OutgoingPacket {
+    target: EntityKey,
+    tick: usize,
+    may_remove_hp: Option<Arc<AtomicBool>>,
+}
+
+struct PullTrace {
+    victim: EntityKey,
+    from: Point,
+    crossing: Point,
     tick: usize,
 }
 
 struct State {
     rifts: Rifts,
-    energy: usize,
     leap_at: usize,
     tick: Option<usize>,
     motion: Option<Motion>,
     fracture: Option<Fracture>,
     leap: Option<PendingLeap>,
     refunds: Vec<PendingRefund>,
+    last_skill: [Option<usize>; 3],
+    pull_checks: Vec<PullTrace>,
 }
 
 impl Default for State {
     fn default() -> Self {
         Self {
             rifts: Rifts::default(),
-            energy: CAPACITY,
             leap_at: LEAP_DELAY,
             tick: None,
             motion: None,
             fracture: None,
             leap: None,
             refunds: Vec::new(),
+            last_skill: [None; 3],
+            pull_checks: Vec::new(),
         }
-    }
-}
-
-impl State {
-    fn spend(&mut self) -> bool {
-        if self.energy < COST {
-            return false;
-        }
-        self.energy -= COST;
-        true
-    }
-
-    fn replenish(&mut self, amount: usize) {
-        self.energy = self.energy.saturating_add(amount).min(CAPACITY);
     }
 }
 
 static STATES: LazyLock<Mutex<HashMap<EntityKey, State>>> = LazyLock::new(Mutex::default);
+static PACKETS: LazyLock<Mutex<HashMap<EntityKey, VecDeque<OutgoingPacket>>>> =
+    LazyLock::new(Mutex::default);
 
 fn states() -> MutexGuard<'static, HashMap<EntityKey, State>> {
     STATES.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+fn packets() -> MutexGuard<'static, HashMap<EntityKey, VecDeque<OutgoingPacket>>> {
+    PACKETS.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 fn take(key: EntityKey) -> State {
@@ -163,7 +176,14 @@ fn visible_art(sim: &StableSim<'_>) -> bool {
 
 fn view(sim: &mut StableSim<'_>, owner: usize, name: &str, at: Point) {
     if visible_art(sim) {
-        sim.play_view_effect(name, owner, &pos(at), 0, 0, 0);
+        let played = sim.play_view_effect(name, owner, &pos(at), 0, 0, 0);
+        if matches!(name, "mlbb_nolan_rift_arm" | "mlbb_nolan_rift_burst") {
+            trace(
+                sim,
+                owner,
+                format_args!("view {name} accepted={played} at={at:?}"),
+            );
+        }
     }
 }
 
@@ -228,7 +248,7 @@ fn legal(grid: &crate::Grid, from: Point, dir: Point, length: f64) -> Point {
     to
 }
 
-fn pull(sim: &mut StableSim<'_>, team: usize, at: Point) {
+fn pull(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, at: Point) {
     let grid = granger::ground(sim);
     for (id, from, kind) in enemies(sim, team) {
         if !matches!(
@@ -258,7 +278,7 @@ fn pull(sim: &mut StableSim<'_>, team: usize, at: Point) {
             continue;
         }
         let Some(dir) = axis(from, at) else { continue };
-        let to = legal(&grid, from, dir, distance(at, from).min(5_000.));
+        let to = legal(&grid, from, dir, distance(at, from).min(8_000.));
         let (dx, dy) = sub(to, from);
         let speed = dx.hypot(dy).round() as u64;
         if speed >= 500 {
@@ -267,6 +287,19 @@ fn pull(sim: &mut StableSim<'_>, team: usize, at: Point) {
             cc.dy = dy.round() as i64;
             cc.speed = speed;
             sim.apply_cc(id, &cc);
+            trace(
+                sim,
+                owner,
+                format_args!("rift pull target={id} from={from:?} toward={at:?} travel={speed}"),
+            );
+            if *TRACE {
+                state.pull_checks.push(PullTrace {
+                    victim: entity_key_ro(sim, id),
+                    from,
+                    crossing: at,
+                    tick: sim.tick(),
+                });
+            }
         }
     }
 }
@@ -281,9 +314,19 @@ fn plant(
     forced: bool,
 ) {
     let now = sim.tick();
+    for rift in &rifts {
+        trace(
+            sim,
+            owner,
+            format_args!(
+                "plant at={:?} angle={} expires={}",
+                rift.at, rift.angle, rift.expires
+            ),
+        );
+    }
     if let Some(at) = state.rifts.plant(now, ad, rifts, forced) {
         trace(sim, owner, format_args!("arm forced={forced} at={at:?}"));
-        pull(sim, team, at);
+        pull(sim, state, owner, team, at);
         view(sim, owner, "mlbb_nolan_rift_arm", at);
     } else if let Some(rift) = state.rifts.dormant.last() {
         view(
@@ -295,16 +338,50 @@ fn plant(
     }
 }
 
-fn damage(sim: &mut StableSim<'_>, owner: usize, victim: usize, amount: usize) -> bool {
-    let hp = sim
-        .get_entity(victim)
-        .filter(|e| e.is_alive())
-        .map_or(0, |e| e.hp().0);
-    if hp == 0 {
-        return false;
+fn track_packet(
+    sim: &StableSim<'_>,
+    owner: usize,
+    victim: usize,
+    may_remove_hp: Option<Arc<AtomicBool>>,
+) {
+    let now = sim.tick();
+    let packet = OutgoingPacket {
+        target: entity_key_ro(sim, victim),
+        tick: now,
+        may_remove_hp,
+    };
+    let mut all = packets();
+    let queue = all.entry(entity_key_ro(sim, owner)).or_default();
+    queue.retain(|p| now.saturating_sub(p.tick) < 2);
+    queue.push_back(packet);
+}
+
+fn damage(sim: &mut StableSim<'_>, owner: usize, victim: usize, amount: usize) {
+    if !sim.get_entity(victim).is_some_and(|e| e.is_alive()) {
+        return;
     }
+    track_packet(sim, owner, victim, None);
     sim.deal_damage(owner, victim, amount, 0, AttackTypeV1::Skill);
-    sim.get_entity(victim).map_or(true, |e| e.hp().0 < hp)
+}
+
+fn refund_cooldowns(sim: &mut StableSim<'_>, owner: usize) {
+    for slot in [SkillSlotV1::Skill, SkillSlotV1::Skill2] {
+        let remaining = sim
+            .get_entity(owner)
+            .and_then(|e| e.cooldown(slot))
+            .map_or(0, |cd| cd.remaining);
+        if remaining > 0 && sim.entity_reduce_cooldown(owner, slot, RIFT_REFUND) {
+            trace(
+                sim,
+                owner,
+                format_args!(
+                    "rift refund slot={} remaining={remaining} reduced={}",
+                    slot.code(),
+                    remaining.min(RIFT_REFUND)
+                ),
+            );
+        }
+    }
 }
 
 fn burst(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, burst: Burst) {
@@ -320,14 +397,17 @@ fn burst(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, 
             &pos(burst.at),
         );
     }
-    let mut refund = 0;
+    let mut confirmed_hp = false;
     let mut waiting = Vec::new();
     for (target, at, kind) in enemies(sim, team) {
+        let at_crossing =
+            distance(burst.at, at) <= RADIUS && crate::path_is_clear(&grid, burst.at, at);
         let hits = burst
             .rifts
             .iter()
             .filter(|r| distance(r.at, at) <= RADIUS && crate::path_is_clear(&grid, r.at, at))
-            .count();
+            .count()
+            .max(usize::from(at_crossing));
         for _ in 0..hits.min(2) {
             let Some(receipt) = Receipt::new(sim, target) else {
                 break;
@@ -335,32 +415,42 @@ fn burst(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, 
             let Some(amount) = state.rifts.packet(target, now, 50 + burst.ad * 42 / 100) else {
                 break;
             };
-            let eligible = match kind {
+            let eligible = matches!(
+                kind,
                 EntityKindV1::Champion
-                | EntityKindV1::Jungle
-                | EntityKindV1::Epic
-                | EntityKindV1::Serpen => 18,
-                EntityKindV1::Minion => 8,
-                _ => 0,
-            };
-            let shielded = sim.get_entity(target).is_some_and(|e| e.shield() >= amount);
-            if damage(sim, owner, target, amount) {
-                refund = refund.max(eligible);
-            } else if eligible > 0 && !shielded {
-                waiting.push((receipt, eligible));
+                    | EntityKindV1::Jungle
+                    | EntityKindV1::Epic
+                    | EntityKindV1::Serpen
+                    | EntityKindV1::Minion
+            );
+            if eligible && !confirmed_hp {
+                let may_remove_hp = Arc::new(AtomicBool::new(false));
+                track_packet(sim, owner, target, Some(Arc::clone(&may_remove_hp)));
+                sim.deal_damage(owner, target, amount, 0, AttackTypeV1::Skill);
+                if receipt.landed(sim) {
+                    confirmed_hp = true;
+                } else {
+                    waiting.push((receipt, may_remove_hp));
+                }
+            } else {
+                damage(sim, owner, target, amount);
             }
         }
     }
-    state.replenish(refund * 60);
     trace(
         sim,
         owner,
-        format_args!("burst at={:?} refund={refund}", burst.at),
+        format_args!(
+            "burst at={:?} immediate_hp={confirmed_hp} pending={}",
+            burst.at,
+            waiting.len()
+        ),
     );
-    if !waiting.is_empty() && refund < 18 {
+    if confirmed_hp {
+        refund_cooldowns(sim, owner);
+    } else if !waiting.is_empty() {
         state.refunds.push(PendingRefund {
             hits: waiting,
-            paid: refund,
             tick: now,
         });
     }
@@ -406,7 +496,7 @@ fn advance_motion(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
         return;
     };
     let now = sim.tick();
-    if now < motion.windup_end {
+    if now < motion.windup_end || motion.last_step == Some(now) {
         state.motion = Some(motion);
         return;
     }
@@ -428,6 +518,7 @@ fn advance_motion(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
     {
         return;
     }
+    motion.last_step = Some(now);
     if let Some(ad) = motion.ad {
         let travel = distance(at, next);
         for (id, target, _) in enemies(sim, team) {
@@ -443,6 +534,11 @@ fn advance_motion(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
                 && motion.struck.insert(id)
             {
                 damage(sim, owner, id, 25 + ad * 30 / 100);
+                trace(
+                    sim,
+                    owner,
+                    format_args!("gauge hit target={id} at={target:?}"),
+                );
             }
         }
         if motion.remaining == 1 {
@@ -460,6 +556,13 @@ fn advance_motion(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
     motion.remaining -= 1;
     if motion.remaining > 0 {
         state.motion = Some(motion);
+    } else {
+        let action = if motion.ad.is_some() {
+            "gauge"
+        } else {
+            "retreat"
+        };
+        trace(sim, owner, format_args!("{action} arrived at={next:?}"));
     }
 }
 
@@ -472,6 +575,7 @@ fn fracture_tick(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team:
         state.fracture = Some(cast);
         return;
     }
+    trace(sim, owner, format_args!("fracture cut={}", cast.cut + 1));
     let grid = granger::ground(sim);
     for (id, at, kind) in enemies(sim, team) {
         if strip(cast.from, cast.aim, at, FRACTURE_REACH, 19_000.).is_some()
@@ -488,7 +592,7 @@ fn fracture_tick(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team:
     }
     cast.cut += 1;
     if cast.cut < 3 {
-        cast.next += 5;
+        cast.next += CUT_SPACING;
         state.fracture = Some(cast);
         return;
     }
@@ -510,7 +614,8 @@ fn fracture_tick(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team:
                 end,
                 aim,
                 windup_end: now + 1,
-                remaining: 11,
+                remaining: DASH_TICKS,
+                last_step: None,
                 ad: None,
                 struck: BTreeSet::new(),
             });
@@ -526,6 +631,17 @@ enum Cast {
     Fracture,
 }
 
+impl Cast {
+    fn skill_index(self) -> Option<usize> {
+        match self {
+            Self::Basic => None,
+            Self::Expansion => Some(0),
+            Self::Gauge => Some(1),
+            Self::Fracture => Some(2),
+        }
+    }
+}
+
 impl StableEffectType for Cast {
     fn apply(&self, sim: &mut StableSim<'_>, _: u64, owner: usize, input: InputTargetV1) {
         let Some(e) = sim.get_entity(owner).filter(|e| e.is_alive()) else {
@@ -538,25 +654,49 @@ impl StableEffectType for Cast {
         let now = sim.tick();
         let key = entity_key_ro(sim, owner);
         let mut state = take(key);
-        if matches!(self, Self::Basic) {
+        let Some(slot) = self.skill_index() else {
             if input.kind == InputTargetKindV1::Target.code() {
+                trace(
+                    sim,
+                    owner,
+                    format_args!("cast Basic target={}", input.target_id),
+                );
                 basic(sim, &mut state, owner, team, at, ad, input.target_id);
             }
+            save(key, state);
+            return;
+        };
+        // Reject a native resubmission that arrives inside the same cast's windup.
+        if state.last_skill[slot].is_some_and(|last| now.saturating_sub(last) < SAME_CAST_WINDOW) {
+            trace(
+                sim,
+                owner,
+                format_args!("ignored duplicate skill slot={slot}"),
+            );
         } else if state.motion.is_none() && state.fracture.is_none() {
             if let Some(dir) = direction(sim, at, input) {
                 match self {
-                    Self::Expansion if state.spend() => {
+                    Self::Expansion => {
+                        state.last_skill[slot] = Some(now);
+                        trace(sim, owner, format_args!("cast Expansion at={at:?}"));
                         voice(sim, owner, "skill", "mlbb_gusion_sfx_s1_throw", 4101);
                         cut(sim, &mut state, owner, team, at, dir, ad);
                     }
                     Self::Gauge => {
                         let aim_at = legal(&granger::ground(sim), at, dir, GAUGE_REACH);
-                        if distance(at, aim_at) >= 2_000. && state.spend() {
+                        if distance(at, aim_at) >= 2_000. {
+                            state.last_skill[slot] = Some(now);
+                            trace(
+                                sim,
+                                owner,
+                                format_args!("cast Gauge from={at:?} to={aim_at:?}"),
+                            );
                             voice(sim, owner, "skill2", "mlbb_gusion_sfx_s1_recast", 4102);
                             state.motion = Some(Motion {
                                 end: aim_at,
                                 aim: dir,
-                                remaining: 11,
+                                remaining: DASH_TICKS,
+                                last_step: None,
                                 windup_end: now,
                                 ad: Some(ad),
                                 struck: BTreeSet::new(),
@@ -565,6 +705,8 @@ impl StableEffectType for Cast {
                         }
                     }
                     Self::Fracture => {
+                        state.last_skill[slot] = Some(now);
+                        trace(sim, owner, format_args!("cast Fracture at={at:?}"));
                         voice(sim, owner, "ult", "mlbb_gusion_sfx_ult", 4103);
                         state.fracture = Some(Fracture {
                             from: at,
@@ -619,6 +761,7 @@ fn basic(
     let target_kind = kind(&victim, team);
     let now = sim.tick();
     let Some(aim) = axis(from, at) else {
+        track_packet(sim, owner, target, None);
         sim.deal_damage_typed(
             owner,
             target,
@@ -658,6 +801,7 @@ fn basic(
     } else {
         None
     };
+    track_packet(sim, owner, target, None);
     if sim.deal_damage_typed(
         owner,
         target,
@@ -706,21 +850,40 @@ fn settle(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize)
         }
     }
     let mut waiting = std::mem::take(&mut state.refunds);
-    for mut group in waiting.drain(..) {
-        let floor = group.paid;
-        group.hits.retain(|(hit, eligible)| {
-            if hit.landed(sim) {
-                group.paid = group.paid.max(*eligible);
-                false
-            } else {
-                true
-            }
-        });
-        state.replenish(group.paid.saturating_sub(floor) * 60);
-        if !group.hits.is_empty() && group.paid < 18 && now.saturating_sub(group.tick) < 2 {
+    for group in waiting.drain(..) {
+        let confirmed = group
+            .hits
+            .iter()
+            .any(|(hit, may_remove_hp)| may_remove_hp.load(Ordering::Relaxed) && hit.landed(sim));
+        if confirmed {
+            refund_cooldowns(sim, owner);
+        } else if now.saturating_sub(group.tick) < 2 {
             state.refunds.push(group);
         }
     }
+    state.pull_checks.retain(|check| {
+        if now <= check.tick {
+            return true;
+        }
+        let id = check.victim.entity_id;
+        let Some(target) = sim
+            .get_entity(id)
+            .filter(|_| entity_key_ro(sim, id) == check.victim)
+        else {
+            return false;
+        };
+        let at = point(&target);
+        if distance(check.from, at) < 1. && now - check.tick < 2 {
+            return true;
+        }
+        let movement = distance(check.from, check.crossing) - distance(at, check.crossing);
+        trace(
+            sim,
+            owner,
+            format_args!("rift pull observation target={id} toward_crossing={movement:.0}"),
+        );
+        false
+    });
 }
 
 #[derive(Default)]
@@ -737,6 +900,7 @@ impl StablePassive for Passive {
         let key = entity_key(sim, owner);
         if let Some(old) = self.owner.replace(key) {
             take(old);
+            packets().remove(&old);
         }
         states().insert(
             key,
@@ -750,6 +914,7 @@ impl StablePassive for Passive {
     fn on_dead(&mut self, _: &mut StableSim<'_>, _: usize) {
         if let Some(key) = self.owner.take() {
             take(key);
+            packets().remove(&key);
         }
     }
 
@@ -761,6 +926,18 @@ impl StablePassive for Passive {
         target: usize,
         damage: &mut usize,
     ) {
+        let key = entity_key_ro(sim, owner);
+        let victim = entity_key_ro(sim, target);
+        let now = sim.tick();
+        let routed = packets().get_mut(&key).and_then(|queue| {
+            queue.retain(|p| now.saturating_sub(p.tick) < 2);
+            let index = queue.iter().position(|p| p.target == victim)?;
+            queue.remove(index)?.may_remove_hp
+        });
+        if let Some(witness) = routed {
+            let shield = sim.get_entity(target).map_or(0, |e| e.shield());
+            witness.store(*damage > shield, Ordering::Relaxed);
+        }
         if *damage > 0 {
             record_combat(sim, owner, target, target, *damage);
         }
@@ -786,15 +963,14 @@ impl StablePassive for Passive {
             .filter(|e| e.is_alive() && !sim.is_end())
         else {
             take(key);
+            packets().remove(&key);
             return;
         };
         let team = e.team();
         let now = sim.tick();
         let mut state = take(key);
-        let elapsed = state.tick.map_or(0, |last| now.saturating_sub(last));
         if state.tick != Some(now) {
             state.tick = Some(now);
-            state.replenish(elapsed.saturating_mul(REGEN));
             settle(sim, &mut state, owner, team);
             state.rifts.expire(now);
             advance_motion(sim, &mut state, owner, team);
@@ -862,11 +1038,9 @@ impl StablePlayerAi for NolanAi {
         let caster = sim.get_player(player)?.champion()?;
         let (owner, from, team, now) = (caster.id(), point(&caster), caster.team(), sim.tick());
         let key = entity_key_ro(&sim, owner);
-        let energy = states().get(&key).map_or(CAPACITY, |s| s.energy);
-        let base = base.filter(|i| {
-            energy >= COST
-                || ![InputKindV1::Skill.code(), InputKindV1::Skill2.code()].contains(&i.kind)
-        });
+        let leap_ready = states()
+            .get(&key)
+            .is_some_and(|s| s.leap.is_none() && now >= s.leap_at);
         let all = units(&sim);
         let Some(own) = all.iter().find(|u| u.id == owner) else {
             return base;
@@ -905,6 +1079,17 @@ impl StablePlayerAi for NolanAi {
         let low_hp = own.hp * 100 <= own.max_hp * 42;
         let reverse = (-d.0, -d.1);
         let retreat = legal(&grid, from, reverse, RETREAT_REACH);
+        let back_dash = legal(&grid, from, reverse, GAUGE_REACH);
+        let dash_at = legal(&grid, from, d, GAUGE_REACH);
+        let exit = legal(&grid, dash_at, reverse, RETREAT_REACH);
+        let enemy_cover = all.iter().any(|u| {
+            u.champion
+                && u.alive
+                && u.team != team
+                && u.id != foe.id
+                && sim.is_visible(team, u.id)
+                && distance(dash_at, u.pos) < 36_000.
+        });
         let direction_input = |k, d: Point| {
             InputV1::action(
                 k,
@@ -919,42 +1104,64 @@ impl StablePlayerAi for NolanAi {
                 .get(&key)
                 .is_some_and(|s| s.rifts.priority(now, Rift::new(at, dir, now)))
         };
-        let option = if reach <= FRACTURE_REACH
+        let clear = crate::path_is_clear(&grid, from, foe.pos);
+        let can_fracture = reach <= FRACTURE_REACH
             && ready(SkillSlotV1::Ult)
             && safe(retreat)
             && distance(from, retreat) >= 7_000.
-            && (low_hp || foe.hp * 2 < foe.max_hp || pairing(foe.pos, d))
-            && crate::path_is_clear(&grid, from, foe.pos)
-        {
+            && clear;
+        let can_gauge = ready(SkillSlotV1::Skill2)
+            && !low_hp
+            && reach <= 52_000.
+            && safe(dash_at)
+            && safe(exit)
+            && distance(dash_at, exit) >= 7_000.
+            && distance(from, dash_at) >= 12_000.
+            && (!enemy_cover || ready(SkillSlotV1::Ult));
+
+        let option = if can_fracture && (low_hp || foe.hp * 2 < foe.max_hp) {
             Some(direction_input(InputKindV1::Ult, d))
-        } else if energy >= COST
-            && ready(SkillSlotV1::Skill2)
+        } else if ready(SkillSlotV1::Skill2)
             && low_hp
             && reach <= 36_000.
-            && safe(retreat)
-            && distance(from, retreat) >= 7_000.
+            && safe(back_dash)
+            && distance(from, back_dash) >= 7_000.
         {
             Some(direction_input(InputKindV1::Skill2, reverse))
-        } else if energy >= COST
-            && reach <= EXPANSION_REACH
-            && ready(SkillSlotV1::Skill)
-            && crate::path_is_clear(&grid, from, foe.pos)
-            && (pairing(foe.pos, d) || energy >= 2 * COST)
-        {
-            Some(direction_input(InputKindV1::Skill, d))
-        } else if energy >= 2 * COST
+        } else if leap_ready
             && !low_hp
-            && ready(SkillSlotV1::Skill2)
-            && reach <= 52_000.
+            && reach <= 24_000.
+            && clear
+            && ready(SkillSlotV1::Attack)
             && ready(SkillSlotV1::Skill)
-            && safe(legal(&grid, from, d, GAUGE_REACH))
-            && distance(from, legal(&grid, from, d, GAUGE_REACH)) >= 12_000.
+            && !pairing(foe.pos, d)
+        {
+            Some(InputV1::action(
+                InputKindV1::Attack,
+                InputTargetV1::target(foe.id),
+            ))
+        } else if reach <= EXPANSION_REACH && ready(SkillSlotV1::Skill) && clear {
+            Some(direction_input(InputKindV1::Skill, d))
+        } else if can_gauge
+            && (pairing(dash_at, d) || (reach > EXPANSION_REACH && ready(SkillSlotV1::Skill)))
         {
             Some(direction_input(InputKindV1::Skill2, d))
+        } else if can_fracture && pairing(foe.pos, d) {
+            Some(direction_input(InputKindV1::Ult, d))
         } else {
             None
         };
         if let Some(input) = option.filter(|i| ctx.is_valid_input(i)) {
+            if *TRACE {
+                trace_tick(
+                    now,
+                    owner,
+                    format_args!(
+                        "AI selected action={} target={} gap={reach:.0}",
+                        input.kind, foe.id
+                    ),
+                );
+            }
             return Some(input);
         }
         base.filter(|i| i.kind != InputKindV1::Skill2.code() && i.kind != InputKindV1::Ult.code())

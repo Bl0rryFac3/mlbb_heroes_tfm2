@@ -12,12 +12,12 @@ PIVOT = (48, 65)
 BODY = {
     "idle": ("nolan-idle", [6] * 9),
     "run": ("nolan-walk", [3] * 13),
-    "attack": ("nolan-basic attack", [2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 2, 6]),
+    "attack": ("nolan-basic attack", [1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 6]),
     "hit": ("nolan-hit", [1, 1, 1, 1, 1, 1, 1, 1, 2]),
     "dead": ("nolan-death", [4, 4, 4, 4, 5, 5, 5, 5, 24]),
-    "skill": ("nolan-skill1", [3, 2, 3, 2, 3, 3, 3, 3, 3]),
-    "skill2": ("nolan-skill2", [2, 2, 3, 2, 3, 3, 3, 4, 4]),
-    "ult": ("nolan-ult", [3, 3, 2, 2, 3, 2, 3, 2, 2, 2, 4, 4, 6]),
+    "skill": ("nolan-skill1", [2, 1, 2, 1, 2, 2, 2, 2, 3]),
+    "skill2": ("nolan-skill2", [1, 1, 2, 1, 2, 2, 2, 2, 3]),
+    "ult": ("nolan-ult", [2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 3]),
 }
 
 
@@ -74,10 +74,10 @@ def champion(sprite, view_effects):
                 growth=dict(hp=100, attack=6, magic_power=0, defence=4, magic_resistance=3,
                             move_speed=4, hp_regen=0, stack=0, crit_chance=0))
     for slot, windup, duration, cooldown, reach, casting, eligible in (
-        ("attack", 10, 26, 58, 24000, "Targeting", "Enemy"),
-        ("skill", 10, 25, 300, 32000, "Direction", "EnemyWithoutTower"),
-        ("skill2", 7, 26, 390, 30000, "Direction", "EnemyWithoutTower"),
-        ("ult", 8, 38, 1680, 29000, "Direction", "EnemyWithoutTower"),
+        ("attack", 7, 20, 58, 24000, "Targeting", "Enemy"),
+        ("skill", 6, 17, 300, 32000, "Direction", "EnemyWithoutTower"),
+        ("skill2", 4, 16, 390, 30000, "Direction", "EnemyWithoutTower"),
+        ("ult", 6, 26, 1200, 29000, "Direction", "EnemyWithoutTower"),
     ):
         data[slot] = dict(action_name=slot, start_timing=windup, duration=duration,
                           cooltime=cooldown, range=reach, casting_type=casting,
@@ -90,8 +90,8 @@ def champion(sprite, view_effects):
 
 def main():
     audit = dict(source_facing="right", foot=FOOT, packed_pivot=PIVOT, body=BODY,
-                 release_ticks=dict(attack=10, expansion=10, gauge_start=7, gauge_arrival=17,
-                                    fracture=[8, 13, 18], retreat=29, rift_fuse=18),
+                 release_ticks=dict(attack=7, expansion=6, gauge_start=4, gauge_arrival=12,
+                                    fracture=[6, 10, 14], retreat=23, rift_fuse=18),
                  baked_effects="Body clips retain their sword and travel streaks. The separate sheets provide ground rifts and bursts.",
                  leap="The passive sheet supplies a translucent afterimage at departure. The native basic remains the contact pose.")
     champion(prepare(audit), effects(audit))
