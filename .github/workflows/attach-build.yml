@@ -1,0 +1,48 @@
+name: Attach MLBB Heroes v3.8.0 archives
+
+on:
+  push:
+    branches:
+      - release-v3.8.0-build-1.1.236
+    paths:
+      - .github/workflows/attach-build.yml
+
+permissions: {}
+
+jobs:
+  stage-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify build archives
+        working-directory: release-assets
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          for archive in *.zip; do
+            unzip -tq "$archive"
+          done
+      - name: Attach archives to the Roger draft
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'Bl0rryFac3/mlbb_heroes_tfm2'
+          release="repos/$GITHUB_REPOSITORY/releases/469063334"
+          draft_check='.tag_name == "v3.8.0" and .draft and (.immutable | not) and .target_commitish == "f79c0277e770b695466cbf851c0523a254c3ef38"'
+          test "$(gh api "$release" --jq "$draft_check")" = true
+          while read -r digest archive; do
+            remote=$(gh api "$release" --jq ".assets[] | select(.name == \"$archive\" and .state == \"uploaded\") | .digest")
+            if [ -n "$remote" ]; then
+              test "$remote" = "sha256:$digest"
+            else
+              gh release upload v3.8.0 --repo "$GITHUB_REPOSITORY" "$archive"
+            fi
+          done < SHA256SUMS
+          test "$(gh api "$release" --jq "$draft_check and ([.assets[] | select(.state == \"uploaded\")] | length == 2)")" = true
