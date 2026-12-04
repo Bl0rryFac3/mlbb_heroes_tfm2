@@ -213,6 +213,17 @@ impl Host {
         self.units.get_mut(&id).unwrap().shield = amount;
     }
 
+    pub(crate) fn set_test_attack(&mut self, id: usize, attack: usize) {
+        self.units.get_mut(&id).unwrap().base.attack = attack;
+    }
+
+    pub(crate) fn set_test_victim(&mut self, id: usize, kind: EntityKindV1, hp: usize) {
+        let unit = self.units.get_mut(&id).unwrap();
+        unit.kind = kind;
+        unit.hp = hp;
+        unit.base.hp = hp;
+    }
+
     pub(crate) fn set_unit_position(&mut self, id: usize, p: (u64, u64)) {
         self.units.get_mut(&id).unwrap().p = p;
     }

@@ -2326,5 +2326,61 @@
   "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_ult": {
     "type": "override",
     "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_nolan_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_basic": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_basic"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_skill"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_wolf_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_wolf_skill"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_skill": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_skill"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_wolf_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_wolf_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_skill2": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_skill2"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_roger_voice_wolf_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_roger_voice_wolf_ult"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_ult"
   }
 }

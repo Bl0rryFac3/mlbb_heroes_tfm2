@@ -1,0 +1,584 @@
+{
+  "foot": [
+    34,
+    58
+  ],
+  "packed_pivot": [
+    48,
+    65
+  ],
+  "source_facing": "right",
+  "sheets": {
+    "roger-idle": {
+      "sha256": "1da59d9c1a2af6b987dbde435bc74da900799adffeff8a20b1b8d57d984c4d00",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "roger-walk": {
+      "sha256": "175c67444b8a42dde15c852434654881ec5691d13b2d896e95521575a529fa68",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "roger-basic": {
+      "sha256": "2d26d7aec4f47f81f703df5e3cbf671ff4d18f5f6cb27448564caba5082c543d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "roger-skill1": {
+      "sha256": "edca845e95b63ff9f07d115ed658d4e64f51013a96004cb9c94501ac87394988",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "skill2": {
+      "sha256": "57e9ec2460b0030db55438b5e6573cab58cc00b55ba130751729cc70a59ebf7c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-idle": {
+      "sha256": "3fe0a22da7827d3b88296cd1cb7a5832b40a18e58bcf2f104e6a86a49a845769",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-walk": {
+      "sha256": "c8a765c1dcfc9e74b6fde7245850e1be9d397fa9f37e893ea9aaf3226ff95535",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-skill1": {
+      "sha256": "02f0532cc4c0ba8f4eb7460c973243f5e9b519840c5bb31380de17acc0f4b5af",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3
+    },
+    "wolf-skill2": {
+      "sha256": "ce3291e4dafd82eb8cd2eee2ae520fbab0ac8a1fbdc66d5f8462f9f8dfa8defa",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "human to wolf": {
+      "sha256": "c9216c266aac0a185203e491d4aef747b1cd72c010678f7b1f64b73ab7efb71e",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf to human": {
+      "sha256": "05825e6e4a23609ae1cd7a7a9af6ca1cc30725930d000ec58915533445df308e",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "human-hit": {
+      "sha256": "c55a7be9d083c8b531a3cb12b5dac589be7dfb630f35a5e3a05b03aa680bbe0c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-hit": {
+      "sha256": "be4a4a88c85ed958f2ed70d4d52f1a7b150e75ae57f9e83ed3944da9cab73aa6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "human-death": {
+      "sha256": "0e115300b095e38ce0baf4324d4003f89b4800731f10c571bd776dd5a7d4e1d6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-death": {
+      "sha256": "8b555f9d48dc0a9995185d06c4da84277a1be4f15f48de8bc8c8235c322c0cc6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "human-basic attack projectile": {
+      "sha256": "f16dcd00657ea8949a3efcded3980a528886101c77712eeb416d756a5bdc2d13",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "skill 1 vfx net": {
+      "sha256": "1b15c3ce3d4717301533f45730f6d95cf90f057c5398b1a6ec89d84225bbc781",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "skill 1 vfx bullet": {
+      "sha256": "9a302e053dc0ca6bb92f81860b6631c287e4c20830225e0d634212d4adb468b7",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-vfxbasicimpact": {
+      "sha256": "919d2816d2d6ba617b5b918958acc79aadd0f44724534d65dad21a0f18fcf4cf",
+      "sheet": [
+        96,
+        96
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "occupied": 5,
+      "blank": 4
+    },
+    "wolf- skill1 vfx claw": {
+      "sha256": "d57830a08f0ade6aa9c980b84bfce3b9748531afc581f28a387d094ce3bec885",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-skill2thirstorsomething": {
+      "sha256": "d20783edb13738e395928ad667200ea0ffcd4803f71a32c876e208f134c5e10d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "wolf-skill 2 howl emblem on top of his head": {
+      "sha256": "cd4b01caebd2ff1568036de5576e4946bd8d9c1e5339b2b41b1b766949a2191d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    }
+  },
+  "body": {
+    "h_idle": [
+      "roger-idle",
+      [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    ],
+    "h_run": [
+      "roger-walk",
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "h_basic": [
+      "roger-basic",
+      [
+        7,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "h_skill": [
+      "roger-skill1",
+      [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        4
+      ]
+    ],
+    "h_skill2": [
+      "skill2",
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ]
+    ],
+    "w_idle": [
+      "wolf-idle",
+      [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    ],
+    "w_run": [
+      "wolf-walk",
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "w_skill": [
+      "wolf-skill1",
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        5
+      ]
+    ],
+    "w_skill2": [
+      "wolf-skill2",
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ]
+    ],
+    "entry": [
+      "human to wolf",
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        6
+      ]
+    ],
+    "exit": [
+      "wolf to human",
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        6
+      ]
+    ]
+  },
+  "hit": {
+    "h_hit": {
+      "sheet": "human-hit",
+      "source_frames": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ticks": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2
+      ]
+    },
+    "w_hit": {
+      "sheet": "wolf-hit",
+      "source_frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ticks": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    }
+  },
+  "defeat": {
+    "h": {
+      "sheet": "human-death",
+      "source_frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        5,
+        12,
+        4,
+        4
+      ],
+      "tail": "Two fades of the last cel"
+    },
+    "w": {
+      "sheet": "wolf-death",
+      "source_frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        5,
+        12,
+        4,
+        4
+      ],
+      "tail": "Two fades of the last cel"
+    }
+  },
+  "timing": {
+    "h_basic": 7,
+    "w_basic": 7,
+    "h_skill": 6,
+    "w_skill": 6,
+    "h_skill2": 5,
+    "w_skill2": 5,
+    "entry": 5,
+    "exit": 5,
+    "open_fire_bullet": 12,
+    "transform_commit": 11,
+    "pounce_contact": [
+      10,
+      13,
+      16
+    ]
+  },
+  "baked": "Keep the flashes on attack cels and render flight after release. Skip human hit cels 2 and 3 with a muzzle flash and ejected particles.",
+  "fallback": "Grounded pounce poses supply the wolf basic."
+}

@@ -17,7 +17,7 @@ const RETREAT_REACH: f64 = 22_000.;
 const FRACTURE_REACH: f64 = 29_000.;
 const DASH_TICKS: usize = 9;
 const CUT_SPACING: usize = 4;
-const SAME_CAST_WINDOW: usize = 6;
+const SAME_CAST_WINDOW: usize = 18;
 static TRACE: LazyLock<bool> = LazyLock::new(|| std::env::var_os("MLBB_NOLAN_TRACE").is_some());
 
 fn trace(sim: &StableSim<'_>, owner: usize, message: std::fmt::Arguments<'_>) {
@@ -408,13 +408,26 @@ fn burst(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, 
             .filter(|r| distance(r.at, at) <= RADIUS && crate::path_is_clear(&grid, r.at, at))
             .count()
             .max(usize::from(at_crossing));
+        let raw = if kind == EntityKindV1::Champion {
+            85 + burst.ad * 65 / 100
+        } else {
+            50 + burst.ad * 42 / 100
+        };
         for _ in 0..hits.min(2) {
             let Some(receipt) = Receipt::new(sim, target) else {
                 break;
             };
-            let Some(amount) = state.rifts.packet(target, now, 50 + burst.ad * 42 / 100) else {
+            let Some(amount) = state.rifts.packet(target, now, raw) else {
                 break;
             };
+            trace(
+                sim,
+                owner,
+                format_args!(
+                    "rift damage target={target} kind={kind:?} raw={amount} hp_before={}",
+                    receipt.hp
+                ),
+            );
             let eligible = matches!(
                 kind,
                 EntityKindV1::Champion
@@ -581,7 +594,23 @@ fn fracture_tick(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team:
         if strip(cast.from, cast.aim, at, FRACTURE_REACH, 19_000.).is_some()
             && crate::path_is_clear(&grid, cast.from, at)
         {
-            damage(sim, owner, id, 32 + cast.ad * 20 / 100);
+            let combo_bonus = if kind == EntityKindV1::Champion
+                && cast.cut == 2
+                && state.rifts.hit_recently(id, now)
+            {
+                95 + cast.ad
+            } else {
+                0
+            };
+            damage(sim, owner, id, 32 + cast.ad * 20 / 100 + combo_bonus);
+            trace(
+                sim,
+                owner,
+                format_args!(
+                    "fracture hit target={id} cut={} combo_bonus={combo_bonus}",
+                    cast.cut + 1
+                ),
+            );
             if kind == EntityKindV1::Champion {
                 let mut slow = BuffV1::timed("mlbb_nolan_fracture_slow", 30);
                 slow.move_speed_mult = -25;
@@ -974,7 +1003,6 @@ impl StablePassive for Passive {
             settle(sim, &mut state, owner, team);
             state.rifts.expire(now);
             advance_motion(sim, &mut state, owner, team);
-            fracture_tick(sim, &mut state, owner, team);
             let mut due = std::mem::take(&mut state.rifts.bursts);
             for b in due.drain(..) {
                 if b.tick <= now {
@@ -983,6 +1011,8 @@ impl StablePassive for Passive {
                     state.rifts.bursts.push(b);
                 }
             }
+            // A rift landing on the same tick as the final cut can prime that cut.
+            fracture_tick(sim, &mut state, owner, team);
             if now % 9 == 0 && visible_art(sim) {
                 for r in &state.rifts.dormant {
                     view(
@@ -1119,7 +1149,11 @@ impl StablePlayerAi for NolanAi {
             && distance(from, dash_at) >= 12_000.
             && (!enemy_cover || ready(SkillSlotV1::Ult));
 
-        let option = if can_fracture && (low_hp || foe.hp * 2 < foe.max_hp) {
+        let primed = states()
+            .get(&key)
+            .is_some_and(|s| s.rifts.hit_recently(foe.id, now));
+        let can_follow_rift = primed && foe.hp * 100 <= foe.max_hp * 68;
+        let option = if can_fracture && (low_hp || foe.hp * 2 < foe.max_hp || can_follow_rift) {
             Some(direction_input(InputKindV1::Ult, d))
         } else if ready(SkillSlotV1::Skill2)
             && low_hp

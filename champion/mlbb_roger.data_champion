@@ -1,0 +1,518 @@
+{
+  "id": "mlbb_roger",
+  "category": "Melee",
+  "tags": [
+    "AD",
+    "Melee",
+    "Range"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/roger_carrier",
+  "anim_prefix": "",
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_claw",
+      "anim": "asset/mlbb_heroes/effects/roger_claw",
+      "tag": "play",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_pounce_right",
+      "anim": "asset/mlbb_heroes/effects/roger_pounce",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_pounce_left",
+      "anim": "asset/mlbb_heroes/effects/roger_pounce",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_howl",
+      "anim": "asset/mlbb_heroes/effects/roger_howl",
+      "tag": "play",
+      "z": 2,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_defeat_h_right",
+      "anim": "asset/mlbb_heroes/effects/roger_defeat_h",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_defeat_h_left",
+      "anim": "asset/mlbb_heroes/effects/roger_defeat_h",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_defeat_w_right",
+      "anim": "asset/mlbb_heroes/effects/roger_defeat_w",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_roger_defeat_w_left",
+      "anim": "asset/mlbb_heroes/effects/roger_defeat_w",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    }
+  ],
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_projectile_basic",
+      "anim": "asset/mlbb_heroes/effects/roger_projectile_basic",
+      "tag": "play",
+      "z": 2,
+      "repeat": false
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_projectile_net",
+      "anim": "asset/mlbb_heroes/effects/roger_projectile_net",
+      "tag": "play",
+      "z": 2,
+      "repeat": false
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_projectile_bullet",
+      "anim": "asset/mlbb_heroes/effects/roger_projectile_bullet",
+      "tag": "play",
+      "z": 2,
+      "repeat": false
+    }
+  ],
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_idle",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_idle",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_run",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_run",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_basic",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_basic",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill2",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill2",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_idle",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_idle",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_run",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_run",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill2",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill2",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_entry",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "entry",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_exit",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "exit",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_basic",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_basic",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_hit",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_hit",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_hit",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_hit",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_basic_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_basic_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_basic_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_basic_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill2_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill2_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill2_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill2_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_entry_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "entry_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_exit_release",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "exit_release",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_idle_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_idle_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_run_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_run_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_basic_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_basic_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill2_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill2_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_idle_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_idle_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_run_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_run_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill2_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill2_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_entry_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "entry_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_exit_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "exit_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_basic_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_basic_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_hit_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_hit_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_hit_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_hit_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_basic_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_basic_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_basic_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_basic_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_h_skill2_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "h_skill2_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_w_skill2_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "w_skill2_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_entry_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "entry_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_body_exit_release_left",
+      "anim": "asset/mlbb_heroes/effects/roger_body",
+      "tag": "exit_release_left",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_roger_hunt",
+      "anim": "asset/mlbb_heroes/effects/roger_hunt",
+      "tag": "play",
+      "z": 3
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_roger_passive"
+  },
+  "stat": {
+    "hp": 850,
+    "attack": 92,
+    "magic_power": 0,
+    "defence": 27,
+    "magic_resistance": 22,
+    "move_speed": 1080,
+    "hp_regen": 7,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 105,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_roger_skill",
+    "asset/mlbb_heroes/icons/mlbb_roger_skill2",
+    "asset/mlbb_heroes/icons/mlbb_roger_ult"
+  ],
+  "attack": {
+    "action_name": "attack",
+    "duration": 23,
+    "start_timing": 7,
+    "cooltime": 62,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_roger_attack"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_roger.attack"
+  },
+  "skill": {
+    "action_name": "skill",
+    "duration": 25,
+    "start_timing": 6,
+    "cooltime": 480,
+    "range": 67000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_roger_skill"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_roger.skill"
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "duration": 20,
+    "start_timing": 5,
+    "cooltime": 600,
+    "range": 0,
+    "casting_type": "None",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_roger_skill2"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_roger.skill2"
+  },
+  "ult": {
+    "action_name": "ult",
+    "duration": 24,
+    "start_timing": 5,
+    "cooltime": 480,
+    "range": 38000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_roger_ult"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_roger.ult"
+  }
+}

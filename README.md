@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 41 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 42 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.7.0.** Nolan joins the roster. In build **1.1.231**, overlapping rifts activate reliably, Nolan chains skills faster, and Fracture has a 20-second cooldown. Nana’s passive heals in six pulses, Harley has new combat voice clips, and Saber’s basic attacks connect more reliably against jungle monsters.
+**New in v3.8.0.** Roger joins the roster. He fights at range in human form and closes in with claws in wolf form. Nolan’s rift explosions hit champions harder, and Lancelot’s Thorned Rose deals a little less damage.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.231**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.236**.
 
 ---
 
@@ -53,6 +53,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Moskov** | `mlbb_moskov` | Range | Data + native Rust | Basic spears pierce, **Spear of Misery** can pin a champion to a wall, and his ultimate can refresh **Abyss Walker**. |
 | **Harley** | `mlbb_harley` | Magician | Data + native Rust | Three waves of cards, a blink with a return to his hat, and a ring that bursts after four seconds. |
 | **Nolan** *(Cosmic Wayfinder)* | `mlbb_nolan` | Assassin | Data + native Rust | Slashes and dashes leave rifts. Touching rifts pull enemies in and burst. Damaging bursts shorten his first two skill cooldowns. |
+| **Roger** | `mlbb_roger` | Melee Fighter | Data + native Rust | Ranged gunfire in human form and melee pounces in wolf form. Switching back grants a shield. |
 
 ---
 
@@ -90,7 +91,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 - **Skill 1 — `Puncture`**:
   - Uses a target-following `MoveToTarget` dash and applies damage on arrival. The first unmarked enemy receives the Sword Mark; a one-tick-deferred reset clears the Skill cooldown. A short blue dash streak is played separately from the target mark.
 - **Skill 2 — `Thorned Rose`**:
-  - Sends three directional line waves at `0`, `7`, and `14` ticks. Each hit deals damage and slows by **20%** for `0.5s`; overlapping enemies receive the configured area-hit damage factor. A brief damage/CC-immunity window is approximated with a timed buff. The triangular effect baked into Lancelot's character animation remains separate from the skill VFX.
+  - Strikes in three waves, each dealing **75–131 + 30% AD** physical damage and slowing enemies by **20%** for **0.5s**. Damage falls to **30%** when several enemies are in the strike area. Lancelot has brief protection from damage and crowd control during the sequence.
 - **Ultimate — `Phantom Execution`**:
   - Performs a target-locked dash to an enemy champion, applying its hit effect on arrival. The supplied slash VFX follows the impact point and is mirrored to match the approach direction.
 - **Basic attack**:
@@ -455,19 +456,28 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 ### Nolan — Cosmic Wayfinder (`mlbb_nolan`)
 
 - **Cosmic Leap.** After 5 seconds outside champion combat, Nolan’s next landed basic against an enemy unit lunges, deals 120% AD physical damage, and leaves a rift. Structures take a normal basic.
-- **Dimensional Rift.** Rifts last 4 seconds. When two touch, they pull enemies toward the overlap and burst 0.3 seconds later. A second burst against the same enemy within a second deals reduced damage. Each burst that removes HP from a champion, minion, or monster takes 0.5 seconds off the remaining cooldowns of Expansion and Gauge.
+- **Dimensional Rift.** Rifts last **4s**. When two touch, they pull enemies toward the overlap and burst **0.3s** later. A rift hit deals **85 + 65% AD** physical damage to champions and **50 + 42% AD** to other enemies. A second hit on the same target within **1s** deals **60%** damage. Each burst group that removes HP from a champion, minion, or monster takes **0.5s** off the remaining cooldowns of Expansion and Gauge.
 - **Expansion.** Slashes ahead for physical damage and leaves a rift at the first enemy hit or at the end of the slash on a miss. Cooldown 5 seconds.
 - **Gauge.** Dashes through enemies, hitting each once, and leaves a rift at the endpoint. Cooldown 6.5 seconds.
-- **Fracture.** Slashes three times and slows enemy champions. The last cut activates three rifts and Nolan dashes backward. Cooldown 20 seconds.
+- **Fracture.** Slashes three times and slows enemy champions. The last cut activates three rifts and adds **95 + 100% AD** physical damage to champions hit by a rift in the previous second. Nolan then dashes backward. Cooldown **20s**.
+
+### Roger (`mlbb_roger`)
+
+- **Basic attacks.** Fires his gun in human form and claws at enemies in wolf form.
+- **Full Moon Curse.** Adds physical damage based on current HP in human form and missing HP in wolf form.
+- **Open Fire / Lycan Pounce.** Fires a slowing net and a bullet that lowers Armor in human form. Lunges at up to three enemies in wolf form, with brief damage protection during the pounce. Shared cooldown **8s**.
+- **Hunter’s Steps / Bloodthirsty Howl.** Gains movement and attack speed in human form. Gains attack speed in wolf form and runs faster near a visible wounded enemy champion. Shared cooldown **10s**.
+- **Wolf Transformation / Restore Human Form.** Lunges into wolf form, damaging and slowing enemies on landing and gaining Armor, Magic Resistance, and movement speed. Rolling back to human form grants a shield. Shared cooldown **8s**.
+- **Animations.** Both forms have their own hit and defeat animations.
 
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.7.0.zip` into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.8.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.231**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.236**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -485,7 +495,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 41 hero definitions
+│   └── …                            # 42 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -500,6 +510,12 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.8.0
+
+- Added Roger, bringing the roster to 42 heroes. Both forms have their own skills, basic attacks, and hit and defeat animations.
+- Nolan’s rift explosions deal more damage to champions. Fracture’s last cut deals bonus damage to champions recently hit by a rift.
+- Lowered the damage of Lancelot’s Thorned Rose across all three waves.
 
 ## v3.7.0
 

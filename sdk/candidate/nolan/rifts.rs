@@ -208,6 +208,12 @@ impl Rifts {
             .any(|old| now < old.expires && rift.touches(*old).is_some())
     }
 
+    pub fn hit_recently(&self, victim: usize, now: usize) -> bool {
+        self.hits
+            .get(&victim)
+            .is_some_and(|(start, count)| *count > 0 && now.saturating_sub(*start) < 60)
+    }
+
     pub fn packet(&mut self, victim: usize, now: usize, raw: usize) -> Option<usize> {
         let (start, count) = self.hits.entry(victim).or_insert((now, 0));
         if now.saturating_sub(*start) >= 60 {

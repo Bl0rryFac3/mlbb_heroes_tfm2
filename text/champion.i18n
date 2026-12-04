@@ -61,7 +61,7 @@
         "name": "Lancelot",
         "attack": "Basic attacks deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
         "skill": "<#5ad0e6ff>Puncture<>: Dashes to an enemy, dealing <#ffb900ff>80–178<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>40% AD<> physical damage. Marks the first unmarked enemy hit and resets this skill’s cooldown. Each cast grants a Soul Cutter stack.",
-        "skill2": "<#5ad0e6ff>Thorned Rose<>: Strikes in three waves, each dealing <#ffb900ff>85–155<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30% AD<> physical damage and slowing by <#ffb900ff>20%<> for <#ffb900ff>0.5<>s. Damage falls to <#ffb900ff>30%<> when multiple enemies are in the strike area. Lancelot is immune to damage and crowd control during the sequence.",
+        "skill2": "<#5ad0e6ff>Thorned Rose<>: Strikes in three waves, each dealing <#ffb900ff>75–131<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>30% AD<> physical damage and slowing by <#ffb900ff>20%<> for <#ffb900ff>0.5<>s. Damage falls to <#ffb900ff>30%<> when multiple enemies are in the strike area. Lancelot is immune to damage and crowd control during the sequence.",
         "ult": "<#e64a6aff>Phantom Execution<>: Dashes to an enemy hero, dealing <#ffb900ff>100–156<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage on arrival and gaining a Soul Cutter stack. Lancelot is immune to damage and crowd control during the dash.",
         "passive": "<#5ad0e6ff>Soul Cutter<>: Puncture and Phantom Execution grant <#ffb900ff>7.5%<> bonus damage for <#ffb900ff>4<>s, stacking up to <#ffb900ff>4<> times for a <#ffb900ff>30%<> bonus."
       },
@@ -324,10 +324,18 @@
       "mlbb_nolan": {
         "name": "Nolan",
         "attack": "Slashes for 100% AD physical damage.",
-        "passive": "<#5ad0e6ff>Dimensional Rift<> — Rifts last 4s. When two touch, they pull enemies toward the overlap and burst 0.3s later for 50 + 42% AD physical damage. A second burst within 1s deals 60% damage to the same target. Further bursts in that window deal no damage to it. Each burst group that removes HP from an enemy champion, minion, or monster takes 0.5s off the remaining cooldowns of Expansion and Gauge. After 5s outside champion combat, Cosmic Leap empowers his next landed basic against a unit to lunge, deal 120% AD physical damage, and leave a rift. Structures take a normal basic.",
+        "passive": "<#5ad0e6ff>Dimensional Rift<> — Rifts last 4s. When two touch, they pull enemies toward the overlap and burst 0.3s later. Each rift hit deals 85 + 65% AD physical damage to champions and 50 + 42% AD to other enemies. The second rift hit on the same target within 1s deals 60% damage. Further hits in that window deal no rift damage. Each burst group that removes HP from an enemy champion, minion, or monster takes 0.5s off the remaining cooldowns of Expansion and Gauge. After 5s outside champion combat, Cosmic Leap empowers his next landed basic against a unit to lunge, deal 120% AD physical damage, and leave a rift. Structures take a normal basic.",
         "skill": "<#5ad0e6ff>Expansion<> — Slashes a rectangle in front of Nolan for 55 + 55% AD physical damage. Leaves a rift at the first enemy hit or at the end of the slash on a miss. Cooldown 5s.",
         "skill2": "<#5ad0e6ff>Gauge<> — Dashes in the chosen direction, dealing 25 + 30% AD physical damage once to each enemy in his path. Leaves a rift where he arrives. Cooldown 6.5s.",
-        "ult": "<#5ad0e6ff>Fracture<> — Slashes three times. Each cut deals 32 + 20% AD physical damage and slows champions by 25% for 0.5s. The last cut activates three rifts and Nolan retreats. Cooldown 20s."
+        "ult": "<#5ad0e6ff>Fracture<> — Slashes three times. Each cut deals 32 + 20% AD physical damage and slows champions by 25% for 0.5s. The last cut activates three rifts and Nolan retreats. Cooldown 20s. The last cut deals an extra <#ff9028ff>95 + 100% AD<> physical damage to enemy champions hit by a rift in the previous 1s."
+      },
+      "mlbb_roger": {
+        "name": "Roger",
+        "attack": "Fires at range 52 in human form or claws at range 24 in wolf form. Both deal <#ffb900ff>100%<> AD physical damage.",
+        "passive": "<#5ad0e6ff>Full Moon Curse<> — Damaging attacks and skills add physical damage equal to <#ffb900ff>3%<> of the target’s current HP in human form or <#ffb900ff>3%<> of its missing HP in wolf form. The bonus applies once per target per action and is capped at 18 against lane minions and 30 against monsters. Towers take a normal basic attack.",
+        "skill": "<#5ad0e6ff>Open Fire<> — Fires a net for <#ff9028ff>45 + 25% AD<> and a bullet for <#ff9028ff>105 + 100% AD<> physical damage. The net slows by <#ffb900ff>35%<> for <#ffb900ff>0.9s<>. The bullet reduces Armor by 8 for <#ffb900ff>3s<>.\n<#5ad0e6ff>Lycan Pounce<> — Lunges at up to three enemies with brief damage protection. Deals <#ff9028ff>130 + 125% AD<> physical damage to the first target and <#ffb900ff>70%<> of that damage to each additional target. A champion kill or assist cuts the remaining Pounce cooldown by <#ffb900ff>60%<>.\nShared cooldown <#ffb900ff>8s<>.",
+        "skill2": "<#5ad0e6ff>Hunter’s Steps<> — Gains <#ffb900ff>20%<> Move Speed and <#ffb900ff>20%<> Attack Speed for <#ffb900ff>2.5s<> in human form.\n<#5ad0e6ff>Bloodthirsty Howl<> — Gains <#ffb900ff>25%<> Attack Speed for <#ffb900ff>4s<> in wolf form. While a visible enemy champion below <#ffb900ff>40%<> HP is nearby, also gains <#ffb900ff>30%<> Move Speed.\nShared cooldown <#ffb900ff>10s<>.",
+        "ult": "<#5ad0e6ff>Wolf Transformation<> — Lunges and becomes a wolf. On landing, deals <#ff9028ff>75 + 65% AD<> physical damage and slows by <#ffb900ff>45%<> for <#ffb900ff>0.6s<>. Wolf form grants 10 Armor, 8 Magic Resistance and <#ffb900ff>8%<> Move Speed.\n<#5ad0e6ff>Restore Human Form<> — Rolls back into human form and gains a shield of <#ff9028ff>110 + 60% bonus AD<> for <#ffb900ff>1.5s<>.\nShared cooldown <#ffb900ff>8s<>."
       }
     },
     "skill_name": {
@@ -581,6 +589,13 @@
         "skill1": "Expansion",
         "skill2": "Gauge",
         "ult": "Fracture"
+      },
+      "mlbb_roger": {
+        "attack": "Basic Attack",
+        "passive": "Full Moon Curse",
+        "skill1": "Open Fire / Lycan Pounce",
+        "skill2": "Hunter’s Steps / Bloodthirsty Howl",
+        "ult": "Wolf Transformation / Restore Human Form"
       }
     }
   },
@@ -638,7 +653,7 @@
         "name": "兰斯洛特",
         "attack": "普通攻击造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻击力<>的物理伤害。",
         "skill": "<#ff9028ff>穿刺<>：突进至指定敌人，造成<#ff9028ff>80–178 + 40%攻击力<>物理伤害。命中的第一个未标记敌人获得<#5ad0e6ff>剑印<>；施加新剑印会重置穿刺冷却。每次施放获得一层<#ffb900ff>灵魂切割<>。",
-        "skill2": "<#ffb900ff>刺玫瑰<>：连续攻击三次，每次造成<#ff9028ff>85–155 + 30%攻击力<>物理伤害，并使命中的敌人减速<#ffb900ff>20%<>，持续<#ffb900ff>0.5秒<>。范围内有多个敌人时，伤害降至<#ffb900ff>30%<>。连续攻击期间免疫伤害和控制。",
+        "skill2": "<#ffb900ff>刺玫瑰<>：连续攻击三次，每次造成<#ff9028ff>75–131 + 30%攻击力<>物理伤害，并使命中的敌人减速<#ffb900ff>20%<>，持续<#ffb900ff>0.5秒<>。范围内有多个敌人时，伤害降至<#ffb900ff>30%<>。连续攻击期间免疫伤害和控制。",
         "ult": "<#e64a6aff>幻影处决<>：突进至指定敌方英雄，抵达时造成<#ff9028ff>100–156 + 100%攻击力<>物理伤害。突进期间免疫伤害与控制，并获得一层<#ffb900ff>灵魂切割<>。",
         "passive": "<#5ad0e6ff>灵魂切割<>：穿刺和幻影处决会使伤害每层提高<#ffb900ff>7.5%<>，持续<#ffb900ff>4秒<>，最多<#ffb900ff>4层（30%）<>。"
       },
@@ -909,10 +924,18 @@
       "mlbb_nolan": {
         "name": "诺兰",
         "attack": "挥刃造成100% AD物理伤害。",
-        "passive": "<#5ad0e6ff>次元裂隙<> — 裂隙持续4秒。两道裂隙相接时，将敌人拉向交点，并在0.3秒后爆发，造成50 + 42% AD物理伤害。同一目标在1秒内受到的第二次爆发伤害为60%，此后不再受到爆发伤害。每组爆发只触发一次返还。对敌方英雄、小兵或野怪造成生命值伤害时，裂隙扩张和空间斩的剩余冷却各缩短0.5秒。脱离英雄战斗5秒后，宇宙跃击强化下一次命中单位的普攻，使他突进，造成120% AD物理伤害并留下裂隙。建筑仅承受普通攻击。",
+        "passive": "<#5ad0e6ff>次元裂隙<> — 裂隙持续4秒。两道裂隙相接时，将敌人拉向交点，并在0.3秒后爆发。每道裂隙对英雄造成85 + 65% AD物理伤害，对其他敌人造成50 + 42% AD物理伤害。同一目标在1秒内受到的第二次裂隙伤害为60%，期间后续裂隙不再造成伤害。每组爆发只触发一次返还。对敌方英雄、小兵或野怪造成生命值伤害时，裂隙扩张和空间斩的剩余冷却各缩短0.5秒。脱离英雄战斗5秒后，宇宙跃击强化下一次命中单位的普攻，使他突进，造成120% AD物理伤害并留下裂隙。建筑仅承受普通攻击。",
         "skill": "<#5ad0e6ff>裂隙扩张<> — 斩击前方矩形范围，造成55 + 55% AD物理伤害。在首个命中的敌人处留下裂隙，落空时则留在斩击末端。冷却5秒。",
         "skill2": "<#5ad0e6ff>空间斩<> — 向指定方向突进，对路径上的每个敌人造成一次25 + 30% AD物理伤害，抵达时留下裂隙。冷却6.5秒。",
-        "ult": "<#5ad0e6ff>次元断裂<> — 连续斩击三次。每击造成32 + 20% AD物理伤害，使英雄减速25%，持续0.5秒。最后一击激活三道裂隙，随后诺兰向后撤离。冷却20秒。"
+        "ult": "<#5ad0e6ff>次元断裂<> — 连续斩击三次。每击造成32 + 20% AD物理伤害，使英雄减速25%，持续0.5秒。最后一击激活三道裂隙，随后诺兰向后撤离。冷却20秒。 若敌方英雄在过去1秒内被裂隙命中，最后一击额外造成<#ff9028ff>95 + 100% AD<>物理伤害。"
+      },
+      "mlbb_roger": {
+        "name": "罗杰",
+        "attack": "人形开枪，射程52。狼形挥爪，射程24。均造成100% AD物理伤害。",
+        "passive": "<#5ad0e6ff>满月诅咒<> — 普攻和伤害技能附加物理伤害。人形按目标当前生命值的3%计算，狼形按目标已损失生命值的3%计算。每次行动对同一目标只触发一次，对小兵上限18，对野怪上限30。建筑仅承受普通攻击。",
+        "skill": "<#5ad0e6ff>开火<> — 依次发射捕猎网和子弹，分别造成45 + <#ffb900ff>25%<> AD及105 + <#ffb900ff>100%<> AD物理伤害。网使目标减速35%，持续0.<#ffb900ff>9秒<>；子弹使其护甲降低8，持续3秒。\n<#5ad0e6ff>狼人扑击<> — 扑向至多3名敌人，期间获得短暂伤害保护。对首个目标造成130 + <#ffb900ff>125%<> AD物理伤害，其他目标受到该伤害的70%。击杀或助攻使本技能剩余冷却缩短60%。\n共用冷却8秒。",
+        "skill2": "<#5ad0e6ff>猎人步伐<> — 人形提升20%移动速度和20%攻击速度，持续2.<#ffb900ff>5秒<>。\n<#5ad0e6ff>嗜血嚎叫<> — 狼形提升25%攻击速度，持续4秒。附近有可见且生命值低于40%的敌方英雄时，额外提升30%移动速度。\n共用冷却10秒。",
+        "ult": "<#5ad0e6ff>狼人变身<> — 突进并化为狼人。着地时造成75 + <#ffb900ff>65%<> AD物理伤害，使敌人减速45%，持续0.<#ffb900ff>6秒<>。狼形获得10护甲、8魔抗和8%移动速度。\n<#5ad0e6ff>恢复人形<> — 翻滚恢复人形，获得110 + <#ffb900ff>60%<>额外AD护盾，持续1.<#ffb900ff>5秒<>。\n共用冷却8秒。"
       }
     },
     "skill_name": {
@@ -1166,6 +1189,13 @@
         "skill1": "裂隙扩张",
         "skill2": "空间斩",
         "ult": "次元断裂"
+      },
+      "mlbb_roger": {
+        "attack": "普通攻击",
+        "passive": "满月诅咒",
+        "skill1": "开火 / 狼人扑击",
+        "skill2": "猎人步伐 / 嗜血嚎叫",
+        "ult": "狼人变身 / 恢复人形"
       }
     }
   },
@@ -1223,7 +1253,7 @@
         "name": "藍斯洛特",
         "attack": "普通攻擊造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100%攻擊力<>的物理傷害。",
         "skill": "<#ff9028ff>穿刺<>：突進至指定敵人，造成<#ff9028ff>80–178 + 40%攻擊力<>物理傷害。命中的第一個未標記敵人獲得<#5ad0e6ff>劍印<>；施加新劍印會重置穿刺冷卻。每次施放獲得一層<#ffb900ff>靈魂切割<>。",
-        "skill2": "<#ffb900ff>刺玫瑰<>：連續攻擊三次，每次造成<#ff9028ff>85–155 + 30%攻擊力<>物理傷害，並使命中的敵人緩速<#ffb900ff>20%<>，持續<#ffb900ff>0.5秒<>。範圍內有多個敵人時，傷害降至<#ffb900ff>30%<>。連續攻擊期間免疫傷害與控制。",
+        "skill2": "<#ffb900ff>刺玫瑰<>：連續攻擊三次，每次造成<#ff9028ff>75–131 + 30%攻擊力<>物理傷害，並使命中的敵人緩速<#ffb900ff>20%<>，持續<#ffb900ff>0.5秒<>。範圍內有多個敵人時，傷害降至<#ffb900ff>30%<>。連續攻擊期間免疫傷害與控制。",
         "ult": "<#e64a6aff>幻影處決<>：突進至指定敵方英雄，抵達時造成<#ff9028ff>100–156 + 100%攻擊力<>物理傷害。突進期間免疫傷害與控制，並獲得一層<#ffb900ff>靈魂切割<>。",
         "passive": "<#5ad0e6ff>靈魂切割<>：穿刺和幻影處決會使傷害每層提高<#ffb900ff>7.5%<>，持續<#ffb900ff>4秒<>，最多<#ffb900ff>4層（30%）<>。"
       },
@@ -1494,10 +1524,18 @@
       "mlbb_nolan": {
         "name": "諾蘭",
         "attack": "揮刃造成100% AD物理傷害。",
-        "passive": "<#5ad0e6ff>次元裂隙<> — 裂隙持續4秒。兩道裂隙相接時，將敵人拉向交點，並在0.3秒後爆發，造成50 + 42% AD物理傷害。同一目標在1秒內受到的第二次爆發傷害為60%，此後不再受到爆發傷害。每組爆發只觸發一次返還。對敵方英雄、小兵或野怪造成生命值傷害時，裂隙擴張和空間斬的剩餘冷卻各縮短0.5秒。脫離英雄戰鬥5秒後，宇宙躍擊強化下一次命中單位的普攻，使他突進，造成120% AD物理傷害並留下裂隙。建築僅承受普通攻擊。",
+        "passive": "<#5ad0e6ff>次元裂隙<> — 裂隙持續4秒。兩道裂隙相接時，將敵人拉向交點，並在0.3秒後爆發。每道裂隙對英雄造成85 + 65% AD物理傷害，對其他敵人造成50 + 42% AD物理傷害。同一目標在1秒內受到的第二次裂隙傷害為60%，期間後續裂隙不再造成傷害。每組爆發只觸發一次返還。對敵方英雄、小兵或野怪造成生命值傷害時，裂隙擴張和空間斬的剩餘冷卻各縮短0.5秒。脫離英雄戰鬥5秒後，宇宙躍擊強化下一次命中單位的普攻，使他突進，造成120% AD物理傷害並留下裂隙。建築僅承受普通攻擊。",
         "skill": "<#5ad0e6ff>裂隙擴張<> — 斬擊前方矩形範圍，造成55 + 55% AD物理傷害。在首個命中的敵人處留下裂隙，落空時則留在斬擊末端。冷卻5秒。",
         "skill2": "<#5ad0e6ff>空間斬<> — 向指定方向突進，對路徑上的每個敵人造成一次25 + 30% AD物理傷害，抵達時留下裂隙。冷卻6.5秒。",
-        "ult": "<#5ad0e6ff>次元斷裂<> — 連續斬擊三次。每擊造成32 + 20% AD物理傷害，使英雄緩速25%，持續0.5秒。最後一擊激活三道裂隙，隨後諾蘭向後撤離。冷卻20秒。"
+        "ult": "<#5ad0e6ff>次元斷裂<> — 連續斬擊三次。每擊造成32 + 20% AD物理傷害，使英雄緩速25%，持續0.5秒。最後一擊激活三道裂隙，隨後諾蘭向後撤離。冷卻20秒。 若敵方英雄在過去1秒內被裂隙命中，最後一擊額外造成<#ff9028ff>95 + 100% AD<>物理傷害。"
+      },
+      "mlbb_roger": {
+        "name": "羅傑",
+        "attack": "人形開槍，射程52。狼形揮爪，射程24。均造成100% AD物理傷害。",
+        "passive": "<#5ad0e6ff>滿月詛咒<> — 普攻和傷害技能附加物理傷害。人形按目標目前生命值的3%計算，狼形按目標已損失生命值的3%計算。每次行動對同一目標只觸發一次，對小兵上限18，對野怪上限30。建築僅承受普通攻擊。",
+        "skill": "<#5ad0e6ff>開火<> — 依序發射捕獵網和子彈，分別造成45 + <#ffb900ff>25%<> AD及105 + <#ffb900ff>100%<> AD物理傷害。網使目標緩速35%，持續0.<#ffb900ff>9秒<>；子彈使其護甲降低8，持續3秒。\n<#5ad0e6ff>狼人撲擊<> — 撲向至多3名敵人，期間獲得短暫傷害保護。對首個目標造成130 + <#ffb900ff>125%<> AD物理傷害，其他目標受到該傷害的70%。擊殺或助攻使本技能剩餘冷卻縮短60%。\n共用冷卻8秒。",
+        "skill2": "<#5ad0e6ff>獵人步伐<> — 人形提升20%移動速度和20%攻擊速度，持續2.<#ffb900ff>5秒<>。\n<#5ad0e6ff>嗜血嚎叫<> — 狼形提升25%攻擊速度，持續4秒。附近有可見且生命值低於40%的敵方英雄時，額外提升30%移動速度。\n共用冷卻10秒。",
+        "ult": "<#5ad0e6ff>狼人變身<> — 突進並化為狼人。著地時造成75 + <#ffb900ff>65%<> AD物理傷害，使敵人緩速45%，持續0.<#ffb900ff>6秒<>。狼形獲得10護甲、8魔抗和8%移動速度。\n<#5ad0e6ff>恢復人形<> — 翻滾恢復人形，獲得110 + <#ffb900ff>60%<>額外AD護盾，持續1.<#ffb900ff>5秒<>。\n共用冷卻8秒。"
       }
     },
     "skill_name": {
@@ -1751,6 +1789,13 @@
         "skill1": "裂隙擴張",
         "skill2": "空間斬",
         "ult": "次元斷裂"
+      },
+      "mlbb_roger": {
+        "attack": "普通攻擊",
+        "passive": "滿月詛咒",
+        "skill1": "開火 / 狼人撲擊",
+        "skill2": "獵人步伐 / 嗜血嚎叫",
+        "ult": "狼人變身 / 恢復人形"
       }
     }
   },
@@ -1808,7 +1853,7 @@
         "name": "랜슬롯",
         "attack": "기본 공격은 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 100%<> 물리 피해를 줍니다.",
         "skill": "<#ff9028ff>펑처<>: 지정한 적에게 돌진해 <#ff9028ff>80–178 + 공격력의 40%<> 물리 피해를 줍니다. 처음 적중한 미표식 적에게 <#5ad0e6ff>검 표식<>을 남기며, 새 표식을 적용하면 펑처의 재사용 대기시간이 초기화됩니다. 시전할 때마다 <#ffb900ff>소울 커터<> 중첩을 얻습니다.",
-        "skill2": "<#ffb900ff>가시 장미<>: 세 번 공격하며, 각 타격은 <#ffb900ff>85–155<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 30%<>의 물리 피해를 주고 <#ffb900ff>0.5초<> 동안 이동 속도를 <#ffb900ff>20%<> 낮춥니다. 범위에 적이 여럿 있으면 피해가 <#ffb900ff>30%<>로 줄어듭니다. 연속 공격 중 피해와 군중 제어에 면역입니다.",
+        "skill2": "<#ffb900ff>가시 장미<>: 세 번 공격하며, 각 타격은 <#ffb900ff>75–131<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>공격력의 30%<>의 물리 피해를 주고 <#ffb900ff>0.5초<> 동안 이동 속도를 <#ffb900ff>20%<> 낮춥니다. 범위에 적이 여럿 있으면 피해가 <#ffb900ff>30%<>로 줄어듭니다. 연속 공격 중 피해와 군중 제어에 면역입니다.",
         "ult": "<#e64a6aff>팬텀 처형<>: 지정한 적 영웅에게 돌진해 도착 시 <#ff9028ff>100–156 + 공격력의 100%<> 물리 피해를 줍니다. 돌진 중 피해와 군중 제어에 면역이며 <#ffb900ff>소울 커터<> 중첩을 얻습니다.",
         "passive": "<#5ad0e6ff>소울 커터<>: 펑처와 팬텀 처형은 중첩당 피해를 <#ffb900ff>7.5%<> 증가시키며 <#ffb900ff>4초<> 동안 지속됩니다. 최대 <#ffb900ff>4중첩(30%)<>입니다."
       },
@@ -2079,10 +2124,18 @@
       "mlbb_nolan": {
         "name": "놀란",
         "attack": "적을 베어 100% AD의 물리 피해를 입힙니다.",
-        "passive": "<#5ad0e6ff>차원의 균열<> — 균열은 4초간 유지됩니다. 두 균열이 닿으면 적을 교차점으로 끌어당기고 0.3초 뒤 폭발해 50 + 42% AD의 물리 피해를 입힙니다. 같은 대상이 1초 안에 받는 두 번째 폭발의 피해는 60%이며 이후 폭발은 피해를 주지 않습니다. 한 폭발 묶음이 적 챔피언, 미니언 또는 정글 몬스터의 체력을 깎으면 균열 확장과 공간 돌진의 남은 재사용 대기시간이 각각 0.5초 감소합니다. 이 효과는 묶음당 한 번 적용됩니다. 챔피언과의 전투가 5초간 없으면 우주 도약이 다음 적중하는 기본 공격을 강화합니다. 도약해 120% AD의 물리 피해를 입히고 균열을 남깁니다. 구조물에는 일반 기본 공격이 적용됩니다.",
+        "passive": "<#5ad0e6ff>차원의 균열<> — 균열은 4초간 유지됩니다. 두 균열이 닿으면 적을 교차점으로 끌어당기고 0.3초 뒤 폭발합니다. 균열이 적중할 때마다 적 챔피언에게 85 + 65% AD, 다른 적에게 50 + 42% AD의 물리 피해를 입힙니다. 같은 대상에 1초 안에 두 번째로 적중하면 균열 피해의 60%를 입히며, 같은 시간 안의 추가 적중은 피해를 주지 않습니다. 한 폭발 묶음이 적 챔피언, 미니언 또는 정글 몬스터의 체력을 깎으면 균열 확장과 공간 돌진의 남은 재사용 대기시간이 각각 0.5초 감소합니다. 이 효과는 묶음당 한 번 적용됩니다. 챔피언과의 전투가 5초간 없으면 우주 도약이 다음 적중하는 기본 공격을 강화합니다. 도약해 120% AD의 물리 피해를 입히고 균열을 남깁니다. 구조물에는 일반 기본 공격이 적용됩니다.",
         "skill": "<#5ad0e6ff>균열 확장<> — 전방 직사각형 범위를 베어 55 + 55% AD의 물리 피해를 입힙니다. 처음 맞힌 적의 위치에 균열을 남기며 빗나가면 베기의 끝에 남깁니다. 재사용 대기시간 5초.",
         "skill2": "<#5ad0e6ff>공간 돌진<> — 지정 방향으로 돌진해 경로에 있는 각 적에게 25 + 30% AD의 물리 피해를 한 번 입힙니다. 도착 지점에 균열을 남깁니다. 재사용 대기시간 6.5초.",
-        "ult": "<#5ad0e6ff>차원 파열<> — 세 번 벱니다. 타격마다 32 + 20% AD의 물리 피해를 입히고 챔피언을 0.5초간 25% 둔화시킵니다. 마지막 타격으로 균열 세 개를 활성화하고 후퇴합니다. 재사용 대기시간 20초."
+        "ult": "<#5ad0e6ff>차원 파열<> — 세 번 벱니다. 타격마다 32 + 20% AD의 물리 피해를 입히고 챔피언을 0.5초간 25% 둔화시킵니다. 마지막 타격으로 균열 세 개를 활성화하고 후퇴합니다. 재사용 대기시간 20초. 마지막 공격은 직전 1초 안에 균열에 맞은 적 챔피언에게 <#ff9028ff>95 + 100% AD<>의 추가 물리 피해를 입힙니다."
+      },
+      "mlbb_roger": {
+        "name": "로저",
+        "attack": "인간 형태에서는 사거리 52의 총을 쏘고, 늑대 형태에서는 사거리 24의 발톱으로 공격합니다. 모두 <#ffb900ff>100%<> AD의 물리 피해를 입힙니다.",
+        "passive": "<#5ad0e6ff>보름달의 저주<> — 기본 공격과 피해를 주는 스킬이 추가 물리 피해를 입힙니다. 인간 형태에서는 대상 현재 체력의 <#ffb900ff>3%<>, 늑대 형태에서는 대상 잃은 체력의 <#ffb900ff>3%<>입니다. 행동당 대상마다 한 번 적용되며 미니언에게는 최대 18, 몬스터에게는 최대 30입니다. 구조물에는 일반 기본 공격만 적용됩니다.",
+        "skill": "<#5ad0e6ff>사격 개시<> — 그물과 탄환을 차례로 발사해 각각 <#ff9028ff>45 + 25% AD<>와 <#ff9028ff>105 + 100% AD<>의 물리 피해를 입힙니다. 그물은 <#ffb900ff>0.9초<>간 <#ffb900ff>35%<> 둔화시키고, 탄환은 <#ffb900ff>3초<>간 방어력을 8 낮춥니다.\n<#5ad0e6ff>늑대의 도약<> — 잠시 피해로부터 보호받으며 적을 최대 세 명까지 덮칩니다. 첫 대상에게 <#ff9028ff>130 + 125% AD<>의 물리 피해를, 추가 대상에게는 그 피해의 <#ffb900ff>70%<>를 입힙니다. 챔피언 처치 또는 도움 시 남은 재사용 대기시간이 <#ffb900ff>60%<> 감소합니다.\n공유 재사용 대기시간 <#ffb900ff>8초<>.",
+        "skill2": "<#5ad0e6ff>사냥꾼의 발걸음<> — 인간 형태에서 <#ffb900ff>2.5초<>간 이동 속도와 공격 속도가 각각 <#ffb900ff>20%<> 증가합니다.\n<#5ad0e6ff>피에 굶주린 포효<> — 늑대 형태에서 <#ffb900ff>4초<>간 공격 속도가 <#ffb900ff>25%<> 증가합니다. 주변에 체력이 <#ffb900ff>40%<> 미만인 보이는 적 챔피언이 있으면 이동 속도가 <#ffb900ff>30%<> 증가합니다.\n공유 재사용 대기시간 <#ffb900ff>10초<>.",
+        "ult": "<#5ad0e6ff>늑대 변신<> — 돌진해 늑대로 변신합니다. 착지할 때 <#ff9028ff>75 + 65% AD<>의 물리 피해를 입히고 <#ffb900ff>0.6초<>간 <#ffb900ff>45%<> 둔화시킵니다. 늑대 형태에서는 방어력 10, 마법 저항력 8, 이동 속도 <#ffb900ff>8%<>를 얻습니다.\n<#5ad0e6ff>인간 형태 복귀<> — 굴러 인간으로 돌아오며 <#ffb900ff>1.5초<>간 110 + 추가 AD의 <#ffb900ff>60%<>만큼 보호막을 얻습니다.\n공유 재사용 대기시간 <#ffb900ff>8초<>."
       }
     },
     "skill_name": {
@@ -2336,6 +2389,13 @@
         "skill1": "균열 확장",
         "skill2": "공간 돌진",
         "ult": "차원 파열"
+      },
+      "mlbb_roger": {
+        "attack": "기본 공격",
+        "passive": "보름달의 저주",
+        "skill1": "사격 개시 / 늑대의 도약",
+        "skill2": "사냥꾼의 발걸음 / 피에 굶주린 포효",
+        "ult": "늑대 변신 / 인간 형태 복귀"
       }
     }
   },
@@ -2393,7 +2453,7 @@
         "name": "ランスロット",
         "attack": "通常攻撃は<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>攻撃力の100%<>の物理ダメージを与えます。",
         "skill": "<#ff9028ff>パンクチャー<>：指定した敵へ突進し、<#ff9028ff>80–178 + 攻撃力の40%<>の物理ダメージを与えます。最初に命中した未マークの敵に<#5ad0e6ff>剣の印<>を付与し、新しい印を付けるとクールダウンがリセットされます。発動ごとに<#ffb900ff>ソウルカッター<>を1スタック得ます。",
-        "skill2": "<#ffb900ff>ソーンローズ<>：3回攻撃し、各攻撃は<#ff9028ff>85–155 + 攻撃力の30%<>の物理ダメージを与え、命中した敵の移動速度を<#ffb900ff>20%<>低下させます（<#ffb900ff>0.5秒<>）。範囲内に複数の敵がいる場合、ダメージは<#ffb900ff>30%<>に低下します。連続攻撃中はダメージと行動妨害を無効化します。",
+        "skill2": "<#ffb900ff>ソーンローズ<>：3回攻撃し、各攻撃は<#ff9028ff>75–131 + 攻撃力の30%<>の物理ダメージを与え、命中した敵の移動速度を<#ffb900ff>20%<>低下させます（<#ffb900ff>0.5秒<>）。範囲内に複数の敵がいる場合、ダメージは<#ffb900ff>30%<>に低下します。連続攻撃中はダメージと行動妨害を無効化します。",
         "ult": "<#e64a6aff>ファントムエグゼキューション<>：指定した敵ヒーローへ突進し、到達時に<#ff9028ff>100–156 + 攻撃力の100%<>の物理ダメージを与えます。突進中はダメージと行動妨害を無効化し、<#ffb900ff>ソウルカッター<>を1スタック得ます。",
         "passive": "<#5ad0e6ff>ソウルカッター<>：パンクチャーとファントムエグゼキューションで、スタックごとに与ダメージが<#ffb900ff>7.5%<>増加し、<#ffb900ff>4秒<>持続します。最大<#ffb900ff>4スタック（30%）<>です。"
       },
@@ -2664,10 +2724,18 @@
       "mlbb_nolan": {
         "name": "ノーラン",
         "attack": "斬りつけて100% ADの物理ダメージを与える。",
-        "passive": "<#5ad0e6ff>次元の裂け目<> — 裂け目は4秒間残る。二つが触れると敵を交点へ引き寄せ、0.3秒後に爆発して50 + 42% ADの物理ダメージを与える。同じ敵への1秒以内の二度目の爆発は60%のダメージを与え、それ以降はダメージを与えない。一連の爆発で敵チャンピオン、ミニオン、またはジャングルモンスターのHPを削ると、拡張とゲージの残りクールダウンがそれぞれ0.5秒短縮されます。短縮は一連の爆発につき一度です。チャンピオンとの戦闘から5秒経つとコズミックリープが次の通常攻撃を強化する。命中時に飛び込み、120% ADの物理ダメージと裂け目を残す。建造物には通常の攻撃が当たる。",
+        "passive": "<#5ad0e6ff>次元の裂け目<> — 裂け目は4秒間残る。二つが触れると敵を交点へ引き寄せ、0.3秒後に爆発する。裂け目が命中するたび、敵チャンピオンには85 + 65% AD、その他の敵には50 + 42% ADの物理ダメージを与える。同じ敵に1秒以内に2回命中すると、2回目のダメージは60%になる。この間の3回目以降は裂け目のダメージを与えない。一連の爆発で敵チャンピオン、ミニオン、またはジャングルモンスターのHPを削ると、拡張とゲージの残りクールダウンがそれぞれ0.5秒短縮されます。短縮は一連の爆発につき一度です。チャンピオンとの戦闘から5秒経つとコズミックリープが次の通常攻撃を強化する。命中時に飛び込み、120% ADの物理ダメージと裂け目を残す。建造物には通常の攻撃が当たる。",
         "skill": "<#5ad0e6ff>拡張<> — 前方の長方形を斬り、55 + 55% ADの物理ダメージを与える。最初に当たった敵の位置に裂け目を残し、外れた場合は斬撃の先端に残す。クールダウン5秒。",
         "skill2": "<#5ad0e6ff>ゲージ<> — 指定方向に突進し、通過した敵それぞれに25 + 30% ADの物理ダメージを一度与える。到達地点に裂け目を残す。クールダウン6.5秒。",
-        "ult": "<#5ad0e6ff>断裂<> — 三度斬りつける。各斬撃は32 + 20% ADの物理ダメージを与え、チャンピオンを0.5秒間25%スロウにする。最後の斬撃で裂け目三つを起動し、後方へ退く。クールダウン20秒。"
+        "ult": "<#5ad0e6ff>断裂<> — 三度斬りつける。各斬撃は32 + 20% ADの物理ダメージを与え、チャンピオンを0.5秒間25%スロウにする。最後の斬撃で裂け目三つを起動し、後方へ退く。クールダウン20秒。 最後の斬撃は、直前の1秒以内に裂け目が当たった敵チャンピオンに<#ff9028ff>95 + 100% AD<>の追加物理ダメージを与える。"
+      },
+      "mlbb_roger": {
+        "name": "ロジャー",
+        "attack": "人間形態では射程52の銃で、狼形態では射程24の爪で、<#ffb900ff>100%<> ADの物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>満月の呪い<> — 通常攻撃とダメージを与えるスキルに追加物理ダメージが付く。人間形態では対象の現在HPの3%、狼形態では失ったHPの3%。1アクションにつき対象ごとに1回発動し、ミニオンに最大18、モンスターに最大30。建造物には通常攻撃のみが当たる。",
+        "skill": "<#5ad0e6ff>オープンファイア<> — 網と弾丸を連射し、それぞれ45 + <#ffb900ff>25%<> ADと105 + <#ffb900ff>100%<> ADの物理ダメージを与える。網は0.<#ffb900ff>9秒<>間35%スロウを付与し、弾丸は3秒間物理防御を8下げる。\n<#5ad0e6ff>ライカンパウンス<> — 短時間のダメージ保護を得て、最大3体の敵に飛びかかる。最初の敵には130 + <#ffb900ff>125%<> ADの物理ダメージ、それ以外にはその70%を与える。チャンピオンのキルまたはアシストで残りクールダウンが60%短縮される。\n共有クールダウン8秒。",
+        "skill2": "<#5ad0e6ff>狩人の足取り<> — 人間形態で2.<#ffb900ff>5秒<>間、移動速度と攻撃速度がそれぞれ20%上昇する。\n<#5ad0e6ff>血に飢えた遠吠え<> — 狼形態で4秒間、攻撃速度が25%上昇する。周囲に視界内かつHPが40%未満の敵チャンピオンがいる間、移動速度も30%上昇する。\n共有クールダウン10秒。",
+        "ult": "<#5ad0e6ff>狼への変身<> — 突進して狼に変身する。着地時に75 + <#ffb900ff>65%<> ADの物理ダメージを与え、<#ffb900ff>0.6秒<>間45%スロウを付与する。狼形態は物理防御が10、魔法防御が8、移動速度が8%上昇する。\n<#5ad0e6ff>人間形態へ戻る<> — 転がって人間に戻り、<#ffb900ff>1.5秒<>間110 + 増加ADの60%のシールドを得る。\n共有クールダウン8秒。"
       }
     },
     "skill_name": {
@@ -2921,6 +2989,13 @@
         "skill1": "拡張",
         "skill2": "ゲージ",
         "ult": "断裂"
+      },
+      "mlbb_roger": {
+        "attack": "通常攻撃",
+        "passive": "満月の呪い",
+        "skill1": "オープンファイア / ライカンパウンス",
+        "skill2": "狩人の足取り / 血に飢えた遠吠え",
+        "ult": "狼への変身 / 人間形態へ戻る"
       }
     }
   },
@@ -3051,7 +3126,7 @@
         "attack": "Les attaques de base infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% d'AD<> en dégâts physiques.",
         "passive": "<#5ad0e6ff>Coupeur d'âme<> : Perforation et Exécution fantomatique octroient <#ffb900ff>7,5%<> de dégâts supplémentaires pendant <#ffb900ff>4 s<> par cumul, jusqu'à <#ffb900ff>4 cumuls (30%)<>.",
         "skill": "<#ff9028ff>Perforation<> : bondit vers l'ennemi sélectionné, infligeant <#ff9028ff>80–178 + 40% d'AD<> en dégâts physiques. Le premier ennemi non marqué touché reçoit une <#5ad0e6ff>Marque d'épée<> ; appliquer une nouvelle marque réinitialise Perforation. Chaque lancer octroie un cumul de <#ffb900ff>Coupeur d'âme<>.",
-        "skill2": "<#ffb900ff>Rose épineuse<> : frappe en trois vagues, chacune infligeant <#ff9028ff>85–155 + 30% d'AD<> en dégâts physiques et ralentissant les ennemis touchés de <#ffb900ff>20%<> pendant <#ffb900ff>0,5 s<>. Les dégâts sont ramenés à <#ffb900ff>30 %<> si plusieurs ennemis se trouvent dans la zone. Lancelot est immunisé aux dégâts et aux effets de contrôle pendant la séquence.",
+        "skill2": "<#ffb900ff>Rose épineuse<> : frappe en trois vagues, chacune infligeant <#ff9028ff>75–131 + 30% d'AD<> en dégâts physiques et ralentissant les ennemis touchés de <#ffb900ff>20%<> pendant <#ffb900ff>0,5 s<>. Les dégâts sont ramenés à <#ffb900ff>30 %<> si plusieurs ennemis se trouvent dans la zone. Lancelot est immunisé aux dégâts et aux effets de contrôle pendant la séquence.",
         "ult": "<#e64a6aff>Exécution fantomatique<> : bondit vers le champion ennemi sélectionné et inflige <#ff9028ff>100–156 + 100% d'AD<> en dégâts physiques à l'arrivée. Lancelot est immunisé aux dégâts et au contrôle pendant le bond et gagne un cumul de <#ffb900ff>Coupeur d'âme<>."
       },
       "mlbb_uranus": {
@@ -3249,10 +3324,18 @@
       "mlbb_nolan": {
         "name": "Nolan",
         "attack": "Inflige 100 % de l’AD en dégâts physiques.",
-        "passive": "<#5ad0e6ff>Faille dimensionnelle<> — Les failles durent 4 s. Quand deux failles se touchent, elles attirent les ennemis vers leur point de rencontre et explosent 0,3 s plus tard, infligeant 50 + 42 % AD en dégâts physiques. Une deuxième explosion sur la même cible en 1 s inflige 60 % des dégâts. Les suivantes ne lui infligent rien dans ce délai. Si un groupe d’explosions retire des PV à un champion ennemi, un sbire ou un monstre de la jungle, il réduit une fois de 0,5 s le temps de recharge restant d’Expansion et de Jauge. Après 5 s sans combat contre un champion, Saut cosmique renforce sa prochaine attaque réussie contre une unité. Nolan bondit, inflige 120 % AD en dégâts physiques et laisse une faille. Les structures subissent une attaque normale.",
+        "passive": "<#5ad0e6ff>Faille dimensionnelle<> — Les failles durent 4 s. Quand deux failles se touchent, elles attirent les ennemis vers leur point de rencontre et explosent 0,3 s plus tard. Chaque faille qui touche inflige 85 + 65 % AD en dégâts physiques aux champions et 50 + 42 % AD aux autres ennemis. Une deuxième faille qui touche la même cible en 1 s inflige 60 % des dégâts. Les suivantes ne lui infligent aucun dégât de faille dans ce délai. Si un groupe d’explosions retire des PV à un champion ennemi, un sbire ou un monstre de la jungle, il réduit une fois de 0,5 s le temps de recharge restant d’Expansion et de Jauge. Après 5 s sans combat contre un champion, Saut cosmique renforce sa prochaine attaque réussie contre une unité. Nolan bondit, inflige 120 % AD en dégâts physiques et laisse une faille. Les structures subissent une attaque normale.",
         "skill": "<#5ad0e6ff>Expansion<> — Tranche une zone rectangulaire et inflige 55 + 55 % AD en dégâts physiques. Laisse une faille sur le premier ennemi touché, ou au bout de la frappe si elle manque. Recharge 5 s.",
         "skill2": "<#5ad0e6ff>Jauge<> — Fonce dans la direction choisie et inflige une fois 25 + 30 % AD en dégâts physiques à chaque ennemi traversé. Laisse une faille à l’arrivée. Recharge 6,5 s.",
-        "ult": "<#5ad0e6ff>Fracture<> — Frappe trois fois. Chaque coup inflige 32 + 20 % AD en dégâts physiques et ralentit les champions de 25 % pendant 0,5 s. Le dernier active trois failles et Nolan recule. Recharge 20 s."
+        "ult": "<#5ad0e6ff>Fracture<> — Frappe trois fois. Chaque coup inflige 32 + 20 % AD en dégâts physiques et ralentit les champions de 25 % pendant 0,5 s. Le dernier active trois failles et Nolan recule. Recharge 20 s. Le dernier coup inflige <#ff9028ff>95 + 100 % AD<> en dégâts physiques supplémentaires aux champions ennemis touchés par une faille dans la dernière seconde."
+      },
+      "mlbb_roger": {
+        "name": "Roger",
+        "attack": "Tire à 52 de portée en forme humaine ou griffe à 24 de portée en forme de loup. Inflige <#ffb900ff>100 %<> AD en dégâts physiques dans les deux cas.",
+        "passive": "<#5ad0e6ff>Malédiction de la pleine lune<> — Les attaques et compétences offensives ajoutent des dégâts physiques égaux à <#ffb900ff>3 %<> des PV actuels de la cible en forme humaine ou à <#ffb900ff>3 %<> de ses PV manquants en forme de loup. Une fois par cible et par action, avec un maximum de 18 contre les sbires et de 30 contre les monstres. Les tourelles subissent une attaque normale.",
+        "skill": "<#5ad0e6ff>Ouvrir le feu<> — Tire un filet puis une balle, pour <#ff9028ff>45 + 25 % AD<> et <#ff9028ff>105 + 100 % AD<> en dégâts physiques. Le filet ralentit de <#ffb900ff>35 %<> pendant <#ffb900ff>0,9 s<>. La balle retire 8 points d’armure pendant <#ffb900ff>3 s<>.\n<#5ad0e6ff>Bond lycan<> — Bondit sur trois ennemis au maximum avec une brève protection contre les dégâts. Inflige <#ff9028ff>130 + 125 % AD<> en dégâts physiques à la première cible et <#ffb900ff>70 %<> de ces dégâts à chaque cible supplémentaire. Une élimination ou une assistance sur un champion réduit de <#ffb900ff>60 %<> la recharge restante.\nRecharge partagée de <#ffb900ff>8 s<>.",
+        "skill2": "<#5ad0e6ff>Pas du chasseur<> — Gagne <#ffb900ff>20 %<> de vitesse de déplacement et <#ffb900ff>20 %<> de vitesse d’attaque pendant <#ffb900ff>2,5 s<> en forme humaine.\n<#5ad0e6ff>Hurlement sanguinaire<> — Gagne <#ffb900ff>25 %<> de vitesse d’attaque pendant <#ffb900ff>4 s<> en forme de loup et <#ffb900ff>30 %<> de vitesse de déplacement si un champion ennemi visible proche a moins de <#ffb900ff>40 %<> de ses PV.\nRecharge partagée de <#ffb900ff>10 s<>.",
+        "ult": "<#5ad0e6ff>Transformation en loup<> — Bondit et prend sa forme de loup. À l’arrivée, inflige <#ff9028ff>75 + 65 % AD<> en dégâts physiques et ralentit de <#ffb900ff>45 %<> pendant <#ffb900ff>0,6 s<>. Le loup gagne 10 points d’armure, 8 points de résistance magique et <#ffb900ff>8 %<> de vitesse de déplacement.\n<#5ad0e6ff>Retour à la forme humaine<> — Fait une roulade, retrouve sa forme humaine et gagne un bouclier de <#ff9028ff>110 + 60 % de l’AD<> bonus pendant <#ffb900ff>1,5 s<>.\nRecharge partagée de <#ffb900ff>8 s<>."
       }
     },
     "skill_name": {
@@ -3506,6 +3589,13 @@
         "skill1": "Expansion",
         "skill2": "Jauge",
         "ult": "Fracture"
+      },
+      "mlbb_roger": {
+        "attack": "Attaque de base",
+        "passive": "Malédiction de la pleine lune",
+        "skill1": "Ouvrir le feu / Bond lycan",
+        "skill2": "Pas du chasseur / Hurlement sanguinaire",
+        "ult": "Transformation en loup / Retour à la forme humaine"
       }
     }
   },
@@ -3636,7 +3726,7 @@
         "attack": "Обычные атаки наносят <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
         "passive": "<#5ad0e6ff>Рассекатель душ<> : Пронзание и Призрачная казнь дают <#ffb900ff>7,5%<> доп. урона на <#ffb900ff>4 с<> за заряд, до <#ffb900ff>4 зарядов (30%)<>.",
         "skill": "<#ff9028ff>Пронзание<> : рывок к выбранному врагу, нанося <#ff9028ff>80–178 + 40% AD<> физического урона. Первый немеченый враг получает <#5ad0e6ff>Метку клинка<>; новая метка сбрасывает Пронзание. Каждое применение даёт заряд <#ffb900ff>Рассекателя душ<>.",
-        "skill2": "<#ffb900ff>Тернистая роза<> : три волны ударов, каждая наносит <#ff9028ff>85–155 + 30% AD<> физического урона и замедляет задетых врагов на <#ffb900ff>20%<> на <#ffb900ff>0,5 с<>. Если в области несколько врагов, урон снижается до <#ffb900ff>30%<>. Во время серии Ланселот невосприимчив к урону и контролю.",
+        "skill2": "<#ffb900ff>Тернистая роза<> : три волны ударов, каждая наносит <#ff9028ff>75–131 + 30% AD<> физического урона и замедляет задетых врагов на <#ffb900ff>20%<> на <#ffb900ff>0,5 с<>. Если в области несколько врагов, урон снижается до <#ffb900ff>30%<>. Во время серии Ланселот невосприимчив к урону и контролю.",
         "ult": "<#e64a6aff>Призрачная казнь<> : рывок к выбранному вражескому чемпиону и <#ff9028ff>100–156 + 100% AD<> физического урона по прибытии. Ланселот невосприимчив к урону и контролю во время рывка и получает заряд <#ffb900ff>Рассекателя душ<>."
       },
       "mlbb_uranus": {
@@ -3834,10 +3924,18 @@
       "mlbb_nolan": {
         "name": "Нолан",
         "attack": "Наносит физический урон в размере 100% AD.",
-        "passive": "<#5ad0e6ff>Пространственный разлом<> — Разломы существуют 4 с. Когда два разлома соприкасаются, они притягивают врагов к точке пересечения и через 0,3 с взрываются, нанося 50 + 42% AD физического урона. Второй взрыв по той же цели за 1 с наносит 60% урона, последующие урона не наносят. Если серия взрывов отнимает здоровье у вражеского чемпиона, миньона или лесного монстра, оставшаяся перезарядка Расширения и Манёвра сокращается на 0,5 с. Эффект срабатывает один раз за серию. Через 5 с вне боя с чемпионами Космический прыжок усиливает следующую попавшую базовую атаку по существу. Нолан прыгает к цели, наносит 120% AD физического урона и оставляет разлом. По строениям проходит обычная атака.",
+        "passive": "<#5ad0e6ff>Пространственный разлом<> — Разломы существуют 4 с. Когда два разлома соприкасаются, они притягивают врагов к точке пересечения и через 0,3 с взрываются. Попадание разлома наносит чемпионам 85 + 65% AD физического урона, а остальным врагам — 50 + 42% AD. Второе попадание разлома по той же цели за 1 с наносит 60% урона. Последующие попадания в этот период не наносят урона от разломов. Если серия взрывов отнимает здоровье у вражеского чемпиона, миньона или лесного монстра, оставшаяся перезарядка Расширения и Манёвра сокращается на 0,5 с. Эффект срабатывает один раз за серию. Через 5 с вне боя с чемпионами Космический прыжок усиливает следующую попавшую базовую атаку по существу. Нолан прыгает к цели, наносит 120% AD физического урона и оставляет разлом. По строениям проходит обычная атака.",
         "skill": "<#5ad0e6ff>Расширение<> — Рассекает прямоугольную область впереди, нанося 55 + 55% AD физического урона. Разлом появляется у первого задетого врага или на конце удара при промахе. Перезарядка 5 с.",
         "skill2": "<#5ad0e6ff>Манёвр<> — Совершает рывок в выбранном направлении и один раз наносит каждому врагу на пути 25 + 30% AD физического урона. В точке приземления остаётся разлом. Перезарядка 6,5 с.",
-        "ult": "<#5ad0e6ff>Раскол<> — Наносит три удара. Каждый наносит 32 + 20% AD физического урона и замедляет чемпионов на 25% на 0,5 с. Последний удар активирует три разлома, после чего Нолан отступает. Перезарядка 20 с."
+        "ult": "<#5ad0e6ff>Раскол<> — Наносит три удара. Каждый наносит 32 + 20% AD физического урона и замедляет чемпионов на 25% на 0,5 с. Последний удар активирует три разлома, после чего Нолан отступает. Перезарядка 20 с. Последний удар наносит дополнительные <#ff9028ff>95 + 100% AD<> физического урона вражеским чемпионам, задетым разломом за предыдущую секунду."
+      },
+      "mlbb_roger": {
+        "name": "Роджер",
+        "attack": "Стреляет на дистанцию 52 в облике человека и бьёт когтями на дистанции 24 в облике волка. В обоих случаях наносит <#ffb900ff>100%<> AD физического урона.",
+        "passive": "<#5ad0e6ff>Проклятие полной луны<> — Атаки и наносящие урон умения добавляют физический урон. В облике человека это <#ffb900ff>3%<> текущего здоровья цели, в облике волка — <#ffb900ff>3%<> недостающего. Бонус срабатывает один раз на цель за действие, максимум 18 по миньонам и 30 по монстрам. По башням проходит обычная атака.",
+        "skill": "<#5ad0e6ff>Открыть огонь<> — Стреляет сетью и пулей, нанося соответственно <#ff9028ff>45 + 25% AD<> и <#ff9028ff>105 + 100% AD<> физического урона. Сеть замедляет на <#ffb900ff>35%<> на <#ffb900ff>0,9 с<>. Пуля снижает броню на 8 на <#ffb900ff>3 с<>.\n<#5ad0e6ff>Прыжок оборотня<> — Прыгает к трём врагам максимум и ненадолго получает защиту от урона. Первая цель получает <#ff9028ff>130 + 125% AD<> физического урона, остальные — <#ffb900ff>70%<> этого урона. Убийство чемпиона или помощь сокращает оставшуюся перезарядку на <#ffb900ff>60%<>.\nОбщая перезарядка <#ffb900ff>8 с<>.",
+        "skill2": "<#5ad0e6ff>Шаги охотника<> — В облике человека на <#ffb900ff>2,5 с<> повышает скорость передвижения и атаки на <#ffb900ff>20%<>.\n<#5ad0e6ff>Кровожадный вой<> — В облике волка на <#ffb900ff>4 с<> повышает скорость атаки на <#ffb900ff>25%<>. Если рядом есть видимый вражеский чемпион со здоровьем ниже <#ffb900ff>40%<>, скорость передвижения повышается на <#ffb900ff>30%<>.\nОбщая перезарядка <#ffb900ff>10 с<>.",
+        "ult": "<#5ad0e6ff>Превращение в волка<> — Делает рывок и превращается в волка. При приземлении наносит <#ff9028ff>75 + 65% AD<> физического урона и замедляет на <#ffb900ff>45%<> на <#ffb900ff>0,6 с<>. В облике волка получает 10 брони, 8 сопротивления магии и <#ffb900ff>8%<> скорости передвижения.\n<#5ad0e6ff>Возврат в облик человека<> — Перекатывается, возвращается в облик человека и получает щит прочностью <#ff9028ff>110 + 60% бонусного AD<> на <#ffb900ff>1,5 с<>.\nОбщая перезарядка <#ffb900ff>8 с<>."
       }
     },
     "skill_name": {
@@ -4091,6 +4189,13 @@
         "skill1": "Расширение",
         "skill2": "Манёвр",
         "ult": "Раскол"
+      },
+      "mlbb_roger": {
+        "attack": "Базовая атака",
+        "passive": "Проклятие полной луны",
+        "skill1": "Открыть огонь / Прыжок оборотня",
+        "skill2": "Шаги охотника / Кровожадный вой",
+        "ult": "Превращение в волка / Возврат в облик человека"
       }
     }
   },
@@ -4221,7 +4326,7 @@
         "attack": "Đòn đánh thường gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% Công Vật Lý<> sát thương vật lý.",
         "passive": "<#5ad0e6ff>Kẻ Cắt Linh Hồn<> : Đâm Thủng và Hành Quyết Ảnh Ảnh cấp <#ffb900ff>7,5%<> sát thương tăng thêm trong <#ffb900ff>4 giây<> mỗi điểm, tối đa <#ffb900ff>4 điểm (30%)<>.",
         "skill": "<#ff9028ff>Đâm Thủng<> : lướt tới kẻ địch được chọn, gây <#ff9028ff>80–178 + 40% Công Vật Lý<> sát thương vật lý. Kẻ địch chưa bị đánh dấu đầu tiên trúng đòn nhận <#5ad0e6ff>Dấu Ấn Kiếm<>; áp dụng dấu ấn mới sẽ làm mới Đâm Thủng. Mỗi lần tung nhận một điểm <#ffb900ff>Kẻ Cắt Linh Hồn<>.",
-        "skill2": "<#ffb900ff>Hoa Hồng Gai<> : đánh theo ba đợt, mỗi đợt gây <#ff9028ff>85–155 + 30% Công Vật Lý<> sát thương vật lý và làm chậm kẻ địch trúng đòn <#ffb900ff>20%<> trong <#ffb900ff>0,5 giây<>. Nếu có nhiều kẻ địch trong vùng đánh, sát thương giảm còn <#ffb900ff>30%<>. Lancelot miễn nhiễm sát thương và khống chế trong chuỗi đòn.",
+        "skill2": "<#ffb900ff>Hoa Hồng Gai<> : đánh theo ba đợt, mỗi đợt gây <#ff9028ff>75–131 + 30% Công Vật Lý<> sát thương vật lý và làm chậm kẻ địch trúng đòn <#ffb900ff>20%<> trong <#ffb900ff>0,5 giây<>. Nếu có nhiều kẻ địch trong vùng đánh, sát thương giảm còn <#ffb900ff>30%<>. Lancelot miễn nhiễm sát thương và khống chế trong chuỗi đòn.",
         "ult": "<#e64a6aff>Hành Quyết Ảnh Ảnh<> : lướt tới tướng địch được chọn và gây <#ff9028ff>100–156 + 100% Công Vật Lý<> sát thương vật lý khi tới nơi. Lancelot miễn nhiễm sát thương và khống chế trong lúc lướt và nhận một điểm <#ffb900ff>Kẻ Cắt Linh Hồn<>."
       },
       "mlbb_uranus": {
@@ -4419,10 +4524,18 @@
       "mlbb_nolan": {
         "name": "Nolan",
         "attack": "Chém, gây sát thương vật lý bằng 100% AD.",
-        "passive": "<#5ad0e6ff>Khe Nứt Không Gian<> — Khe nứt tồn tại 4 giây. Khi hai khe chạm nhau, chúng kéo địch về giao điểm rồi nổ sau 0,3 giây, gây 50 + 42% AD sát thương vật lý. Vụ nổ thứ hai trúng cùng mục tiêu trong 1 giây gây 60% sát thương. Các vụ nổ sau đó không gây sát thương lên mục tiêu này trong khoảng thời gian đó. Nếu một nhóm vụ nổ làm mất máu tướng địch, lính hoặc quái rừng, thời gian hồi còn lại của Mở Rộng và Xuyên Không đều giảm 0,5 giây. Hiệu ứng chỉ kích hoạt một lần mỗi nhóm. Sau 5 giây không giao chiến với tướng, Bước Nhảy Vũ Trụ cường hoá đòn đánh thường kế tiếp trúng một đơn vị. Nolan lao tới, gây 120% AD sát thương vật lý và để lại khe nứt. Đòn đánh lên công trình vẫn là đòn thường.",
+        "passive": "<#5ad0e6ff>Khe Nứt Không Gian<> — Khe nứt tồn tại 4 giây. Khi hai khe chạm nhau, chúng kéo địch về giao điểm rồi nổ sau 0,3 giây. Mỗi khe nứt trúng đích gây 85 + 65% AD sát thương vật lý lên tướng địch và 50 + 42% AD lên kẻ địch khác. Khe nứt thứ hai trúng cùng mục tiêu trong vòng 1 giây gây 60% sát thương. Các khe nứt tiếp theo không gây sát thương lên mục tiêu đó trong khoảng thời gian này. Nếu một nhóm vụ nổ làm mất máu tướng địch, lính hoặc quái rừng, thời gian hồi còn lại của Mở Rộng và Xuyên Không đều giảm 0,5 giây. Hiệu ứng chỉ kích hoạt một lần mỗi nhóm. Sau 5 giây không giao chiến với tướng, Bước Nhảy Vũ Trụ cường hoá đòn đánh thường kế tiếp trúng một đơn vị. Nolan lao tới, gây 120% AD sát thương vật lý và để lại khe nứt. Đòn đánh lên công trình vẫn là đòn thường.",
         "skill": "<#5ad0e6ff>Mở Rộng<> — Chém vùng chữ nhật phía trước, gây 55 + 55% AD sát thương vật lý. Để lại khe nứt ở kẻ địch đầu tiên trúng đòn hoặc ở cuối đường chém nếu hụt. Hồi chiêu 5 giây.",
         "skill2": "<#5ad0e6ff>Xuyên Không<> — Lướt theo hướng đã chọn, gây 25 + 30% AD sát thương vật lý một lần lên mỗi kẻ địch trên đường đi. Để lại khe nứt tại điểm đến. Hồi chiêu 6,5 giây.",
-        "ult": "<#5ad0e6ff>Đoạn Tuyệt<> — Chém ba lần. Mỗi nhát gây 32 + 20% AD sát thương vật lý và làm chậm tướng 25% trong 0,5 giây. Nhát cuối kích hoạt ba khe nứt và Nolan lùi lại. Hồi chiêu 20 giây."
+        "ult": "<#5ad0e6ff>Đoạn Tuyệt<> — Chém ba lần. Mỗi nhát gây 32 + 20% AD sát thương vật lý và làm chậm tướng 25% trong 0,5 giây. Nhát cuối kích hoạt ba khe nứt và Nolan lùi lại. Hồi chiêu 20 giây. Nhát cuối gây thêm <#ff9028ff>95 + 100% AD<> sát thương vật lý lên tướng địch đã trúng khe nứt trong 1 giây trước đó."
+      },
+      "mlbb_roger": {
+        "name": "Roger",
+        "attack": "Dạng người bắn với tầm 52, dạng sói cào với tầm 24. Cả hai đều gây <#ffb900ff>100%<> AD sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Lời Nguyền Trăng Tròn<> — Đòn đánh và kỹ năng gây thêm sát thương vật lý bằng <#ffb900ff>3%<> máu hiện tại của mục tiêu ở dạng người hoặc <#ffb900ff>3%<> máu đã mất ở dạng sói. Mỗi hành động chỉ áp dụng một lần lên mỗi mục tiêu, tối đa 18 lên lính và 30 lên quái. Đòn lên trụ vẫn là đòn đánh thường.",
+        "skill": "<#5ad0e6ff>Khai Hỏa<> — Bắn lưới rồi bắn đạn, lần lượt gây <#ff9028ff>45 + 25% AD<> và <#ff9028ff>105 + 100% AD<> sát thương vật lý. Lưới làm chậm <#ffb900ff>35%<> trong <#ffb900ff>0,9 giây<>. Đạn giảm 8 giáp trong <#ffb900ff>3 giây<>.\n<#5ad0e6ff>Vồ Mồi<> — Vồ tối đa ba kẻ địch và được bảo vệ khỏi sát thương trong chốc lát. Gây <#ff9028ff>130 + 125% AD<> sát thương vật lý lên mục tiêu đầu tiên và <#ffb900ff>70%<> lượng đó lên mỗi mục tiêu còn lại. Hạ gục hoặc hỗ trợ hạ gục tướng giảm <#ffb900ff>60%<> thời gian hồi còn lại.\nHồi chiêu chung <#ffb900ff>8 giây<>.",
+        "skill2": "<#5ad0e6ff>Bước Chân Thợ Săn<> — Ở dạng người, tăng <#ffb900ff>20%<> tốc chạy và <#ffb900ff>20%<> tốc đánh trong <#ffb900ff>2,5 giây<>.\n<#5ad0e6ff>Tiếng Hú Khát Máu<> — Ở dạng sói, tăng <#ffb900ff>25%<> tốc đánh trong <#ffb900ff>4 giây<>. Có thêm <#ffb900ff>30%<> tốc chạy khi gần một tướng địch đang trong tầm nhìn và còn dưới <#ffb900ff>40%<> máu.\nHồi chiêu chung <#ffb900ff>10 giây<>.",
+        "ult": "<#5ad0e6ff>Hóa Sói<> — Lao tới và hóa sói. Khi đến nơi, gây <#ff9028ff>75 + 65% AD<> sát thương vật lý và làm chậm <#ffb900ff>45%<> trong <#ffb900ff>0,6 giây<>. Dạng sói có thêm 10 giáp, 8 kháng phép và <#ffb900ff>8%<> tốc chạy.\n<#5ad0e6ff>Trở Về Dạng Người<> — Lộn người để trở về dạng người và nhận lá chắn bằng <#ff9028ff>110 + 60% AD<> cộng thêm trong <#ffb900ff>1,5 giây<>.\nHồi chiêu chung <#ffb900ff>8 giây<>."
       }
     },
     "skill_name": {
@@ -4676,6 +4789,13 @@
         "skill1": "Mở Rộng",
         "skill2": "Xuyên Không",
         "ult": "Đoạn Tuyệt"
+      },
+      "mlbb_roger": {
+        "attack": "Đòn đánh thường",
+        "passive": "Lời Nguyền Trăng Tròn",
+        "skill1": "Khai Hỏa / Vồ Mồi",
+        "skill2": "Bước Chân Thợ Săn / Tiếng Hú Khát Máu",
+        "ult": "Hóa Sói / Trở Về Dạng Người"
       }
     }
   }

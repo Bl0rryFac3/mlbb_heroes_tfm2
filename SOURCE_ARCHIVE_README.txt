@@ -1,6 +1,6 @@
-MLBB Heroes v3.7.0
+MLBB Heroes v3.8.0
 Teamfight Manager 2 0.7.4
-In-game build 1.1.231
+In-game build 1.1.236
 
 This archive contains editable source, art and the stable SDK for the matching
 Windows release. The root includes the Windows library from the install ZIP.

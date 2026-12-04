@@ -21,7 +21,7 @@ fn overlap_pulls_toward_rift_instead_of_caster_and_bursts_once() {
     host.now = 38;
     let group = state.rifts.bursts.pop().unwrap();
     host.sim(|sim| burst(sim, &mut state, 1, 0, group));
-    assert_eq!(host.damage_packets().len(), 2);
+    assert_eq!(host.damage_packets().iter().map(|packet| packet.1).collect::<Vec<_>>(), [146, 87]);
     assert_eq!(
         host.cooldown_reductions,
         [
@@ -80,7 +80,7 @@ fn the_visible_tip_crossing_can_damage_a_target_outside_both_old_centers() {
         let group = state.rifts.bursts.pop().unwrap();
         burst(sim, &mut state, 1, 0, group);
     });
-    assert_eq!(host.damage_packets().len(), 1);
+    assert_eq!(host.damage_packets().iter().map(|packet| packet.1).collect::<Vec<_>>(), [146]);
 }
 
 #[test]
@@ -119,9 +119,9 @@ fn deferred_rift_damage_can_refund_only_once_after_the_routed_hp_hit() {
     assert!(host.cooldown_reductions.is_empty());
     host.now += 1;
     host.sim(|sim| {
-        passive.on_attack(sim, 0, 1, 2, &mut 89);
-        passive.on_attack(sim, 0, 1, 2, &mut 53);
-        sim.entity_set_hp(2, 558);
+        passive.on_attack(sim, 0, 1, 2, &mut 146);
+        passive.on_attack(sim, 0, 1, 2, &mut 87);
+        sim.entity_set_hp(2, 467);
         settle(sim, &mut state, 1, 0);
         settle(sim, &mut state, 1, 0);
     });
@@ -237,4 +237,98 @@ fn legal_travel_stops_before_the_first_wall() {
     let to = legal(&grid, at, (1., 0.), 50_000.);
     assert!((60_000. ..64_000.).contains(&to.0));
     assert!(crate::path_is_clear(&grid, at, to));
+}
+
+#[test]
+fn combo_damage_matrix() {
+    use Cast::{Basic, Expansion, Fracture, Gauge};
+    let cases: &[(&str, &[(usize, Cast, i64)])] = &[
+        (
+            "leap-expansion-gauge",
+            &[(7, Basic, 1), (26, Expansion, 1), (41, Gauge, 1)],
+        ),
+        (
+            "expansion-gauge-fracture",
+            &[(6, Expansion, 1), (21, Gauge, 1), (39, Fracture, -1)],
+        ),
+        (
+            "gauge-expansion-fracture",
+            &[(4, Gauge, 1), (22, Expansion, -1), (39, Fracture, -1)],
+        ),
+        (
+            "full",
+            &[
+                (7, Basic, 1),
+                (26, Expansion, 1),
+                (41, Gauge, 1),
+                (59, Fracture, -1),
+            ],
+        ),
+        ("fracture-only", &[(6, Fracture, 1)]),
+    ];
+    for &(label, events) in cases {
+        for (target, kind, hp, shield, x) in [
+            ("marksman", EntityKindV1::Champion, 780, 0, 215_000),
+            ("fighter", EntityKindV1::Champion, 865, 0, 215_000),
+            ("tank", EntityKindV1::Champion, 1100, 0, 215_000),
+            ("shielded", EntityKindV1::Champion, 780, 200, 215_000),
+            ("camp", EntityKindV1::Jungle, 1500, 0, 215_000),
+            ("miss", EntityKindV1::Champion, 780, 0, 330_000),
+        ] {
+            let mut host = Host::new();
+            let mut passive = Passive::default();
+            host.set_test_attack(1, 94);
+            host.set_test_victim(2, kind, hp);
+            host.set_test_shield(2, shield);
+            host.set_unit_position(2, (x, 200_000));
+            host.sim(|sim| passive.on_spawn(sim, 0, 1));
+            let mut receipts = Vec::new();
+            for tick in 1..=110 {
+                host.now = LEAP_DELAY + tick;
+                let before = host.damage_packets().len();
+                let typed_before = host.typed.len();
+                let after_hp = host.sim(|sim| {
+                    for &(release, cast, dir) in events {
+                        if release == tick {
+                            let input = if matches!(cast, Basic) {
+                                InputTargetV1::target(2)
+                            } else {
+                                InputTargetV1::dir(dir * 100_000, 0)
+                            };
+                            cast.apply(sim, 0, 1, input);
+                        }
+                    }
+                    passive.on_update(sim, 0, 0, 1);
+                    sim.get_entity(2).unwrap().hp().0
+                });
+                if host.typed.len() > typed_before {
+                    receipts.push((tick, 94 * 120 / 100, after_hp));
+                }
+                for packet in &host.damage_packets()[before..] {
+                    if packet.0 == 2 {
+                        receipts.push((tick, packet.1, after_hp));
+                    }
+                }
+            }
+            let total: usize = receipts.iter().map(|&(_, n, _)| n).sum();
+            let remaining = host.sim(|sim| sim.get_entity(2).unwrap().hp().0);
+            assert_eq!(remaining, hp.saturating_sub(total.saturating_sub(shield)));
+            if target == "miss" {
+                assert_eq!(total, 0);
+            }
+            if label == "full" && target == "marksman" {
+                assert_eq!(total, 843);
+            }
+            if label == "full" && target == "camp" {
+                assert_eq!(total, 563);
+            }
+            if label == "fracture-only" && target == "marksman" {
+                assert_eq!(total, 383);
+            }
+            println!(
+                "NOLAN_MATRIX {label} {target} raw={total} hp_loss={} receipts={receipts:?}",
+                hp - remaining
+            );
+        }
+    }
 }

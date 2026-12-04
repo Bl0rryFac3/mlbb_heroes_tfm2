@@ -203,8 +203,8 @@ fn voice_stamp(sim: &StableSim<'_>) -> String {
     )
 }
 
-// Preserve the shared native-sound policy for the rest of the roster.
-fn voice_sim_is_audible(sim: &StableSim<'_>) -> bool {
+// TFM2 0.7.4 can record native sound events with an Unknown simulation origin.
+pub(crate) fn voice_sim_is_audible(sim: &StableSim<'_>) -> bool {
     !matches!(
         sim.sim_origin()
             .and_then(|o| SimOriginKindV1::from_code(o.kind)),
@@ -329,6 +329,13 @@ pub(crate) const VOICE_CUES: &[(&str, &str, bool, bool)] = &[
     ("harley_skill2", "mlbb_harley_voice_skill2", false, false),
     ("harley_ult", "mlbb_harley_voice_ult", true, true),
     ("nolan_basic", "mlbb_nolan_voice_basic", false, false),
+    ("roger_basic", "mlbb_roger_voice_basic", false, false),
+    ("roger_skill", "mlbb_roger_voice_skill", false, false),
+    ("roger_skill2", "mlbb_roger_voice_skill2", false, false),
+    ("roger_wolf_skill", "mlbb_roger_voice_wolf_skill", false, false),
+    ("roger_wolf_skill2", "mlbb_roger_voice_wolf_skill2", false, false),
+    ("roger_ult", "mlbb_roger_voice_ult", false, false),
+    ("roger_wolf_ult", "mlbb_roger_voice_wolf_ult", false, false),
     ("nolan_skill", "mlbb_nolan_voice_skill", false, false),
     ("nolan_skill2", "mlbb_nolan_voice_skill2", false, false),
     ("nolan_ult", "mlbb_nolan_voice_ult", true, true),
@@ -1240,6 +1247,13 @@ pub(crate) fn voice_lock_ticks(line: &str) -> usize {
         "mlbb_harley_voice_skill" | "mlbb_nolan_voice_skill" => 155,
         "mlbb_harley_voice_ult" | "mlbb_nolan_voice_skill2" => 110,
         "mlbb_nolan_voice_ult" => 96,
+        "mlbb_roger_voice_basic" => 33,
+        "mlbb_roger_voice_skill" => 94,
+        "mlbb_roger_voice_skill2" => 38,
+        "mlbb_roger_voice_wolf_skill" => 34,
+        "mlbb_roger_voice_wolf_skill2" => 77,
+        "mlbb_roger_voice_ult" => 142,
+        "mlbb_roger_voice_wolf_ult" => 24,
         "mlbb_saber_voice_basic" => 41,
         "mlbb_saber_voice_ult" => 133,
         "mlbb_minotaur_voice_basic" => 61,

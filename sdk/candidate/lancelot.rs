@@ -53,6 +53,10 @@ fn ad_skill_damage(level: usize, attack: usize, base: usize, growth: usize, rati
     level_scaled(base, growth, level).saturating_add(attack.saturating_mul(ratio) / 100)
 }
 
+fn thorned_rose_damage(level: usize, attack: usize) -> usize {
+    ad_skill_damage(level, attack, 75, 4, 30)
+}
+
 pub fn register(module: &mut StableMod) {
     module.add_native_effect("mlbb_heroes:lancelot_soul_cutter_charge", SoulCutterCharge);
     module.add_native_effect("mlbb_heroes:lancelot_puncture_start", PunctureDashStart);
@@ -296,7 +300,7 @@ impl StableEffectType for ThornedRoseHit {
         // do not split "extra physical attack" from base attack, so this uses
         // a conservative total-attack ratio. The crowd-hit penalty is estimated
         // against the same 42k-wide/64k-long line used by the data effect.
-        let raw = ad_skill_damage(level, attack, 85, 5, 30);
+        let raw = thorned_rose_damage(level, attack);
         let hit_count = thorned_rose_line_target_count(sim, caster_id, target_id, team);
         let area_scaled = if hit_count > 1 {
             raw.saturating_mul(30) / 100
@@ -311,7 +315,7 @@ impl StableEffectType for ThornedRoseHit {
     }
 
     fn expected_damage(&self, caster_stat: &StatV1) -> (usize, usize) {
-        (85 + caster_stat.attack * 30 / 100, 0)
+        (thorned_rose_damage(1, caster_stat.attack), 0)
     }
 }
 
@@ -595,7 +599,8 @@ impl StablePassive for LancelotSoulCutter {
 
 #[cfg(test)]
 mod tests {
-    use super::{ad_skill_damage, level_scaled, with_soul_cutter, MAX_SOUL_CUTTER_STACKS};
+    use super::*;
+    use crate::hanzo::tests::{add_unit, Host};
 
     #[test]
     fn soul_cutter_has_four_exact_tenths_percent_steps_and_a_cap() {
@@ -616,26 +621,40 @@ mod tests {
     }
 
     #[test]
-    fn tuned_damage_coefficients_match_the_fanny_burst_benchmark() {
-        // Level 1 and 15 Lancelot values use the project champion's current AD
-        // progression (70 + 6/level). One Puncture and the three Thorned Rose
-        // waves plus a two-stack Ultimate total about 1,260 raw damage at level 15.
+    fn tuned_skill_damage_tracks_level_and_keeps_the_ultimate_benchmark() {
         assert_eq!(ad_skill_damage(1, 70, 80, 7, 40), 108);
         assert_eq!(ad_skill_damage(15, 154, 80, 7, 40), 239);
-        assert_eq!(ad_skill_damage(1, 70, 85, 5, 30), 106);
-        assert_eq!(ad_skill_damage(15, 154, 85, 5, 30), 201);
+        assert_eq!(thorned_rose_damage(3, 82), 107);
+        assert_eq!(thorned_rose_damage(15, 154), 177);
         assert_eq!(ad_skill_damage(1, 70, 100, 4, 100), 170);
         assert_eq!(ad_skill_damage(15, 154, 100, 4, 100), 310);
 
         let puncture = with_soul_cutter(239, 1);
-        let thorned_rose = with_soul_cutter(201 * 3, 1);
         let phantom_execution = with_soul_cutter(310, 2);
-        assert_eq!(puncture + thorned_rose + phantom_execution, 1_260);
+        assert_eq!(puncture, 256);
         // At level 15, Fanny's Cut Throat with two Prey Marks is 357 raw
         // (100 + 195% of 132 AD); Lancelot's two-stack Ultimate is within 1 point.
         let fanny_cut_throat = 100 + 132 * 195 / 100;
         assert_eq!(phantom_execution, 356);
         assert_eq!(fanny_cut_throat, 357);
         assert_eq!(fanny_cut_throat - phantom_execution, 1);
+    }
+
+    #[test]
+    fn thorned_rose_keeps_the_three_wave_total_and_crowd_penalty() {
+        for (crowd, per_wave) in [(false, 119), (true, 35)] {
+            let mut host = Host::new();
+            host.set_test_attack(1, 94);
+            host.set_unit_position(2, (223_000, 200_000));
+            if crowd {
+                add_unit(&mut host, 3, EntityKindV1::Minion, 1, (233_000, 200_000));
+            }
+            for tick in [1, 8, 15] {
+                host.now = tick;
+                host.sim(|sim| ThornedRoseHit.apply(sim, 0, 1, InputTargetV1::target(2)));
+            }
+            let damage: Vec<_> = host.damage_packets().iter().map(|packet| packet.1).collect();
+            assert_eq!(damage, [per_wave; 3]);
+        }
     }
 }

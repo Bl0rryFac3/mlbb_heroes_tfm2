@@ -2,11 +2,11 @@
   "mod_id": "mlbb_heroes",
   "name": "MLBB Heroes",
   "author": "Bl0rryFac3",
-  "version": "1.1.231",
+  "version": "1.1.236",
   "mod_type": "native",
   "contains_code": true,
-  "last_updated": "2026-12-03",
-  "description": "Adds 41 Mobile Legends heroes to Teamfight Manager 2 with animated sprites, skill effects, and tooltips in eight languages.",
+  "last_updated": "2026-12-04",
+  "description": "Adds 42 Mobile Legends heroes to Teamfight Manager 2, including Roger and his human and wolf forms.",
   "dependencies": [
     {
       "mod_id": "base",

@@ -16,6 +16,7 @@ mod layla;
 mod moskov;
 mod harley;
 mod nolan;
+mod roger;
 mod minotaur;
 mod saber;
 mod miya;
@@ -1834,6 +1835,7 @@ fn init(host: &StableHost) -> StableMod {
     moskov::register(&mut module);
     harley::register(&mut module);
     nolan::register(&mut module);
+    roger::register(&mut module);
     nana::register(&mut module);
     module.set_extension(hanzo::Extension);
     franco::register(&mut module);
