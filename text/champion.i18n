@@ -336,6 +336,14 @@
         "skill": "<#5ad0e6ff>Open Fire<> — Fires a net for <#ff9028ff>45 + 25% AD<> and a bullet for <#ff9028ff>105 + 100% AD<> physical damage. The net slows by <#ffb900ff>35%<> for <#ffb900ff>0.9s<>. The bullet reduces Armor by 8 for <#ffb900ff>3s<>.\n<#5ad0e6ff>Lycan Pounce<> — Lunges at up to three enemies with brief damage protection. Deals <#ff9028ff>130 + 125% AD<> physical damage to the first target and <#ffb900ff>70%<> of that damage to each additional target. A champion kill or assist cuts the remaining Pounce cooldown by <#ffb900ff>60%<>.\nShared cooldown <#ffb900ff>8s<>.",
         "skill2": "<#5ad0e6ff>Hunter’s Steps<> — Gains <#ffb900ff>20%<> Move Speed and <#ffb900ff>20%<> Attack Speed for <#ffb900ff>2.5s<> in human form.\n<#5ad0e6ff>Bloodthirsty Howl<> — Gains <#ffb900ff>25%<> Attack Speed for <#ffb900ff>4s<> in wolf form. While a visible enemy champion below <#ffb900ff>40%<> HP is nearby, also gains <#ffb900ff>30%<> Move Speed.\nShared cooldown <#ffb900ff>10s<>.",
         "ult": "<#5ad0e6ff>Wolf Transformation<> — Lunges and becomes a wolf. On landing, deals <#ff9028ff>75 + 65% AD<> physical damage and slows by <#ffb900ff>45%<> for <#ffb900ff>0.6s<>. Wolf form grants 10 Armor, 8 Magic Resistance and <#ffb900ff>8%<> Move Speed.\n<#5ad0e6ff>Restore Human Form<> — Rolls back into human form and gains a shield of <#ff9028ff>110 + 60% bonus AD<> for <#ffb900ff>1.5s<>.\nShared cooldown <#ffb900ff>8s<>."
+      },
+      "mlbb_hayabusa": {
+        "name": "Hayabusa",
+        "attack": "Cuts the target for <#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Ninjutsu: Trace of Shadow<> — Basics and non-ultimate skills that remove enemy HP leave a Shadow Mark for <#ffb900ff>6s<>, up to four. Each mark increases Hayabusa’s damage to that target by <#ffb900ff>5%<>. Hayabusa stores up to 100 Energy and recovers 10 per second.",
+        "skill": "<#5ad0e6ff>Ninjutsu: Phantom Shuriken<> — Throws three returning shuriken, each dealing <#ff9028ff>72 + 60% AD<> physical damage. Later hits deal <#ffb900ff>30%<> damage to the same target, or <#ffb900ff>50%<> to jungle monsters. Hits that remove HP slow by <#ffb900ff>30%<> for <#ffb900ff>1.2s<> and restore 10 Energy against champions or jungle monsters. Grants <#ffb900ff>3%<> Spell Vamp. Costs 30 Energy. Cooldown <#ffb900ff>4.5s<>.",
+        "skill2": "<#5ad0e6ff>Ninjutsu: Quad Shadow<> — Dashes until he hits an enemy champion or reaches the end of the dash. Sends out up to four shadows for <#ffb900ff>5s<>. An attached shadow deals <#ff9028ff>40 + 30% AD<> physical damage and slows by <#ffb900ff>35%<> for <#ffb900ff>1.5s<>. Swap to an active shadow to consume it and take <#ffb900ff>1s<> off Phantom Shuriken. Swapping to an attached shadow repeats its damage. Costs 25 Energy on the first dash. Cooldown <#ffb900ff>16s<>. The opening dash stops at terrain. Shadows can travel and be reached through walls if their landing is clear.",
+        "ult": "<#5ad0e6ff>Ougi: Shadow Kill<> — Vanishes and strikes up to six times for <#ff9028ff>18 + 20% AD<> physical damage per slash. Prioritizes marked enemies, consuming one mark to add <#ff9028ff>12 + 15% AD<>. Remaining strikes can spread among nearby enemies. Costs no Energy. Cooldown <#ffb900ff>32s<>. Cuts normally land <#ffb900ff>0.2s<> apart."
       }
     },
     "skill_name": {
@@ -596,6 +604,13 @@
         "skill1": "Open Fire / Lycan Pounce",
         "skill2": "Hunter’s Steps / Bloodthirsty Howl",
         "ult": "Wolf Transformation / Restore Human Form"
+      },
+      "mlbb_hayabusa": {
+        "attack": "Basic Attack",
+        "passive": "Ninjutsu: Trace of Shadow",
+        "skill1": "Ninjutsu: Phantom Shuriken",
+        "skill2": "Ninjutsu: Quad Shadow",
+        "ult": "Ougi: Shadow Kill"
       }
     }
   },
@@ -936,6 +951,14 @@
         "skill": "<#5ad0e6ff>开火<> — 依次发射捕猎网和子弹，分别造成45 + <#ffb900ff>25%<> AD及105 + <#ffb900ff>100%<> AD物理伤害。网使目标减速35%，持续0.<#ffb900ff>9秒<>；子弹使其护甲降低8，持续3秒。\n<#5ad0e6ff>狼人扑击<> — 扑向至多3名敌人，期间获得短暂伤害保护。对首个目标造成130 + <#ffb900ff>125%<> AD物理伤害，其他目标受到该伤害的70%。击杀或助攻使本技能剩余冷却缩短60%。\n共用冷却8秒。",
         "skill2": "<#5ad0e6ff>猎人步伐<> — 人形提升20%移动速度和20%攻击速度，持续2.<#ffb900ff>5秒<>。\n<#5ad0e6ff>嗜血嚎叫<> — 狼形提升25%攻击速度，持续4秒。附近有可见且生命值低于40%的敌方英雄时，额外提升30%移动速度。\n共用冷却10秒。",
         "ult": "<#5ad0e6ff>狼人变身<> — 突进并化为狼人。着地时造成75 + <#ffb900ff>65%<> AD物理伤害，使敌人减速45%，持续0.<#ffb900ff>6秒<>。狼形获得10护甲、8魔抗和8%移动速度。\n<#5ad0e6ff>恢复人形<> — 翻滚恢复人形，获得110 + <#ffb900ff>60%<>额外AD护盾，持续1.<#ffb900ff>5秒<>。\n共用冷却8秒。"
+      },
+      "mlbb_hayabusa": {
+        "name": "隼",
+        "attack": "斩击目标，造成<#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>忍术·影迹<> — 普攻和非大招技能扣除敌方生命值时，施加持续<#ffb900ff>6秒<>的影印，最多四层。每层使隼对该目标的伤害提高<#ffb900ff>5%<>。能量上限100，每秒回复10点。",
+        "skill": "<#5ad0e6ff>忍术·幻影手里剑<> — 掷出三枚会返回的手里剑，每枚造成<#ff9028ff>72 + 60% AD<>物理伤害。后续命中同一目标只造成<#ffb900ff>30%<>伤害，对野怪为<#ffb900ff>50%<>。扣除生命值时使目标减速<#ffb900ff>30%<>，持续<#ffb900ff>1.2秒<>；命中英雄或野怪时回复10点能量。获得<#ffb900ff>3%<>技能吸血。消耗30点能量，冷却<#ffb900ff>4.5秒<>。",
+        "skill2": "<#5ad0e6ff>忍术·四方影<> — 冲刺至命中敌方英雄或到达终点，放出最多四个影子，持续<#ffb900ff>5秒<>。附身的影子造成<#ff9028ff>40 + 30% AD<>物理伤害，并使目标减速<#ffb900ff>35%<>，持续<#ffb900ff>1.5秒<>。换位会消耗所选影子并减少幻影手里剑<#ffb900ff>1秒<>冷却；换到附身影子时再次造成其伤害。首次冲刺消耗25点能量，冷却<#ffb900ff>16秒<>。初次冲刺会被地形挡住。影子可以穿墙，落点可通行时也能穿墙换位。",
+        "ult": "<#5ad0e6ff>奥义·影杀<> — 消失并最多斩击六次，每次造成<#ff9028ff>18 + 20% AD<>物理伤害。优先攻击带影印的敌人，每消耗一层额外造成<#ff9028ff>12 + 15% AD<>。其余斩击可分散到附近敌人身上。不消耗能量，冷却<#ffb900ff>32秒<>。通常每隔<#ffb900ff>0.2秒<>斩击一次。"
       }
     },
     "skill_name": {
@@ -1196,6 +1219,13 @@
         "skill1": "开火 / 狼人扑击",
         "skill2": "猎人步伐 / 嗜血嚎叫",
         "ult": "狼人变身 / 恢复人形"
+      },
+      "mlbb_hayabusa": {
+        "attack": "普通攻击",
+        "passive": "忍术·影迹",
+        "skill1": "忍术·幻影手里剑",
+        "skill2": "忍术·四方影",
+        "ult": "奥义·影杀"
       }
     }
   },
@@ -1536,6 +1566,14 @@
         "skill": "<#5ad0e6ff>開火<> — 依序發射捕獵網和子彈，分別造成45 + <#ffb900ff>25%<> AD及105 + <#ffb900ff>100%<> AD物理傷害。網使目標緩速35%，持續0.<#ffb900ff>9秒<>；子彈使其護甲降低8，持續3秒。\n<#5ad0e6ff>狼人撲擊<> — 撲向至多3名敵人，期間獲得短暫傷害保護。對首個目標造成130 + <#ffb900ff>125%<> AD物理傷害，其他目標受到該傷害的70%。擊殺或助攻使本技能剩餘冷卻縮短60%。\n共用冷卻8秒。",
         "skill2": "<#5ad0e6ff>獵人步伐<> — 人形提升20%移動速度和20%攻擊速度，持續2.<#ffb900ff>5秒<>。\n<#5ad0e6ff>嗜血嚎叫<> — 狼形提升25%攻擊速度，持續4秒。附近有可見且生命值低於40%的敵方英雄時，額外提升30%移動速度。\n共用冷卻10秒。",
         "ult": "<#5ad0e6ff>狼人變身<> — 突進並化為狼人。著地時造成75 + <#ffb900ff>65%<> AD物理傷害，使敵人緩速45%，持續0.<#ffb900ff>6秒<>。狼形獲得10護甲、8魔抗和8%移動速度。\n<#5ad0e6ff>恢復人形<> — 翻滾恢復人形，獲得110 + <#ffb900ff>60%<>額外AD護盾，持續1.<#ffb900ff>5秒<>。\n共用冷卻8秒。"
+      },
+      "mlbb_hayabusa": {
+        "name": "隼",
+        "attack": "斬擊目標，造成<#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>忍術・影跡<> — 普攻與非大絕技能扣除敵方生命值時，施加持續<#ffb900ff>6秒<>的影印，最多四層。每層使隼對該目標的傷害提高<#ffb900ff>5%<>。能量上限100，每秒回復10點。",
+        "skill": "<#5ad0e6ff>忍術・幻影手裏劍<> — 擲出三枚會返回的手裏劍，每枚造成<#ff9028ff>72 + 60% AD<>物理傷害。後續命中同一目標只造成<#ffb900ff>30%<>傷害，對野怪為<#ffb900ff>50%<>。扣除生命值時使目標緩速<#ffb900ff>30%<>，持續<#ffb900ff>1.2秒<>；命中英雄或野怪時回復10點能量。獲得<#ffb900ff>3%<>技能吸血。消耗30點能量，冷卻<#ffb900ff>4.5秒<>。",
+        "skill2": "<#5ad0e6ff>忍術・四方影<> — 衝刺至命中敵方英雄或到達終點，放出最多四個影子，持續<#ffb900ff>5秒<>。附身的影子造成<#ff9028ff>40 + 30% AD<>物理傷害，並使目標緩速<#ffb900ff>35%<>，持續<#ffb900ff>1.5秒<>。換位會消耗所選影子並減少幻影手裏劍<#ffb900ff>1秒<>冷卻；換到附身影子時再次造成其傷害。首次衝刺消耗25點能量，冷卻<#ffb900ff>16秒<>。首次衝刺會被地形擋住。影子可以穿牆，落點可通行時也能穿牆換位。",
+        "ult": "<#5ad0e6ff>奧義・影殺<> — 消失並最多斬擊六次，每次造成<#ff9028ff>18 + 20% AD<>物理傷害。優先攻擊帶影印的敵人，每消耗一層額外造成<#ff9028ff>12 + 15% AD<>。其餘斬擊可分散到附近敵人身上。不消耗能量，冷卻<#ffb900ff>32秒<>。通常每隔<#ffb900ff>0.2秒<>斬擊一次。"
       }
     },
     "skill_name": {
@@ -1796,6 +1834,13 @@
         "skill1": "開火 / 狼人撲擊",
         "skill2": "獵人步伐 / 嗜血嚎叫",
         "ult": "狼人變身 / 恢復人形"
+      },
+      "mlbb_hayabusa": {
+        "attack": "普通攻擊",
+        "passive": "忍術・影跡",
+        "skill1": "忍術・幻影手裏劍",
+        "skill2": "忍術・四方影",
+        "ult": "奧義・影殺"
       }
     }
   },
@@ -2136,6 +2181,14 @@
         "skill": "<#5ad0e6ff>사격 개시<> — 그물과 탄환을 차례로 발사해 각각 <#ff9028ff>45 + 25% AD<>와 <#ff9028ff>105 + 100% AD<>의 물리 피해를 입힙니다. 그물은 <#ffb900ff>0.9초<>간 <#ffb900ff>35%<> 둔화시키고, 탄환은 <#ffb900ff>3초<>간 방어력을 8 낮춥니다.\n<#5ad0e6ff>늑대의 도약<> — 잠시 피해로부터 보호받으며 적을 최대 세 명까지 덮칩니다. 첫 대상에게 <#ff9028ff>130 + 125% AD<>의 물리 피해를, 추가 대상에게는 그 피해의 <#ffb900ff>70%<>를 입힙니다. 챔피언 처치 또는 도움 시 남은 재사용 대기시간이 <#ffb900ff>60%<> 감소합니다.\n공유 재사용 대기시간 <#ffb900ff>8초<>.",
         "skill2": "<#5ad0e6ff>사냥꾼의 발걸음<> — 인간 형태에서 <#ffb900ff>2.5초<>간 이동 속도와 공격 속도가 각각 <#ffb900ff>20%<> 증가합니다.\n<#5ad0e6ff>피에 굶주린 포효<> — 늑대 형태에서 <#ffb900ff>4초<>간 공격 속도가 <#ffb900ff>25%<> 증가합니다. 주변에 체력이 <#ffb900ff>40%<> 미만인 보이는 적 챔피언이 있으면 이동 속도가 <#ffb900ff>30%<> 증가합니다.\n공유 재사용 대기시간 <#ffb900ff>10초<>.",
         "ult": "<#5ad0e6ff>늑대 변신<> — 돌진해 늑대로 변신합니다. 착지할 때 <#ff9028ff>75 + 65% AD<>의 물리 피해를 입히고 <#ffb900ff>0.6초<>간 <#ffb900ff>45%<> 둔화시킵니다. 늑대 형태에서는 방어력 10, 마법 저항력 8, 이동 속도 <#ffb900ff>8%<>를 얻습니다.\n<#5ad0e6ff>인간 형태 복귀<> — 굴러 인간으로 돌아오며 <#ffb900ff>1.5초<>간 110 + 추가 AD의 <#ffb900ff>60%<>만큼 보호막을 얻습니다.\n공유 재사용 대기시간 <#ffb900ff>8초<>."
+      },
+      "mlbb_hayabusa": {
+        "name": "하야부사",
+        "attack": "대상을 베어 <#ff9028ff>100% AD<>의 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>인술: 그림자의 흔적<> — 기본 공격이나 궁극기 이외의 스킬로 적의 체력을 깎으면 <#ffb900ff>6초<>간 그림자 표식을 하나 남깁니다. 최대 네 개까지 중첩되며, 표식 하나당 해당 대상에게 주는 피해가 <#ffb900ff>5%<> 증가합니다. 기력은 최대 100이며 초당 10을 회복합니다.",
+        "skill": "<#5ad0e6ff>인술: 환영 수리검<> — 되돌아오는 수리검 세 개를 던져 각각 <#ff9028ff>72 + 60% AD<>의 물리 피해를 줍니다. 같은 대상에 대한 후속 명중은 <#ffb900ff>30%<>, 정글 몬스터에게는 <#ffb900ff>50%<>의 피해를 줍니다. 체력을 깎으면 <#ffb900ff>1.2초<>간 <#ffb900ff>30%<> 둔화시키며, 챔피언이나 정글 몬스터에게 적중하면 기력을 10 회복합니다. 스킬 흡혈 <#ffb900ff>3%<>를 얻습니다. 기력 30 소모. 재사용 대기시간 <#ffb900ff>4.5초<>.",
+        "skill2": "<#5ad0e6ff>인술: 네 그림자<> — 적 챔피언과 부딪히거나 최대 거리에 도달할 때까지 돌진하고 최대 네 개의 그림자를 <#ffb900ff>5초<>간 남깁니다. 달라붙은 그림자는 <#ff9028ff>40 + 30% AD<>의 물리 피해를 주고 <#ffb900ff>1.5초<>간 <#ffb900ff>35%<> 둔화시킵니다. 그림자와 위치를 바꾸면 그 그림자가 사라지고 환영 수리검의 재사용 대기시간이 <#ffb900ff>1초<> 줄어듭니다. 달라붙은 그림자로 이동하면 같은 피해를 다시 줍니다. 첫 돌진에 기력 25 소모. 재사용 대기시간 <#ffb900ff>16초<>. 첫 돌진은 지형에 막힙니다. 그림자는 벽을 통과하며, 이동할 수 있는 곳에 있는 그림자로 벽을 넘어 이동할 수 있습니다.",
+        "ult": "<#5ad0e6ff>오의: 그림자 베기<> — 모습을 감추고 최대 여섯 번 베어 공격마다 <#ff9028ff>18 + 20% AD<>의 물리 피해를 줍니다. 표식이 있는 적을 우선 공격하고, 표식 하나를 소모해 <#ff9028ff>12 + 15% AD<>의 추가 피해를 줍니다. 남은 공격은 주변 적에게 분산될 수 있습니다. 기력을 소모하지 않습니다. 재사용 대기시간 <#ffb900ff>32초<>. 보통 <#ffb900ff>0.2초<> 간격으로 벱니다."
       }
     },
     "skill_name": {
@@ -2396,6 +2449,13 @@
         "skill1": "사격 개시 / 늑대의 도약",
         "skill2": "사냥꾼의 발걸음 / 피에 굶주린 포효",
         "ult": "늑대 변신 / 인간 형태 복귀"
+      },
+      "mlbb_hayabusa": {
+        "attack": "기본 공격",
+        "passive": "인술: 그림자의 흔적",
+        "skill1": "인술: 환영 수리검",
+        "skill2": "인술: 네 그림자",
+        "ult": "오의: 그림자 베기"
       }
     }
   },
@@ -2736,6 +2796,14 @@
         "skill": "<#5ad0e6ff>オープンファイア<> — 網と弾丸を連射し、それぞれ45 + <#ffb900ff>25%<> ADと105 + <#ffb900ff>100%<> ADの物理ダメージを与える。網は0.<#ffb900ff>9秒<>間35%スロウを付与し、弾丸は3秒間物理防御を8下げる。\n<#5ad0e6ff>ライカンパウンス<> — 短時間のダメージ保護を得て、最大3体の敵に飛びかかる。最初の敵には130 + <#ffb900ff>125%<> ADの物理ダメージ、それ以外にはその70%を与える。チャンピオンのキルまたはアシストで残りクールダウンが60%短縮される。\n共有クールダウン8秒。",
         "skill2": "<#5ad0e6ff>狩人の足取り<> — 人間形態で2.<#ffb900ff>5秒<>間、移動速度と攻撃速度がそれぞれ20%上昇する。\n<#5ad0e6ff>血に飢えた遠吠え<> — 狼形態で4秒間、攻撃速度が25%上昇する。周囲に視界内かつHPが40%未満の敵チャンピオンがいる間、移動速度も30%上昇する。\n共有クールダウン10秒。",
         "ult": "<#5ad0e6ff>狼への変身<> — 突進して狼に変身する。着地時に75 + <#ffb900ff>65%<> ADの物理ダメージを与え、<#ffb900ff>0.6秒<>間45%スロウを付与する。狼形態は物理防御が10、魔法防御が8、移動速度が8%上昇する。\n<#5ad0e6ff>人間形態へ戻る<> — 転がって人間に戻り、<#ffb900ff>1.5秒<>間110 + 増加ADの60%のシールドを得る。\n共有クールダウン8秒。"
+      },
+      "mlbb_hayabusa": {
+        "name": "ハヤブサ",
+        "attack": "斬りつけ、<#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>忍術・影の痕跡<> — 通常攻撃と奥義以外のスキルで敵のHPを減らすと、影の印を<#ffb900ff>6秒<>間付ける。最大4個。印1個につき、その敵に与えるダメージが<#ffb900ff>5%<>増える。気力は最大100で、毎秒10回復する。",
+        "skill": "<#5ad0e6ff>忍術・幻影手裏剣<> — 戻ってくる手裏剣を3枚投げ、1枚につき<#ff9028ff>72 + 60% AD<>の物理ダメージを与える。同じ敵への2回目以降の命中は<#ffb900ff>30%<>、ジャングルモンスターには<#ffb900ff>50%<>のダメージ。HPを減らした敵を<#ffb900ff>1.2秒<>間<#ffb900ff>30%<>スローにし、チャンピオンかジャングルモンスターなら気力が10回復する。スキル吸血<#ffb900ff>3%<>を得る。気力30消費。クールダウン<#ffb900ff>4.5秒<>。",
+        "skill2": "<#5ad0e6ff>忍術・四影<> — 敵チャンピオンに当たるか最大距離に達するまでダッシュし、最大4体の影を<#ffb900ff>5秒<>間残す。敵に取りついた影は<#ff9028ff>40 + 30% AD<>の物理ダメージを与え、<#ffb900ff>1.5秒<>間<#ffb900ff>35%<>スローにする。影に移動するとその影が消え、幻影手裏剣のクールダウンが<#ffb900ff>1秒<>短縮される。敵に取りついた影に移動すると同じダメージを再び与える。最初のダッシュは気力25消費。クールダウン<#ffb900ff>16秒<>。最初のダッシュは地形に阻まれる。影は壁を通り抜け、着地点が通行可能なら壁越しに影へ移動できる。",
+        "ult": "<#5ad0e6ff>奥義・影斬り<> — 姿を消して最大6回斬り、1回につき<#ff9028ff>18 + 20% AD<>の物理ダメージを与える。印のある敵を優先し、印を1個消費して<#ff9028ff>12 + 15% AD<>の追加ダメージを与える。残りの斬撃は近くの敵に分散することがある。気力消費なし。クールダウン<#ffb900ff>32秒<>。通常は<#ffb900ff>0.2秒<>間隔で斬る。"
       }
     },
     "skill_name": {
@@ -2996,6 +3064,13 @@
         "skill1": "オープンファイア / ライカンパウンス",
         "skill2": "狩人の足取り / 血に飢えた遠吠え",
         "ult": "狼への変身 / 人間形態へ戻る"
+      },
+      "mlbb_hayabusa": {
+        "attack": "通常攻撃",
+        "passive": "忍術・影の痕跡",
+        "skill1": "忍術・幻影手裏剣",
+        "skill2": "忍術・四影",
+        "ult": "奥義・影斬り"
       }
     }
   },
@@ -3336,6 +3411,14 @@
         "skill": "<#5ad0e6ff>Ouvrir le feu<> — Tire un filet puis une balle, pour <#ff9028ff>45 + 25 % AD<> et <#ff9028ff>105 + 100 % AD<> en dégâts physiques. Le filet ralentit de <#ffb900ff>35 %<> pendant <#ffb900ff>0,9 s<>. La balle retire 8 points d’armure pendant <#ffb900ff>3 s<>.\n<#5ad0e6ff>Bond lycan<> — Bondit sur trois ennemis au maximum avec une brève protection contre les dégâts. Inflige <#ff9028ff>130 + 125 % AD<> en dégâts physiques à la première cible et <#ffb900ff>70 %<> de ces dégâts à chaque cible supplémentaire. Une élimination ou une assistance sur un champion réduit de <#ffb900ff>60 %<> la recharge restante.\nRecharge partagée de <#ffb900ff>8 s<>.",
         "skill2": "<#5ad0e6ff>Pas du chasseur<> — Gagne <#ffb900ff>20 %<> de vitesse de déplacement et <#ffb900ff>20 %<> de vitesse d’attaque pendant <#ffb900ff>2,5 s<> en forme humaine.\n<#5ad0e6ff>Hurlement sanguinaire<> — Gagne <#ffb900ff>25 %<> de vitesse d’attaque pendant <#ffb900ff>4 s<> en forme de loup et <#ffb900ff>30 %<> de vitesse de déplacement si un champion ennemi visible proche a moins de <#ffb900ff>40 %<> de ses PV.\nRecharge partagée de <#ffb900ff>10 s<>.",
         "ult": "<#5ad0e6ff>Transformation en loup<> — Bondit et prend sa forme de loup. À l’arrivée, inflige <#ff9028ff>75 + 65 % AD<> en dégâts physiques et ralentit de <#ffb900ff>45 %<> pendant <#ffb900ff>0,6 s<>. Le loup gagne 10 points d’armure, 8 points de résistance magique et <#ffb900ff>8 %<> de vitesse de déplacement.\n<#5ad0e6ff>Retour à la forme humaine<> — Fait une roulade, retrouve sa forme humaine et gagne un bouclier de <#ff9028ff>110 + 60 % de l’AD<> bonus pendant <#ffb900ff>1,5 s<>.\nRecharge partagée de <#ffb900ff>8 s<>."
+      },
+      "mlbb_hayabusa": {
+        "name": "Hayabusa",
+        "attack": "Entaille la cible et inflige <#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Ninjutsu de la trace d’ombre<> — Les attaques de base et les compétences hors ultime qui retirent des PV laissent une marque d’ombre pendant <#ffb900ff>6 s<>, jusqu’à quatre. Chaque marque augmente de <#ffb900ff>5%<> les dégâts de Hayabusa contre cette cible. Il dispose de 100 points d’énergie et en récupère 10 par seconde.",
+        "skill": "<#5ad0e6ff>Ninjutsu du shuriken fantôme<> — Lance trois shurikens qui reviennent, chacun infligeant <#ff9028ff>72 + 60% AD<> de dégâts physiques. Les impacts suivants infligent <#ffb900ff>30%<> des dégâts à la même cible, ou <#ffb900ff>50%<> aux monstres de la jungle. Un impact qui retire des PV ralentit de <#ffb900ff>30%<> pendant <#ffb900ff>1,2 s<> et rend 10 points d’énergie contre un champion ou un monstre de la jungle. Confère <#ffb900ff>3%<> de vol de vie sur les compétences. Coût 30 points. Recharge <#ffb900ff>4,5 s<>.",
+        "skill2": "<#5ad0e6ff>Ninjutsu des quatre ombres<> — Fonce jusqu’à toucher un champion ennemi ou atteindre la portée maximale, puis projette jusqu’à quatre ombres pendant <#ffb900ff>5 s<>. Une ombre qui se fixe à un ennemi inflige <#ff9028ff>40 + 30% AD<> de dégâts physiques et le ralentit de <#ffb900ff>35%<> pendant <#ffb900ff>1,5 s<>. Se téléporter vers une ombre la consomme et réduit de <#ffb900ff>1 s<> la recharge du shuriken fantôme. Une ombre fixée inflige de nouveau ses dégâts. Le premier déplacement coûte 25 points. Recharge <#ffb900ff>16 s<>. Le premier élan s’arrête devant le terrain. Les ombres traversent les murs et restent accessibles si leur point d’arrivée est dégagé.",
+        "ult": "<#5ad0e6ff>Ougi de la lame d’ombre<> — Disparaît et frappe jusqu’à six fois, infligeant <#ff9028ff>18 + 20% AD<> de dégâts physiques par coup. Les ennemis marqués sont prioritaires. Chaque coup marqué consomme une marque pour infliger <#ff9028ff>12 + 15% AD<> de dégâts supplémentaires. Les coups restants peuvent se répartir entre les ennemis proches. Sans coût en énergie. Recharge <#ffb900ff>32 s<>. Les coups sont normalement espacés de <#ffb900ff>0,2 s<>."
       }
     },
     "skill_name": {
@@ -3596,6 +3679,13 @@
         "skill1": "Ouvrir le feu / Bond lycan",
         "skill2": "Pas du chasseur / Hurlement sanguinaire",
         "ult": "Transformation en loup / Retour à la forme humaine"
+      },
+      "mlbb_hayabusa": {
+        "attack": "Attaque de base",
+        "passive": "Ninjutsu de la trace d’ombre",
+        "skill1": "Ninjutsu du shuriken fantôme",
+        "skill2": "Ninjutsu des quatre ombres",
+        "ult": "Ougi de la lame d’ombre"
       }
     }
   },
@@ -3936,6 +4026,14 @@
         "skill": "<#5ad0e6ff>Открыть огонь<> — Стреляет сетью и пулей, нанося соответственно <#ff9028ff>45 + 25% AD<> и <#ff9028ff>105 + 100% AD<> физического урона. Сеть замедляет на <#ffb900ff>35%<> на <#ffb900ff>0,9 с<>. Пуля снижает броню на 8 на <#ffb900ff>3 с<>.\n<#5ad0e6ff>Прыжок оборотня<> — Прыгает к трём врагам максимум и ненадолго получает защиту от урона. Первая цель получает <#ff9028ff>130 + 125% AD<> физического урона, остальные — <#ffb900ff>70%<> этого урона. Убийство чемпиона или помощь сокращает оставшуюся перезарядку на <#ffb900ff>60%<>.\nОбщая перезарядка <#ffb900ff>8 с<>.",
         "skill2": "<#5ad0e6ff>Шаги охотника<> — В облике человека на <#ffb900ff>2,5 с<> повышает скорость передвижения и атаки на <#ffb900ff>20%<>.\n<#5ad0e6ff>Кровожадный вой<> — В облике волка на <#ffb900ff>4 с<> повышает скорость атаки на <#ffb900ff>25%<>. Если рядом есть видимый вражеский чемпион со здоровьем ниже <#ffb900ff>40%<>, скорость передвижения повышается на <#ffb900ff>30%<>.\nОбщая перезарядка <#ffb900ff>10 с<>.",
         "ult": "<#5ad0e6ff>Превращение в волка<> — Делает рывок и превращается в волка. При приземлении наносит <#ff9028ff>75 + 65% AD<> физического урона и замедляет на <#ffb900ff>45%<> на <#ffb900ff>0,6 с<>. В облике волка получает 10 брони, 8 сопротивления магии и <#ffb900ff>8%<> скорости передвижения.\n<#5ad0e6ff>Возврат в облик человека<> — Перекатывается, возвращается в облик человека и получает щит прочностью <#ff9028ff>110 + 60% бонусного AD<> на <#ffb900ff>1,5 с<>.\nОбщая перезарядка <#ffb900ff>8 с<>."
+      },
+      "mlbb_hayabusa": {
+        "name": "Хаябуса",
+        "attack": "Рассекает цель, нанося <#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Ниндзюцу «След тени»<> — Базовые атаки и обычные умения, отнимающие здоровье, оставляют теневую метку на <#ffb900ff>6 с<>. На цели может быть до четырёх меток. Каждая повышает урон Хаябусы по ней на <#ffb900ff>5%<>. Запас энергии до 100, восстанавливается по 10 в секунду.",
+        "skill": "<#5ad0e6ff>Ниндзюцу «Призрачный сюрикен»<> — Бросает три возвращающихся сюрикена. Каждый наносит <#ff9028ff>72 + 60% AD<> физического урона. Повторные попадания по той же цели наносят <#ffb900ff>30%<> урона, по лесным монстрам — <#ffb900ff>50%<>. Попадание с потерей здоровья замедляет на <#ffb900ff>30%<> на <#ffb900ff>1,2 с<> и восстанавливает 10 энергии против чемпиона или лесного монстра. Даёт <#ffb900ff>3%<> вампиризма умений. Затраты 30 энергии. Перезарядка <#ffb900ff>4,5 с<>.",
+        "skill2": "<#5ad0e6ff>Ниндзюцу «Четыре тени»<> — Совершает рывок до первого вражеского чемпиона или предела дальности и выпускает до четырёх теней на <#ffb900ff>5 с<>. Прикрепившаяся тень наносит <#ff9028ff>40 + 30% AD<> физического урона и замедляет на <#ffb900ff>35%<> на <#ffb900ff>1,5 с<>. Переход к тени расходует её и сокращает перезарядку сюрикена на <#ffb900ff>1 с<>. Если тень прикреплена, урон повторяется. Первый рывок стоит 25 энергии. Перезарядка <#ffb900ff>16 с<>. Первый рывок останавливается перед препятствием. Тени проходят сквозь стены, и к ним можно переместиться, если место приземления свободно.",
+        "ult": "<#5ad0e6ff>Оуги «Теневой разрез»<> — Исчезает и наносит до шести ударов по <#ff9028ff>18 + 20% AD<> физического урона. Приоритет у врагов с метками. Каждый удар расходует одну метку, добавляя <#ff9028ff>12 + 15% AD<> урона. Остальные удары могут распределяться между ближайшими врагами. Не тратит энергию. Перезарядка <#ffb900ff>32 с<>. Обычно между ударами проходит <#ffb900ff>0,2 с<>."
       }
     },
     "skill_name": {
@@ -4196,6 +4294,13 @@
         "skill1": "Открыть огонь / Прыжок оборотня",
         "skill2": "Шаги охотника / Кровожадный вой",
         "ult": "Превращение в волка / Возврат в облик человека"
+      },
+      "mlbb_hayabusa": {
+        "attack": "Базовая атака",
+        "passive": "Ниндзюцу «След тени»",
+        "skill1": "Ниндзюцу «Призрачный сюрикен»",
+        "skill2": "Ниндзюцу «Четыре тени»",
+        "ult": "Оуги «Теневой разрез»"
       }
     }
   },
@@ -4536,6 +4641,14 @@
         "skill": "<#5ad0e6ff>Khai Hỏa<> — Bắn lưới rồi bắn đạn, lần lượt gây <#ff9028ff>45 + 25% AD<> và <#ff9028ff>105 + 100% AD<> sát thương vật lý. Lưới làm chậm <#ffb900ff>35%<> trong <#ffb900ff>0,9 giây<>. Đạn giảm 8 giáp trong <#ffb900ff>3 giây<>.\n<#5ad0e6ff>Vồ Mồi<> — Vồ tối đa ba kẻ địch và được bảo vệ khỏi sát thương trong chốc lát. Gây <#ff9028ff>130 + 125% AD<> sát thương vật lý lên mục tiêu đầu tiên và <#ffb900ff>70%<> lượng đó lên mỗi mục tiêu còn lại. Hạ gục hoặc hỗ trợ hạ gục tướng giảm <#ffb900ff>60%<> thời gian hồi còn lại.\nHồi chiêu chung <#ffb900ff>8 giây<>.",
         "skill2": "<#5ad0e6ff>Bước Chân Thợ Săn<> — Ở dạng người, tăng <#ffb900ff>20%<> tốc chạy và <#ffb900ff>20%<> tốc đánh trong <#ffb900ff>2,5 giây<>.\n<#5ad0e6ff>Tiếng Hú Khát Máu<> — Ở dạng sói, tăng <#ffb900ff>25%<> tốc đánh trong <#ffb900ff>4 giây<>. Có thêm <#ffb900ff>30%<> tốc chạy khi gần một tướng địch đang trong tầm nhìn và còn dưới <#ffb900ff>40%<> máu.\nHồi chiêu chung <#ffb900ff>10 giây<>.",
         "ult": "<#5ad0e6ff>Hóa Sói<> — Lao tới và hóa sói. Khi đến nơi, gây <#ff9028ff>75 + 65% AD<> sát thương vật lý và làm chậm <#ffb900ff>45%<> trong <#ffb900ff>0,6 giây<>. Dạng sói có thêm 10 giáp, 8 kháng phép và <#ffb900ff>8%<> tốc chạy.\n<#5ad0e6ff>Trở Về Dạng Người<> — Lộn người để trở về dạng người và nhận lá chắn bằng <#ff9028ff>110 + 60% AD<> cộng thêm trong <#ffb900ff>1,5 giây<>.\nHồi chiêu chung <#ffb900ff>8 giây<>."
+      },
+      "mlbb_hayabusa": {
+        "name": "Hayabusa",
+        "attack": "Chém mục tiêu, gây <#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Nhẫn thuật: Dấu ấn bóng tối<> — Đòn đánh thường và kỹ năng ngoài chiêu cuối làm mất máu địch sẽ để lại một Dấu ấn bóng tối trong <#ffb900ff>6 giây<>, tối đa bốn dấu. Mỗi dấu tăng <#ffb900ff>5%<> sát thương Hayabusa gây lên mục tiêu đó. Tối đa 100 nội năng, hồi 10 mỗi giây.",
+        "skill": "<#5ad0e6ff>Nhẫn thuật: Phi tiêu ảo ảnh<> — Ném ba phi tiêu quay về, mỗi chiếc gây <#ff9028ff>72 + 60% AD<> sát thương vật lý. Những lần trúng tiếp theo gây <#ffb900ff>30%<> sát thương lên cùng mục tiêu, hoặc <#ffb900ff>50%<> với quái rừng. Nếu làm mất máu, đòn trúng làm chậm <#ffb900ff>30%<> trong <#ffb900ff>1,2 giây<> và hồi 10 nội năng khi trúng tướng hoặc quái rừng. Nhận <#ffb900ff>3%<> hút máu kỹ năng. Tốn 30 nội năng. Hồi chiêu <#ffb900ff>4,5 giây<>.",
+        "skill2": "<#5ad0e6ff>Nhẫn thuật: Tứ ảnh<> — Lướt đến khi chạm tướng địch hoặc hết tầm, rồi phóng tối đa bốn bóng trong <#ffb900ff>5 giây<>. Bóng bám lên địch gây <#ff9028ff>40 + 30% AD<> sát thương vật lý và làm chậm <#ffb900ff>35%<> trong <#ffb900ff>1,5 giây<>. Đổi chỗ với một bóng sẽ tiêu hao bóng đó và giảm <#ffb900ff>1 giây<> hồi chiêu Phi tiêu ảo ảnh. Đổi chỗ với bóng bám địch gây lại sát thương của bóng. Lần lướt đầu tốn 25 nội năng. Hồi chiêu <#ffb900ff>16 giây<>. Lần lướt đầu dừng khi gặp địa hình cản. Bóng có thể xuyên tường và Hayabusa có thể đổi chỗ qua tường nếu điểm đến hợp lệ.",
+        "ult": "<#5ad0e6ff>Áo nghĩa: Ảnh sát<> — Biến mất rồi chém tối đa sáu lần, mỗi nhát gây <#ff9028ff>18 + 20% AD<> sát thương vật lý. Ưu tiên địch có dấu ấn, tiêu hao một dấu để gây thêm <#ff9028ff>12 + 15% AD<>. Các nhát còn lại có thể chia sang địch gần đó. Không tốn nội năng. Hồi chiêu <#ffb900ff>32 giây<>. Các nhát chém thường cách nhau <#ffb900ff>0,2 giây<>."
       }
     },
     "skill_name": {
@@ -4796,6 +4909,13 @@
         "skill1": "Khai Hỏa / Vồ Mồi",
         "skill2": "Bước Chân Thợ Săn / Tiếng Hú Khát Máu",
         "ult": "Hóa Sói / Trở Về Dạng Người"
+      },
+      "mlbb_hayabusa": {
+        "attack": "Đánh thường",
+        "passive": "Nhẫn thuật: Dấu ấn bóng tối",
+        "skill1": "Nhẫn thuật: Phi tiêu ảo ảnh",
+        "skill2": "Nhẫn thuật: Tứ ảnh",
+        "ult": "Áo nghĩa: Ảnh sát"
       }
     }
   }

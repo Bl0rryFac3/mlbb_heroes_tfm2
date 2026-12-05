@@ -21,9 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # that one as mlbb_heroes/README.md.
 TOP_FILES = (
     "RELEASE_README.md",
-    "JULIAN_AUDIO_TODO.md",
+    "README.md",
     "SOURCE_ARCHIVE_README.txt",
-    "V1.1.78_CHANGES.md",
     "mlbb_heroes.dll",
     "mod.mod_info",
     "mod.override_info",
@@ -46,9 +45,9 @@ EXCLUDED_SUFFIXES = {".pyc"}
 # the name is already reserved by the toolchain, so this is a packaging exclusion, not a deletion:
 # nothing under `reports/` is touched. Only a log AT THE RUNTIME PATH is skipped.
 EXCLUDED_NAMES = {"mlbb_heroes.log"}
-OPTIONAL_ARCHIVE_DIRS = {"reports", "src"}
+OPTIONAL_ARCHIVE_DIRS = {"docs", "patches", "reports", "sfx", "src"}
 
-EXPECTED_CHAMPIONS = 35
+EXPECTED_CHAMPIONS = 43
 
 
 def collect() -> list[Path]:

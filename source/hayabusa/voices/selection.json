@@ -1,0 +1,21 @@
+{
+  "basic": {
+    "fallback": "mlbb_gusion_sfx_attack",
+    "trigger": "basic hit"
+  },
+  "skill": {
+    "fallback": "mlbb_gusion_sfx_s2_throw",
+    "trigger": "Phantom Shuriken release"
+  },
+  "skill2": {
+    "fallback": "mlbb_gusion_sfx_ult_recast",
+    "trigger": "Quad Shadow opening dash"
+  },
+  "ult": {
+    "source_file": "Hayabusa.revamp.ult01.ogg",
+    "source_url": "https://static.wikia.nocookie.net/mobile-legends/images/7/76/Hayabusa.revamp.ult01.ogg",
+    "voice_event": "mlbb_hayabusa_voice_ult",
+    "sha256": "c47ac8237289e29336c04a51d671b515caeff8f55cdd677cda3fc248a4128436",
+    "trigger": "first committed Shadow Kill slash"
+  }
+}

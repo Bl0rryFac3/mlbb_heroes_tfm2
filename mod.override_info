@@ -2382,5 +2382,13 @@
   "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_ult": {
     "type": "override",
     "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_roger_voice_wolf_ult"
+  },
+  "asset/base/sound/sfx/mlbb_hayabusa_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_hayabusa_voice_ult"
+  },
+  "asset/base/sound/sfx/mlbb_heroes_clip_mlbb_hayabusa_voice_ult": {
+    "type": "override",
+    "remapping": "asset/mlbb_heroes/sound/sfx/mlbb_heroes_clip_mlbb_hayabusa_voice_ult"
   }
 }

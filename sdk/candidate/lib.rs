@@ -15,6 +15,7 @@ mod lesley;
 mod layla;
 mod moskov;
 mod harley;
+mod hayabusa;
 mod nolan;
 mod roger;
 mod minotaur;
@@ -1834,6 +1835,7 @@ fn init(host: &StableHost) -> StableMod {
     layla::register(&mut module);
     moskov::register(&mut module);
     harley::register(&mut module);
+    hayabusa::register(&mut module);
     nolan::register(&mut module);
     roger::register(&mut module);
     nana::register(&mut module);

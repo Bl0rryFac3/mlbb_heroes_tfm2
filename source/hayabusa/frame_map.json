@@ -1,0 +1,309 @@
+{
+  "source_facing": "right",
+  "source_body_foot": [
+    36,
+    58
+  ],
+  "hayabusa-idle": {
+    "sha256": "ab6927669454a5dfdbd6bf894e6f4ab5f07081106adae21eee97079422f3eeb6",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-walk": {
+    "sha256": "747bce33c7c0daefc6c1a85e724bf25a57ebb4de3fe22f8edd1bab77e7927e75",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-basic attack": {
+    "sha256": "dba2486eda6e02ac377fab9d43c88b59fe2ab48c121d19a531e2ac1cd41e5fa5",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "hayabusa-hit": {
+    "sha256": "2e4ad2366cfe843854f15d3a7c2161034a2d1155ab668b1541d9344adaacd42e",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-death": {
+    "sha256": "e325800c660c4d3e294f655136755805b82fd28e18fd281fe5b79048909251c2",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-skill1": {
+    "sha256": "581f8378a83be53fd94d3542de8158fb4b513ed8a889da19f02f6b49eaf88bec",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-skill2": {
+    "sha256": "aabf6a8418b9a17f96d99fa331f7baf8de8bd1d8a3e43ac47749b130dc0f7dd3",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-skill2recastarrival": {
+    "sha256": "149814b40dbf0a7de5626b7e7c223c0866d0ea315293e098ed0b36aa79dcc5ec",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-ultvanish": {
+    "sha256": "90d86d7a8d426f7bccb1a4927fcec0c221ccb89c49ebb2beb0172cbbf7621959",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "hayabusa-ultreappear": {
+    "sha256": "342099d9b5b57e9a79a576cac57d2e6c0426eacafa26aeda7afb197d3ad44433",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "body_pivot": [
+    48,
+    66
+  ],
+  "body_tracks_ticks": {
+    "idle": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "run": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "attack": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      5
+    ],
+    "hit": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "dead": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      5,
+      40
+    ],
+    "skill": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "skill2": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      4
+    ],
+    "shadow_arrival": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "ult": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ult_reappear": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ]
+  },
+  "hayabusa-skill1vfx": {
+    "sha256": "fc82230c77a5d2c920ee6224801a2fefaa44c7bcbcd9219cbc9f6d82074ab9b8",
+    "sheet": [
+      216,
+      144
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "hayabusa-skill2vfx": {
+    "sha256": "db010ac0082ecfb23e8a27da2e09dc981638855f1a2ccef75dee598e66282361",
+    "sheet": [
+      216,
+      144
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 5,
+    "blank": 1
+  },
+  "hayabusa-ultvfx": {
+    "sha256": "d15521aace5b971e3503c267d48065ef832f85402d95b021925705f06025b48c",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 7,
+    "blank": 2
+  },
+  "hayabusa-passivemarkvfx": {
+    "sha256": "0a8c499f3f1345012ad1e518c8cf362a4778de0f948703ef50649a82ab75d509",
+    "sheet": [
+      216,
+      144
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 5,
+    "blank": 1
+  }
+}

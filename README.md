@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 42 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 43 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.8.0.** Roger joins the roster. He fights at range in human form and closes in with claws in wolf form. Nolan’s rift explosions hit champions harder, and Lancelot’s Thorned Rose deals a little less damage.
+**New in v3.9.0.** Hayabusa joins the roster with returning shuriken, wall-crossing shadows, and a six-cut ultimate.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.236**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.239**.
 
 ---
 
@@ -54,6 +54,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Harley** | `mlbb_harley` | Magician | Data + native Rust | Three waves of cards, a blink with a return to his hat, and a ring that bursts after four seconds. |
 | **Nolan** *(Cosmic Wayfinder)* | `mlbb_nolan` | Assassin | Data + native Rust | Slashes and dashes leave rifts. Touching rifts pull enemies in and burst. Damaging bursts shorten his first two skill cooldowns. |
 | **Roger** | `mlbb_roger` | Melee Fighter | Data + native Rust | Ranged gunfire in human form and melee pounces in wolf form. Switching back grants a shield. |
+| **Hayabusa** | `mlbb_hayabusa` | Assassin | — | Returning shuriken, visible Shadow Marks, and a shadow left behind for an escape after **Shadow Kill**. |
 
 ---
 
@@ -470,14 +471,23 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 - **Wolf Transformation / Restore Human Form.** Lunges into wolf form, damaging and slowing enemies on landing and gaining Armor, Magic Resistance, and movement speed. Rolling back to human form grants a shield. Shared cooldown **8s**.
 - **Animations.** Both forms have their own hit and defeat animations.
 
+### Hayabusa (`mlbb_hayabusa`)
+
+Hayabusa joins as a melee assassin. He marks enemies, closes in with his shadows, and can swap back to the spot where he started.
+
+- **Ninjutsu: Trace of Shadow.** Basic attacks, Phantom Shuriken, and Quad Shadow leave a mark when they damage an enemy’s health. Marks last **6s** and stack up to four. Each mark increases Hayabusa’s damage to that enemy by **5%**. Pips above the enemy show how many marks they have.
+- **Ninjutsu: Phantom Shuriken.** Throws three shuriken that damage and slow enemies on the way out and back. Repeated hits on the same target deal less damage. Damaging enemy champions or jungle monsters restores Energy. Costs **30 Energy**. Cooldown **4.5s**.
+- **Ninjutsu: Quad Shadow.** Dashes until he reaches terrain, an enemy champion, or the end of his dash. Leaves a shadow where he started and sends others forward and to either side. Travelling shadows can cross walls and attach to enemy champions. He can swap across a wall to a shadow on clear ground. Each successful swap consumes that shadow and takes **1s** off Phantom Shuriken. Shadows last **5s**. The opening dash costs **25 Energy**. Cooldown **16s**.
+- **Ougi: Shadow Kill.** Vanishes and strikes up to six times. The cuts prioritize marked enemies and spend marks for bonus damage. They can split among nearby enemies. A full sequence takes **1s** from the first cut to the sixth. Costs no Energy. Cooldown **32s**.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.8.0.zip` into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.9.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.236**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.239**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -495,7 +505,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 42 hero definitions
+│   └── …                            # 43 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -510,6 +520,10 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.9.0
+
+- Added Hayabusa, Hero 43, with skill cards in eight languages.
 
 ## v3.8.0
 

@@ -1,0 +1,238 @@
+{
+  "id": "mlbb_hayabusa",
+  "category": "Assassin",
+  "tags": [
+    "AD",
+    "Melee"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/hayabusa",
+  "anim_prefix": "",
+  "passive": {
+    "passive_ref": "mlbb_heroes:mlbb_hayabusa_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_shuriken_0",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_shuriken_0",
+      "tag": "shuriken_0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_shuriken_1",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_shuriken_1",
+      "tag": "shuriken_1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_shuriken_2",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_shuriken_2",
+      "tag": "shuriken_2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_shuriken_3",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_shuriken_3",
+      "tag": "shuriken_3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_shuriken_4",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_shuriken_4",
+      "tag": "shuriken_4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_phantom_right",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_phantom",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_phantom_left",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_phantom",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_rear",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_rear",
+      "tag": "rear",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_attached",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_attached",
+      "tag": "attached",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_swap",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_swap",
+      "tag": "swap",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_cut_right",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_cut",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_cut_left",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_cut",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_marks_1",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_marks_1",
+      "tag": "marks_1",
+      "z": 8,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_marks_2",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_marks_2",
+      "tag": "marks_2",
+      "z": 8,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_marks_3",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_marks_3",
+      "tag": "marks_3",
+      "z": 8,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hayabusa_marks_4",
+      "anim": "asset/mlbb_heroes/effects/hayabusa_marks_4",
+      "tag": "marks_4",
+      "z": 8,
+      "is_follow": false
+    }
+  ],
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_hayabusa_skill",
+    "asset/mlbb_heroes/icons/mlbb_hayabusa_skill2",
+    "asset/mlbb_heroes/icons/mlbb_hayabusa_ult"
+  ],
+  "stat": {
+    "hp": 815,
+    "attack": 90,
+    "magic_power": 0,
+    "defence": 23,
+    "magic_resistance": 21,
+    "move_speed": 1135,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 95,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 5,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "duration": 22,
+    "start_timing": 9,
+    "cooltime": 58,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_hayabusa_attack"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_hayabusa.attack"
+  },
+  "skill": {
+    "action_name": "skill",
+    "duration": 14,
+    "start_timing": 6,
+    "cooltime": 270,
+    "range": 70000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_hayabusa_skill"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_hayabusa.skill"
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "duration": 13,
+    "start_timing": 1,
+    "cooltime": 960,
+    "range": 120000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_hayabusa_skill2"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_hayabusa.skill2"
+  },
+  "ult": {
+    "action_name": "ult",
+    "duration": 12,
+    "start_timing": 1,
+    "cooltime": 1920,
+    "range": 43000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:mlbb_hayabusa_ult"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_hayabusa.ult"
+  }
+}
