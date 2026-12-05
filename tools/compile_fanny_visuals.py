@@ -70,12 +70,14 @@ def main():
     wire = centered(split("fanny_cable_wire", 32, 16)[0], (48, 48))
     hook = centered(split("fanny_cable_hook", 24, 16)[0], (48, 48))
     tether = {"hook": ([hook], .20)}
+    # Match the two-tick native cable redraw so old tethers do not pile up.
+    cable_frame_seconds = 2 / 60
     for direction in range(12):
         angle = direction * 15
-        tether[f"wire_{direction}"] = ([wire.rotate(-angle)], .16)
+        tether[f"wire_{direction}"] = ([wire.rotate(-angle)], cable_frame_seconds)
     for direction in range(24):
         angle = direction * 15
-        tether[f"hook_{direction}"] = ([hook.rotate(-angle)], .10)
+        tether[f"hook_{direction}"] = ([hook.rotate(-angle)], cable_frame_seconds)
     pack("effects", "fanny_hook", tether, (48, 48))
 
     frames = split("fanny_prey_mark-animated", 60, 64)

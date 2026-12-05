@@ -1052,6 +1052,37 @@ impl StableEffectType for CableDraw {
     }
 }
 
+fn cable_aim<'a>(
+    sim: &StableSim<'_>,
+    all: &'a [UnitSnap],
+    caster: &UnitSnap,
+    input: InputTargetV1,
+    flight: Option<&fanny_flight::Flight>,
+) -> Option<fanny_flight::CableAim<'a>> {
+    use fanny_flight::CableAim;
+    let prior = flight.and_then(fanny_flight::Flight::target);
+    let traveling = flight.and_then(fanny_flight::Flight::travel_goal).is_some();
+    if input.kind == InputTargetKindV1::Pos.code() {
+        let goal = (input.x as f64, input.y as f64);
+        if distance(caster.pos, goal) > SKILL2_RANGE {
+            return None;
+        }
+        let target = (!traveling)
+            .then(|| cable_goal_target(all, caster, goal, prior, |unit| {
+                is_unit_visible(sim, caster.team, unit)
+            }))
+            .flatten();
+        return Some(target.map_or(CableAim::Travel(goal), CableAim::Engage));
+    }
+    if traveling {
+        return None;
+    }
+    stock_target(sim, all, caster, input)
+        .filter(|target| prior.is_none_or(|id| id == target.id))
+        .filter(|target| distance(caster.pos, target.pos) <= SKILL2_RANGE)
+        .map(CableAim::Engage)
+}
+
 struct SteelCable;
 
 impl StableEffectType for SteelCable {
@@ -1070,31 +1101,8 @@ impl StableEffectType for SteelCable {
         let key = entity_key(sim, caster_id);
         let flight = fanny_flight::read(key);
         let grid = fanny_flight::grid(sim, flight.as_ref(), &all);
-        use fanny_flight::CableAim;
-        let prior = flight.as_ref().and_then(fanny_flight::Flight::target);
-        let traveling = flight.as_ref().and_then(fanny_flight::Flight::travel_goal).is_some();
-        let aim = if input.kind == InputTargetKindV1::Pos.code() {
-            let goal = (input.x as f64, input.y as f64);
-            if distance(caster.pos, goal) > SKILL2_RANGE {
-                return;
-            }
-            let target = if traveling {
-                None
-            } else {
-                cable_goal_target(&all, caster, goal, prior, |unit| {
-                    is_unit_visible(sim, caster.team, unit)
-                })
-            };
-            target.map_or(CableAim::Travel(goal), CableAim::Engage)
-        } else {
-            if traveling {
-                return;
-            }
-            let Some(target) = stock_target(sim, &all, caster, input)
-                .filter(|target| prior.is_none_or(|id| id == target.id))
-                .filter(|target| distance(caster.pos, target.pos) <= SKILL2_RANGE)
-            else { return; };
-            CableAim::Engage(target)
+        let Some(aim) = cable_aim(sim, &all, caster, input, flight.as_ref()) else {
+            return;
         };
         let Some(anchor) = fanny_flight::planned_cast_anchor(
             &grid, flight.as_ref(), &all, caster, aim, sim.tick(),
@@ -1124,23 +1132,10 @@ impl StableEffectType for SteelCable {
 
     }
 
-    fn expected_damage(&self, caster_stat: &StatV1) -> (usize, usize) {
-        (
-            FLIGHT_TORNADO_FLAT + caster_stat.attack * FLIGHT_TORNADO_AD / 100,
-            0,
-        )
-    }
-
-    fn expected_move_distance(&self) -> Option<(usize, u64)> {
-        Some((28, CABLE_RANGE as u64))
-    }
-
+    // Steel Cable cannot promise damage or a straight dash toward the order.
+    // FannyCableAi checks wall routing before upgrading a stock movement order.
     fn can_move(&self) -> bool {
         true
-    }
-
-    fn linear_move_speed(&self) -> Option<usize> {
-        Some(CABLE_SPEED as usize)
     }
 }
 
@@ -1363,21 +1358,20 @@ impl StablePassive for AirSuperiority {
             return;
         }
 
-        let airborne = fanny_flight::advance(sim, entity_id, key, position);
-        let flying = airborne.is_some();
-        let here = airborne.unwrap_or(position);
+        let movement = fanny_flight::advance(sim, entity_id, key, position);
+        let flying = movement.is_some();
         if flying && !self.was_flying {
             self.nearby_tornado_hits.clear();
         }
-        if flying {
-            let speed = distance(position, here);
+        if let Some((from, here)) = movement {
+            let speed = distance(from, here);
             if speed > 0.0 {
                 self.last_speed = speed;
                 let cooldown_ready = self
                     .last_tornado_tick
                     .is_none_or(|last| tick.saturating_sub(last) >= FLIGHT_TORNADO_COOLDOWN);
                 if play_tornado(
-                    sim, entity_id, position, here, team, speed, &mut self.nearby_tornado_hits, cooldown_ready
+                    sim, entity_id, from, here, team, speed, &mut self.nearby_tornado_hits, cooldown_ready
                 ) {
                     self.last_tornado_tick = Some(tick);
                 }
@@ -1407,6 +1401,46 @@ fn stock_move_goal(base: InputV1) -> Option<(f64, f64)> {
     (base.kind == InputKindV1::Move.code()).then_some((base.x as f64, base.y as f64))
 }
 
+fn guard_stock_cable(ctx: &mut StableAiContext<'_>, order: InputV1) -> Option<InputV1> {
+    let retreat = ctx.run_away_input() == Some(order);
+    let retreat_walk = if retreat {
+        ctx.run_away_without_skill_input()
+    } else {
+        None
+    };
+    let player = ctx.player_id();
+    let sim = ctx.sim()?;
+    let entity = sim.get_player(player)?.champion()?;
+    let id = entity.id();
+    let all = units(&sim);
+    let caster = all.iter().find(|unit| unit.id == id && unit.alive)?;
+    let flight = fanny_flight::read(entity_key_ro(&sim, id));
+
+    if caster.stack > 0 && !fanny_flight::blocked(&sim, id) {
+        if let Some(aim) = cable_aim(&sim, &all, caster, order.target, flight.as_ref()) {
+            let grid = fanny_flight::grid(&sim, flight.as_ref(), &all);
+            if fanny_flight::planned_anchor(&grid, flight.as_ref(), &all, caster, aim, sim.tick())
+                .is_some()
+            {
+                return None;
+            }
+        }
+    }
+
+    if let Some(walk) = retreat_walk {
+        return Some(walk);
+    }
+    let here = (world_u64(caster.pos.0), world_u64(caster.pos.1));
+    let goal = if retreat || flight.is_some() {
+        here
+    } else if order.target.kind == InputTargetKindV1::Pos.code() {
+        (order.target.x, order.target.y)
+    } else {
+        sim.get_entity(order.target.target_id).map_or(here, |target| target.pos())
+    };
+    Some(InputV1::move_to(goal.0, goal.1))
+}
+
 impl StablePlayerAi for FannyCableAi {
     fn clone_box(&self) -> Box<dyn StablePlayerAi> {
         Box::new(self.clone())
@@ -1430,6 +1464,9 @@ impl StablePlayerAi for FannyCableAi {
         base_input: Option<InputV1>,
     ) -> Option<InputV1> {
         use fanny_flight::CableAim;
+        if let Some(order) = base_input.filter(|order| order.kind == InputKindV1::Skill2.code()) {
+            return guard_stock_cable(ctx, order);
+        }
         let stock_goal = match base_input {
             Some(input) => Some(stock_move_goal(input)?),
             None => None,

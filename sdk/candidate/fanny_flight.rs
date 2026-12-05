@@ -8,11 +8,15 @@ const MAX_FLIGHT_TICKS: usize = 120;
 const MIN_ANCHOR_SPACING: f64 = 14_000.0;
 pub(super) const TOWER_ATTACK_RANGE: f64 = 75_000.0;
 const BODY_CLEARANCE: f64 = 4_000.0;
-const DRAW_EVERY: usize = 4;
+const DRAW_EVERY: usize = 2;
 const ROUTE_CAST_GAP: usize = 7;
 const ROUTE_DEPTH: usize = 3;
 const ROUTE_BRANCHES: usize = 4;
 const ROUTE_TICK_COST: f64 = 900.0;
+const MIN_ROUTE_GAIN: f64 = 6_000.0;
+// A fresh travel cast should save enough movement to justify the interruption.
+// Keep the lower threshold for combat, committed casts and airborne redirects.
+const MIN_GROUNDED_TRAVEL_GAIN: f64 = 18_000.0;
 const TRAVEL_DETOUR: f64 = 72_000.0;
 
 type Point = (f64, f64);
@@ -40,6 +44,7 @@ pub(super) struct Flight {
     anchors: [Option<Anchor>; 2],
     velocity: Point,
     remaining: f64,
+    last_step: Option<Point>,
     target: Option<usize>,
     travel_goal: Option<Point>,
 }
@@ -118,6 +123,7 @@ impl Flight {
             anchors: [None; 2],
             velocity: (0.0, 0.0),
             remaining: 0.0,
+            last_step: None,
             target: None,
             travel_goal: None,
         }
@@ -199,6 +205,17 @@ impl Flight {
         }
         self.remaining = (self.remaining - CABLE_SPEED).max(0.0);
         Some(there)
+    }
+
+    fn flight_position(&self, observed: Point, walk_speed: f64) -> Option<Point> {
+        match self.last_step {
+            // Normal movement is still processed by the host between our
+            // flight steps. An external displacement above one walk step
+            // interrupts the cable instead of snapping the champion back.
+            Some(last) if distance(last, observed) <= walk_speed + 2.0 => Some(last),
+            Some(_) => None,
+            None => Some(observed),
+        }
     }
 
     fn predict(&self, mut here: Point, now: usize, until: usize) -> Option<(Point, Self)> {
@@ -479,6 +496,14 @@ pub(super) fn planned_cast_anchor(
     plan(grid, flight, all, caster, aim, now, 0)
 }
 
+fn route_gain_required(aim: CableAim<'_>, airborne: bool, windup: usize) -> f64 {
+    if windup > 0 && !airborne && matches!(aim, CableAim::Travel(_)) {
+        MIN_GROUNDED_TRAVEL_GAIN
+    } else {
+        MIN_ROUTE_GAIN
+    }
+}
+
 fn plan(
     grid: &Grid,
     flight: Option<&Flight>,
@@ -540,7 +565,7 @@ fn plan(
             .unwrap_or(-initial_distance)
     } else {
         -initial_distance
-    } + 6_000.0;
+    } + route_gain_required(aim, flight.is_some(), windup);
 
     let mut best = None;
     let mut options = route.options(&state, None, windup);
@@ -696,7 +721,7 @@ pub(super) fn advance(
     id: usize,
     key: EntityKey,
     here: Point,
-) -> Option<Point> {
+) -> Option<(Point, Point)> {
     let mut flight = read(key)?;
     let now = sim.tick();
     if blocked(sim, id)
@@ -706,6 +731,11 @@ pub(super) fn advance(
         clear(sim, id, key);
         return None;
     }
+    let walk_speed = sim.get_entity(id).map_or(0.0, |unit| unit.stat().move_speed as f64);
+    let Some(here) = flight.flight_position(here, walk_speed) else {
+        clear(sim, id, key);
+        return None;
+    };
     for anchor in &mut flight.anchors {
         if anchor
             .and_then(|anchor| anchor.tower)
@@ -755,11 +785,17 @@ pub(super) fn advance(
             return None;
         }
         position = (x as f64, y as f64);
+        flight.last_step = Some(position);
     } else if flight.pending.is_empty() || flight.velocity != (0.0, 0.0) {
         clear(sim, id, key);
         return None;
     }
-    if (now - flight.start) % DRAW_EVERY == 0 {
+    // The ground-space wire and hook expire on the next redraw. Keep
+    // unknown origins visible: TFM2 0.7.4 Lane Test can report no origin.
+    let presim = sim.sim_origin().is_some_and(|origin| {
+        origin.kind == SimOriginKindV1::ServerPresim.code()
+    });
+    if !presim && (now - flight.start) % DRAW_EVERY == 0 {
         // Pending heads and latched anchors share the same two visible slots.
         for anchor in flight
             .anchors
@@ -782,7 +818,7 @@ pub(super) fn advance(
         }
     }
     save(key, flight);
-    Some(position)
+    Some((here, position))
 }
 
 #[cfg(test)]
@@ -804,6 +840,17 @@ mod tests {
             },
             tower: None,
         }
+    }
+
+    #[test]
+    fn latched_cable_owns_motion_between_ticks() {
+        let mut flight = Flight::new(open_grid(), 0);
+        let last = (100_000.0, 120_000.0);
+        assert_eq!(flight.flight_position(last, 1_110.0), Some(last));
+        flight.last_step = Some(last);
+        // The host kept a walk order that opposes this cable leg.
+        assert_eq!(flight.flight_position((99_200.0, 120_770.0), 1_110.0), Some(last));
+        assert_eq!(flight.flight_position((80_000.0, 120_000.0), 1_110.0), None);
     }
 
     #[test]
@@ -923,6 +970,18 @@ mod tests {
             (100_000.0, 80_000.0),
             (170_000.0, 80_000.0)
         ));
+    }
+
+    #[test]
+    fn lane_rotation_requires_more_gain_than_an_airborne_redirect() {
+        let near_wall = Grid::from_rows(&["....#....."; 10]);
+        let mut caster = tower();
+        caster.pos = (84_000.0, 150_000.0);
+        caster.stack = 1;
+        let goal = CableAim::Travel((190_000.0, 150_000.0));
+        assert!(planned_anchor(&near_wall, None, &[], &caster, goal, 0).is_none());
+        assert!(route_gain_required(goal, false, 1) > route_gain_required(goal, true, 1));
+        assert_eq!(route_gain_required(goal, false, 0), MIN_ROUTE_GAIN);
     }
 
     #[test]

@@ -4,7 +4,7 @@ Adds 43 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, sk
 
 **New in v3.9.0.** Hayabusa joins the roster with returning shuriken, wall-crossing shadows, and a six-cut ultimate.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.239**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.240**.
 
 ---
 
@@ -487,7 +487,7 @@ Hayabusa joins as a melee assassin. He marks enemies, closes in with his shadows
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.239**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.240**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -524,6 +524,7 @@ mlbb_heroes/
 ## v3.9.0
 
 - Added Hayabusa, Hero 43, with skill cards in eight languages.
+- Fixed Fanny's movement stutter after Steel Cable unlocks and smoothed out her cable flight.
 
 ## v3.8.0
 
