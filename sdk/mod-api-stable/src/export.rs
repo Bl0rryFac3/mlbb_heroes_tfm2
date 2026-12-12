@@ -10,8 +10,8 @@
 //! entries transfers to the host and follows the process-lifetime DLL policy.
 
 use crate::{
-    ChampionRegV1, DraftHookRegV1, ExtensionRegV1, ItemRegV1, MapCustomizerRegV1, MatchHookRegV1,
-    NativeEffectRegV1, NativePassiveRegV1, PlayerAiRegV1, ServerExtRegV1,
+    ChampionRegV1, DraftHookRegV1, ExtensionRegV1, ItemRegV1, MapCustomizerRegV1,
+    MatchHookRegV1, NativeEffectRegV1, NativePassiveRegV1, PlayerAiRegV1, ServerExtRegV1,
 };
 
 /// Mod export container, level 1 layout.

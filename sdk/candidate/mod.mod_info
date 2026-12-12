@@ -2,15 +2,15 @@
   "mod_id": "mlbb_heroes",
   "name": "MLBB Heroes",
   "author": "Bl0rryFac3",
-  "version": "1.1.240",
+  "version": "1.1.247",
   "mod_type": "native",
   "contains_code": true,
-  "last_updated": "2026-12-05",
-  "description": "Adds 43 Mobile Legends heroes to Teamfight Manager 2, including Hayabusa.",
+  "last_updated": "2026-12-10",
+  "description": "Adds 44 Mobile Legends heroes to Teamfight Manager 2, including Paquito.",
   "dependencies": [
     {
       "mod_id": "base",
-      "version": ">=0.7.3"
+      "version": ">=0.8.0"
     }
   ]
 }

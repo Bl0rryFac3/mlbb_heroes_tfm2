@@ -115,10 +115,7 @@ pub struct DraftHookRegV1 {
 }
 
 impl DraftHookRegV1 {
-    pub const NULL: Self = Self {
-        userdata: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { userdata: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()
@@ -193,10 +190,7 @@ pub struct ItemBuildHookRegV1 {
 }
 
 impl ItemBuildHookRegV1 {
-    pub const NULL: Self = Self {
-        userdata: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { userdata: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()
@@ -254,7 +248,8 @@ pub struct AiVtableV1 {
         Option<unsafe extern "C" fn(state: *const c_void, out: *mut usize) -> bool>,
     pub is_valid_input:
         Option<unsafe extern "C" fn(state: *const c_void, input: *const InputV1) -> bool>,
-    pub run_away_input: Option<unsafe extern "C" fn(state: *mut c_void, out: *mut InputV1) -> bool>,
+    pub run_away_input:
+        Option<unsafe extern "C" fn(state: *mut c_void, out: *mut InputV1) -> bool>,
     pub run_away_without_skill_input:
         Option<unsafe extern "C" fn(state: *mut c_void, out: *mut InputV1) -> bool>,
     pub recall_input: Option<unsafe extern "C" fn(state: *mut c_void, out: *mut InputV1) -> bool>,
@@ -290,10 +285,7 @@ pub struct PlayerAiRegV1 {
 }
 
 impl PlayerAiRegV1 {
-    pub const NULL: Self = Self {
-        userdata: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { userdata: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()

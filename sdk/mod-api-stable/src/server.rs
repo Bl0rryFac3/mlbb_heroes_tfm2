@@ -27,9 +27,11 @@ pub struct ServerVtableV1 {
     pub size: usize,
     // -- mod save data (namespace = this mod's id) --
     pub save_version: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
-    pub save_set_version: Option<unsafe extern "C" fn(state: *mut c_void, version: usize) -> bool>,
-    pub save_contains_key:
-        Option<unsafe extern "C" fn(state: *const c_void, key: *const u8, key_len: usize) -> bool>,
+    pub save_set_version:
+        Option<unsafe extern "C" fn(state: *mut c_void, version: usize) -> bool>,
+    pub save_contains_key: Option<
+        unsafe extern "C" fn(state: *const c_void, key: *const u8, key_len: usize) -> bool,
+    >,
     pub save_get: Option<
         unsafe extern "C" fn(
             state: *const c_void,
@@ -49,8 +51,9 @@ pub struct ServerVtableV1 {
             value_len: usize,
         ) -> bool,
     >,
-    pub save_remove:
-        Option<unsafe extern "C" fn(state: *mut c_void, key: *const u8, key_len: usize) -> bool>,
+    pub save_remove: Option<
+        unsafe extern "C" fn(state: *mut c_void, key: *const u8, key_len: usize) -> bool,
+    >,
     pub save_key_count: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
     pub save_key_at: Option<
         unsafe extern "C" fn(
@@ -235,7 +238,8 @@ pub struct ServerVtableV1 {
 pub struct ServerExtVtableV1 {
     pub size: usize,
     pub destroy: Option<unsafe extern "C" fn(userdata: *mut c_void)>,
-    pub on_server_start: Option<unsafe extern "C" fn(userdata: *mut c_void, ctx: *mut ServerCtxV1)>,
+    pub on_server_start:
+        Option<unsafe extern "C" fn(userdata: *mut c_void, ctx: *mut ServerCtxV1)>,
     pub before_management_tick:
         Option<unsafe extern "C" fn(userdata: *mut c_void, ctx: *mut ServerCtxV1)>,
     pub after_management_tick:
@@ -265,10 +269,7 @@ pub struct ServerExtRegV1 {
 }
 
 impl ServerExtRegV1 {
-    pub const NULL: Self = Self {
-        userdata: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { userdata: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()

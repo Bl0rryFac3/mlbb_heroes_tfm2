@@ -196,9 +196,7 @@ impl<'a> StableDraftContext<'a> {
     }
 
     pub fn champion_tags(&self, champion_id: usize) -> Vec<crate::ChampionTagV1> {
-        let Some(brief) = self.champion_brief(champion_id) else {
-            return Vec::new();
-        };
+        let Some(brief) = self.champion_brief(champion_id) else { return Vec::new() };
         brief.tags[..(brief.tag_count as usize).min(brief.tags.len())]
             .iter()
             .filter_map(|code| crate::ChampionTagV1::from_code(*code))
@@ -239,13 +237,11 @@ impl<'a> StableDraftContext<'a> {
     }
 
     pub fn ally_team(&self) -> Option<usize> {
-        (self.has_level10_fields() && self.raw.ally_team != usize::MAX)
-            .then_some(self.raw.ally_team)
+        (self.has_level10_fields() && self.raw.ally_team != usize::MAX).then_some(self.raw.ally_team)
     }
 
     pub fn enemy_team(&self) -> Option<usize> {
-        (self.has_level10_fields() && self.raw.enemy_team != usize::MAX)
-            .then_some(self.raw.enemy_team)
+        (self.has_level10_fields() && self.raw.enemy_team != usize::MAX).then_some(self.raw.enemy_team)
     }
 
     /// Lane of each slot `decide_positions` fills, in slot order (phase
@@ -254,12 +250,10 @@ impl<'a> StableDraftContext<'a> {
         if !self.has_level10_fields() || self.raw.slot_lanes_ptr.is_null() {
             return Vec::new();
         }
-        let codes =
-            unsafe { std::slice::from_raw_parts(self.raw.slot_lanes_ptr, self.raw.slot_lanes_len) };
-        codes
-            .iter()
-            .filter_map(|code| LaneV1::from_code(*code))
-            .collect()
+        let codes = unsafe {
+            std::slice::from_raw_parts(self.raw.slot_lanes_ptr, self.raw.slot_lanes_len)
+        };
+        codes.iter().filter_map(|code| LaneV1::from_code(*code)).collect()
     }
 }
 
@@ -318,11 +312,7 @@ impl StableAiContext<'_> {
         if raw.is_null() || (*raw).size < min {
             return None;
         }
-        Some(Self {
-            raw,
-            sim_ctx: None,
-            _marker: std::marker::PhantomData,
-        })
+        Some(Self { raw, sim_ctx: None, _marker: std::marker::PhantomData })
     }
 
     /// Read-only view of the running simulation, if the host provides one.
@@ -415,8 +405,7 @@ impl StableAiContext<'_> {
     }
 
     pub fn is_hp_below_percent(&self, threshold: usize) -> bool {
-        self.hp_ratio_percent()
-            .is_some_and(|ratio| ratio < threshold)
+        self.hp_ratio_percent().is_some_and(|ratio| ratio < threshold)
     }
 
     pub fn is_valid_input(&self, input: &InputV1) -> bool {

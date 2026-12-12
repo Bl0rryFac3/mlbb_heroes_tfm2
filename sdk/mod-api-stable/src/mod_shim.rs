@@ -50,9 +50,7 @@ unsafe fn champion<'a>(userdata: *const c_void) -> &'a ChampionShim {
 }
 
 unsafe extern "C" fn champion_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut ChampionShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut ChampionShim) }));
 }
 
 unsafe extern "C" fn champion_id(userdata: *const c_void) -> StrV1 {
@@ -149,9 +147,7 @@ unsafe extern "C" fn champion_lane_prior(
     cap: usize,
 ) -> bool {
     guarded(false, || {
-        let Some(prior) = champion(userdata).inner.lane_prior() else {
-            return false;
-        };
+        let Some(prior) = champion(userdata).inner.lane_prior() else { return false };
         if out.is_null() || cap == 0 {
             return false;
         }
@@ -190,12 +186,7 @@ pub(crate) fn champion_to_reg(inner: Box<dyn StableChampion>) -> ChampionRegV1 {
     let id = inner.id();
     let name = inner.name();
     let icons = (0..SKILL_ICON_SLOTS).map(|i| inner.skill_icon(i)).collect();
-    let shim = Box::new(ChampionShim {
-        inner,
-        id,
-        name,
-        icons,
-    });
+    let shim = Box::new(ChampionShim { inner, id, name, icons });
     ChampionRegV1 {
         userdata: Box::into_raw(shim) as *mut c_void,
         vtable: &CHAMPION_VTABLE,
@@ -217,9 +208,7 @@ unsafe fn action<'a>(userdata: *const c_void) -> &'a ActionShim {
 }
 
 unsafe extern "C" fn action_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut ActionShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut ActionShim) }));
 }
 
 unsafe extern "C" fn action_clone(userdata: *const c_void) -> *mut c_void {
@@ -235,9 +224,7 @@ unsafe extern "C" fn action_clone(userdata: *const c_void) -> *mut c_void {
 }
 
 unsafe extern "C" fn action_name(userdata: *const c_void) -> StrV1 {
-    guarded(StrV1::EMPTY, || {
-        StrV1::from_str(&action(userdata).action_name)
-    })
+    guarded(StrV1::EMPTY, || StrV1::from_str(&action(userdata).action_name))
 }
 
 unsafe extern "C" fn action_duration(userdata: *const c_void) -> usize {
@@ -253,9 +240,7 @@ unsafe extern "C" fn action_cooltime(
     caster_stat: *const StatV1,
     caster_level: usize,
 ) -> usize {
-    guarded(0, || {
-        action(userdata).inner.cooltime(&*caster_stat, caster_level)
-    })
+    guarded(0, || action(userdata).inner.cooltime(&*caster_stat, caster_level))
 }
 
 unsafe extern "C" fn action_casting_target(userdata: *const c_void) -> u32 {
@@ -284,9 +269,7 @@ unsafe extern "C" fn action_cooltime_use_count(
     userdata: *const c_void,
     caster_stat: *const StatV1,
 ) -> usize {
-    guarded(1, || {
-        action(userdata).inner.cooltime_use_count(&*caster_stat)
-    })
+    guarded(1, || action(userdata).inner.cooltime_use_count(&*caster_stat))
 }
 
 unsafe extern "C" fn action_can_use_with_move(userdata: *const c_void) -> bool {
@@ -294,9 +277,7 @@ unsafe extern "C" fn action_can_use_with_move(userdata: *const c_void) -> bool {
 }
 
 unsafe extern "C" fn action_description(userdata: *const c_void) -> StrV1 {
-    guarded(StrV1::EMPTY, || {
-        StrV1::from_str(&action(userdata).description)
-    })
+    guarded(StrV1::EMPTY, || StrV1::from_str(&action(userdata).description))
 }
 
 // A gate that cannot run (no sim, mod panic) lets the AI proceed, as a host
@@ -319,9 +300,7 @@ unsafe extern "C" fn action_target_constraint(
     target: usize,
 ) -> bool {
     guarded(true, || match unsafe { StableSim::from_raw(sim) } {
-        Some(sim) => action(userdata)
-            .inner
-            .target_constraint(&sim, caster, target),
+        Some(sim) => action(userdata).inner.target_constraint(&sim, caster, target),
         None => true,
     })
 }
@@ -360,11 +339,7 @@ static ACTION_VTABLE: ActionVtableV1 = ActionVtableV1 {
 fn action_to_reg(inner: Box<dyn StableAction>) -> ActionRegV1 {
     let action_name = inner.action_name();
     let description = inner.description();
-    let shim = Box::new(ActionShim {
-        inner,
-        action_name,
-        description,
-    });
+    let shim = Box::new(ActionShim { inner, action_name, description });
     ActionRegV1 {
         userdata: Box::into_raw(shim) as *mut c_void,
         vtable: &ACTION_VTABLE,
@@ -384,9 +359,7 @@ unsafe fn effect_type<'a>(userdata: *const c_void) -> &'a EffectTypeShim {
 }
 
 unsafe extern "C" fn effect_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut EffectTypeShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut EffectTypeShim) }));
 }
 
 unsafe extern "C" fn effect_apply(
@@ -400,14 +373,8 @@ unsafe extern "C" fn effect_apply(
         let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else {
             return;
         };
-        let input = if input.is_null() {
-            InputTargetV1::NONE
-        } else {
-            *input
-        };
-        effect_type(userdata)
-            .inner
-            .apply(&mut sim, rng_seed, caster_id, input);
+        let input = if input.is_null() { InputTargetV1::NONE } else { *input };
+        effect_type(userdata).inner.apply(&mut sim, rng_seed, caster_id, input);
     });
 }
 
@@ -428,29 +395,23 @@ unsafe extern "C" fn effect_expected_heal(
     userdata: *const c_void,
     caster_stat: *const StatV1,
 ) -> usize {
-    guarded(0, || {
-        effect_type(userdata).inner.expected_heal(&*caster_stat)
-    })
+    guarded(0, || effect_type(userdata).inner.expected_heal(&*caster_stat))
 }
 
 unsafe extern "C" fn effect_expected_shield(
     userdata: *const c_void,
     caster_stat: *const StatV1,
 ) -> usize {
-    guarded(0, || {
-        effect_type(userdata).inner.expected_shield(&*caster_stat)
-    })
+    guarded(0, || effect_type(userdata).inner.expected_shield(&*caster_stat))
 }
 
 unsafe extern "C" fn effect_expected_cc_time(userdata: *const c_void, out: *mut usize) -> bool {
-    guarded(false, || {
-        match effect_type(userdata).inner.expected_cc_time() {
-            Some(ticks) => {
-                *out = ticks;
-                true
-            }
-            None => false,
+    guarded(false, || match effect_type(userdata).inner.expected_cc_time() {
+        Some(ticks) => {
+            *out = ticks;
+            true
         }
+        None => false,
     })
 }
 
@@ -459,14 +420,12 @@ unsafe extern "C" fn effect_expected_buff(
     caster_stat: *const StatV1,
     out: *mut BuffV1,
 ) -> bool {
-    guarded(false, || {
-        match effect_type(userdata).inner.expected_buff(&*caster_stat) {
-            Some(buff) => {
-                *out = buff;
-                true
-            }
-            None => false,
+    guarded(false, || match effect_type(userdata).inner.expected_buff(&*caster_stat) {
+        Some(buff) => {
+            *out = buff;
+            true
         }
+        None => false,
     })
 }
 
@@ -475,15 +434,13 @@ unsafe extern "C" fn effect_expected_move_distance(
     out_ticks: *mut usize,
     out_distance: *mut u64,
 ) -> bool {
-    guarded(false, || {
-        match effect_type(userdata).inner.expected_move_distance() {
-            Some((ticks, distance)) => {
-                *out_ticks = ticks;
-                *out_distance = distance;
-                true
-            }
-            None => false,
+    guarded(false, || match effect_type(userdata).inner.expected_move_distance() {
+        Some((ticks, distance)) => {
+            *out_ticks = ticks;
+            *out_distance = distance;
+            true
         }
+        None => false,
     })
 }
 
@@ -504,14 +461,12 @@ unsafe extern "C" fn effect_can_move(userdata: *const c_void) -> bool {
 }
 
 unsafe extern "C" fn effect_linear_move_speed(userdata: *const c_void, out: *mut usize) -> bool {
-    guarded(false, || {
-        match effect_type(userdata).inner.linear_move_speed() {
-            Some(speed) => {
-                *out = speed;
-                true
-            }
-            None => false,
+    guarded(false, || match effect_type(userdata).inner.linear_move_speed() {
+        Some(speed) => {
+            *out = speed;
+            true
         }
+        None => false,
     })
 }
 
@@ -526,13 +481,22 @@ unsafe extern "C" fn effect_range_adjust(
 ) -> u64 {
     guarded(0, || {
         let (Some(caster), Some(target)) =
-            (unsafe { StableEntityView::from_raw(caster) }, unsafe {
-                StableEntityView::from_raw(target)
-            })
+            (unsafe { StableEntityView::from_raw(caster) }, unsafe { StableEntityView::from_raw(target) })
         else {
             return 0;
         };
         effect_type(userdata).inner.range_adjust(&caster, &target)
+    })
+}
+
+unsafe extern "C" fn effect_may_bonus_range(userdata: *const c_void) -> bool {
+    guarded(false, || effect_type(userdata).inner.may_bonus_range())
+}
+
+unsafe extern "C" fn effect_range_bonus(userdata: *const c_void, caster: *const EntityViewV1) -> u64 {
+    guarded(0, || {
+        let Some(caster) = (unsafe { StableEntityView::from_raw(caster) }) else { return 0 };
+        effect_type(userdata).inner.range_bonus(&caster)
     })
 }
 
@@ -553,6 +517,8 @@ static EFFECT_TYPE_VTABLE: EffectTypeVtableV1 = EffectTypeVtableV1 {
     linear_move_speed: Some(effect_linear_move_speed),
     may_adjust_range: Some(effect_may_adjust_range),
     range_adjust: Some(effect_range_adjust),
+    may_bonus_range: Some(effect_may_bonus_range),
+    range_bonus: Some(effect_range_bonus),
 };
 
 pub(crate) fn effect_type_to_reg(inner: Box<dyn StableEffectType>) -> EffectTypeRegV1 {
@@ -576,17 +542,13 @@ unsafe fn passive_mut<'a>(userdata: *mut c_void) -> &'a mut PassiveShim {
 }
 
 unsafe extern "C" fn passive_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut PassiveShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut PassiveShim) }));
 }
 
 unsafe extern "C" fn passive_clone(userdata: *const c_void) -> *mut c_void {
     guarded(std::ptr::null_mut(), || {
         let shim = &*(userdata as *const PassiveShim);
-        Box::into_raw(Box::new(PassiveShim {
-            inner: shim.inner.clone_box(),
-        })) as *mut c_void
+        Box::into_raw(Box::new(PassiveShim { inner: shim.inner.clone_box() })) as *mut c_void
     })
 }
 
@@ -625,9 +587,7 @@ unsafe extern "C" fn passive_on_spawn(
     player: usize,
     entity: usize,
 ) {
-    with_sim!(sim, |s: &mut StableSim<'_>| passive_mut(userdata)
-        .inner
-        .on_spawn(s, player, entity));
+    with_sim!(sim, |s: &mut StableSim<'_>| passive_mut(userdata).inner.on_spawn(s, player, entity));
 }
 
 unsafe extern "C" fn passive_on_attack(
@@ -639,9 +599,7 @@ unsafe extern "C" fn passive_on_attack(
     damage: *mut usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_attack(s, player, entity, target, &mut *damage)
+        passive_mut(userdata).inner.on_attack(s, player, entity, target, &mut *damage)
     });
 }
 
@@ -654,9 +612,7 @@ unsafe extern "C" fn passive_on_damaged(
     damage: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_damaged(s, player, entity, attacker, damage)
+        passive_mut(userdata).inner.on_damaged(s, player, entity, attacker, damage)
     });
 }
 
@@ -668,9 +624,7 @@ unsafe extern "C" fn passive_on_kill(
 ) {
     // Level-1 hosts have no victim to report; `usize::MAX` marks it unknown.
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_kill(s, player, entity, usize::MAX)
+        passive_mut(userdata).inner.on_kill(s, player, entity, usize::MAX)
     });
 }
 
@@ -682,9 +636,7 @@ unsafe extern "C" fn passive_on_kill_ex(
     victim: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_kill(s, player, entity, victim)
+        passive_mut(userdata).inner.on_kill(s, player, entity, victim)
     });
 }
 
@@ -696,9 +648,7 @@ unsafe extern "C" fn passive_on_update(
     entity: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_update(s, rng_seed, player, entity)
+        passive_mut(userdata).inner.on_update(s, rng_seed, player, entity)
     });
 }
 
@@ -710,9 +660,7 @@ unsafe extern "C" fn passive_on_base_attack(
     entity: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_base_attack(s, rng_seed, player, entity)
+        passive_mut(userdata).inner.on_base_attack(s, rng_seed, player, entity)
     });
 }
 
@@ -722,15 +670,11 @@ unsafe extern "C" fn passive_on_assist(
     player: usize,
     entity: usize,
 ) {
-    with_sim!(sim, |s: &mut StableSim<'_>| passive_mut(userdata)
-        .inner
-        .on_assist(s, player, entity));
+    with_sim!(sim, |s: &mut StableSim<'_>| passive_mut(userdata).inner.on_assist(s, player, entity));
 }
 
 unsafe extern "C" fn passive_on_dead(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize) {
-    with_sim!(sim, |s: &mut StableSim<'_>| passive_mut(userdata)
-        .inner
-        .on_dead(s, player));
+    with_sim!(sim, |s: &mut StableSim<'_>| passive_mut(userdata).inner.on_dead(s, player));
 }
 
 unsafe extern "C" fn passive_on_unit_kill(
@@ -741,9 +685,7 @@ unsafe extern "C" fn passive_on_unit_kill(
     victim: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        passive_mut(userdata)
-            .inner
-            .on_unit_kill(s, player, entity, victim)
+        passive_mut(userdata).inner.on_unit_kill(s, player, entity, victim)
     });
 }
 
@@ -792,9 +734,7 @@ unsafe fn item_mut<'a>(userdata: *mut c_void) -> &'a mut ItemShim {
 }
 
 unsafe extern "C" fn item_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut ItemShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut ItemShim) }));
 }
 
 unsafe extern "C" fn item_clone(userdata: *const c_void) -> *mut c_void {
@@ -847,9 +787,7 @@ unsafe extern "C" fn item_previous_tier(
     out: *mut StrV1,
     cap: usize,
 ) -> usize {
-    guarded(0, || {
-        write_str_list(&item(userdata).previous_tier, out, cap)
-    })
+    guarded(0, || write_str_list(&item(userdata).previous_tier, out, cap))
 }
 
 unsafe extern "C" fn item_tags(userdata: *const c_void, out: *mut u32, cap: usize) -> usize {
@@ -926,9 +864,7 @@ unsafe extern "C" fn item_on_base_attack(
     entity: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        item_mut(userdata)
-            .inner
-            .on_base_attack(s, rng_seed, player, entity)
+        item_mut(userdata).inner.on_base_attack(s, rng_seed, player, entity)
     });
 }
 
@@ -938,15 +874,11 @@ unsafe extern "C" fn item_on_assist(
     player: usize,
     entity: usize,
 ) {
-    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata)
-        .inner
-        .on_assist(s, player, entity));
+    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata).inner.on_assist(s, player, entity));
 }
 
 unsafe extern "C" fn item_on_dead(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize) {
-    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata)
-        .inner
-        .on_dead(s, player));
+    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata).inner.on_dead(s, player));
 }
 
 unsafe extern "C" fn item_on_cc(
@@ -970,11 +902,7 @@ unsafe extern "C" fn item_on_upgraded_from(
     prev_key: crate::StrV1,
     carry: u64,
 ) {
-    guarded((), || {
-        item_mut(userdata)
-            .inner
-            .on_upgraded_from(prev_key.as_str(), carry)
-    })
+    guarded((), || item_mut(userdata).inner.on_upgraded_from(prev_key.as_str(), carry))
 }
 
 unsafe extern "C" fn item_update(
@@ -983,15 +911,11 @@ unsafe extern "C" fn item_update(
     rng_seed: u64,
     player: usize,
 ) {
-    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata)
-        .inner
-        .update(s, rng_seed, player));
+    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata).inner.update(s, rng_seed, player));
 }
 
 unsafe extern "C" fn item_on_spawn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize) {
-    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata)
-        .inner
-        .on_spawn(s, player));
+    with_sim!(sim, |s: &mut StableSim<'_>| item_mut(userdata).inner.on_spawn(s, player));
 }
 
 unsafe extern "C" fn item_on_healed(
@@ -1068,9 +992,7 @@ unsafe extern "C" fn item_on_kill(
     entity: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        item_mut(userdata)
-            .inner
-            .on_kill(s, rng_seed, player, entity, usize::MAX)
+        item_mut(userdata).inner.on_kill(s, rng_seed, player, entity, usize::MAX)
     });
 }
 
@@ -1083,9 +1005,7 @@ unsafe extern "C" fn item_on_kill_ex(
     victim: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        item_mut(userdata)
-            .inner
-            .on_kill(s, rng_seed, player, entity, victim)
+        item_mut(userdata).inner.on_kill(s, rng_seed, player, entity, victim)
     });
 }
 
@@ -1097,9 +1017,7 @@ unsafe extern "C" fn item_on_skill_hit(
     target: usize,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        item_mut(userdata)
-            .inner
-            .on_skill_hit(s, rng_seed, caster, target, false)
+        item_mut(userdata).inner.on_skill_hit(s, rng_seed, caster, target, false)
     });
 }
 
@@ -1112,9 +1030,7 @@ unsafe extern "C" fn item_on_skill_hit_ex(
     is_ally: bool,
 ) {
     with_sim!(sim, |s: &mut StableSim<'_>| {
-        item_mut(userdata)
-            .inner
-            .on_skill_hit(s, rng_seed, caster, target, is_ally)
+        item_mut(userdata).inner.on_skill_hit(s, rng_seed, caster, target, is_ally)
     });
 }
 
@@ -1155,13 +1071,7 @@ pub(crate) fn item_to_reg(inner: Box<dyn StableItem>) -> ItemRegV1 {
     let icon = inner.icon();
     let next_tier = inner.next_tier();
     let previous_tier = inner.previous_tier();
-    let shim = Box::new(ItemShim {
-        inner,
-        key,
-        icon,
-        next_tier,
-        previous_tier,
-    });
+    let shim = Box::new(ItemShim { inner, key, icon, next_tier, previous_tier });
     ItemRegV1 {
         userdata: Box::into_raw(shim) as *mut c_void,
         vtable: &ITEM_VTABLE,
@@ -1181,9 +1091,7 @@ unsafe fn server_ext<'a>(userdata: *const c_void) -> &'a ServerExtShim {
 }
 
 unsafe extern "C" fn server_ext_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut ServerExtShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut ServerExtShim) }));
 }
 
 macro_rules! server_hook {
@@ -1224,21 +1132,15 @@ unsafe extern "C" fn server_ext_handle_command(
         } else {
             std::str::from_utf8(std::slice::from_raw_parts(command, command_len)).unwrap_or("")
         };
-        let payload_slice: &[u8] = if payload.is_null() {
-            &[]
-        } else {
-            std::slice::from_raw_parts(payload, payload_len)
-        };
+        let payload_slice: &[u8] =
+            if payload.is_null() { &[] } else { std::slice::from_raw_parts(payload, payload_len) };
         let command = StableCommand {
             command: command_str,
             payload: payload_slice,
             sender_player_id: has_sender_player.then_some(sender_player_id),
             sender_team_id: has_sender_team.then_some(sender_team_id),
         };
-        server_ext(userdata)
-            .inner
-            .handle_command(&mut ctx, &command)
-            .code()
+        server_ext(userdata).inner.handle_command(&mut ctx, &command).code()
     })
 }
 
@@ -1271,16 +1173,12 @@ unsafe fn extension<'a>(userdata: *const c_void) -> &'a ExtensionShim {
 }
 
 unsafe extern "C" fn extension_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut ExtensionShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut ExtensionShim) }));
 }
 
 unsafe extern "C" fn extension_on_init(userdata: *mut c_void, ctx: *mut ClientCtxV1) {
     guarded((), || {
-        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else {
-            return;
-        };
+        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else { return };
         extension(userdata).inner.on_init(&mut client);
     });
 }
@@ -1291,9 +1189,7 @@ unsafe extern "C" fn extension_pre_update(
     dt_micros: u64,
 ) {
     guarded((), || {
-        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else {
-            return;
-        };
+        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else { return };
         extension(userdata).inner.pre_update(&mut client, dt_micros);
     });
 }
@@ -1304,12 +1200,8 @@ unsafe extern "C" fn extension_post_update(
     dt_micros: u64,
 ) {
     guarded((), || {
-        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else {
-            return;
-        };
-        extension(userdata)
-            .inner
-            .post_update(&mut client, dt_micros);
+        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else { return };
+        extension(userdata).inner.post_update(&mut client, dt_micros);
     });
 }
 
@@ -1319,18 +1211,14 @@ unsafe extern "C" fn extension_on_end(userdata: *mut c_void) {
 
 unsafe extern "C" fn extension_pre_render(userdata: *mut c_void, ctx: *mut ClientCtxV1) {
     guarded((), || {
-        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else {
-            return;
-        };
+        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else { return };
         extension(userdata).inner.pre_render(&mut client);
     });
 }
 
 unsafe extern "C" fn extension_post_render(userdata: *mut c_void, ctx: *mut ClientCtxV1) {
     guarded((), || {
-        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else {
-            return;
-        };
+        let Some(mut client) = (unsafe { StableClient::from_raw(ctx) }) else { return };
         extension(userdata).inner.post_render(&mut client);
     });
 }
@@ -1367,9 +1255,7 @@ unsafe fn draft_hook<'a>(userdata: *const c_void) -> &'a DraftHookShim {
 }
 
 unsafe extern "C" fn draft_hook_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut DraftHookShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut DraftHookShim) }));
 }
 
 unsafe extern "C" fn draft_hook_id(userdata: *const c_void) -> StrV1 {
@@ -1409,9 +1295,7 @@ unsafe extern "C" fn draft_hook_score_ban(
         let Some(ctx) = (unsafe { StableDraftContext::from_raw(ctx) }) else {
             return DraftDecisionKindV1::Pass.code();
         };
-        let decision = draft_hook(userdata)
-            .inner
-            .score_ban(&ctx, candidate, base_score);
+        let decision = draft_hook(userdata).inner.score_ban(&ctx, candidate, base_score);
         write_draft_decision(decision, out_score)
     })
 }
@@ -1427,9 +1311,7 @@ unsafe extern "C" fn draft_hook_score_pick(
         let Some(ctx) = (unsafe { StableDraftContext::from_raw(ctx) }) else {
             return DraftDecisionKindV1::Pass.code();
         };
-        let decision = draft_hook(userdata)
-            .inner
-            .score_pick(&ctx, candidate, base_score);
+        let decision = draft_hook(userdata).inner.score_pick(&ctx, candidate, base_score);
         write_draft_decision(decision, out_score)
     })
 }
@@ -1533,15 +1415,11 @@ unsafe fn item_build_hook<'a>(userdata: *const c_void) -> &'a ItemBuildHookShim 
 }
 
 unsafe extern "C" fn item_build_hook_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut ItemBuildHookShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut ItemBuildHookShim) }));
 }
 
 unsafe extern "C" fn item_build_hook_id(userdata: *const c_void) -> StrV1 {
-    guarded(StrV1::EMPTY, || {
-        StrV1::from_str(&item_build_hook(userdata).id)
-    })
+    guarded(StrV1::EMPTY, || StrV1::from_str(&item_build_hook(userdata).id))
 }
 
 unsafe extern "C" fn item_build_hook_priority(userdata: *const c_void) -> i32 {
@@ -1559,9 +1437,7 @@ unsafe extern "C" fn item_build_hook_score_item(
         let Some(ctx) = (unsafe { crate::StableItemBuildContext::from_raw(ctx) }) else {
             return DraftDecisionKindV1::Pass.code();
         };
-        let decision = item_build_hook(userdata)
-            .inner
-            .score_item(&ctx, candidate, base_score);
+        let decision = item_build_hook(userdata).inner.score_item(&ctx, candidate, base_score);
         write_draft_decision(decision, out_score)
     })
 }
@@ -1624,18 +1500,14 @@ unsafe fn player_ai_mut<'a>(userdata: *mut c_void) -> &'a mut PlayerAiShim {
 }
 
 unsafe extern "C" fn player_ai_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut PlayerAiShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut PlayerAiShim) }));
 }
 
 unsafe extern "C" fn player_ai_clone(userdata: *const c_void) -> *mut c_void {
     guarded(std::ptr::null_mut(), || {
         let shim = player_ai(userdata);
-        let cloned = Box::new(PlayerAiShim {
-            inner: shim.inner.clone_box(),
-            id: shim.id.clone(),
-        });
+        let cloned =
+            Box::new(PlayerAiShim { inner: shim.inner.clone_box(), id: shim.id.clone() });
         Box::into_raw(cloned) as *mut c_void
     })
 }
@@ -1667,11 +1539,7 @@ unsafe extern "C" fn player_ai_think(
         let Some(mut ctx) = (unsafe { StableAiContext::from_raw(ctx) }) else {
             return AiDecisionKindV1::Pass.code();
         };
-        let base = if base_input.is_null() {
-            None
-        } else {
-            Some(unsafe { *base_input })
-        };
+        let base = if base_input.is_null() { None } else { Some(unsafe { *base_input }) };
         match player_ai_mut(userdata).inner.think(&mut ctx, base) {
             Some(input) => {
                 if !out_input.is_null() {
@@ -1715,25 +1583,19 @@ unsafe fn match_hook<'a>(userdata: *const c_void) -> &'a MatchHookShim {
 }
 
 unsafe extern "C" fn match_hook_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut MatchHookShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut MatchHookShim) }));
 }
 
 unsafe extern "C" fn match_hook_on_start(userdata: *mut c_void, sim: *mut SimCtxV1) {
     guarded((), || {
-        let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else {
-            return;
-        };
+        let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else { return };
         match_hook(userdata).inner.on_match_start(&mut sim);
     });
 }
 
 unsafe extern "C" fn match_hook_on_tick(userdata: *mut c_void, sim: *mut SimCtxV1, rng_seed: u64) {
     guarded((), || {
-        let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else {
-            return;
-        };
+        let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else { return };
         match_hook(userdata).inner.on_match_tick(&mut sim, rng_seed);
     });
 }
@@ -1744,9 +1606,7 @@ unsafe extern "C" fn match_hook_check_end(
     out_blue_win: *mut bool,
 ) -> bool {
     guarded(false, || {
-        let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else {
-            return false;
-        };
+        let Some(mut sim) = (unsafe { StableSim::from_raw(sim) }) else { return false };
         match match_hook(userdata).inner.check_match_end(&mut sim) {
             Some(blue_win) => {
                 if !out_blue_win.is_null() {
@@ -1783,9 +1643,7 @@ struct MapCustomizerShim {
 }
 
 unsafe extern "C" fn map_customizer_destroy(userdata: *mut c_void) {
-    guarded((), || {
-        drop(unsafe { Box::from_raw(userdata as *mut MapCustomizerShim) })
-    });
+    guarded((), || drop(unsafe { Box::from_raw(userdata as *mut MapCustomizerShim) }));
 }
 
 unsafe extern "C" fn map_customizer_customize(
@@ -1794,12 +1652,9 @@ unsafe extern "C" fn map_customizer_customize(
     doc: *mut crate::JsonDocCtxV1,
 ) {
     guarded((), || {
-        let Some(mut doc) = (unsafe { crate::StableJsonDoc::from_raw(doc) }) else {
-            return;
-        };
+        let Some(mut doc) = (unsafe { crate::StableJsonDoc::from_raw(doc) }) else { return };
         let shim = unsafe { &*(userdata as *const MapCustomizerShim) };
-        shim.inner
-            .customize(crate::GameModeKindV1::from_code(mode_kind), &mut doc);
+        shim.inner.customize(crate::GameModeKindV1::from_code(mode_kind), &mut doc);
     });
 }
 

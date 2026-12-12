@@ -21,10 +21,7 @@ impl StableServerCtx<'_> {
         if raw.is_null() || (*raw).size < size_of::<ServerCtxV1>() {
             return None;
         }
-        Some(Self {
-            raw,
-            _marker: std::marker::PhantomData,
-        })
+        Some(Self { raw, _marker: std::marker::PhantomData })
     }
 
     fn table(&self) -> *const ServerVtableV1 {
@@ -38,7 +35,8 @@ impl StableServerCtx<'_> {
     // -- save data (this mod's namespace) --
 
     pub fn save_version(&self) -> usize {
-        slot!(self.table(), ServerVtableV1, save_version).map_or(0, |f| unsafe { f(self.state()) })
+        slot!(self.table(), ServerVtableV1, save_version)
+            .map_or(0, |f| unsafe { f(self.state()) })
     }
 
     pub fn save_set_version(&mut self, version: usize) -> bool {
@@ -47,37 +45,20 @@ impl StableServerCtx<'_> {
     }
 
     pub fn save_contains_key(&self, key: &str) -> bool {
-        slot!(self.table(), ServerVtableV1, save_contains_key).map_or(false, |f| unsafe {
-            f(self.state(), key.as_ptr(), key.len())
-        })
+        slot!(self.table(), ServerVtableV1, save_contains_key)
+            .map_or(false, |f| unsafe { f(self.state(), key.as_ptr(), key.len()) })
     }
 
     pub fn save_get_bytes(&self, key: &str) -> Option<Vec<u8>> {
         let f = slot!(self.table(), ServerVtableV1, save_get)?;
         let mut len = 0usize;
-        if !unsafe {
-            f(
-                self.state(),
-                key.as_ptr(),
-                key.len(),
-                std::ptr::null_mut(),
-                0,
-                &mut len,
-            )
-        } {
+        if !unsafe { f(self.state(), key.as_ptr(), key.len(), std::ptr::null_mut(), 0, &mut len) } {
             return None;
         }
         let mut buf = vec![0u8; len];
         let mut full_len = 0usize;
         if !unsafe {
-            f(
-                self.state(),
-                key.as_ptr(),
-                key.len(),
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut full_len,
-            )
+            f(self.state(), key.as_ptr(), key.len(), buf.as_mut_ptr(), buf.len(), &mut full_len)
         } {
             return None;
         }
@@ -91,13 +72,7 @@ impl StableServerCtx<'_> {
 
     pub fn save_set_bytes(&mut self, key: &str, value: &[u8]) -> bool {
         slot!(self.table(), ServerVtableV1, save_set).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                key.as_ptr(),
-                key.len(),
-                value.as_ptr(),
-                value.len(),
-            )
+            f(self.state(), key.as_ptr(), key.len(), value.as_ptr(), value.len())
         })
     }
 
@@ -106,9 +81,8 @@ impl StableServerCtx<'_> {
     }
 
     pub fn save_remove_key(&mut self, key: &str) -> bool {
-        slot!(self.table(), ServerVtableV1, save_remove).map_or(false, |f| unsafe {
-            f(self.state(), key.as_ptr(), key.len())
-        })
+        slot!(self.table(), ServerVtableV1, save_remove)
+            .map_or(false, |f| unsafe { f(self.state(), key.as_ptr(), key.len()) })
     }
 
     pub fn save_keys(&self) -> Vec<String> {
@@ -127,15 +101,7 @@ impl StableServerCtx<'_> {
             }
             let mut buf = vec![0u8; len];
             let mut full_len = 0usize;
-            if unsafe {
-                at_fn(
-                    self.state(),
-                    index,
-                    buf.as_mut_ptr(),
-                    buf.len(),
-                    &mut full_len,
-                )
-            } {
+            if unsafe { at_fn(self.state(), index, buf.as_mut_ptr(), buf.len(), &mut full_len) } {
                 buf.truncate(full_len.min(len));
                 if let Ok(key) = String::from_utf8(buf) {
                     keys.push(key);
@@ -150,15 +116,7 @@ impl StableServerCtx<'_> {
     pub fn emit_event(&mut self, target: StableEventTarget, event: &str, payload: &[u8]) -> bool {
         let (kind, id) = target.to_parts();
         slot!(self.table(), ServerVtableV1, emit_event).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                kind,
-                id,
-                event.as_ptr(),
-                event.len(),
-                payload.as_ptr(),
-                payload.len(),
-            )
+            f(self.state(), kind, id, event.as_ptr(), event.len(), payload.as_ptr(), payload.len())
         })
     }
 
@@ -174,34 +132,20 @@ impl StableServerCtx<'_> {
 
     /// Reads a settings fragment as JSON. Empty `path` = whole document;
     /// dot-separated segments descend objects (numeric segment = array index).
+    /// SoloRank returns a document with a null override on a supported server.
+    /// An older host returns None and rejects writes.
     pub fn setting_get_json(&self, target: SettingTargetV1, path: &str) -> Option<String> {
         let f = slot!(self.table(), ServerVtableV1, setting_get_json)?;
         let mut len = 0usize;
         if !unsafe {
-            f(
-                self.state(),
-                target.code(),
-                path.as_ptr(),
-                path.len(),
-                std::ptr::null_mut(),
-                0,
-                &mut len,
-            )
+            f(self.state(), target.code(), path.as_ptr(), path.len(), std::ptr::null_mut(), 0, &mut len)
         } {
             return None;
         }
         let mut buf = vec![0u8; len];
         let mut full = 0usize;
         if !unsafe {
-            f(
-                self.state(),
-                target.code(),
-                path.as_ptr(),
-                path.len(),
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut full,
-            )
+            f(self.state(), target.code(), path.as_ptr(), path.len(), buf.as_mut_ptr(), buf.len(), &mut full)
         } {
             return None;
         }
@@ -213,14 +157,7 @@ impl StableServerCtx<'_> {
     /// when the path is missing or the resulting document no longer parses.
     pub fn setting_set_json(&mut self, target: SettingTargetV1, path: &str, json: &str) -> bool {
         slot!(self.table(), ServerVtableV1, setting_set_json).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                target.code(),
-                path.as_ptr(),
-                path.len(),
-                json.as_ptr(),
-                json.len(),
-            )
+            f(self.state(), target.code(), path.as_ptr(), path.len(), json.as_ptr(), json.len())
         })
     }
 
@@ -262,28 +199,13 @@ impl StableServerCtx<'_> {
     pub fn team_get_json(&self, team_id: usize, path: &str) -> Option<String> {
         let f = slot!(self.table(), ServerVtableV1, team_get_json)?;
         read_doc_two_call(|buf, cap, out_len| unsafe {
-            f(
-                self.state(),
-                team_id,
-                path.as_ptr(),
-                path.len(),
-                buf,
-                cap,
-                out_len,
-            )
+            f(self.state(), team_id, path.as_ptr(), path.len(), buf, cap, out_len)
         })
     }
 
     pub fn team_set_json(&mut self, team_id: usize, path: &str, json: &str) -> bool {
         slot!(self.table(), ServerVtableV1, team_set_json).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                team_id,
-                path.as_ptr(),
-                path.len(),
-                json.as_ptr(),
-                json.len(),
-            )
+            f(self.state(), team_id, path.as_ptr(), path.len(), json.as_ptr(), json.len())
         })
     }
 
@@ -306,28 +228,13 @@ impl StableServerCtx<'_> {
     pub fn athlete_get_json(&self, athlete_id: usize, path: &str) -> Option<String> {
         let f = slot!(self.table(), ServerVtableV1, athlete_get_json)?;
         read_doc_two_call(|buf, cap, out_len| unsafe {
-            f(
-                self.state(),
-                athlete_id,
-                path.as_ptr(),
-                path.len(),
-                buf,
-                cap,
-                out_len,
-            )
+            f(self.state(), athlete_id, path.as_ptr(), path.len(), buf, cap, out_len)
         })
     }
 
     pub fn athlete_set_json(&mut self, athlete_id: usize, path: &str, json: &str) -> bool {
         slot!(self.table(), ServerVtableV1, athlete_set_json).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                athlete_id,
-                path.as_ptr(),
-                path.len(),
-                json.as_ptr(),
-                json.len(),
-            )
+            f(self.state(), athlete_id, path.as_ptr(), path.len(), json.as_ptr(), json.len())
         })
     }
 
@@ -371,16 +278,7 @@ impl StableServerCtx<'_> {
     ) -> Option<String> {
         let f = slot!(self.table(), ServerVtableV1, record_get_json)?;
         read_doc_two_call(|buf, cap, out_len| unsafe {
-            f(
-                self.state(),
-                kind.code(),
-                record_id,
-                path.as_ptr(),
-                path.len(),
-                buf,
-                cap,
-                out_len,
-            )
+            f(self.state(), kind.code(), record_id, path.as_ptr(), path.len(), buf, cap, out_len)
         })
     }
 
@@ -436,37 +334,19 @@ impl StableServerCtx<'_> {
             let (mut seq, mut kind) = (0u64, u32::MAX);
             let mut len = 0usize;
             if !unsafe {
-                f(
-                    self.state(),
-                    cursor,
-                    &mut seq,
-                    &mut kind,
-                    std::ptr::null_mut(),
-                    0,
-                    &mut len,
-                )
+                f(self.state(), cursor, &mut seq, &mut kind, std::ptr::null_mut(), 0, &mut len)
             } {
                 break;
             }
             let mut buf = vec![0u8; len];
             let mut full = 0usize;
             if !unsafe {
-                f(
-                    self.state(),
-                    cursor,
-                    &mut seq,
-                    &mut kind,
-                    buf.as_mut_ptr(),
-                    buf.len(),
-                    &mut full,
-                )
+                f(self.state(), cursor, &mut seq, &mut kind, buf.as_mut_ptr(), buf.len(), &mut full)
             } {
                 break;
             }
             buf.truncate(full.min(len));
-            let Ok(payload_json) = String::from_utf8(buf) else {
-                break;
-            };
+            let Ok(payload_json) = String::from_utf8(buf) else { break };
             events.push(StableManagementEvent {
                 seq,
                 kind: crate::ManagementEventKindV1::from_code(kind),
@@ -480,15 +360,9 @@ impl StableServerCtx<'_> {
     /// Forces a transfer: moves the athlete to `to_team_id` now with a
     /// lump-sum fee (budgets/finance reports move; buyer may go negative).
     /// Free agents are signed at fair salary and the fee is ignored.
-    pub fn force_transfer(
-        &mut self,
-        athlete_id: usize,
-        to_team_id: usize,
-        transfer_fee: f64,
-    ) -> bool {
-        slot!(self.table(), ServerVtableV1, force_transfer).map_or(false, |f| unsafe {
-            f(self.state(), athlete_id, to_team_id, transfer_fee)
-        })
+    pub fn force_transfer(&mut self, athlete_id: usize, to_team_id: usize, transfer_fee: f64) -> bool {
+        slot!(self.table(), ServerVtableV1, force_transfer)
+            .map_or(false, |f| unsafe { f(self.state(), athlete_id, to_team_id, transfer_fee) })
     }
 
     /// Pushes a simple news article onto the team's news feed, dated now.

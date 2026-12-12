@@ -13,8 +13,8 @@
 use std::ffi::c_void;
 
 use crate::{
-    BuffV1, CcV1, EntityHandleV1, KillLogV1, PlayerHandleV1, ProjectileHandleV1, ProjectileInfoV1,
-    StatV1,
+    BuffV1, CcV1, EntityHandleV1, KillLogV1, PlayerHandleV1, ProjectileHandleV1,
+    ProjectileInfoV1, StatV1,
 };
 
 /// Game version reported to mods. Frozen value type.
@@ -50,11 +50,7 @@ pub struct SimVtableV1 {
     pub entity_is_valid:
         Option<unsafe extern "C" fn(state: *const c_void, handle: EntityHandleV1) -> bool>,
     pub entity_stat: Option<
-        unsafe extern "C" fn(
-            state: *const c_void,
-            handle: EntityHandleV1,
-            out: *mut StatV1,
-        ) -> bool,
+        unsafe extern "C" fn(state: *const c_void, handle: EntityHandleV1, out: *mut StatV1) -> bool,
     >,
     pub entity_pos: Option<
         unsafe extern "C" fn(
@@ -157,7 +153,8 @@ pub struct SimVtableV1 {
     >,
     pub add_buff:
         Option<unsafe extern "C" fn(state: *mut c_void, target: usize, buff: *const BuffV1)>,
-    pub apply_cc: Option<unsafe extern "C" fn(state: *mut c_void, target: usize, cc: *const CcV1)>,
+    pub apply_cc:
+        Option<unsafe extern "C" fn(state: *mut c_void, target: usize, cc: *const CcV1)>,
     // -- utility --
     pub distance_sq:
         Option<unsafe extern "C" fn(state: *const c_void, id1: usize, id2: usize) -> u64>,
@@ -165,7 +162,8 @@ pub struct SimVtableV1 {
         Option<unsafe extern "C" fn(state: *const c_void, team: usize, id: usize) -> bool>,
     // -- game structure queries --
     pub champion_count: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
-    pub champion_id_at: Option<unsafe extern "C" fn(state: *const c_void, index: usize) -> usize>,
+    pub champion_id_at:
+        Option<unsafe extern "C" fn(state: *const c_void, index: usize) -> usize>,
     pub tower_count: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
     pub tower_id_at: Option<unsafe extern "C" fn(state: *const c_void, index: usize) -> usize>,
     pub kill_log_count: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
@@ -188,8 +186,9 @@ pub struct SimVtableV1 {
     // -- direct mutation (custom-mode building blocks) --
     /// Sets current HP directly. Bypasses damage attribution: a kill that
     /// should appear in logs/stats must go through `deal_damage` instead.
-    pub entity_set_hp:
-        Option<unsafe extern "C" fn(state: *mut c_void, handle: EntityHandleV1, hp: usize) -> bool>,
+    pub entity_set_hp: Option<
+        unsafe extern "C" fn(state: *mut c_void, handle: EntityHandleV1, hp: usize) -> bool,
+    >,
     /// Teleports the entity.
     pub entity_set_pos: Option<
         unsafe extern "C" fn(state: *mut c_void, handle: EntityHandleV1, x: u64, y: u64) -> bool,
@@ -435,75 +434,41 @@ pub struct SimVtableV1 {
     /// Where this simulation runs (server pre-sim vs the match on screen vs
     /// a replay) and which match/replay/set it belongs to. Fills `out`
     /// (prefix-read by `size`); false when `out` is null.
-    pub sim_origin:
-        Option<unsafe extern "C" fn(state: *const c_void, out: *mut crate::SimOriginV1) -> bool>,
+    pub sim_origin: Option<
+        unsafe extern "C" fn(state: *const c_void, out: *mut crate::SimOriginV1) -> bool,
+    >,
     /// Knocks `target` away from `caster` for `ticks` at `speed` — the
     /// caster-relative displacement `.data_champion` `Knockback` gives. Respects cc_immune.
     pub entity_knockback: Option<
-        unsafe extern "C" fn(
-            state: *mut c_void,
-            caster_id: usize,
-            target: EntityHandleV1,
-            speed: usize,
-            ticks: usize,
-        ) -> bool,
+        unsafe extern "C" fn(state: *mut c_void, caster_id: usize, target: EntityHandleV1, speed: usize, ticks: usize) -> bool,
     >,
     /// Grabs `target` toward `caster` at `speed`; `ticks == 0` grabs until reached. Respects cc_immune.
     pub entity_grab: Option<
-        unsafe extern "C" fn(
-            state: *mut c_void,
-            caster_id: usize,
-            target: EntityHandleV1,
-            speed: usize,
-            ticks: usize,
-        ) -> bool,
+        unsafe extern "C" fn(state: *mut c_void, caster_id: usize, target: EntityHandleV1, speed: usize, ticks: usize) -> bool,
     >,
     /// Pulls `target` toward `caster` for `ticks` at `speed`. Respects cc_immune.
     pub entity_pull: Option<
-        unsafe extern "C" fn(
-            state: *mut c_void,
-            caster_id: usize,
-            target: EntityHandleV1,
-            speed: usize,
-            ticks: usize,
-        ) -> bool,
+        unsafe extern "C" fn(state: *mut c_void, caster_id: usize, target: EntityHandleV1, speed: usize, ticks: usize) -> bool,
     >,
     /// Stacks a named buff: same-name stat buffs count as stacks. When
     /// `refresh != 0` the existing stacks' remaining duration is rewritten to
     /// `buff`'s, then one more copy is appended unless `max_stacks` (0 =
     /// unlimited) is already reached. Returns the resulting stack count.
     pub entity_stack_buff: Option<
-        unsafe extern "C" fn(
-            state: *mut c_void,
-            target: EntityHandleV1,
-            buff: *const BuffV1,
-            max_stacks: usize,
-            refresh: u32,
-        ) -> usize,
+        unsafe extern "C" fn(state: *mut c_void, target: EntityHandleV1, buff: *const BuffV1, max_stacks: usize, refresh: u32) -> usize,
     >,
     // -- level 10 --
     /// [`crate::EntityKindV1`] code of the entity; u32::MAX when invalid.
-    pub entity_kind:
-        Option<unsafe extern "C" fn(state: *const c_void, entity: EntityHandleV1) -> u32>,
+    pub entity_kind: Option<unsafe extern "C" fn(state: *const c_void, entity: EntityHandleV1) -> u32>,
     /// Cooldown and charges of one champion action slot
     /// ([`crate::SkillSlotV1`] code). False for non-champions.
     pub entity_cooldown: Option<
-        unsafe extern "C" fn(
-            state: *const c_void,
-            entity: EntityHandleV1,
-            slot: u32,
-            out: *mut crate::CooldownV1,
-        ) -> bool,
+        unsafe extern "C" fn(state: *const c_void, entity: EntityHandleV1, slot: u32, out: *mut crate::CooldownV1) -> bool,
     >,
     /// Takes `ticks` off one champion action slot's remaining cooldown
     /// (floors at ready) — a fixed-amount reduction for that slot only.
     pub entity_reduce_cooldown: Option<
-        unsafe extern "C" fn(
-            state: *mut c_void,
-            entity: EntityHandleV1,
-            slot: u32,
-            ticks: usize,
-        ) -> bool,
+        unsafe extern "C" fn(state: *mut c_void, entity: EntityHandleV1, slot: u32, ticks: usize) -> bool,
     >,
 }
 
@@ -539,11 +504,7 @@ pub struct ServiceVersionV1 {
 
 impl ServiceVersionV1 {
     pub const fn new(major: u32, minor: u32, patch: u32) -> Self {
-        Self {
-            major,
-            minor,
-            patch,
-        }
+        Self { major, minor, patch }
     }
 }
 
@@ -558,10 +519,7 @@ pub struct ModServiceV1 {
 }
 
 impl ModServiceV1 {
-    pub const NULL: Self = Self {
-        data: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { data: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()
@@ -618,8 +576,9 @@ pub struct SaveVtableV1 {
     pub can_write: Option<unsafe extern "C" fn(state: *const c_void) -> bool>,
     pub version: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
     pub set_version: Option<unsafe extern "C" fn(state: *mut c_void, version: usize) -> bool>,
-    pub contains_key:
-        Option<unsafe extern "C" fn(state: *const c_void, key: *const u8, key_len: usize) -> bool>,
+    pub contains_key: Option<
+        unsafe extern "C" fn(state: *const c_void, key: *const u8, key_len: usize) -> bool,
+    >,
     pub get: Option<
         unsafe extern "C" fn(
             state: *const c_void,
@@ -639,8 +598,9 @@ pub struct SaveVtableV1 {
             value_len: usize,
         ) -> bool,
     >,
-    pub remove:
-        Option<unsafe extern "C" fn(state: *mut c_void, key: *const u8, key_len: usize) -> bool>,
+    pub remove: Option<
+        unsafe extern "C" fn(state: *mut c_void, key: *const u8, key_len: usize) -> bool,
+    >,
     pub key_count: Option<unsafe extern "C" fn(state: *const c_void) -> usize>,
     pub key_at: Option<
         unsafe extern "C" fn(
@@ -651,6 +611,9 @@ pub struct SaveVtableV1 {
             out_len: *mut usize,
         ) -> bool,
     >,
+    /// 0 pending, 1 ready without this namespace, 2 ready with it. A non-null
+    /// output receives zero while pending or the current nonzero connection generation.
+    pub save_namespace_ready: Option<unsafe extern "C" fn(state: *const c_void, out_generation: *mut u64) -> u32>,
 }
 
 /// Client-side mod command/event messaging. Events are consumed by first
@@ -682,6 +645,10 @@ pub struct NetVtableV1 {
             out_payload_len: *mut usize,
         ) -> bool,
     >,
+    /// Queues a standard acceptance or decline for the specified club offer.
+    pub answer_manager_offer: Option<unsafe extern "C" fn(
+        state: *mut c_void, offer_index: usize, team_id: usize, created: i32, accept: bool,
+    ) -> bool>,
 }
 
 /// Management data read accessors. Only live inside an active game session
@@ -690,7 +657,8 @@ pub struct NetVtableV1 {
 #[repr(C)]
 pub struct DataVtableV1 {
     pub size: usize,
-    pub player_team_id: Option<unsafe extern "C" fn(state: *const c_void, out: *mut usize) -> bool>,
+    pub player_team_id:
+        Option<unsafe extern "C" fn(state: *const c_void, out: *mut usize) -> bool>,
     /// Writes up to `cap` team ids; returns the total count.
     pub team_ids:
         Option<unsafe extern "C" fn(state: *const c_void, out: *mut usize, cap: usize) -> usize>,
@@ -840,6 +808,15 @@ pub struct DataVtableV1 {
             out_len: *mut usize,
         ) -> bool,
     >,
+    /// Whether this client's current snapshot has completed its roster binding pass.
+    pub champion_roster_ready: Option<unsafe extern "C" fn(state: *const c_void) -> bool>,
+    // ---- ABI level 12 ----
+    // Career lists return the total count and write up to cap values.
+    pub manager_profiles: Option<unsafe extern "C" fn(state: *const c_void, out: *mut crate::ManagerProfileV1, cap: usize) -> usize>,
+    pub manager_offers: Option<unsafe extern "C" fn(state: *const c_void, out: *mut crate::ManagerOfferV1, cap: usize) -> usize>,
+    pub manager_changes: Option<unsafe extern "C" fn(state: *const c_void, out: *mut crate::ManagerChangeV1, cap: usize) -> usize>,
+    pub manager_pending_move: Option<unsafe extern "C" fn(state: *const c_void, out: *mut crate::ManagerMoveV1) -> bool>,
+    pub manager_renewal: Option<unsafe extern "C" fn(state: *const c_void, out: *mut crate::ManagerRenewalV1) -> bool>,
 }
 
 /// UI node query/mutation, handler registration, template spawn. Node paths
@@ -967,8 +944,9 @@ pub struct UiVtableV1 {
         ) -> bool,
     >,
     /// Removes the node at `path` (children included). False if absent.
-    pub remove_node:
-        Option<unsafe extern "C" fn(state: *mut c_void, path: *const u8, path_len: usize) -> bool>,
+    pub remove_node: Option<
+        unsafe extern "C" fn(state: *mut c_void, path: *const u8, path_len: usize) -> bool,
+    >,
     /// Registered runner name of the node at `path` ("label", "checkbox",
     /// ...; two-call output). True with an empty string when the node exists
     /// but its runner kind is not in the host registry.
@@ -1123,8 +1101,9 @@ pub struct SceneVtableV1 {
             out_len: *mut usize,
         ) -> bool,
     >,
-    pub new_game_set_manager_name:
-        Option<unsafe extern "C" fn(state: *mut c_void, name: *const u8, name_len: usize) -> bool>,
+    pub new_game_set_manager_name: Option<
+        unsafe extern "C" fn(state: *mut c_void, name: *const u8, name_len: usize) -> bool,
+    >,
     /// Reads a fragment of the new game's play-option document (mode, rules,
     /// champion pool, ...) as JSON.
     pub new_game_option_get_json: Option<

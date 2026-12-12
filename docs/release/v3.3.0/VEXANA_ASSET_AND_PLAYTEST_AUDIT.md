@@ -2,7 +2,7 @@
 
 The rollback is published v3.2.0 / internal build 1.1.204. The released Windows archive matched all 2,192 files from the full source, including the DLL. The checked localization candidate SHA-256 is `30ec49934baa8fe6766cfd6cb12e41864b9c30056991551fa97275b9517eac61`. Its only change is `text/champion.i18n`, byte-identical to the one-member source patch. The new project starts from that localized baseline.
 
-[Vexana Phase 0](https://app.notion.com/p/4269c01d37c98181b0fffcbd8a882c62) · [Roster localization audit](https://www.dropbox.com/preview/Shien%20Ken/MLBB_Heroes/04_docs/MLBB_Heroes_v3.2.0_Localization_Plan_and_Audit.md)
+Vexana Phase 0 · Roster localization audit
 
 ## Balance and timing
 

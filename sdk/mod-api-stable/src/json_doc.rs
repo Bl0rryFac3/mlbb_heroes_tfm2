@@ -55,10 +55,7 @@ impl StableJsonDoc<'_> {
         if raw.is_null() || (*raw).size < size_of::<JsonDocCtxV1>() {
             return None;
         }
-        Some(Self {
-            raw,
-            _marker: std::marker::PhantomData,
-        })
+        Some(Self { raw, _marker: std::marker::PhantomData })
     }
 
     fn table(&self) -> *const JsonDocVtableV1 {
@@ -72,29 +69,14 @@ impl StableJsonDoc<'_> {
     pub fn get_json(&self, path: &str) -> Option<String> {
         let f = slot!(self.table(), JsonDocVtableV1, get_json)?;
         let mut len = 0usize;
-        if !unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                std::ptr::null_mut(),
-                0,
-                &mut len,
-            )
-        } {
+        if !unsafe { f(self.state(), path.as_ptr(), path.len(), std::ptr::null_mut(), 0, &mut len) }
+        {
             return None;
         }
         let mut buf = vec![0u8; len];
         let mut full = 0usize;
         if !unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut full,
-            )
+            f(self.state(), path.as_ptr(), path.len(), buf.as_mut_ptr(), buf.len(), &mut full)
         } {
             return None;
         }
@@ -104,13 +86,7 @@ impl StableJsonDoc<'_> {
 
     pub fn set_json(&mut self, path: &str, json: &str) -> bool {
         slot!(self.table(), JsonDocVtableV1, set_json).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                json.as_ptr(),
-                json.len(),
-            )
+            f(self.state(), path.as_ptr(), path.len(), json.as_ptr(), json.len())
         })
     }
 
@@ -150,8 +126,9 @@ pub struct MapCustomizerVtableV1 {
     pub size: usize,
     pub destroy: Option<unsafe extern "C" fn(userdata: *mut c_void)>,
     /// `mode_kind` carries a [`crate::GameModeKindV1`] code.
-    pub customize:
-        Option<unsafe extern "C" fn(userdata: *mut c_void, mode_kind: u32, doc: *mut JsonDocCtxV1)>,
+    pub customize: Option<
+        unsafe extern "C" fn(userdata: *mut c_void, mode_kind: u32, doc: *mut JsonDocCtxV1),
+    >,
 }
 
 #[repr(C)]
@@ -162,10 +139,7 @@ pub struct MapCustomizerRegV1 {
 }
 
 impl MapCustomizerRegV1 {
-    pub const NULL: Self = Self {
-        userdata: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { userdata: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()

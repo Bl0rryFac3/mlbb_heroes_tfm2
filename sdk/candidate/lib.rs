@@ -16,6 +16,7 @@ mod layla;
 mod moskov;
 mod harley;
 mod hayabusa;
+mod paquito;
 mod nolan;
 mod roger;
 mod minotaur;
@@ -1052,37 +1053,6 @@ impl StableEffectType for CableDraw {
     }
 }
 
-fn cable_aim<'a>(
-    sim: &StableSim<'_>,
-    all: &'a [UnitSnap],
-    caster: &UnitSnap,
-    input: InputTargetV1,
-    flight: Option<&fanny_flight::Flight>,
-) -> Option<fanny_flight::CableAim<'a>> {
-    use fanny_flight::CableAim;
-    let prior = flight.and_then(fanny_flight::Flight::target);
-    let traveling = flight.and_then(fanny_flight::Flight::travel_goal).is_some();
-    if input.kind == InputTargetKindV1::Pos.code() {
-        let goal = (input.x as f64, input.y as f64);
-        if distance(caster.pos, goal) > SKILL2_RANGE {
-            return None;
-        }
-        let target = (!traveling)
-            .then(|| cable_goal_target(all, caster, goal, prior, |unit| {
-                is_unit_visible(sim, caster.team, unit)
-            }))
-            .flatten();
-        return Some(target.map_or(CableAim::Travel(goal), CableAim::Engage));
-    }
-    if traveling {
-        return None;
-    }
-    stock_target(sim, all, caster, input)
-        .filter(|target| prior.is_none_or(|id| id == target.id))
-        .filter(|target| distance(caster.pos, target.pos) <= SKILL2_RANGE)
-        .map(CableAim::Engage)
-}
-
 struct SteelCable;
 
 impl StableEffectType for SteelCable {
@@ -1101,14 +1071,51 @@ impl StableEffectType for SteelCable {
         let key = entity_key(sim, caster_id);
         let flight = fanny_flight::read(key);
         let grid = fanny_flight::grid(sim, flight.as_ref(), &all);
-        let Some(aim) = cable_aim(sim, &all, caster, input, flight.as_ref()) else {
-            return;
+        use fanny_flight::CableAim;
+        let prior = flight.as_ref().and_then(fanny_flight::Flight::target);
+        let traveling = flight.as_ref().and_then(fanny_flight::Flight::travel_goal).is_some();
+        let aim = if input.kind == InputTargetKindV1::Pos.code() {
+            let goal = (input.x as f64, input.y as f64);
+            if distance(caster.pos, goal) > SKILL2_RANGE {
+                return;
+            }
+            let target = if traveling {
+                None
+            } else {
+                cable_goal_target(&all, caster, goal, prior, |unit| {
+                    is_unit_visible(sim, caster.team, unit)
+                })
+            };
+            target.map_or(CableAim::Travel(goal), CableAim::Engage)
+        } else {
+            if traveling {
+                return;
+            }
+            let Some(target) = stock_target(sim, &all, caster, input)
+                .filter(|target| prior.is_none_or(|id| id == target.id))
+                .filter(|target| distance(caster.pos, target.pos) <= SKILL2_RANGE)
+            else { return; };
+            CableAim::Engage(target)
         };
-        let Some(anchor) = fanny_flight::planned_cast_anchor(
-            &grid, flight.as_ref(), &all, caster, aim, sim.tick(),
-        ) else { return; };
-        if !fanny_flight::launch(sim, key, flight, grid, caster_id, caster.pos, anchor, aim) {
+        let threat = match aim {
+            CableAim::Travel(goal) => retreat_threat(sim, &all, caster)
+                .filter(|enemy| distance(goal, enemy.pos) > distance(caster.pos, enemy.pos)),
+            CableAim::Engage(_) => None,
+        };
+        let anchor = if let (CableAim::Travel(goal), Some(threat)) = (aim, threat) {
+            let speed = sim.get_entity(caster_id).map_or(0, |u| u.stat().move_speed);
+            fanny_flight::escape_anchor(&grid, flight.as_ref(), &all, caster, goal, threat, sim.tick(), speed, 0)
+        } else {
+            fanny_flight::planned_cast_anchor(&grid, flight.as_ref(), &all, caster, aim, sim.tick())
+        };
+        let Some(anchor) = anchor else { return; };
+        if !fanny_flight::launch(sim, key, flight, grid, caster_id, caster.pos, anchor, aim, threat.is_some()) {
             return;
+        }
+        if let (CableAim::Travel(goal), Some(enemy)) = (aim, threat) {
+            wlog(format!("{} CABLE ESCAPE hp={}/{} from=({:.0},{:.0}) goal=({:.0},{:.0}) pursuer={} gap={:.0}",
+                sim_head(sim, caster_id), caster.hp, caster.max_hp, caster.pos.0, caster.pos.1,
+                goal.0, goal.1, enemy.id, distance(caster.pos, enemy.pos)));
         }
         let remaining_charges = caster.stack - 1;
         set_cable_charges(sim, caster_id, remaining_charges);
@@ -1132,10 +1139,23 @@ impl StableEffectType for SteelCable {
 
     }
 
-    // Steel Cable cannot promise damage or a straight dash toward the order.
-    // FannyCableAi checks wall routing before upgrading a stock movement order.
+    fn expected_damage(&self, caster_stat: &StatV1) -> (usize, usize) {
+        (
+            FLIGHT_TORNADO_FLAT + caster_stat.attack * FLIGHT_TORNADO_AD / 100,
+            0,
+        )
+    }
+
+    fn expected_move_distance(&self) -> Option<(usize, u64)> {
+        Some((28, CABLE_RANGE as u64))
+    }
+
     fn can_move(&self) -> bool {
         true
+    }
+
+    fn linear_move_speed(&self) -> Option<usize> {
+        Some(CABLE_SPEED as usize)
     }
 }
 
@@ -1358,20 +1378,21 @@ impl StablePassive for AirSuperiority {
             return;
         }
 
-        let movement = fanny_flight::advance(sim, entity_id, key, position);
-        let flying = movement.is_some();
+        let airborne = fanny_flight::advance(sim, entity_id, key, position);
+        let flying = airborne.is_some();
+        let here = airborne.unwrap_or(position);
         if flying && !self.was_flying {
             self.nearby_tornado_hits.clear();
         }
-        if let Some((from, here)) = movement {
-            let speed = distance(from, here);
+        if flying {
+            let speed = distance(position, here);
             if speed > 0.0 {
                 self.last_speed = speed;
                 let cooldown_ready = self
                     .last_tornado_tick
                     .is_none_or(|last| tick.saturating_sub(last) >= FLIGHT_TORNADO_COOLDOWN);
                 if play_tornado(
-                    sim, entity_id, from, here, team, speed, &mut self.nearby_tornado_hits, cooldown_ready
+                    sim, entity_id, position, here, team, speed, &mut self.nearby_tornado_hits, cooldown_ready
                 ) {
                     self.last_tornado_tick = Some(tick);
                 }
@@ -1397,48 +1418,30 @@ impl StablePassive for AirSuperiority {
 #[derive(Clone, Default)]
 struct FannyCableAi;
 
-fn stock_move_goal(base: InputV1) -> Option<(f64, f64)> {
-    (base.kind == InputKindV1::Move.code()).then_some((base.x as f64, base.y as f64))
+// Consult the stock retreat destination only when the current walking order
+// agrees with it. A local pathfinding corner and a farther waypoint can be
+// different coordinates on the same exit.
+fn retreat_destination(here: (f64, f64), step: (f64, f64), exit: (f64, f64)) -> Option<(f64, f64)> {
+    let local = (step.0 - here.0, step.1 - here.1);
+    let route = (exit.0 - here.0, exit.1 - here.1);
+    let a = distance(here, step);
+    let b = distance(here, exit);
+    if a < 1.0 || b < 1.0 || local.0 * route.0 + local.1 * route.1 < 0.8 * a * b {
+        return None;
+    }
+    Some(if b > a { exit } else { step })
 }
 
-fn guard_stock_cable(ctx: &mut StableAiContext<'_>, order: InputV1) -> Option<InputV1> {
-    let retreat = ctx.run_away_input() == Some(order);
-    let retreat_walk = if retreat {
-        ctx.run_away_without_skill_input()
-    } else {
-        None
-    };
-    let player = ctx.player_id();
-    let sim = ctx.sim()?;
-    let entity = sim.get_player(player)?.champion()?;
-    let id = entity.id();
-    let all = units(&sim);
-    let caster = all.iter().find(|unit| unit.id == id && unit.alive)?;
-    let flight = fanny_flight::read(entity_key_ro(&sim, id));
+fn retreat_threat<'a>(sim: &StableSim<'_>, all: &'a [UnitSnap], caster: &UnitSnap) -> Option<&'a UnitSnap> {
+    if caster.hp.saturating_mul(100) > caster.max_hp.saturating_mul(40) { return None; }
+    all.iter()
+        .filter(|u| u.alive && u.champion && u.team != caster.team
+            && distance(u.pos, caster.pos) <= 100_000.0 && is_unit_visible(sim, caster.team, u))
+        .min_by(|a,b| distance(a.pos,caster.pos).total_cmp(&distance(b.pos,caster.pos)).then(a.id.cmp(&b.id)))
+}
 
-    if caster.stack > 0 && !fanny_flight::blocked(&sim, id) {
-        if let Some(aim) = cable_aim(&sim, &all, caster, order.target, flight.as_ref()) {
-            let grid = fanny_flight::grid(&sim, flight.as_ref(), &all);
-            if fanny_flight::planned_anchor(&grid, flight.as_ref(), &all, caster, aim, sim.tick())
-                .is_some()
-            {
-                return None;
-            }
-        }
-    }
-
-    if let Some(walk) = retreat_walk {
-        return Some(walk);
-    }
-    let here = (world_u64(caster.pos.0), world_u64(caster.pos.1));
-    let goal = if retreat || flight.is_some() {
-        here
-    } else if order.target.kind == InputTargetKindV1::Pos.code() {
-        (order.target.x, order.target.y)
-    } else {
-        sim.get_entity(order.target.target_id).map_or(here, |target| target.pos())
-    };
-    Some(InputV1::move_to(goal.0, goal.1))
+fn stock_move_goal(base: InputV1) -> Option<(f64, f64)> {
+    (base.kind == InputKindV1::Move.code()).then_some((base.x as f64, base.y as f64))
 }
 
 impl StablePlayerAi for FannyCableAi {
@@ -1464,14 +1467,12 @@ impl StablePlayerAi for FannyCableAi {
         base_input: Option<InputV1>,
     ) -> Option<InputV1> {
         use fanny_flight::CableAim;
-        if let Some(order) = base_input.filter(|order| order.kind == InputKindV1::Skill2.code()) {
-            return guard_stock_cable(ctx, order);
-        }
         let stock_goal = match base_input {
             Some(input) => Some(stock_move_goal(input)?),
             None => None,
         };
-        let retreat = stock_goal.is_some() && ctx.run_away_without_skill_input() == base_input;
+        let retreat_walk = stock_goal.and_then(|_| ctx.run_away_without_skill_input()).and_then(stock_move_goal);
+        let retreat = stock_goal.is_some() && stock_goal == retreat_walk;
         let player = ctx.player_id();
         let candidate = {
             let sim = ctx.sim()?;
@@ -1490,6 +1491,19 @@ impl StablePlayerAi for FannyCableAi {
             }
             let all = units(&sim);
             let caster = all.iter().find(|unit| unit.id == id && unit.alive)?;
+            // Once a retreat hook has fired, a stale walk back toward the enemy
+            // must not send the next hook the other way. Re-evaluate the
+            // current retreat waypoint, threat, tower safety and travel time.
+            let committed_exit = flight.as_ref().and_then(fanny_flight::Flight::escape_goal);
+            let exit = stock_goal.zip(retreat_walk)
+                .and_then(|(step, helper)| retreat_destination(caster.pos, step, helper))
+                .or_else(|| retreat_destination(caster.pos, committed_exit?, retreat_walk?));
+            let escape = exit.and_then(|goal| {
+                let threat = retreat_threat(&sim, &all, caster)?;
+                (distance(goal, threat.pos) > distance(caster.pos, threat.pos)
+                    && cable_goal_target(&all, caster, goal, None, |u| is_unit_visible(&sim, caster.team, u)).is_none())
+                    .then_some((goal, threat))
+            });
             let prior = flight.as_ref().and_then(fanny_flight::Flight::target);
             let toward_target = prior
                 .filter(|_| !retreat)
@@ -1497,7 +1511,9 @@ impl StablePlayerAi for FannyCableAi {
                 .filter(|target| stock_goal.is_none_or(|goal| {
                     distance(goal, target.pos) + 6_000.0 < distance(caster.pos, target.pos)
                 }));
-            let (goal, aim) = if let Some(target) = toward_target {
+            let (goal, aim) = if let Some((goal, _)) = escape {
+                (goal, CableAim::Travel(goal))
+            } else if let Some(target) = toward_target {
                 (target.pos, CableAim::Engage(target))
             } else {
                 let goal = stock_goal.or_else(|| flight.as_ref()?.travel_goal())?;
@@ -1507,7 +1523,11 @@ impl StablePlayerAi for FannyCableAi {
                 return None;
             }
             let grid = fanny_flight::grid(&sim, flight.as_ref(), &all);
-            fanny_flight::planned_anchor(&grid, flight.as_ref(), &all, caster, aim, sim.tick())?;
+            if let Some((_, threat)) = escape {
+                fanny_flight::escape_anchor(&grid, flight.as_ref(), &all, caster, goal, threat, sim.tick(), entity.stat().move_speed, 1)?;
+            } else {
+                fanny_flight::planned_anchor(&grid, flight.as_ref(), &all, caster, aim, sim.tick())?;
+            }
             let point = InputTargetV1::pos(world_u64(goal.0), world_u64(goal.1));
             InputV1::action(InputKindV1::Skill2, point)
         };
@@ -1849,7 +1869,8 @@ fn init(host: &StableHost) -> StableMod {
         "=== MLBB Heroes {} loaded",
         env!("CARGO_PKG_VERSION")
     ));
-    wlog("=== Sun candidate loaded with Fanny stock-AI cable routing ===");
+    let game = host.game_version();
+    wlog(&format!("TFM2 {}.{}.{}; host ABI {}", game.major, game.minor, game.patch, host.abi_level()));
     wlog("[HANABI v5] Petal projectile owner-team fix active; use per-origin PETAL_SPAWN/PETAL_HIT traces to verify in match.");
     host.log(
         LogLevel::Info,
@@ -1873,6 +1894,7 @@ fn init(host: &StableHost) -> StableMod {
     moskov::register(&mut module);
     harley::register(&mut module);
     hayabusa::register(&mut module);
+    paquito::register(&mut module);
     nolan::register(&mut module);
     roger::register(&mut module);
     nana::register(&mut module);
@@ -1926,7 +1948,521 @@ fn init(host: &StableHost) -> StableMod {
     module
 }
 
-declare_stable_mod!(init, requires = 10);
+declare_stable_mod!(init, requires = 13);
+
+// These exercise restored v3.1 production code through mocked host callbacks.
+// Newer escape/jitter assertions were retired together with those reverted features.
+// This suite does not establish observed gameplay or improved escape behavior.
+#[cfg(test)]
+mod fanny_reference_regression {
+    use super::*;
+    use std::{ffi::c_void, mem::size_of};
+
+    static TEST_SEED: AtomicU64 = AtomicU64::new(800_000);
+
+    struct Host {
+        now: usize,
+        seed: u64,
+        actors: Vec<UnitSnap>,
+        buffs: Vec<BuffV1>,
+        retreat: Option<InputV1>,
+        retreat_walk: Option<InputV1>,
+        cooldown: CooldownV1,
+        hidden: bool,
+        reject_cable: bool,
+        cc: Option<CcV1>,
+        damage: Vec<(usize, usize)>,
+    }
+
+    impl Host {
+        fn new() -> Self {
+            let seed = TEST_SEED.fetch_add(1, Ordering::Relaxed);
+            let caster = UnitSnap {
+                id: 1, pos: (310_000.0, 64_000.0), team: 1, alive: true,
+                targetable: true, champion: true, tower: false, monster: false,
+                radius: 8_000.0, hp: 200, max_hp: 750, stack: 10,
+            };
+            let pursuer = UnitSnap { id: 2, pos: (270_000.0, 64_000.0), team: 2, ..caster.clone() };
+            let target = UnitSnap { id: 3, pos: (780_000.0, 64_000.0), team: 2, ..caster.clone() };
+            let walk = InputV1::move_to(700_000, 64_000);
+            Self {
+                now: 1, seed, actors: vec![caster, pursuer, target],
+                buffs: vec![BuffV1::named(&format!("{SIM_COPY_PREFIX}{seed}"))],
+                retreat: Some(walk), retreat_walk: Some(walk),
+                cooldown: CooldownV1 { unlocked: true, charges: 1, ..CooldownV1::default() },
+                hidden: false, reject_cable: false, cc: None, damage: Vec::new(),
+            }
+        }
+
+        fn table() -> SimVtableV1 {
+            let mut t: SimVtableV1 = unsafe { std::mem::zeroed() };
+            t.size = size_of::<SimVtableV1>();
+            t.tick = Some(tick);
+            t.seed = Some(seed);
+            t.entity_count = Some(count);
+            t.entity_at = Some(at);
+            t.entity_is_valid = Some(valid);
+            t.entity_pos = Some(pos);
+            t.entity_stat = Some(stat);
+            t.entity_hp = Some(hp);
+            t.entity_team = Some(team);
+            t.entity_level = Some(level);
+            t.entity_is_alive = Some(alive);
+            t.entity_is_champion = Some(champion);
+            t.entity_is_tower = Some(tower);
+            t.entity_is_targetable = Some(targetable);
+            t.entity_buff_count = Some(buff_count);
+            t.entity_buff_at = Some(buff_at);
+            t.entity_cc_count = Some(cc_count);
+            t.entity_cc_at = Some(cc_at);
+            t.add_buff = Some(add_buff);
+            t.entity_remove_buff = Some(remove_buff);
+            t.entity_set_base_stat = Some(set_stat);
+            t.entity_set_pos = Some(set_pos);
+            t.entity_cooldown = Some(cooldown);
+            t.player_is_valid = Some(player_valid);
+            t.player_champion = Some(player_champion);
+            t.is_visible = Some(visible);
+            t.apply_cc = Some(apply_cc);
+            t.deal_damage = Some(damage);
+            t
+        }
+
+        fn sim<T>(&mut self, f: impl FnOnce(&mut StableSim<'_>) -> T) -> T {
+            let table = Self::table();
+            let mut raw = SimCtxV1 {
+                size: size_of::<SimCtxV1>(), sim: &table, frame: std::ptr::null(),
+                state: self as *mut _ as *mut c_void,
+            };
+            f(&mut unsafe { StableSim::from_raw(&mut raw).unwrap() })
+        }
+
+        fn ai(&mut self, base: Option<InputV1>) -> Option<InputV1> {
+            let sim = Self::table();
+            let mut table: AiVtableV1 = unsafe { std::mem::zeroed() };
+            table.size = size_of::<AiVtableV1>();
+            table.player_id = Some(ai_player);
+            table.is_valid_input = Some(ai_valid);
+            table.run_away_input = Some(retreat);
+            table.run_away_without_skill_input = Some(retreat_walk);
+            let mut raw = AiCtxV1 {
+                size: size_of::<AiCtxV1>(), vtable: &table,
+                state: self as *mut _ as *mut c_void, sim: &sim,
+                sim_state: self as *mut _ as *mut c_void,
+            };
+            FannyCableAi.think(&mut unsafe { StableAiContext::from_raw(&mut raw).unwrap() }, base)
+        }
+
+        fn flight(&mut self) -> Option<fanny_flight::Flight> {
+            self.sim(|sim| fanny_flight::read(entity_key_ro(sim, 1)))
+        }
+
+        fn cast_cable(&mut self, order: InputV1) {
+            assert_eq!(order.kind, InputKindV1::Skill2.code());
+            assert_eq!(order.target.kind, InputTargetKindV1::Pos.code(), "Steel Cable is a Position action");
+            assert!(unsafe { ai_valid(self as *const _ as *const c_void, &order) });
+            // Model the declared Position boundary: only its actual world
+            // point survives, not spare fields or an AI-side intent cache.
+            let delivered = InputTargetV1::pos(order.target.x, order.target.y);
+            self.sim(|sim| SteelCable.apply(sim, 0, 1, delivered));
+        }
+
+        fn advance(&mut self) -> Option<((f64, f64), (f64, f64))> {
+            self.sim(|sim| {
+                let here = sim.get_entity(1).unwrap().pos();
+                let from = (here.0 as f64, here.1 as f64);
+                fanny_flight::advance(sim, 1, entity_key_ro(sim, 1), from).map(|to| (from, to))
+            })
+        }
+    }
+
+    unsafe fn host<'a>(p: *const c_void) -> &'a Host { &*(p as *const Host) }
+    unsafe fn host_mut<'a>(p: *mut c_void) -> &'a mut Host { &mut *(p as *mut Host) }
+    unsafe fn actor<'a>(p: *const c_void, id: EntityHandleV1) -> &'a UnitSnap {
+        &host(p).actors[id.id().unwrap() - 1]
+    }
+    unsafe extern "C" fn tick(p: *const c_void) -> usize { host(p).now }
+    unsafe extern "C" fn seed(p: *const c_void) -> u64 { host(p).seed }
+    unsafe extern "C" fn count(p: *const c_void) -> usize { host(p).actors.len() }
+    unsafe extern "C" fn at(_: *const c_void, i: usize) -> EntityHandleV1 { EntityHandleV1::from_id(i + 1) }
+    unsafe extern "C" fn valid(p: *const c_void, id: EntityHandleV1) -> bool {
+        id.id().is_some_and(|id| id > 0 && id <= host(p).actors.len())
+    }
+    unsafe extern "C" fn pos(p: *const c_void, id: EntityHandleV1, x: *mut u64, y: *mut u64) -> bool {
+        let a = actor(p, id); *x = world_u64(a.pos.0); *y = world_u64(a.pos.1); true
+    }
+    unsafe extern "C" fn stat(p: *const c_void, id: EntityHandleV1, out: *mut StatV1) -> bool {
+        *out = fanny_base_stat(3, actor(p, id).stack); true
+    }
+    unsafe extern "C" fn hp(p: *const c_void, id: EntityHandleV1, hp: *mut usize, max: *mut usize) -> bool {
+        let a = actor(p, id); *hp = a.hp; *max = a.max_hp; true
+    }
+    unsafe extern "C" fn team(p: *const c_void, id: EntityHandleV1) -> usize { actor(p, id).team }
+    unsafe extern "C" fn level(_: *const c_void, _: EntityHandleV1) -> usize { 3 }
+    unsafe extern "C" fn alive(p: *const c_void, id: EntityHandleV1) -> bool { actor(p, id).alive }
+    unsafe extern "C" fn champion(p: *const c_void, id: EntityHandleV1) -> bool { actor(p, id).champion }
+    unsafe extern "C" fn tower(p: *const c_void, id: EntityHandleV1) -> bool { actor(p, id).tower }
+    unsafe extern "C" fn targetable(p: *const c_void, id: EntityHandleV1) -> bool { actor(p, id).targetable }
+    unsafe extern "C" fn visible(p: *const c_void, _: usize, _: usize) -> bool { !host(p).hidden }
+    unsafe extern "C" fn buff_count(p: *const c_void, id: EntityHandleV1) -> usize {
+        if id.id() == Some(1) { host(p).buffs.len() } else { 0 }
+    }
+    unsafe extern "C" fn buff_at(p: *const c_void, _: EntityHandleV1, i: usize, out: *mut BuffV1) -> bool {
+        if let Some(buff) = host(p).buffs.get(i) { *out = *buff; true } else { false }
+    }
+    unsafe extern "C" fn cc_count(p: *const c_void, id: EntityHandleV1) -> usize {
+        usize::from(id.id() == Some(1) && host(p).cc.is_some())
+    }
+    unsafe extern "C" fn cc_at(p: *const c_void, _: EntityHandleV1, _: usize, out: *mut CcV1) -> bool {
+        if let Some(cc) = host(p).cc { *out = cc; true } else { false }
+    }
+    unsafe extern "C" fn add_buff(p: *mut c_void, target: usize, buff: *const BuffV1) {
+        if target == 1 { host_mut(p).buffs.push(*buff); }
+    }
+    unsafe extern "C" fn remove_buff(p: *mut c_void, id: EntityHandleV1, name: *const u8, len: usize) -> usize {
+        if id.id() != Some(1) { return 0; }
+        let name = std::str::from_utf8(std::slice::from_raw_parts(name, len)).unwrap();
+        let h = host_mut(p); let before = h.buffs.len();
+        h.buffs.retain(|buff| buff.name() != name); before - h.buffs.len()
+    }
+    unsafe extern "C" fn set_stat(p: *mut c_void, id: EntityHandleV1, stat: *const StatV1) -> bool {
+        host_mut(p).actors[id.id().unwrap() - 1].stack = (*stat).stack; true
+    }
+    unsafe extern "C" fn set_pos(p: *mut c_void, id: EntityHandleV1, x: u64, y: u64) -> bool {
+        host_mut(p).actors[id.id().unwrap() - 1].pos = (x as f64, y as f64); true
+    }
+    unsafe extern "C" fn cooldown(p: *const c_void, _: EntityHandleV1, _: u32, out: *mut CooldownV1) -> bool {
+        *out = host(p).cooldown; true
+    }
+    unsafe extern "C" fn player_valid(_: *const c_void, _: PlayerHandleV1) -> bool { true }
+    unsafe extern "C" fn player_champion(_: *const c_void, _: PlayerHandleV1) -> EntityHandleV1 { EntityHandleV1::from_id(1) }
+    unsafe extern "C" fn ai_player(_: *const c_void) -> usize { 0 }
+    unsafe extern "C" fn ai_valid(p: *const c_void, input: *const InputV1) -> bool {
+        !((*input).kind == InputKindV1::Skill2.code()
+            && (host(p).reject_cable
+                || (*input).target.kind != InputTargetKindV1::Pos.code()))
+    }
+    unsafe extern "C" fn retreat(p: *mut c_void, out: *mut InputV1) -> bool {
+        if let Some(order) = host(p).retreat { *out = order; true } else { false }
+    }
+    unsafe extern "C" fn retreat_walk(p: *mut c_void, out: *mut InputV1) -> bool {
+        if let Some(order) = host(p).retreat_walk { *out = order; true } else { false }
+    }
+    unsafe extern "C" fn apply_cc(p: *mut c_void, id: usize, cc: *const CcV1) {
+        if id == 1 { host_mut(p).cc = Some(*cc); }
+    }
+    unsafe extern "C" fn damage(p: *mut c_void, _: usize, target: usize, ad: usize, ap: usize, _: u32) {
+        host_mut(p).damage.push((target, ad + ap));
+    }
+
+    #[test]
+    fn a_retreat_during_an_engage_can_redirect_before_landing() {
+        // The opponent approaches across the lane during the first pull.
+        let mut h = Host::new();
+        h.actors[0].pos = (180_000.0, 780_000.0);
+        h.actors[0].hp = 750;
+        h.actors[1].alive = false;
+        h.actors[2].pos = (780_000.0, 180_000.0);
+        h.cast_cable(InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 180_000)));
+        let mut redirected = false;
+        for now in 2..100 {
+            h.now = now;
+            if h.advance().is_none() { break; }
+            if now < 12 { continue; }
+            h.actors[0].hp = 150;
+            h.actors[1].alive = true;
+            h.actors[1].pos = (165_012.0, 784_239.0);
+            let exit = InputV1::move_to(395_012, 784_239);
+            h.retreat_walk = Some(exit);
+            if let Some(action) = h.ai(Some(exit)) {
+                h.cast_cable(action);
+                let flight = h.flight().unwrap();
+                assert_eq!(flight.target(), None);
+                assert_eq!(flight.escape_goal(), Some((395_012.0, 784_239.0)));
+                assert_eq!(h.actors[0].stack, 8);
+                redirected = true;
+                break;
+            }
+        }
+        assert!(redirected, "expected a legal retreat redirect before the first flight ended");
+    }
+
+    #[test]
+    fn short_retreat_step_uses_a_safe_longer_exit() {
+        let mut h = Host::new();
+        h.now = 4;
+        h.actors[2].alive = false;
+        let step = InputV1::move_to(322_000, 64_000);
+        let cmd = h.ai(Some(step)).expect("safe wall beyond the short stock waypoint");
+        h.cast_cable(cmd);
+        let flight = h.flight().expect("accepted route launched");
+        assert_eq!(flight.target(), None);
+        let start = h.actors[0].pos;
+        let threat = h.actors[1].pos;
+        let first = h.now;
+        while h.now < first + 125 {
+            h.now += 1;
+            if h.advance().is_none() { break }
+        }
+        let gain = distance(h.actors[0].pos, threat) - distance(start, threat);
+        let walk = fanny_base_stat(3, 0).move_speed * (h.now - first + 1);
+        eprintln!("escape start={start:?} end={:?} ticks={} separation_gain={gain:.0} walk_budget={walk}", h.actors[0].pos, h.now - first);
+        assert!(gain > walk as f64);
+        assert!(h.flight().is_none());
+    }
+
+    #[test]
+    fn retreat_preserves_walking_when_charge_or_clearance_is_missing() {
+        let mut h = Host::new();
+        h.now = 4;
+        let step = InputV1::move_to(322_000, 64_000);
+        h.actors[0].stack = 0;
+        assert_eq!(h.ai(Some(step)), None);
+        h.actors[0].stack = 10;
+        h.actors[2].tower = true;
+        h.actors[2].champion = false;
+        h.actors[2].pos = (335_000.0, 64_000.0);
+        assert_eq!(h.ai(Some(step)), None);
+    }
+
+    #[test]
+    fn stock_cable_is_not_replaced_by_a_stationary_move_when_a_preview_rejects_it() {
+        let mut h = Host::new();
+        let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(330_000, 64_000));
+        h.retreat = Some(stock);
+        h.retreat_walk = None;
+        assert!(h.cooldown.unlocked && h.cooldown.remaining == 0);
+        assert_eq!(h.actors[0].stack, 10);
+        assert!(unsafe { ai_valid(&h as *const _ as *const c_void, &stock) });
+        let overridden = h.ai(Some(stock));
+        eprintln!("MOCK-HOST stock={stock:?} ready=true charges=10 caster={:?} override={overridden:?}", h.actors[0].pos);
+        // The exact v3.1 AI leaves every existing skill action to the host.
+        // This does not assert the short escape itself has a valid wall route;
+        // it pins the later adapter's harmful replacement with Move(here).
+        assert_eq!(overridden, None, "preserve the host skill instead of overriding it with a stationary Move");
+    }
+
+    #[test]
+    fn steel_cable_exports_v310_combat_evaluation_metadata() {
+        // Exercise the same native-effect ABI the host queries. Other AI
+        // tests begin after the stock action was chosen, so they cannot catch
+        // a cable that accidentally advertises no damage or movement.
+        let mut module = StableMod::new(MOD_ID);
+        module.add_native_effect("mlbb_heroes:cable", SteelCable);
+        let export = module.into_export_raw();
+        let (damage, movement, speed, can_move) = unsafe {
+            let effect = (*(*export).native_effects_ptr).effect;
+            let table = &*effect.vtable;
+            let damage = [40, 200].map(|attack| {
+                let stat = StatV1 { attack, ..StatV1::default() };
+                let (mut ad, mut ap) = (usize::MAX, usize::MAX);
+                table.expected_damage.unwrap()(effect.userdata, &stat, &mut ad, &mut ap);
+                (ad, ap)
+            });
+            let (mut ticks, mut distance) = (0, 0);
+            let movement = table.expected_move_distance.unwrap()(
+                effect.userdata, &mut ticks, &mut distance,
+            ).then_some((ticks, distance));
+            let mut speed = 0;
+            let speed = table.linear_move_speed.unwrap()(effect.userdata, &mut speed).then_some(speed);
+            let can_move = table.can_move.unwrap()(effect.userdata);
+            table.destroy.unwrap()(effect.userdata);
+            (*export).destroy.unwrap()(export);
+            (damage, movement, speed, can_move)
+        };
+        eprintln!("SteelCable host ABI: damage={damage:?} movement={movement:?} speed={speed:?} can_move={can_move}");
+        assert_eq!(damage, [(82, 0), (218, 0)], "retain v3.1.0's automatic Tornado value for stock combat AI");
+        assert_eq!(movement, Some((28, 165_000)), "retain v3.1.0's cable movement estimate");
+        assert_eq!(speed, Some(5_200));
+        assert!(can_move);
+    }
+
+    #[test]
+    fn low_hp_does_not_override_explicit_attack_skill_ultimate_or_recall() {
+        let mut h = Host::new();
+        for kind in [InputKindV1::Attack, InputKindV1::Skill, InputKindV1::Ult] {
+            assert_eq!(h.ai(Some(InputV1::action(kind, InputTargetV1::target(2)))), None);
+        }
+        assert_eq!(h.ai(Some(InputV1::return_home())), None);
+    }
+
+    #[test]
+    fn an_accepted_stock_move_to_an_enemy_starts_an_engage_flight() {
+        let mut h = Host::new();
+        h.now = 4; // Ordinary grounded movement keeps the existing search cadence.
+        h.actors[0].hp = 750;
+        let action = h.ai(Some(InputV1::move_to(780_000, 64_000)))
+            .expect("a useful initial engage still upgrades the stock Move");
+        assert_eq!(action.target, InputTargetV1::pos(780_000, 64_000));
+        h.cast_cable(action);
+        let flight = h.flight().unwrap();
+        assert_eq!(flight.target(), Some(3));
+        assert_eq!(flight.travel_goal(), None);
+    }
+
+    #[test]
+    fn position_only_host_keeps_two_and_three_cable_engages_airborne() {
+        for required_casts in [2, 3] {
+            let mut h = Host::new();
+            h.actors[0].hp = 750;
+            h.actors[0].pos = (180_000.0, 780_000.0);
+            h.actors[1].alive = false;
+            h.actors[2].pos = (780_000.0, 180_000.0);
+            h.retreat = None;
+            h.retreat_walk = None;
+            let mut queued: Option<(usize, InputV1)> = None;
+            let mut casts = 0;
+            let mut headings = Vec::new();
+            let mut fire_ticks = Vec::new();
+            let mut turn_ticks = Vec::new();
+            for now in 0..120 {
+                h.now = now;
+                h.cooldown.remaining = h.cooldown.remaining.saturating_sub(1);
+                if let Some((_, action)) = queued.take().filter(|(when, _)| *when == now) {
+                    let before = h.actors[0].stack;
+                    h.cast_cable(action);
+                    assert_eq!(h.actors[0].stack, before - 1, "an accepted cast must fire exactly one cable");
+                    casts += 1;
+                    fire_ticks.push(now);
+                    assert_eq!(h.flight().unwrap().target(), Some(3));
+                }
+                if let Some((from, to)) = h.advance() {
+                    let length = distance(from, to);
+                    if length > 1.0 {
+                        let heading = ((to.0 - from.0) / length, (to.1 - from.1) / length);
+                        if headings.last().is_none_or(|last| distance(*last, heading) > 0.001) {
+                            headings.push(heading);
+                            turn_ticks.push(now);
+                        }
+                    }
+                } else if casts > 0 {
+                    panic!("landed before {required_casts} latches; casts={casts}, headings={headings:?}, fire_ticks={fire_ticks:?}");
+                }
+                if casts == required_casts && headings.len() == required_casts {
+                    assert_eq!(h.actors[0].stack, 10 - required_casts);
+                    assert!(h.flight().is_some());
+                    assert!(fire_ticks.windows(2).all(|pair| pair[1] - pair[0] >= 6));
+                    break;
+                }
+                if casts < required_casts && queued.is_none() {
+                    let action = if casts == 0 {
+                        // A stock positional attack uses the combat route
+                        // gate; initial movement has its separate test above.
+                        let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 180_000));
+                        Some(h.ai(Some(stock)).unwrap_or(stock))
+                    } else {
+                        h.ai(Some(InputV1::move_to(780_000, 180_000)))
+                    };
+                    if let Some(action) = action {
+                        assert_eq!(action.kind, InputKindV1::Skill2.code());
+                        assert_eq!(action.target, InputTargetV1::pos(780_000, 180_000));
+                        // Model the data action's one-tick effect delay and
+                        // six-tick cooldown, using the real AI and effect.
+                        queued = Some((now + 1, action));
+                        h.cooldown.remaining = 6;
+                    }
+                }
+            }
+            let mut landed = None;
+            let mut now = h.now;
+            for _ in 0..130 {
+                now += 1;
+                h.now = now;
+                if h.advance().is_none() { landed = Some(now); break; }
+            }
+            eprintln!("CHAIN {casts}: fires={fire_ticks:?} pulls={turn_ticks:?} landed={landed:?}");
+            assert!(landed.is_some());
+            assert_eq!(casts, required_casts, "the real AI must offer the legal recasts");
+            assert_eq!(headings.len(), required_casts, "each cable must produce its distinct pull before landing");
+        }
+    }
+
+    #[test]
+    fn ordinary_walking_resumes_immediately_after_a_positional_cable_lands() {
+        let mut h = Host::new();
+        h.actors[0].hp = 750;
+        h.retreat = None;
+        h.retreat_walk = None;
+        let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 64_000));
+        let action = h.ai(Some(stock)).unwrap_or(stock);
+        h.cast_cable(action);
+        let mut landed = false;
+        for now in 2..130 {
+            h.now = now;
+            if h.advance().is_none() {
+                landed = true;
+                break;
+            }
+        }
+        assert!(landed);
+        assert!(h.flight().is_none());
+        let start = h.actors[0].pos;
+        let walk = InputV1::move_to(world_u64(start.0 + 10_000.0), world_u64(start.1));
+        assert_eq!(h.ai(Some(walk)), None, "a short level-three ground walk remains the stock move");
+        h.actors[0].pos.0 += 1_000.0;
+        h.now += 1;
+        assert!(h.advance().is_none());
+        assert_eq!(h.actors[0].pos, (start.0 + 1_000.0, start.1), "an ended flight cannot snap walking back");
+    }
+
+    #[test]
+    fn stock_positional_engage_is_preserved_when_the_host_rejects_target_inputs() {
+        let mut h = Host::new();
+        h.actors[0].hp = 750;
+        let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 64_000));
+        assert_eq!(h.ai(Some(stock)), None, "a legal positional stock cast stays intact");
+        h.cast_cable(stock);
+        assert_eq!(h.flight().unwrap().target(), Some(3));
+        assert_eq!(h.actors[0].stack, 9);
+    }
+
+    #[test]
+    fn tornado_contact_during_a_cable_keeps_the_flight_and_existing_charge_refund() {
+        let mut h = Host::new();
+        h.now = 0;
+        h.actors[0].hp = 750;
+        h.cast_cable(InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 64_000)));
+        assert_eq!(h.actors[0].stack, 9);
+        let mut passive = AirSuperiority::default();
+        for now in 1..30 {
+            h.now = now;
+            h.sim(|sim| passive.on_update(sim, 0, 0, 1));
+            if h.damage.iter().any(|(target, amount)| *target == 2 && *amount > 0) {
+                assert!(h.flight().is_some(), "the automatic Tornado hit must not cancel the cable");
+                assert_eq!(h.actors[0].stack, 10, "the existing champion-hit refund is preserved");
+                return;
+            }
+        }
+        panic!("the production flight passive did not hit the nearby champion");
+    }
+
+    #[test]
+    fn cut_throat_ends_its_old_flight_and_permits_a_fresh_cable_exit() {
+        let mut h = Host::new();
+        h.actors[0].hp = 750;
+        h.cast_cable(InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 64_000)));
+        assert!(h.flight().is_some());
+        h.actors[1].pos = (350_000.0, 64_000.0);
+        h.actors[2].pos = (340_000.0, 64_000.0);
+        h.sim(|sim| CutThroat.apply(sim, 0, 1, InputTargetV1::target(3)));
+        assert!(h.flight().is_none());
+        let movement = h.cc.take().expect("Cut Throat owns the movement until its dash finishes");
+        assert_eq!(movement.kind, CcKindV1::ForceMove.code());
+        h.actors[0].pos.0 += movement.dx as f64;
+        h.actors[0].pos.1 += movement.dy as f64;
+        h.now += movement.tick as usize;
+        h.sim(|sim| CutThroatHit.apply(sim, 0, 1, InputTargetV1::target(3)));
+        assert!(!h.damage.is_empty());
+        let before = h.actors[0].stack;
+        h.actors[0].hp = 200;
+        h.cast_cable(InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(180_000, 64_000)));
+        let exit = h.flight().expect("a remaining charge can start the safe exit after the ultimate");
+        assert_eq!(exit.target(), None);
+        assert_eq!(exit.travel_goal(), Some((180_000.0, 64_000.0)));
+        assert_eq!(h.actors[0].stack, before - 1);
+    }
+
+}
 
 #[cfg(test)]
 mod tests {

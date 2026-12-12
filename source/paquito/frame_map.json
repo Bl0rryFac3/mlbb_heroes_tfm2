@@ -1,0 +1,255 @@
+{
+  "source_facing": "right",
+  "body_pivot": [
+    48,
+    67
+  ],
+  "timing_ticks": {
+    "basic_contact": 8,
+    "s1_contact": 8,
+    "s2_travel": [
+      4,
+      12
+    ],
+    "r_elbow": 6,
+    "r_finish": 14,
+    "r_recoil": [
+      16,
+      22
+    ]
+  },
+  "paquito-idle": {
+    "sha256": "a8cecf4a726cd77446716f05b366c8a469108a7e19b71d79b0601788ccbd92f8",
+    "sheet": [
+      96,
+      135
+    ],
+    "cell": [
+      32,
+      45
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "paquito-walk": {
+    "sha256": "424ccfd6b26a138c279d078af7db8feb61b168ffd517edf92f134b9a85b06014",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "paquito-basicattack": {
+    "sha256": "bd9aa797a0844f36cfa5cbb4c36566aecac1c4e3a183b0cc7879fd20a580a661",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "paquito--hit": {
+    "sha256": "de4ba59dc9569322d9e7a10278c7ed3a0f93a124ae1d207e8a1ea488cf08923c",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "paquito-death": {
+    "sha256": "99cfebdeb635da65988317174e7060fcda01eb8343bdef906a3fee124f012a45",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "paquito-skill1": {
+    "sha256": "cd9238f26234de18850662dbc5800b12053115cb9ab3a8fd90446e280e9d6df6",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "paquito-skill1enchanced": {
+    "sha256": "d6e59177fcd34d2f919f8a566504daee2b8b2a4d0166697a62b46bc11be511ff",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "paquito-skill2": {
+    "sha256": "d5fd3fa485f2c79bc4fe5e4636f0357e422e3d7e43a4475b4b0f05756ae53a2a",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "paquito-ult": {
+    "sha256": "40ec2f025a18a88ff1882cb4fb78d1d3374c14e08979af3bc858431f17869492",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "paquito-ultenhanced": {
+    "sha256": "a7cdc42026c674a32259b73364f0b360e5ea2628b086783405df94ca6ef9a5b8",
+    "sheet": [
+      288,
+      288
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 13,
+    "blank": 3
+  },
+  "paquito-skill2normal": {
+    "sha256": "fe7c3f0a2bb061cf9e144282fd1ad71e97384b2f7867b165e8e2b19a39d36791",
+    "sheet": [
+      32,
+      45
+    ],
+    "cell": [
+      32,
+      45
+    ],
+    "occupied": 1,
+    "blank": 0
+  },
+  "01_champ_stance_ready": {
+    "sha256": "f27c20077408eda0af64208fde096c9338c470e4fc6af5b7b7405f916d62e1b8",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 7,
+    "blank": 2
+  },
+  "02_heavy_left_punch_contact": {
+    "sha256": "a1ae0a198233cf5ef198a2a0cd92bef26d49298577279e97e5753745b63d8176",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "03_heavy_left_punch_shield": {
+    "sha256": "1bb3138e65db5bb234ad81d2cfe9fdb94a2bce60276a4b70c7663aecbbaf588f",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "04_jab_travel": {
+    "sha256": "1a9ce83325d23d938eb0710401ea4bc7085c54e7bc696813e73250333000738b",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 8,
+    "blank": 1
+  },
+  "05_knockout_elbow": {
+    "sha256": "0db79ea7b834fcc6fe90b34683a7bf9e0e36ba9eec99e94553a048038a5e1936",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "06_knockout_haymaker": {
+    "sha256": "d79950953498da49a53f3daa92a575f903e7f68384b05688be78c1578ad881b6",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 9,
+    "blank": 0
+  },
+  "07_knockout_uppercut": {
+    "sha256": "2d78d9c98035359367178618a752d87f225c579e5edd18bf11483d100734ee0a",
+    "sheet": [
+      216,
+      216
+    ],
+    "cell": [
+      72,
+      72
+    ],
+    "occupied": 8,
+    "blank": 1
+  }
+}

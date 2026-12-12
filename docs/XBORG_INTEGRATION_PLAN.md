@@ -2,7 +2,7 @@
 
 Start from the owner-confirmed **MLBB Heroes 1.1.197** source and Windows package. Build the X.Borg candidate separately as **1.1.198**, hero 31. The previous archive is the rollback and regression reference. Use the Phase 0 numbers and rules, the owner’s animation brief, and the actual Dropbox sheets. Run Windows acceptance on TFM2 0.7.4.
 
-[Phase 0 kit and balance](https://app.notion.com/p/4239c01d37c98167b6eece635040d087) · [Owner motion brief](https://app.notion.com/p/4239c01d37c981f388a6d97b805c9a6a) · [Owner asset folder](https://www.dropbox.com/scl/fo/bmuwdhxqfujknvfeow2fo/AP-JqKJJRiV7iVVsZgJ3qF8?rlkey=jtmdq7zo4xjhtyrbvz7yxe9c8&dl=0) · [1.1.197 source and SDK](https://www.dropbox.com/preview/Shien%20Ken/MLBB_Heroes/02_full_source/MLBB_Heroes_TFM2_v1.1.197_v30_full_source_with_SDK_Balmond.zip)
+Phase 0 kit and balance · Owner motion brief · Owner asset folder · 1.1.197 source and SDK
 
 ## 1. Establish the art source and frame map
 

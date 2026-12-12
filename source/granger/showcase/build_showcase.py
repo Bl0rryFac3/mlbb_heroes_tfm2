@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import argparse, math, json, hashlib, subprocess
 OUT=Path(__file__).resolve().parent
-ROOT=OUT/'assets' if (OUT/'assets').exists() else Path('/workspace/work/granger_release_v250')
+ROOT=OUT/'assets'
 W,H,FPS=800,450,20;GROUND=318;SCALE=2.5
 WHITE='#eeeaf0';MUTED='#b2a6b6';GOLD='#ffcb79';RED='#fa7188';BLUE='#8abed3';INK='#11121e'
 FONTDIR=OUT/'fonts' if (OUT/'fonts').exists() else Path('/usr/share/fonts/truetype/dejavu')

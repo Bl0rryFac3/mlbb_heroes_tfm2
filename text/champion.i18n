@@ -344,6 +344,14 @@
         "skill": "<#5ad0e6ff>Ninjutsu: Phantom Shuriken<> — Throws three returning shuriken, each dealing <#ff9028ff>72 + 60% AD<> physical damage. Later hits deal <#ffb900ff>30%<> damage to the same target, or <#ffb900ff>50%<> to jungle monsters. Hits that remove HP slow by <#ffb900ff>30%<> for <#ffb900ff>1.2s<> and restore 10 Energy against champions or jungle monsters. Grants <#ffb900ff>3%<> Spell Vamp. Costs 30 Energy. Cooldown <#ffb900ff>4.5s<>.",
         "skill2": "<#5ad0e6ff>Ninjutsu: Quad Shadow<> — Dashes until he hits an enemy champion or reaches the end of the dash. Sends out up to four shadows for <#ffb900ff>5s<>. An attached shadow deals <#ff9028ff>40 + 30% AD<> physical damage and slows by <#ffb900ff>35%<> for <#ffb900ff>1.5s<>. Swap to an active shadow to consume it and take <#ffb900ff>1s<> off Phantom Shuriken. Swapping to an attached shadow repeats its damage. Costs 25 Energy on the first dash. Cooldown <#ffb900ff>16s<>. The opening dash stops at terrain. Shadows can travel and be reached through walls if their landing is clear.",
         "ult": "<#5ad0e6ff>Ougi: Shadow Kill<> — Vanishes and strikes up to six times for <#ff9028ff>18 + 20% AD<> physical damage per slash. Prioritizes marked enemies, consuming one mark to add <#ff9028ff>12 + 15% AD<>. Remaining strikes can spread among nearby enemies. Costs no Energy. Cooldown <#ffb900ff>32s<>. Cuts normally land <#ffb900ff>0.2s<> apart."
+      },
+      "mlbb_paquito": {
+        "name": "Paquito",
+        "attack": "Punches the target for <#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Champ Stance<> — Each committed skill cast fills one pip. At three pips, the next skill is enhanced and uses no cooldown. After an enhanced cast, Paquito gains <#ffb900ff>35%<> movement speed and <#ffb900ff>2%<> damage reduction per level, up to <#ffb900ff>16%<>, for <#ffb900ff>1.2s<>. Enhanced skills deal <#ffb900ff>10%<> extra damage to lane minions.",
+        "skill": "<#5ad0e6ff>Heavy Left Punch<> — Punches enemies in front for <#ff9028ff>70 + 50% AD<> physical damage. Hitting an enemy grants a shield of <#ff9028ff>75 + 45% AD<> for <#ffb900ff>2.5s<>. The enhanced punch deals <#ff9028ff>105 + 80% AD<> and grants <#ffb900ff>140%<> of the ordinary shield. Both shields can stack. Cooldown <#ffb900ff>7.5s<>.",
+        "skill2": "<#5ad0e6ff>Jab<> — Dashes and jabs, dealing <#ff9028ff>75 + 85% AD<> physical damage once per enemy. The dash stops at the first enemy champion or jungle monster or at terrain. The enhanced jab deals <#ff9028ff>110 + 110% AD<>. Cooldown <#ffb900ff>7s<>.",
+        "ult": "<#5ad0e6ff>Knockout Strike<> — Rushes forward and drives enemies back with an elbow that deals <#ff9028ff>45 + 35% AD<> physical damage. The second punch deals <#ff9028ff>75 + 65% AD<> and slows by <#ffb900ff>40%<> for <#ffb900ff>0.75s<>. The enhanced uppercut instead deals <#ff9028ff>95 + 80% AD<> and knocks enemies airborne for <#ffb900ff>0.4s<>. Paquito then steps back. Cooldown <#ffb900ff>18s<>."
       }
     },
     "skill_name": {
@@ -611,6 +619,13 @@
         "skill1": "Ninjutsu: Phantom Shuriken",
         "skill2": "Ninjutsu: Quad Shadow",
         "ult": "Ougi: Shadow Kill"
+      },
+      "mlbb_paquito": {
+        "attack": "Basic Attack",
+        "passive": "Champ Stance",
+        "skill1": "Heavy Left Punch",
+        "skill2": "Jab",
+        "ult": "Knockout Strike"
       }
     }
   },
@@ -959,6 +974,14 @@
         "skill": "<#5ad0e6ff>忍术·幻影手里剑<> — 掷出三枚会返回的手里剑，每枚造成<#ff9028ff>72 + 60% AD<>物理伤害。后续命中同一目标只造成<#ffb900ff>30%<>伤害，对野怪为<#ffb900ff>50%<>。扣除生命值时使目标减速<#ffb900ff>30%<>，持续<#ffb900ff>1.2秒<>；命中英雄或野怪时回复10点能量。获得<#ffb900ff>3%<>技能吸血。消耗30点能量，冷却<#ffb900ff>4.5秒<>。",
         "skill2": "<#5ad0e6ff>忍术·四方影<> — 冲刺至命中敌方英雄或到达终点，放出最多四个影子，持续<#ffb900ff>5秒<>。附身的影子造成<#ff9028ff>40 + 30% AD<>物理伤害，并使目标减速<#ffb900ff>35%<>，持续<#ffb900ff>1.5秒<>。换位会消耗所选影子并减少幻影手里剑<#ffb900ff>1秒<>冷却；换到附身影子时再次造成其伤害。首次冲刺消耗25点能量，冷却<#ffb900ff>16秒<>。初次冲刺会被地形挡住。影子可以穿墙，落点可通行时也能穿墙换位。",
         "ult": "<#5ad0e6ff>奥义·影杀<> — 消失并最多斩击六次，每次造成<#ff9028ff>18 + 20% AD<>物理伤害。优先攻击带影印的敌人，每消耗一层额外造成<#ff9028ff>12 + 15% AD<>。其余斩击可分散到附近敌人身上。不消耗能量，冷却<#ffb900ff>32秒<>。通常每隔<#ffb900ff>0.2秒<>斩击一次。"
+      },
+      "mlbb_paquito": {
+        "name": "帕奎托",
+        "attack": "挥拳攻击目标，造成<#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>冠军架势<> — 每次成功施放普通技能积累一层。积满三层后，下一个技能强化且不消耗其冷却次数。施放强化技能后，获得<#ffb900ff>35%<>移动速度和每级<#ffb900ff>2%<>的伤害减免，减免最高<#ffb900ff>16%<>，持续<#ffb900ff>1.2秒<>。强化技能对线上小兵额外造成<#ffb900ff>10%<>伤害。",
+        "skill": "<#5ad0e6ff>重力左拳<> — 挥拳攻击前方敌人，造成<#ff9028ff>70 + 50% AD<>物理伤害。命中敌人时获得<#ff9028ff>75 + 45% AD<>护盾，持续<#ffb900ff>2.5秒<>。强化拳造成<#ff9028ff>105 + 80% AD<>伤害，并获得普通护盾<#ffb900ff>140%<>的护盾。两种护盾可以叠加。冷却<#ffb900ff>7.5秒<>。",
+        "skill2": "<#5ad0e6ff>刺拳<> — 向前冲刺并刺拳，每个敌人只受到一次<#ff9028ff>75 + 85% AD<>物理伤害。冲刺遇到首个敌方英雄、野怪或地形时停止。强化刺拳造成<#ff9028ff>110 + 110% AD<>伤害。冷却<#ffb900ff>7秒<>。",
+        "ult": "<#5ad0e6ff>击倒重拳<> — 向前突进，以肘击击退敌人并造成<#ff9028ff>45 + 35% AD<>物理伤害。第二拳造成<#ff9028ff>75 + 65% AD<>伤害和<#ffb900ff>40%<>减速，持续<#ffb900ff>0.75秒<>。强化时，第二拳改为上勾拳，造成<#ff9028ff>95 + 80% AD<>伤害并击飞<#ffb900ff>0.4秒<>。最后帕奎托向后撤步。冷却<#ffb900ff>18秒<>。"
       }
     },
     "skill_name": {
@@ -1226,6 +1249,13 @@
         "skill1": "忍术·幻影手里剑",
         "skill2": "忍术·四方影",
         "ult": "奥义·影杀"
+      },
+      "mlbb_paquito": {
+        "attack": "普通攻击",
+        "passive": "冠军架势",
+        "skill1": "重力左拳",
+        "skill2": "刺拳",
+        "ult": "击倒重拳"
       }
     }
   },
@@ -1574,6 +1604,14 @@
         "skill": "<#5ad0e6ff>忍術・幻影手裏劍<> — 擲出三枚會返回的手裏劍，每枚造成<#ff9028ff>72 + 60% AD<>物理傷害。後續命中同一目標只造成<#ffb900ff>30%<>傷害，對野怪為<#ffb900ff>50%<>。扣除生命值時使目標緩速<#ffb900ff>30%<>，持續<#ffb900ff>1.2秒<>；命中英雄或野怪時回復10點能量。獲得<#ffb900ff>3%<>技能吸血。消耗30點能量，冷卻<#ffb900ff>4.5秒<>。",
         "skill2": "<#5ad0e6ff>忍術・四方影<> — 衝刺至命中敵方英雄或到達終點，放出最多四個影子，持續<#ffb900ff>5秒<>。附身的影子造成<#ff9028ff>40 + 30% AD<>物理傷害，並使目標緩速<#ffb900ff>35%<>，持續<#ffb900ff>1.5秒<>。換位會消耗所選影子並減少幻影手裏劍<#ffb900ff>1秒<>冷卻；換到附身影子時再次造成其傷害。首次衝刺消耗25點能量，冷卻<#ffb900ff>16秒<>。首次衝刺會被地形擋住。影子可以穿牆，落點可通行時也能穿牆換位。",
         "ult": "<#5ad0e6ff>奧義・影殺<> — 消失並最多斬擊六次，每次造成<#ff9028ff>18 + 20% AD<>物理傷害。優先攻擊帶影印的敵人，每消耗一層額外造成<#ff9028ff>12 + 15% AD<>。其餘斬擊可分散到附近敵人身上。不消耗能量，冷卻<#ffb900ff>32秒<>。通常每隔<#ffb900ff>0.2秒<>斬擊一次。"
+      },
+      "mlbb_paquito": {
+        "name": "帕奎托",
+        "attack": "揮拳攻擊目標，造成<#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>冠軍架勢<> — 每次成功施放普通技能累積一層。集滿三層後，下一個技能強化且不消耗該技能的冷卻。施放強化技能後，獲得<#ffb900ff>35%<>移動速度及每級<#ffb900ff>2%<>的傷害減免，減免最高<#ffb900ff>16%<>，持續<#ffb900ff>1.2秒<>。強化技能對線上小兵額外造成<#ffb900ff>10%<>傷害。",
+        "skill": "<#5ad0e6ff>重力左拳<> — 揮拳攻擊前方敵人，造成<#ff9028ff>70 + 50% AD<>物理傷害。命中敵人時取得<#ff9028ff>75 + 45% AD<>護盾，持續<#ffb900ff>2.5秒<>。強化拳造成<#ff9028ff>105 + 80% AD<>傷害，並取得普通護盾<#ffb900ff>140%<>的護盾。兩種護盾可以疊加。冷卻<#ffb900ff>7.5秒<>。",
+        "skill2": "<#5ad0e6ff>刺拳<> — 向前衝刺並揮出刺拳，每個敵人只受到一次<#ff9028ff>75 + 85% AD<>物理傷害。衝刺遇到首個敵方英雄、野怪或地形時停止。強化刺拳造成<#ff9028ff>110 + 110% AD<>傷害。冷卻<#ffb900ff>7秒<>。",
+        "ult": "<#5ad0e6ff>擊倒重拳<> — 向前突進，以肘擊擊退敵人並造成<#ff9028ff>45 + 35% AD<>物理傷害。第二拳造成<#ff9028ff>75 + 65% AD<>傷害和<#ffb900ff>40%<>緩速，持續<#ffb900ff>0.75秒<>。強化時，第二拳改為上鉤拳，造成<#ff9028ff>95 + 80% AD<>傷害並擊飛<#ffb900ff>0.4秒<>。最後帕奎托向後撤步。冷卻<#ffb900ff>18秒<>。"
       }
     },
     "skill_name": {
@@ -1841,6 +1879,13 @@
         "skill1": "忍術・幻影手裏劍",
         "skill2": "忍術・四方影",
         "ult": "奧義・影殺"
+      },
+      "mlbb_paquito": {
+        "attack": "普通攻擊",
+        "passive": "冠軍架勢",
+        "skill1": "重力左拳",
+        "skill2": "刺拳",
+        "ult": "擊倒重拳"
       }
     }
   },
@@ -2189,6 +2234,14 @@
         "skill": "<#5ad0e6ff>인술: 환영 수리검<> — 되돌아오는 수리검 세 개를 던져 각각 <#ff9028ff>72 + 60% AD<>의 물리 피해를 줍니다. 같은 대상에 대한 후속 명중은 <#ffb900ff>30%<>, 정글 몬스터에게는 <#ffb900ff>50%<>의 피해를 줍니다. 체력을 깎으면 <#ffb900ff>1.2초<>간 <#ffb900ff>30%<> 둔화시키며, 챔피언이나 정글 몬스터에게 적중하면 기력을 10 회복합니다. 스킬 흡혈 <#ffb900ff>3%<>를 얻습니다. 기력 30 소모. 재사용 대기시간 <#ffb900ff>4.5초<>.",
         "skill2": "<#5ad0e6ff>인술: 네 그림자<> — 적 챔피언과 부딪히거나 최대 거리에 도달할 때까지 돌진하고 최대 네 개의 그림자를 <#ffb900ff>5초<>간 남깁니다. 달라붙은 그림자는 <#ff9028ff>40 + 30% AD<>의 물리 피해를 주고 <#ffb900ff>1.5초<>간 <#ffb900ff>35%<> 둔화시킵니다. 그림자와 위치를 바꾸면 그 그림자가 사라지고 환영 수리검의 재사용 대기시간이 <#ffb900ff>1초<> 줄어듭니다. 달라붙은 그림자로 이동하면 같은 피해를 다시 줍니다. 첫 돌진에 기력 25 소모. 재사용 대기시간 <#ffb900ff>16초<>. 첫 돌진은 지형에 막힙니다. 그림자는 벽을 통과하며, 이동할 수 있는 곳에 있는 그림자로 벽을 넘어 이동할 수 있습니다.",
         "ult": "<#5ad0e6ff>오의: 그림자 베기<> — 모습을 감추고 최대 여섯 번 베어 공격마다 <#ff9028ff>18 + 20% AD<>의 물리 피해를 줍니다. 표식이 있는 적을 우선 공격하고, 표식 하나를 소모해 <#ff9028ff>12 + 15% AD<>의 추가 피해를 줍니다. 남은 공격은 주변 적에게 분산될 수 있습니다. 기력을 소모하지 않습니다. 재사용 대기시간 <#ffb900ff>32초<>. 보통 <#ffb900ff>0.2초<> 간격으로 벱니다."
+      },
+      "mlbb_paquito": {
+        "name": "파키토",
+        "attack": "대상을 주먹으로 쳐 <#ff9028ff>100% AD<>의 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>챔피언 태세<> — 일반 스킬을 시전할 때마다 중첩이 하나 쌓입니다. 3중첩이 되면 다음 스킬이 강화되며 해당 스킬의 재사용 대기시간을 소모하지 않습니다. 강화 스킬 사용 후 <#ffb900ff>1.2초<> 동안 이동 속도가 <#ffb900ff>35%<> 증가하고 레벨당 <#ffb900ff>2%<>의 피해 감소를 얻습니다. 피해 감소는 최대 <#ffb900ff>16%<>입니다. 강화 스킬은 라인 미니언에게 <#ffb900ff>10%<>의 추가 피해를 줍니다.",
+        "skill": "<#5ad0e6ff>강력한 왼손 펀치<> — 앞에 있는 적에게 주먹을 휘둘러 <#ff9028ff>70 + 50% AD<>의 물리 피해를 줍니다. 적에게 적중하면 <#ffb900ff>2.5초<> 동안 <#ff9028ff>75 + 45% AD<>의 보호막을 얻습니다. 강화 펀치는 <#ff9028ff>105 + 80% AD<>의 피해를 주고 일반 보호막의 <#ffb900ff>140%<>에 해당하는 보호막을 얻습니다. 두 보호막은 중첩됩니다. 재사용 대기시간 <#ffb900ff>7.5초<>.",
+        "skill2": "<#5ad0e6ff>잽<> — 돌진하며 잽을 날려 적마다 한 번씩 <#ff9028ff>75 + 85% AD<>의 물리 피해를 줍니다. 적 챔피언이나 정글 몬스터, 지형에 처음 닿으면 돌진을 멈춥니다. 강화 잽은 <#ff9028ff>110 + 110% AD<>의 피해를 줍니다. 재사용 대기시간 <#ffb900ff>7초<>.",
+        "ult": "<#5ad0e6ff>녹아웃 스트라이크<> — 앞으로 돌진해 팔꿈치로 적을 밀쳐내고 <#ff9028ff>45 + 35% AD<>의 물리 피해를 줍니다. 두 번째 펀치는 <#ff9028ff>75 + 65% AD<>의 피해를 주고 <#ffb900ff>0.75초<> 동안 <#ffb900ff>40%<> 둔화시킵니다. 강화 시 두 번째 펀치 대신 어퍼컷으로 <#ff9028ff>95 + 80% AD<>의 피해를 주고 <#ffb900ff>0.4초<> 동안 공중에 띄웁니다. 이후 뒤로 물러납니다. 재사용 대기시간 <#ffb900ff>18초<>."
       }
     },
     "skill_name": {
@@ -2456,6 +2509,13 @@
         "skill1": "인술: 환영 수리검",
         "skill2": "인술: 네 그림자",
         "ult": "오의: 그림자 베기"
+      },
+      "mlbb_paquito": {
+        "attack": "기본 공격",
+        "passive": "챔피언 태세",
+        "skill1": "강력한 왼손 펀치",
+        "skill2": "잽",
+        "ult": "녹아웃 스트라이크"
       }
     }
   },
@@ -2804,6 +2864,14 @@
         "skill": "<#5ad0e6ff>忍術・幻影手裏剣<> — 戻ってくる手裏剣を3枚投げ、1枚につき<#ff9028ff>72 + 60% AD<>の物理ダメージを与える。同じ敵への2回目以降の命中は<#ffb900ff>30%<>、ジャングルモンスターには<#ffb900ff>50%<>のダメージ。HPを減らした敵を<#ffb900ff>1.2秒<>間<#ffb900ff>30%<>スローにし、チャンピオンかジャングルモンスターなら気力が10回復する。スキル吸血<#ffb900ff>3%<>を得る。気力30消費。クールダウン<#ffb900ff>4.5秒<>。",
         "skill2": "<#5ad0e6ff>忍術・四影<> — 敵チャンピオンに当たるか最大距離に達するまでダッシュし、最大4体の影を<#ffb900ff>5秒<>間残す。敵に取りついた影は<#ff9028ff>40 + 30% AD<>の物理ダメージを与え、<#ffb900ff>1.5秒<>間<#ffb900ff>35%<>スローにする。影に移動するとその影が消え、幻影手裏剣のクールダウンが<#ffb900ff>1秒<>短縮される。敵に取りついた影に移動すると同じダメージを再び与える。最初のダッシュは気力25消費。クールダウン<#ffb900ff>16秒<>。最初のダッシュは地形に阻まれる。影は壁を通り抜け、着地点が通行可能なら壁越しに影へ移動できる。",
         "ult": "<#5ad0e6ff>奥義・影斬り<> — 姿を消して最大6回斬り、1回につき<#ff9028ff>18 + 20% AD<>の物理ダメージを与える。印のある敵を優先し、印を1個消費して<#ff9028ff>12 + 15% AD<>の追加ダメージを与える。残りの斬撃は近くの敵に分散することがある。気力消費なし。クールダウン<#ffb900ff>32秒<>。通常は<#ffb900ff>0.2秒<>間隔で斬る。"
+      },
+      "mlbb_paquito": {
+        "name": "パキート",
+        "attack": "パンチで対象に<#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>チャンプスタンス<> — 通常スキルを使うたびにスタックが1つ貯まる。3つ貯まると次のスキルが強化され、クールダウンを消費せずに使える。強化スキル使用後の<#ffb900ff>1.2秒<>間、移動速度が<#ffb900ff>35%<>上昇し、レベルごとに被ダメージが<#ffb900ff>2%<>減少する。ダメージ軽減は最大<#ffb900ff>16%<>。強化スキルはレーンのミニオンに<#ffb900ff>10%<>の追加ダメージを与える。",
+        "skill": "<#5ad0e6ff>ヘビーレフトパンチ<> — 前方の敵を殴り、<#ff9028ff>70 + 50% AD<>の物理ダメージを与える。敵に命中すると<#ff9028ff>75 + 45% AD<>のシールドを<#ffb900ff>2.5秒<>間得る。強化パンチは<#ff9028ff>105 + 80% AD<>のダメージを与え、通常の<#ffb900ff>140%<>のシールドを付与する。両方のシールドは重なる。クールダウン<#ffb900ff>7.5秒<>。",
+        "skill2": "<#5ad0e6ff>ジャブ<> — ダッシュしてジャブを放ち、敵1体につき1回、<#ff9028ff>75 + 85% AD<>の物理ダメージを与える。敵チャンピオン、ジャングルモンスター、地形に当たると停止する。強化ジャブは<#ff9028ff>110 + 110% AD<>のダメージを与える。クールダウン<#ffb900ff>7秒<>。",
+        "ult": "<#5ad0e6ff>ノックアウトストライク<> — 前進して肘打ちで敵を押し戻し、<#ff9028ff>45 + 35% AD<>の物理ダメージを与える。続くパンチは<#ff9028ff>75 + 65% AD<>のダメージを与え、<#ffb900ff>0.75秒<>間<#ffb900ff>40%<>スローにする。強化版では2発目がアッパーカットに変わり、<#ff9028ff>95 + 80% AD<>のダメージを与えて<#ffb900ff>0.4秒<>間ノックアップする。その後、後ろに下がる。クールダウン<#ffb900ff>18秒<>。"
       }
     },
     "skill_name": {
@@ -3071,6 +3139,13 @@
         "skill1": "忍術・幻影手裏剣",
         "skill2": "忍術・四影",
         "ult": "奥義・影斬り"
+      },
+      "mlbb_paquito": {
+        "attack": "通常攻撃",
+        "passive": "チャンプスタンス",
+        "skill1": "ヘビーレフトパンチ",
+        "skill2": "ジャブ",
+        "ult": "ノックアウトストライク"
       }
     }
   },
@@ -3419,6 +3494,14 @@
         "skill": "<#5ad0e6ff>Ninjutsu du shuriken fantôme<> — Lance trois shurikens qui reviennent, chacun infligeant <#ff9028ff>72 + 60% AD<> de dégâts physiques. Les impacts suivants infligent <#ffb900ff>30%<> des dégâts à la même cible, ou <#ffb900ff>50%<> aux monstres de la jungle. Un impact qui retire des PV ralentit de <#ffb900ff>30%<> pendant <#ffb900ff>1,2 s<> et rend 10 points d’énergie contre un champion ou un monstre de la jungle. Confère <#ffb900ff>3%<> de vol de vie sur les compétences. Coût 30 points. Recharge <#ffb900ff>4,5 s<>.",
         "skill2": "<#5ad0e6ff>Ninjutsu des quatre ombres<> — Fonce jusqu’à toucher un champion ennemi ou atteindre la portée maximale, puis projette jusqu’à quatre ombres pendant <#ffb900ff>5 s<>. Une ombre qui se fixe à un ennemi inflige <#ff9028ff>40 + 30% AD<> de dégâts physiques et le ralentit de <#ffb900ff>35%<> pendant <#ffb900ff>1,5 s<>. Se téléporter vers une ombre la consomme et réduit de <#ffb900ff>1 s<> la recharge du shuriken fantôme. Une ombre fixée inflige de nouveau ses dégâts. Le premier déplacement coûte 25 points. Recharge <#ffb900ff>16 s<>. Le premier élan s’arrête devant le terrain. Les ombres traversent les murs et restent accessibles si leur point d’arrivée est dégagé.",
         "ult": "<#5ad0e6ff>Ougi de la lame d’ombre<> — Disparaît et frappe jusqu’à six fois, infligeant <#ff9028ff>18 + 20% AD<> de dégâts physiques par coup. Les ennemis marqués sont prioritaires. Chaque coup marqué consomme une marque pour infliger <#ff9028ff>12 + 15% AD<> de dégâts supplémentaires. Les coups restants peuvent se répartir entre les ennemis proches. Sans coût en énergie. Recharge <#ffb900ff>32 s<>. Les coups sont normalement espacés de <#ffb900ff>0,2 s<>."
+      },
+      "mlbb_paquito": {
+        "name": "Paquito",
+        "attack": "Frappe la cible et lui inflige <#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Posture du champion<> — Chaque compétence normale lancée remplit un cran. À trois crans, la compétence suivante est renforcée et laisse sa recharge intacte. Après ce lancer, Paquito gagne <#ffb900ff>35%<> de vitesse de déplacement et <#ffb900ff>2%<> de réduction des dégâts par niveau, jusqu’à <#ffb900ff>16%<>, pendant <#ffb900ff>1,2 s<>. Les compétences renforcées infligent <#ffb900ff>10%<> de dégâts supplémentaires aux sbires de voie.",
+        "skill": "<#5ad0e6ff>Direct du gauche<> — Frappe devant lui et inflige <#ff9028ff>70 + 50% AD<> de dégâts physiques. S’il touche un ennemi, Paquito gagne un bouclier de <#ff9028ff>75 + 45% AD<> pendant <#ffb900ff>2,5 s<>. Le coup renforcé inflige <#ff9028ff>105 + 80% AD<> et son bouclier vaut <#ffb900ff>140%<> du bouclier ordinaire. Les deux boucliers se cumulent. Recharge <#ffb900ff>7,5 s<>.",
+        "skill2": "<#5ad0e6ff>Jab<> — Fonce et donne un jab qui inflige <#ff9028ff>75 + 85% AD<> de dégâts physiques une fois par ennemi. Il s’arrête au premier champion ennemi, monstre de la jungle ou obstacle. Le jab renforcé inflige <#ff9028ff>110 + 110% AD<>. Recharge <#ffb900ff>7 s<>.",
+        "ult": "<#5ad0e6ff>Coup de grâce<> — Avance d’un coup de coude qui repousse les ennemis et inflige <#ff9028ff>45 + 35% AD<> de dégâts physiques. Le deuxième coup inflige <#ff9028ff>75 + 65% AD<> et ralentit de <#ffb900ff>40%<> pendant <#ffb900ff>0,75 s<>. En posture renforcée, un uppercut le remplace, inflige <#ff9028ff>95 + 80% AD<> et projette les ennemis en l’air pendant <#ffb900ff>0,4 s<>. Paquito recule ensuite. Recharge <#ffb900ff>18 s<>."
       }
     },
     "skill_name": {
@@ -3686,6 +3769,13 @@
         "skill1": "Ninjutsu du shuriken fantôme",
         "skill2": "Ninjutsu des quatre ombres",
         "ult": "Ougi de la lame d’ombre"
+      },
+      "mlbb_paquito": {
+        "attack": "Attaque de base",
+        "passive": "Posture du champion",
+        "skill1": "Direct du gauche",
+        "skill2": "Jab",
+        "ult": "Coup de grâce"
       }
     }
   },
@@ -4034,6 +4124,14 @@
         "skill": "<#5ad0e6ff>Ниндзюцу «Призрачный сюрикен»<> — Бросает три возвращающихся сюрикена. Каждый наносит <#ff9028ff>72 + 60% AD<> физического урона. Повторные попадания по той же цели наносят <#ffb900ff>30%<> урона, по лесным монстрам — <#ffb900ff>50%<>. Попадание с потерей здоровья замедляет на <#ffb900ff>30%<> на <#ffb900ff>1,2 с<> и восстанавливает 10 энергии против чемпиона или лесного монстра. Даёт <#ffb900ff>3%<> вампиризма умений. Затраты 30 энергии. Перезарядка <#ffb900ff>4,5 с<>.",
         "skill2": "<#5ad0e6ff>Ниндзюцу «Четыре тени»<> — Совершает рывок до первого вражеского чемпиона или предела дальности и выпускает до четырёх теней на <#ffb900ff>5 с<>. Прикрепившаяся тень наносит <#ff9028ff>40 + 30% AD<> физического урона и замедляет на <#ffb900ff>35%<> на <#ffb900ff>1,5 с<>. Переход к тени расходует её и сокращает перезарядку сюрикена на <#ffb900ff>1 с<>. Если тень прикреплена, урон повторяется. Первый рывок стоит 25 энергии. Перезарядка <#ffb900ff>16 с<>. Первый рывок останавливается перед препятствием. Тени проходят сквозь стены, и к ним можно переместиться, если место приземления свободно.",
         "ult": "<#5ad0e6ff>Оуги «Теневой разрез»<> — Исчезает и наносит до шести ударов по <#ff9028ff>18 + 20% AD<> физического урона. Приоритет у врагов с метками. Каждый удар расходует одну метку, добавляя <#ff9028ff>12 + 15% AD<> урона. Остальные удары могут распределяться между ближайшими врагами. Не тратит энергию. Перезарядка <#ffb900ff>32 с<>. Обычно между ударами проходит <#ffb900ff>0,2 с<>."
+      },
+      "mlbb_paquito": {
+        "name": "Пакито",
+        "attack": "Бьёт цель кулаком и наносит <#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Стойка чемпиона<> — Каждое применение обычного умения заполняет одно деление. При трёх делениях следующее умение усиливается и не тратит свою перезарядку. После усиленного умения Пакито на <#ffb900ff>1,2 с<> получает <#ffb900ff>35%<> скорости передвижения и <#ffb900ff>2%<> снижения урона за уровень, до <#ffb900ff>16%<>. Усиленные умения наносят миньонам на линии на <#ffb900ff>10%<> больше урона.",
+        "skill": "<#5ad0e6ff>Мощный удар левой<> — Бьёт врагов перед собой, нанося <#ff9028ff>70 + 50% AD<> физического урона. Попадание даёт щит <#ff9028ff>75 + 45% AD<> на <#ffb900ff>2,5 с<>. Усиленный удар наносит <#ff9028ff>105 + 80% AD<>, а его щит равен <#ffb900ff>140%<> обычного. Оба щита складываются. Перезарядка <#ffb900ff>7,5 с<>.",
+        "skill2": "<#5ad0e6ff>Джеб<> — Делает рывок и наносит <#ff9028ff>75 + 85% AD<> физического урона каждому врагу не более одного раза. Останавливается при встрече с вражеским чемпионом, лесным монстром или препятствием. Усиленный джеб наносит <#ff9028ff>110 + 110% AD<>. Перезарядка <#ffb900ff>7 с<>.",
+        "ult": "<#5ad0e6ff>Нокаутирующий удар<> — Ударом локтя отталкивает врагов и наносит <#ff9028ff>45 + 35% AD<> физического урона. Второй удар наносит <#ff9028ff>75 + 65% AD<> и замедляет на <#ffb900ff>40%<> на <#ffb900ff>0,75 с<>. Усиленный апперкот заменяет второй удар, наносит <#ff9028ff>95 + 80% AD<> и подбрасывает на <#ffb900ff>0,4 с<>. Затем Пакито отступает. Перезарядка <#ffb900ff>18 с<>."
       }
     },
     "skill_name": {
@@ -4301,6 +4399,13 @@
         "skill1": "Ниндзюцу «Призрачный сюрикен»",
         "skill2": "Ниндзюцу «Четыре тени»",
         "ult": "Оуги «Теневой разрез»"
+      },
+      "mlbb_paquito": {
+        "attack": "Базовая атака",
+        "passive": "Стойка чемпиона",
+        "skill1": "Мощный удар левой",
+        "skill2": "Джеб",
+        "ult": "Нокаутирующий удар"
       }
     }
   },
@@ -4649,6 +4754,14 @@
         "skill": "<#5ad0e6ff>Nhẫn thuật: Phi tiêu ảo ảnh<> — Ném ba phi tiêu quay về, mỗi chiếc gây <#ff9028ff>72 + 60% AD<> sát thương vật lý. Những lần trúng tiếp theo gây <#ffb900ff>30%<> sát thương lên cùng mục tiêu, hoặc <#ffb900ff>50%<> với quái rừng. Nếu làm mất máu, đòn trúng làm chậm <#ffb900ff>30%<> trong <#ffb900ff>1,2 giây<> và hồi 10 nội năng khi trúng tướng hoặc quái rừng. Nhận <#ffb900ff>3%<> hút máu kỹ năng. Tốn 30 nội năng. Hồi chiêu <#ffb900ff>4,5 giây<>.",
         "skill2": "<#5ad0e6ff>Nhẫn thuật: Tứ ảnh<> — Lướt đến khi chạm tướng địch hoặc hết tầm, rồi phóng tối đa bốn bóng trong <#ffb900ff>5 giây<>. Bóng bám lên địch gây <#ff9028ff>40 + 30% AD<> sát thương vật lý và làm chậm <#ffb900ff>35%<> trong <#ffb900ff>1,5 giây<>. Đổi chỗ với một bóng sẽ tiêu hao bóng đó và giảm <#ffb900ff>1 giây<> hồi chiêu Phi tiêu ảo ảnh. Đổi chỗ với bóng bám địch gây lại sát thương của bóng. Lần lướt đầu tốn 25 nội năng. Hồi chiêu <#ffb900ff>16 giây<>. Lần lướt đầu dừng khi gặp địa hình cản. Bóng có thể xuyên tường và Hayabusa có thể đổi chỗ qua tường nếu điểm đến hợp lệ.",
         "ult": "<#5ad0e6ff>Áo nghĩa: Ảnh sát<> — Biến mất rồi chém tối đa sáu lần, mỗi nhát gây <#ff9028ff>18 + 20% AD<> sát thương vật lý. Ưu tiên địch có dấu ấn, tiêu hao một dấu để gây thêm <#ff9028ff>12 + 15% AD<>. Các nhát còn lại có thể chia sang địch gần đó. Không tốn nội năng. Hồi chiêu <#ffb900ff>32 giây<>. Các nhát chém thường cách nhau <#ffb900ff>0,2 giây<>."
+      },
+      "mlbb_paquito": {
+        "name": "Paquito",
+        "attack": "Đấm mục tiêu, gây <#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Thế Vô Địch<> — Mỗi lần tung kỹ năng thường tích một điểm. Khi đủ ba điểm, kỹ năng tiếp theo được cường hóa và giữ nguyên hồi chiêu gốc. Sau khi tung chiêu cường hóa, Paquito nhận <#ffb900ff>35%<> tốc chạy và giảm <#ffb900ff>2%<> sát thương nhận vào mỗi cấp, tối đa <#ffb900ff>16%<>, trong <#ffb900ff>1,2 giây<>. Kỹ năng cường hóa gây thêm <#ffb900ff>10%<> sát thương lên lính đường.",
+        "skill": "<#5ad0e6ff>Cú Đấm Trái<> — Đấm kẻ địch phía trước, gây <#ff9028ff>70 + 50% AD<> sát thương vật lý. Đánh trúng địch tạo lá chắn <#ff9028ff>75 + 45% AD<> trong <#ffb900ff>2,5 giây<>. Cú đấm cường hóa gây <#ff9028ff>105 + 80% AD<> và cho lá chắn bằng <#ffb900ff>140%<> lá chắn thường. Hai lá chắn cộng dồn. Hồi chiêu <#ffb900ff>7,5 giây<>.",
+        "skill2": "<#5ad0e6ff>Cú Đấm Thẳng<> — Lướt tới và tung cú đấm thẳng, gây <#ff9028ff>75 + 85% AD<> sát thương vật lý một lần lên mỗi kẻ địch. Dừng khi chạm tướng địch, quái rừng hoặc địa hình đầu tiên. Cú đấm cường hóa gây <#ff9028ff>110 + 110% AD<>. Hồi chiêu <#ffb900ff>7 giây<>.",
+        "ult": "<#5ad0e6ff>Đòn Hạ Gục<> — Lao lên thúc cùi chỏ, đẩy lùi địch và gây <#ff9028ff>45 + 35% AD<> sát thương vật lý. Cú đấm thứ hai gây <#ff9028ff>75 + 65% AD<> và làm chậm <#ffb900ff>40%<> trong <#ffb900ff>0,75 giây<>. Bản cường hóa thay cú đấm này bằng đòn móc, gây <#ff9028ff>95 + 80% AD<> và hất tung <#ffb900ff>0,4 giây<>. Sau đó Paquito lùi lại. Hồi chiêu <#ffb900ff>18 giây<>."
       }
     },
     "skill_name": {
@@ -4916,6 +5029,13 @@
         "skill1": "Nhẫn thuật: Phi tiêu ảo ảnh",
         "skill2": "Nhẫn thuật: Tứ ảnh",
         "ult": "Áo nghĩa: Ảnh sát"
+      },
+      "mlbb_paquito": {
+        "attack": "Đánh thường",
+        "passive": "Thế Vô Địch",
+        "skill1": "Cú Đấm Trái",
+        "skill2": "Cú Đấm Thẳng",
+        "ult": "Đòn Hạ Gục"
       }
     }
   }

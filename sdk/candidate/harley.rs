@@ -18,6 +18,7 @@ struct State {
     escape: escape::Escape,
     shots: shots::Shots,
     cards: cards::Cards,
+    pending_hits: Vec<PendingHit>,
     updated: Option<usize>,
 }
 
@@ -26,6 +27,19 @@ struct Packet {
     target: EntityKey,
     ceiling: Option<usize>,
 }
+
+/// An observation, never another damage request. Only a host callback made
+/// inside our native packet's scope can authorize deferred credit.
+struct PendingHit {
+    target: EntityKey,
+    tick: usize,
+    hp: usize,
+    ceiling: usize,
+    mark_start: Option<usize>,
+}
+
+const HIT_CONFIRM_TICKS: usize = 2;
+const MAX_PENDING_HITS: usize = 32;
 
 static PACKETS: LazyLock<Mutex<HashMap<EntityKey, Packet>>> = LazyLock::new(Mutex::default);
 static TRACE: LazyLock<bool> = LazyLock::new(|| std::env::var_os("MLBB_HARLEY_TRACE").is_some());
@@ -125,8 +139,8 @@ fn confirmed_hp_loss(before: usize, after: usize, ceiling: usize) -> usize {
     before.saturating_sub(after).min(ceiling)
 }
 
-/// This scope surrounds only the native packet for this one attack.
-/// Damage and shields are resolved by the host before it returns.
+/// This scope surrounds only the native packet for this one attack. HP can
+/// become visible after the callback returns; never resend the packet.
 fn damage(
     sim: &mut StableSim<'_>,
     owner: usize,
@@ -144,24 +158,35 @@ fn damage(
     let shield = target.shield();
     let organic = target.kind().is_some_and(organic);
     let owner_key = entity_key_ro(sim, owner);
-    if organic {
+    let now = sim.tick();
+    let mark_start = if bank {
+        states().get(&owner_key).and_then(|s| s.shots.mark_start(key, now))
+    } else {
+        None
+    };
+    let previous = if organic {
         packets().insert(
             owner_key,
             Packet {
                 target: key,
                 ceiling: None,
             },
-        );
-    }
-    sim.deal_damage(owner, victim, ad, ap, kind);
-    let ceiling = if organic {
-        packets()
-            .remove(&owner_key)
-            .and_then(|receipt| receipt.ceiling)
-            .unwrap_or_else(|| (ad + ap).saturating_sub(shield))
+        )
     } else {
-        0
+        None
     };
+    sim.deal_damage(owner, victim, ad, ap, kind);
+    let witness = if organic {
+        let mut guard = packets();
+        let witness = guard.remove(&owner_key).and_then(|receipt| receipt.ceiling);
+        if let Some(previous) = previous {
+            guard.insert(owner_key, previous);
+        }
+        witness
+    } else {
+        None
+    };
+    let ceiling = witness.unwrap_or_else(|| (ad + ap).saturating_sub(shield));
     let Some(target) = sim
         .get_entity(victim)
         .filter(|_| entity_key_ro(sim, victim) == key)
@@ -177,14 +202,39 @@ fn damage(
             ad + ap
         ),
     );
-    if loss == 0 || !organic {
+    if !organic {
         return;
     }
-    if bank {
-        if let Some(state) = states().get_mut(&owner_key) {
-            state.shots.record(key, sim.tick(), loss);
+    if loss == 0 {
+        if let Some(ceiling) = witness.filter(|&ceiling| ceiling > 0) {
+            let mut guard = states();
+            let pending = &mut guard.entry(owner_key).or_default().pending_hits;
+            pending.retain(|hit| now.saturating_sub(hit.tick) <= HIT_CONFIRM_TICKS);
+            if pending.len() == MAX_PENDING_HITS {
+                pending.remove(0);
+            }
+            pending.push(PendingHit { target: key, tick: now, hp, ceiling, mark_start });
+        } else {
+            trace(sim, owner, format_args!("unconfirmed target={victim} scoped_witness={witness:?}; no deferred credit"));
+        }
+        return;
+    }
+    if let Some(state) = states().get_mut(&owner_key) {
+        // An immediately confirmed packet must not leave its HP interval
+        // available to an older deferred observation of this target.
+        let floor = hp.saturating_sub(loss);
+        for pending in state.pending_hits.iter_mut().filter(|hit| hit.target == key) {
+            let overlap = pending.hp.min(hp).saturating_sub(floor).min(loss);
+            pending.hp = pending.hp.saturating_sub(overlap);
+        }
+        if let Some(mark_start) = mark_start {
+            state.shots.record(key, now, loss, mark_start);
         }
     }
+    award_passive(sim, owner, victim);
+}
+
+fn award_passive(sim: &mut StableSim<'_>, owner: usize, victim: usize) {
     if sim.get_entity(owner).is_some_and(|e| e.is_alive()) {
         let mut buff = BuffV1::timed(SWIFT, 180);
         buff.attack_speed_mult = 5;
@@ -194,6 +244,50 @@ fn damage(
         let mut buff = BuffV1::timed(EXPOSED, 180);
         buff.magic_resistance = -2;
         sim.entity_stack_buff(victim, &buff, 5, true);
+    }
+}
+
+fn settle_hits(sim: &mut StableSim<'_>, owner: usize, state: &mut State) {
+    let now = sim.tick();
+    // Same-tick cards may share the same before-HP snapshot. Spend each
+    // observed HP interval once, including across repeated update calls.
+    let mut remaining_hp = HashMap::<EntityKey, usize>::new();
+    state.pending_hits.sort_by_key(|hit| hit.tick);
+    for mut hit in std::mem::take(&mut state.pending_hits) {
+        let age = now.saturating_sub(hit.tick);
+        if age == 0 {
+            if let Some(&remaining) = remaining_hp.get(&hit.target) {
+                hit.hp = hit.hp.min(remaining);
+            }
+            state.pending_hits.push(hit);
+            continue;
+        }
+        if age > HIT_CONFIRM_TICKS {
+            trace(sim, owner, format_args!("confirmation_expired target={} impact={}", hit.target.entity_id, hit.tick));
+            continue;
+        }
+        let id = hit.target.entity_id;
+        let Some(target) = sim.get_entity(id).filter(|_| entity_key_ro(sim, id) == hit.target) else {
+            continue;
+        };
+        let hp = target.hp().0;
+        let ceiling_hp = remaining_hp.entry(hit.target).or_insert(hit.hp);
+        hit.hp = hit.hp.min(*ceiling_hp);
+        let loss = confirmed_hp_loss(hit.hp, hp, hit.ceiling);
+        *ceiling_hp = hit.hp.saturating_sub(loss);
+        if loss > 0 {
+            if let Some(mark_start) = hit.mark_start {
+                state.shots.record(hit.target, hit.tick, loss, mark_start);
+            }
+            award_passive(sim, owner, id);
+            trace(sim, owner, format_args!("confirmed target={id} impact={} hp_loss={loss}", hit.tick));
+        } else if age < HIT_CONFIRM_TICKS {
+            // Carry the reduced budget forward. A later observation must
+            // not reuse HP loss already assigned to a sibling packet.
+            state.pending_hits.push(hit);
+        } else {
+            trace(sim, owner, format_args!("confirmation_expired target={id} impact={}", hit.tick));
+        }
     }
 }
 
@@ -265,6 +359,7 @@ impl StablePassive for Passive {
         if let Some(state) = states().get_mut(&key) {
             state.cards = cards::Cards::default();
             state.shots = shots::Shots::default();
+            state.pending_hits.clear();
             self.escape_deadline = state.escape.deadline();
             state.escape.clear_hat();
         }
@@ -308,12 +403,14 @@ impl StablePassive for Passive {
         state.updated = Some(now);
         escape::update(sim, owner, &mut state.escape);
         let Some(actor) = sim.get_entity(owner).filter(|e| e.is_alive()) else {
+            state.pending_hits.clear();
             if state.escape.active(now) {
                 states().insert(key, state);
             }
             return;
         };
         let team = actor.team();
+        settle_hits(sim, owner, &mut state);
         let hits = cards::update(sim, owner, team, &mut state.cards);
         // A card landing on the expiration tick precedes that tick's detonation.
         states().insert(key, state);
@@ -326,6 +423,7 @@ impl StablePassive for Passive {
         let mut guard = states();
         if guard.get(&key).is_some_and(|state| {
             !state.escape.active(now) && !state.cards.active() && !state.shots.active()
+                && state.pending_hits.is_empty()
         }) {
             guard.remove(&key);
         }

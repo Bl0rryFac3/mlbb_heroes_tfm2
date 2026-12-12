@@ -68,9 +68,7 @@ pub(crate) fn parse_string(json: &str) -> Option<String> {
 fn read_hex4(chars: &mut std::str::Chars<'_>) -> Option<u16> {
     let mut value = 0u16;
     for _ in 0..4 {
-        value = value
-            .checked_mul(16)?
-            .checked_add(chars.next()?.to_digit(16)? as u16)?;
+        value = value.checked_mul(16)?.checked_add(chars.next()?.to_digit(16)? as u16)?;
     }
     Some(value)
 }
@@ -172,14 +170,8 @@ mod tests {
         assert_eq!(parse_i64(" 42 "), Some(42));
         assert_eq!(parse_f64("2.5"), Some(2.5));
         assert_eq!(parse_bool("true"), Some(true));
-        assert_eq!(
-            parse_string("\"a\\\"b\\n\\u00e9\""),
-            Some("a\"b\né".to_string())
-        );
-        assert_eq!(
-            parse_string(&quote_string("한글 \"x\"\n")),
-            Some("한글 \"x\"\n".to_string())
-        );
+        assert_eq!(parse_string("\"a\\\"b\\n\\u00e9\""), Some("a\"b\né".to_string()));
+        assert_eq!(parse_string(&quote_string("한글 \"x\"\n")), Some("한글 \"x\"\n".to_string()));
         assert_eq!(parse_string("\"\\ud83d\\ude00\""), Some("😀".to_string()));
         assert_eq!(parse_string("123"), None);
     }

@@ -42,10 +42,7 @@ impl StableHost {
     pub unsafe fn from_raw(raw: *const HostApiV1) -> Option<Self> {
         let size = (*raw).size;
         // The level-1 prefix (through `log`) must be present.
-        if size
-            < offset_of!(HostApiV1, log)
-                + size_of::<Option<unsafe extern "C" fn(u32, *const u8, usize)>>()
-        {
+        if size < offset_of!(HostApiV1, log) + size_of::<Option<unsafe extern "C" fn(u32, *const u8, usize)>>() {
             return None;
         }
         Some(Self { raw, size })
@@ -67,10 +64,7 @@ impl StableHost {
 
     pub fn log(&self, level: LogLevel, msg: &str) {
         let offset = offset_of!(HostApiV1, log);
-        if !self.has(
-            offset,
-            size_of::<Option<unsafe extern "C" fn(u32, *const u8, usize)>>(),
-        ) {
+        if !self.has(offset, size_of::<Option<unsafe extern "C" fn(u32, *const u8, usize)>>()) {
             return;
         }
         // SAFETY: slot verified inside the host's declared size; the host
@@ -99,9 +93,10 @@ impl StableHost {
         version: crate::ServiceVersionV1,
         service: crate::ModServiceV1,
     ) -> bool {
-        slot!(self.service_table(), ServiceVtableV1, register_service).map_or(false, |f| unsafe {
-            f(service_id.as_ptr(), service_id.len(), version, service)
-        })
+        slot!(self.service_table(), ServiceVtableV1, register_service)
+            .map_or(false, |f| unsafe {
+                f(service_id.as_ptr(), service_id.len(), version, service)
+            })
     }
 
     /// Query a service published by another mod (loaded earlier via the
@@ -175,20 +170,17 @@ impl StableMod {
 
     /// Register a draft (ban/pick) score hook.
     pub fn add_draft_score_hook(&mut self, hook: impl crate::StableDraftHook) {
-        self.draft_hooks
-            .push(crate::mod_shim::draft_hook_to_reg(Box::new(hook)));
+        self.draft_hooks.push(crate::mod_shim::draft_hook_to_reg(Box::new(hook)));
     }
 
     /// Register an item-build hook (steers which final items the AI targets).
     pub fn add_item_build_hook(&mut self, hook: impl crate::StableItemBuildHook) {
-        self.item_build_hooks
-            .push(crate::mod_shim::item_build_hook_to_reg(Box::new(hook)));
+        self.item_build_hooks.push(crate::mod_shim::item_build_hook_to_reg(Box::new(hook)));
     }
 
     /// Register a per-tick player input AI.
     pub fn add_player_input_ai(&mut self, ai: impl crate::StablePlayerAi) {
-        self.player_ai
-            .push(crate::mod_shim::player_ai_to_reg(Box::new(ai)));
+        self.player_ai.push(crate::mod_shim::player_ai_to_reg(Box::new(ai)));
     }
 
     /// Register the mod's authoritative server extension.
@@ -203,26 +195,18 @@ impl StableMod {
 
     /// Register a champion (or rework an existing one by reusing its id).
     pub fn add_champion(&mut self, champion: impl crate::StableChampion) {
-        self.champions
-            .push(crate::mod_shim::champion_to_reg(Box::new(champion)));
+        self.champions.push(crate::mod_shim::champion_to_reg(Box::new(champion)));
     }
 
     pub fn add_item(&mut self, item: impl crate::StableItem) {
-        self.items
-            .push(crate::mod_shim::item_to_reg(Box::new(item)));
+        self.items.push(crate::mod_shim::item_to_reg(Box::new(item)));
     }
 
     /// Register a named native effect referenced from `.data_champion`
     /// actions via `DataEffectDef::Native { effect_ref: name }`.
-    pub fn add_native_effect(
-        &mut self,
-        name: impl Into<String>,
-        effect: impl crate::StableEffectType,
-    ) {
-        self.native_effects.push((
-            name.into(),
-            crate::mod_shim::effect_type_to_reg(Box::new(effect)),
-        ));
+    pub fn add_native_effect(&mut self, name: impl Into<String>, effect: impl crate::StableEffectType) {
+        self.native_effects
+            .push((name.into(), crate::mod_shim::effect_type_to_reg(Box::new(effect))));
     }
 
     /// Register a named native passive. `.data_champion` files attach it via
@@ -230,15 +214,9 @@ impl StableMod {
     /// `passive_skill2` / `passive_ult`); params reach the instance through
     /// [`crate::StablePassive::configure`]. Prefix the name with your mod id
     /// to avoid collisions (e.g. `"my_mod:frenzy"`).
-    pub fn add_native_passive(
-        &mut self,
-        name: impl Into<String>,
-        passive: impl crate::StablePassive,
-    ) {
-        self.native_passives.push((
-            name.into(),
-            crate::mod_shim::passive_to_reg(Box::new(passive)),
-        ));
+    pub fn add_native_passive(&mut self, name: impl Into<String>, passive: impl crate::StablePassive) {
+        self.native_passives
+            .push((name.into(), crate::mod_shim::passive_to_reg(Box::new(passive))));
     }
 
     /// Materialize the boundary export. The container is freed by `destroy`,

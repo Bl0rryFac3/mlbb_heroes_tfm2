@@ -1,0 +1,5 @@
+slot	listed_default_asset	fallback	trigger
+attack	vo_2031_001.wav	mlbb_gusion_sfx_attack	basic contact
+skill	vo_2031_007.wav	mlbb_aldous_atk_hit	punch commit
+skill2	vo_2031_010.wav	mlbb_gusion_sfx_ult_recast	jab commit
+ult	vo_2031_011.wav	mlbb_gusion_sfx_s1_recast	elbow windup

@@ -27,10 +27,7 @@ impl<'a> StableSim<'a> {
         if (*raw).size < size_of::<SimCtxV1>() {
             return None;
         }
-        Some(Self {
-            raw,
-            _marker: std::marker::PhantomData,
-        })
+        Some(Self { raw, _marker: std::marker::PhantomData })
     }
 
     fn sim(&self) -> *const SimVtableV1 {
@@ -160,16 +157,14 @@ impl<'a> StableSim<'a> {
     /// Sets current HP directly (no damage attribution — use `deal_damage`
     /// when the change should show up in kill logs/stats).
     pub fn entity_set_hp(&mut self, entity_id: usize, hp: usize) -> bool {
-        slot!(self.sim(), SimVtableV1, entity_set_hp).map_or(false, |f| unsafe {
-            f(self.state(), EntityHandleV1::from_id(entity_id), hp)
-        })
+        slot!(self.sim(), SimVtableV1, entity_set_hp)
+            .map_or(false, |f| unsafe { f(self.state(), EntityHandleV1::from_id(entity_id), hp) })
     }
 
     /// Teleports the entity.
     pub fn entity_set_pos(&mut self, entity_id: usize, x: u64, y: u64) -> bool {
-        slot!(self.sim(), SimVtableV1, entity_set_pos).map_or(false, |f| unsafe {
-            f(self.state(), EntityHandleV1::from_id(entity_id), x, y)
-        })
+        slot!(self.sim(), SimVtableV1, entity_set_pos)
+            .map_or(false, |f| unsafe { f(self.state(), EntityHandleV1::from_id(entity_id), x, y) })
     }
 
     /// Replaces the entity's base stat block (buffs still apply on top).
@@ -180,16 +175,14 @@ impl<'a> StableSim<'a> {
     }
 
     pub fn player_set_gold(&mut self, player_id: usize, gold: usize) -> bool {
-        slot!(self.sim(), SimVtableV1, player_set_gold).map_or(false, |f| unsafe {
-            f(self.state(), PlayerHandleV1::from_id(player_id), gold)
-        })
+        slot!(self.sim(), SimVtableV1, player_set_gold)
+            .map_or(false, |f| unsafe { f(self.state(), PlayerHandleV1::from_id(player_id), gold) })
     }
 
     /// Saturating gold delta (negative floors at zero).
     pub fn player_add_gold(&mut self, player_id: usize, delta: i64) -> bool {
-        slot!(self.sim(), SimVtableV1, player_add_gold).map_or(false, |f| unsafe {
-            f(self.state(), PlayerHandleV1::from_id(player_id), delta)
-        })
+        slot!(self.sim(), SimVtableV1, player_add_gold)
+            .map_or(false, |f| unsafe { f(self.state(), PlayerHandleV1::from_id(player_id), delta) })
     }
 
     /// Ends the match immediately with the given winner.
@@ -236,31 +229,20 @@ impl<'a> StableSim<'a> {
         time: u64,
     ) -> bool {
         slot!(self.sim(), SimVtableV1, play_view_effect).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                name.as_ptr(),
-                name.len(),
-                caster_id,
-                input,
-                range,
-                radius,
-                time,
-            )
+            f(self.state(), name.as_ptr(), name.len(), caster_id, input, range, radius, time)
         })
     }
 
     /// Plays a named sound at `input` (entity or position) inside the match.
     pub fn play_sfx(&mut self, name: &str, caster_id: usize, input: &crate::InputTargetV1) -> bool {
-        slot!(self.sim(), SimVtableV1, play_sfx).map_or(false, |f| unsafe {
-            f(self.state(), name.as_ptr(), name.len(), caster_id, input)
-        })
+        slot!(self.sim(), SimVtableV1, play_sfx)
+            .map_or(false, |f| unsafe { f(self.state(), name.as_ptr(), name.len(), caster_id, input) })
     }
 
     /// Hides the entity for `ticks` (enemies lose vision and targeting).
     pub fn entity_set_invisible(&mut self, entity_id: usize, ticks: usize) -> bool {
-        slot!(self.sim(), SimVtableV1, entity_set_invisible).map_or(false, |f| unsafe {
-            f(self.state(), EntityHandleV1::from_id(entity_id), ticks)
-        })
+        slot!(self.sim(), SimVtableV1, entity_set_invisible)
+            .map_or(false, |f| unsafe { f(self.state(), EntityHandleV1::from_id(entity_id), ticks) })
     }
 
     /// Banishes `target_id` for `ticks` (untargetable, invisible, input-locked);
@@ -289,61 +271,25 @@ impl<'a> StableSim<'a> {
 
     /// Knocks `target_id` away from `caster_id` for `ticks` at `speed`
     /// (caster-relative). Respects cc_immune. `false` on hosts older than ABI level 7.
-    pub fn entity_knockback(
-        &mut self,
-        caster_id: usize,
-        target_id: usize,
-        speed: usize,
-        ticks: usize,
-    ) -> bool {
+    pub fn entity_knockback(&mut self, caster_id: usize, target_id: usize, speed: usize, ticks: usize) -> bool {
         slot!(self.sim(), SimVtableV1, entity_knockback).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                caster_id,
-                EntityHandleV1::from_id(target_id),
-                speed,
-                ticks,
-            )
+            f(self.state(), caster_id, EntityHandleV1::from_id(target_id), speed, ticks)
         })
     }
 
     /// Grabs `target_id` toward `caster_id` at `speed`; `ticks == 0` grabs until reached.
     /// Respects cc_immune. `false` on hosts older than ABI level 7.
-    pub fn entity_grab(
-        &mut self,
-        caster_id: usize,
-        target_id: usize,
-        speed: usize,
-        ticks: usize,
-    ) -> bool {
+    pub fn entity_grab(&mut self, caster_id: usize, target_id: usize, speed: usize, ticks: usize) -> bool {
         slot!(self.sim(), SimVtableV1, entity_grab).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                caster_id,
-                EntityHandleV1::from_id(target_id),
-                speed,
-                ticks,
-            )
+            f(self.state(), caster_id, EntityHandleV1::from_id(target_id), speed, ticks)
         })
     }
 
     /// Pulls `target_id` toward `caster_id` for `ticks` at `speed`. Respects cc_immune.
     /// `false` on hosts older than ABI level 7.
-    pub fn entity_pull(
-        &mut self,
-        caster_id: usize,
-        target_id: usize,
-        speed: usize,
-        ticks: usize,
-    ) -> bool {
+    pub fn entity_pull(&mut self, caster_id: usize, target_id: usize, speed: usize, ticks: usize) -> bool {
         slot!(self.sim(), SimVtableV1, entity_pull).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                caster_id,
-                EntityHandleV1::from_id(target_id),
-                speed,
-                ticks,
-            )
+            f(self.state(), caster_id, EntityHandleV1::from_id(target_id), speed, ticks)
         })
     }
 
@@ -360,13 +306,7 @@ impl<'a> StableSim<'a> {
         refresh: bool,
     ) -> usize {
         slot!(self.sim(), SimVtableV1, entity_stack_buff).map_or(0, |f| unsafe {
-            f(
-                self.state(),
-                EntityHandleV1::from_id(entity_id),
-                buff,
-                max_stacks,
-                refresh as u32,
-            )
+            f(self.state(), EntityHandleV1::from_id(entity_id), buff, max_stacks, refresh as u32)
         })
     }
 
@@ -375,19 +315,9 @@ impl<'a> StableSim<'a> {
     /// by a second". Only that slot changes; with charges, freed time refills
     /// charges the same way natural cooldown does. `false` for non-champions,
     /// in read-only contexts, or on hosts older than ABI level 10.
-    pub fn entity_reduce_cooldown(
-        &mut self,
-        entity_id: usize,
-        slot: SkillSlotV1,
-        ticks: usize,
-    ) -> bool {
+    pub fn entity_reduce_cooldown(&mut self, entity_id: usize, slot: SkillSlotV1, ticks: usize) -> bool {
         slot!(self.sim(), SimVtableV1, entity_reduce_cooldown).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                EntityHandleV1::from_id(entity_id),
-                slot.code(),
-                ticks,
-            )
+            f(self.state(), EntityHandleV1::from_id(entity_id), slot.code(), ticks)
         })
     }
 
@@ -402,14 +332,7 @@ impl<'a> StableSim<'a> {
         attack_type: AttackTypeV1,
     ) -> bool {
         slot!(self.sim(), SimVtableV1, deal_damage_typed).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                attacker,
-                target,
-                amount,
-                damage_type.code(),
-                attack_type.code(),
-            )
+            f(self.state(), attacker, target, amount, damage_type.code(), attack_type.code())
         })
     }
 
@@ -437,18 +360,7 @@ impl<'a> StableSim<'a> {
     ) -> Option<usize> {
         let f = slot!(self.sim(), SimVtableV1, spawn_unit)?;
         let id = unsafe {
-            f(
-                self.state(),
-                name.as_ptr(),
-                name.len(),
-                summoner_id,
-                team,
-                x,
-                y,
-                duration_ticks,
-                stat,
-                attack,
-            )
+            f(self.state(), name.as_ptr(), name.len(), summoner_id, team, x, y, duration_ticks, stat, attack)
         };
         (id != usize::MAX).then_some(id)
     }
@@ -476,21 +388,15 @@ impl<'a> StableSim<'a> {
     /// the number removed.
     pub fn entity_remove_buff(&mut self, entity_id: usize, name: &str) -> usize {
         slot!(self.sim(), SimVtableV1, entity_remove_buff).map_or(0, |f| unsafe {
-            f(
-                self.state(),
-                EntityHandleV1::from_id(entity_id),
-                name.as_ptr(),
-                name.len(),
-            )
+            f(self.state(), EntityHandleV1::from_id(entity_id), name.as_ptr(), name.len())
         })
     }
 
     /// Clears every crowd-control effect on the entity; returns the number
     /// removed.
     pub fn entity_clear_cc(&mut self, entity_id: usize) -> usize {
-        slot!(self.sim(), SimVtableV1, entity_clear_cc).map_or(0, |f| unsafe {
-            f(self.state(), EntityHandleV1::from_id(entity_id))
-        })
+        slot!(self.sim(), SimVtableV1, entity_clear_cc)
+            .map_or(0, |f| unsafe { f(self.state(), EntityHandleV1::from_id(entity_id)) })
     }
 
     /// Grants a damage-absorbing shield expiring after `duration_ticks`.
@@ -503,52 +409,26 @@ impl<'a> StableSim<'a> {
         duration_ticks: usize,
     ) -> bool {
         slot!(self.sim(), SimVtableV1, entity_add_shield).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                EntityHandleV1::from_id(entity_id),
-                amount,
-                duration_ticks,
-            )
+            f(self.state(), EntityHandleV1::from_id(entity_id), amount, duration_ticks)
         })
     }
 
     /// Drops every shield layer on the entity; returns the number removed.
     pub fn entity_clear_shield(&mut self, entity_id: usize) -> usize {
-        slot!(self.sim(), SimVtableV1, entity_clear_shield).map_or(0, |f| unsafe {
-            f(self.state(), EntityHandleV1::from_id(entity_id))
-        })
+        slot!(self.sim(), SimVtableV1, entity_clear_shield)
+            .map_or(0, |f| unsafe { f(self.state(), EntityHandleV1::from_id(entity_id)) })
     }
 
     /// Reads a fragment of a team's live macro strategy document as JSON.
     pub fn strategy_get_json(&self, team: usize, path: &str) -> Option<String> {
         let f = slot!(self.sim(), SimVtableV1, strategy_get_json)?;
         let mut len = 0usize;
-        if !unsafe {
-            f(
-                self.state(),
-                team,
-                path.as_ptr(),
-                path.len(),
-                std::ptr::null_mut(),
-                0,
-                &mut len,
-            )
-        } {
+        if !unsafe { f(self.state(), team, path.as_ptr(), path.len(), std::ptr::null_mut(), 0, &mut len) } {
             return None;
         }
         let mut buf = vec![0u8; len];
         let mut full = 0usize;
-        if !unsafe {
-            f(
-                self.state(),
-                team,
-                path.as_ptr(),
-                path.len(),
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut full,
-            )
-        } {
+        if !unsafe { f(self.state(), team, path.as_ptr(), path.len(), buf.as_mut_ptr(), buf.len(), &mut full) } {
             return None;
         }
         buf.truncate(full.min(len));
@@ -559,14 +439,7 @@ impl<'a> StableSim<'a> {
     /// reject on schema violation).
     pub fn strategy_set_json(&mut self, team: usize, path: &str, json: &str) -> bool {
         slot!(self.sim(), SimVtableV1, strategy_set_json).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                team,
-                path.as_ptr(),
-                path.len(),
-                json.as_ptr(),
-                json.len(),
-            )
+            f(self.state(), team, path.as_ptr(), path.len(), json.as_ptr(), json.len())
         })
     }
 
@@ -620,9 +493,7 @@ impl<'a> StableSim<'a> {
 
     pub fn projectile_at(&self, index: usize) -> Option<ProjectileInfoV1> {
         let handle = slot!(self.sim(), SimVtableV1, projectile_at)
-            .map_or(ProjectileHandleV1::NULL, |f| unsafe {
-                f(self.state(), index)
-            });
+            .map_or(ProjectileHandleV1::NULL, |f| unsafe { f(self.state(), index) });
         let valid = slot!(self.sim(), SimVtableV1, projectile_is_valid)
             .map_or(false, |f| unsafe { f(self.state(), handle) });
         if !valid {
@@ -748,28 +619,12 @@ impl StableEntity<'_, '_> {
     pub fn name(&self) -> Option<String> {
         let f = slot!(self.sim.sim(), SimVtableV1, entity_name)?;
         let mut len = 0usize;
-        if !unsafe {
-            f(
-                self.sim.state(),
-                self.handle,
-                std::ptr::null_mut(),
-                0,
-                &mut len,
-            )
-        } {
+        if !unsafe { f(self.sim.state(), self.handle, std::ptr::null_mut(), 0, &mut len) } {
             return None;
         }
         let mut buf = vec![0u8; len];
         let mut full = 0usize;
-        if !unsafe {
-            f(
-                self.sim.state(),
-                self.handle,
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut full,
-            )
-        } {
+        if !unsafe { f(self.sim.state(), self.handle, buf.as_mut_ptr(), buf.len(), &mut full) } {
             return None;
         }
         buf.truncate(full.min(len));
@@ -850,9 +705,7 @@ impl<'a> StableEntityView<'a> {
     /// True while a stat buff with this name is on the entity — the usual
     /// way a mod marks a state such as "empowered".
     pub fn has_buff(&self, name: &str) -> bool {
-        (0..self.buff_count())
-            .filter_map(|i| self.buff_at(i))
-            .any(|b| b.name() == name)
+        (0..self.buff_count()).filter_map(|i| self.buff_at(i)).any(|b| b.name() == name)
     }
 
     pub fn cc_at(&self, index: usize) -> Option<CcV1> {
@@ -888,9 +741,7 @@ impl<'s, 'a> StablePlayer<'s, 'a> {
 
     pub fn champion(&self) -> Option<StableEntity<'s, 'a>> {
         let handle = slot!(self.sim.sim(), SimVtableV1, player_champion)
-            .map_or(EntityHandleV1::NULL, |f| unsafe {
-                f(self.sim.state(), self.handle)
-            });
+            .map_or(EntityHandleV1::NULL, |f| unsafe { f(self.sim.state(), self.handle) });
         self.sim.entity(handle)
     }
 
@@ -916,14 +767,7 @@ impl<'s, 'a> StablePlayer<'s, 'a> {
         let f = slot!(self.sim.sim(), SimVtableV1, player_cooldowns)?;
         let (mut attack, mut skill, mut skill2, mut ult) = (0usize, 0usize, 0usize, 0usize);
         unsafe {
-            f(
-                self.sim.state(),
-                self.handle,
-                &mut attack,
-                &mut skill,
-                &mut skill2,
-                &mut ult,
-            )
+            f(self.sim.state(), self.handle, &mut attack, &mut skill, &mut skill2, &mut ult)
         }
         .then_some((attack, skill, skill2, ult))
     }
@@ -934,30 +778,14 @@ impl<'s, 'a> StablePlayer<'s, 'a> {
         let f = slot!(self.sim.sim(), SimVtableV1, player_statistics_json)?;
         let mut len = 0usize;
         if !unsafe {
-            f(
-                self.sim.state(),
-                self.handle,
-                path.as_ptr(),
-                path.len(),
-                std::ptr::null_mut(),
-                0,
-                &mut len,
-            )
+            f(self.sim.state(), self.handle, path.as_ptr(), path.len(), std::ptr::null_mut(), 0, &mut len)
         } {
             return None;
         }
         let mut buf = vec![0u8; len];
         let mut full = 0usize;
         if !unsafe {
-            f(
-                self.sim.state(),
-                self.handle,
-                path.as_ptr(),
-                path.len(),
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut full,
-            )
+            f(self.sim.state(), self.handle, path.as_ptr(), path.len(), buf.as_mut_ptr(), buf.len(), &mut full)
         } {
             return None;
         }
@@ -974,28 +802,14 @@ impl<'s, 'a> StablePlayer<'s, 'a> {
             .filter_map(|index| {
                 let mut len = 0usize;
                 if !unsafe {
-                    f(
-                        self.sim.state(),
-                        self.handle,
-                        index,
-                        std::ptr::null_mut(),
-                        0,
-                        &mut len,
-                    )
+                    f(self.sim.state(), self.handle, index, std::ptr::null_mut(), 0, &mut len)
                 } {
                     return None;
                 }
                 let mut buf = vec![0u8; len];
                 let mut full = 0usize;
                 if !unsafe {
-                    f(
-                        self.sim.state(),
-                        self.handle,
-                        index,
-                        buf.as_mut_ptr(),
-                        buf.len(),
-                        &mut full,
-                    )
+                    f(self.sim.state(), self.handle, index, buf.as_mut_ptr(), buf.len(), &mut full)
                 } {
                     return None;
                 }

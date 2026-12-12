@@ -9,7 +9,8 @@
 use std::ffi::c_void;
 
 use crate::{
-    AssetVtableV1, DataVtableV1, DrawVtableV1, NetVtableV1, SaveVtableV1, SceneVtableV1, UiVtableV1,
+    AssetVtableV1, DataVtableV1, DrawVtableV1, NetVtableV1, SaveVtableV1, SceneVtableV1,
+    UiVtableV1,
 };
 
 /// Per-callback client context. Valid only for the duration of the callback;
@@ -60,10 +61,7 @@ pub struct ExtensionRegV1 {
 }
 
 impl ExtensionRegV1 {
-    pub const NULL: Self = Self {
-        userdata: std::ptr::null_mut(),
-        vtable: std::ptr::null(),
-    };
+    pub const NULL: Self = Self { userdata: std::ptr::null_mut(), vtable: std::ptr::null() };
 
     pub fn is_null(&self) -> bool {
         self.vtable.is_null()

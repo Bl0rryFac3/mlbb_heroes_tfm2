@@ -8,4 +8,4 @@ The final preview uses `main.champions.contents` from the owner’s Steam log an
 
 The canonical code lives in `sdk/candidate` of the matching full source ZIP, with the frozen SDK in `sdk/mod-api-stable`. See the 1.1.164 build reports and playtest notes in that archive.
 
-[1.1.164 owner playtest record](https://app.notion.com/p/41e9c01d37c9810ead0ff6650bab284d)
+1.1.164 owner playtest record

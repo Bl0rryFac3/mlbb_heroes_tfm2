@@ -98,9 +98,11 @@ reg_struct!(MatchHookRegV1, MatchHookVtableV1);
 pub struct MatchHookVtableV1 {
     pub size: usize,
     pub destroy: Option<unsafe extern "C" fn(userdata: *mut c_void)>,
-    pub on_match_start: Option<unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1)>,
-    pub on_match_tick:
-        Option<unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, rng_seed: u64)>,
+    pub on_match_start:
+        Option<unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1)>,
+    pub on_match_tick: Option<
+        unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, rng_seed: u64),
+    >,
     pub check_match_end: Option<
         unsafe extern "C" fn(
             userdata: *mut c_void,
@@ -169,7 +171,8 @@ pub struct ChampionVtableV1 {
     /// Creates a NEW action object each call; ownership passes to the host.
     pub attack:
         Option<unsafe extern "C" fn(userdata: *const c_void, out: *mut ActionRegV1) -> bool>,
-    pub skill: Option<unsafe extern "C" fn(userdata: *const c_void, out: *mut ActionRegV1) -> bool>,
+    pub skill:
+        Option<unsafe extern "C" fn(userdata: *const c_void, out: *mut ActionRegV1) -> bool>,
     pub skill2:
         Option<unsafe extern "C" fn(userdata: *const c_void, out: *mut ActionRegV1) -> bool>,
     /// Returns false when the champion has no ult.
@@ -211,8 +214,9 @@ pub struct ActionVtableV1 {
     /// has no effect. Ownership of the effect object passes to the host.
     pub effect:
         Option<unsafe extern "C" fn(userdata: *const c_void, out: *mut EffectSpecV1) -> bool>,
-    pub cooltime_use_count:
-        Option<unsafe extern "C" fn(userdata: *const c_void, caster_stat: *const StatV1) -> usize>,
+    pub cooltime_use_count: Option<
+        unsafe extern "C" fn(userdata: *const c_void, caster_stat: *const StatV1) -> usize,
+    >,
     pub can_use_with_move: Option<unsafe extern "C" fn(userdata: *const c_void) -> bool>,
     pub description: Option<unsafe extern "C" fn(userdata: *const c_void) -> StrV1>,
     // -- level 10 --
@@ -233,8 +237,9 @@ pub struct ActionVtableV1 {
     >,
     /// Caster-aware `can_use_with_move`, asked each time the action starts.
     /// Preferred over `can_use_with_move` when present.
-    pub can_use_with_move_ex:
-        Option<unsafe extern "C" fn(userdata: *const c_void, caster: *const EntityViewV1) -> bool>,
+    pub can_use_with_move_ex: Option<
+        unsafe extern "C" fn(userdata: *const c_void, caster: *const EntityViewV1) -> bool,
+    >,
 }
 
 /// Effect logic table.
@@ -259,10 +264,12 @@ pub struct EffectTypeVtableV1 {
             out_ap: *mut usize,
         ),
     >,
-    pub expected_heal:
-        Option<unsafe extern "C" fn(userdata: *const c_void, caster_stat: *const StatV1) -> usize>,
-    pub expected_shield:
-        Option<unsafe extern "C" fn(userdata: *const c_void, caster_stat: *const StatV1) -> usize>,
+    pub expected_heal: Option<
+        unsafe extern "C" fn(userdata: *const c_void, caster_stat: *const StatV1) -> usize,
+    >,
+    pub expected_shield: Option<
+        unsafe extern "C" fn(userdata: *const c_void, caster_stat: *const StatV1) -> usize,
+    >,
     /// Returns false when the effect has no expected CC.
     pub expected_cc_time:
         Option<unsafe extern "C" fn(userdata: *const c_void, out: *mut usize) -> bool>,
@@ -295,7 +302,7 @@ pub struct EffectTypeVtableV1 {
     pub may_adjust_range: Option<unsafe extern "C" fn(userdata: *const c_void) -> bool>,
     /// Extra range for this caster/target pair on top of
     /// `range + growth_range * (level - 1)` (the engine's
-    /// `EffectType::range_adjust`) — read by every range check, AI included.
+    /// `EffectType::range_adjust`). Position cast coordinates use caster-only range.
     pub range_adjust: Option<
         unsafe extern "C" fn(
             userdata: *const c_void,
@@ -303,6 +310,9 @@ pub struct EffectTypeVtableV1 {
             target: *const EntityViewV1,
         ) -> u64,
     >,
+    /// Static opt-in for the caster-only range bonus.
+    pub may_bonus_range: Option<unsafe extern "C" fn(*const c_void) -> bool>,
+    pub range_bonus: Option<unsafe extern "C" fn(*const c_void, *const EntityViewV1) -> u64>,
 }
 
 /// Passive callback table.
@@ -312,12 +322,7 @@ pub struct PassiveVtableV1 {
     pub destroy: Option<unsafe extern "C" fn(userdata: *mut c_void)>,
     pub clone: Option<unsafe extern "C" fn(userdata: *const c_void) -> *mut c_void>,
     pub on_spawn: Option<
-        unsafe extern "C" fn(
-            userdata: *mut c_void,
-            sim: *mut SimCtxV1,
-            player: usize,
-            entity: usize,
-        ),
+        unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize, entity: usize),
     >,
     pub on_attack: Option<
         unsafe extern "C" fn(
@@ -340,12 +345,7 @@ pub struct PassiveVtableV1 {
         ),
     >,
     pub on_kill: Option<
-        unsafe extern "C" fn(
-            userdata: *mut c_void,
-            sim: *mut SimCtxV1,
-            player: usize,
-            entity: usize,
-        ),
+        unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize, entity: usize),
     >,
     pub on_update: Option<
         unsafe extern "C" fn(
@@ -366,12 +366,7 @@ pub struct PassiveVtableV1 {
         ),
     >,
     pub on_assist: Option<
-        unsafe extern "C" fn(
-            userdata: *mut c_void,
-            sim: *mut SimCtxV1,
-            player: usize,
-            entity: usize,
-        ),
+        unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize, entity: usize),
     >,
     pub on_dead:
         Option<unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize)>,
@@ -445,12 +440,7 @@ pub struct ItemVtableV1 {
         ),
     >,
     pub update: Option<
-        unsafe extern "C" fn(
-            userdata: *mut c_void,
-            sim: *mut SimCtxV1,
-            rng_seed: u64,
-            player: usize,
-        ),
+        unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, rng_seed: u64, player: usize),
     >,
     pub on_spawn:
         Option<unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize)>,
@@ -557,12 +547,7 @@ pub struct ItemVtableV1 {
         ),
     >,
     pub on_assist: Option<
-        unsafe extern "C" fn(
-            userdata: *mut c_void,
-            sim: *mut SimCtxV1,
-            player: usize,
-            entity: usize,
-        ),
+        unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize, entity: usize),
     >,
     pub on_dead:
         Option<unsafe extern "C" fn(userdata: *mut c_void, sim: *mut SimCtxV1, player: usize)>,
@@ -579,7 +564,8 @@ pub struct ItemVtableV1 {
     /// Fires on the item being replaced by an upgrade. The returned value is
     /// handed to the successor's `on_upgraded_from`, so stack counts and other
     /// accumulated state can carry over.
-    pub on_upgrade: Option<unsafe extern "C" fn(userdata: *mut c_void, next_key: StrV1) -> u64>,
+    pub on_upgrade:
+        Option<unsafe extern "C" fn(userdata: *mut c_void, next_key: StrV1) -> u64>,
     /// Fires on the successor item with whatever its predecessor's
     /// `on_upgrade` returned.
     pub on_upgraded_from:

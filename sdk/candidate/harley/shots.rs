@@ -83,11 +83,18 @@ impl Shots {
         )
     }
 
-    pub(super) fn record(&mut self, target: EntityKey, now: usize, loss: usize) {
+    pub(super) fn mark_start(&self, target: EntityKey, now: usize) -> Option<usize> {
+        self.mark.filter(|mark| {
+            mark.target == target && now >= mark.start && now <= mark.start + MARK_DURATION
+        }).map(|mark| mark.start)
+    }
+
+    pub(super) fn record(&mut self, target: EntityKey, now: usize, loss: usize, start: usize) {
         if let Some(mark) = self
             .mark
             .as_mut()
-            .filter(|mark| mark.target == target && now <= mark.start + MARK_DURATION)
+            .filter(|mark| mark.target == target && mark.start == start
+                && now >= mark.start && now <= mark.start + MARK_DURATION)
         {
             mark.hp = mark.hp.saturating_add(loss).min(440);
         }

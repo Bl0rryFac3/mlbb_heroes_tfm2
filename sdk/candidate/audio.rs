@@ -175,6 +175,7 @@ fn path_scene_visible(ctx: &StableClient<'_>) -> bool {
             Some(
                 ClientSceneKindV1::Match
                     | ClientSceneKindV1::InGame
+                    | ClientSceneKindV1::MvpHighlight
                     | ClientSceneKindV1::SetFeedback
                     | ClientSceneKindV1::TutorialMorgad
                     | ClientSceneKindV1::TutorialSerpen
@@ -2171,13 +2172,14 @@ mod path_audio_tests {
     fn client_hooks_and_sim_callbacks_do_not_play_during_pause_or_management() {
         use std::{ffi::c_void, mem::size_of};
         struct Host {
+            scene: u32,
             screen: u32,
             origin: u32,
             tick: usize,
             played: Vec<(String, f32)>,
         }
-        unsafe extern "C" fn scene(_: *const c_void) -> u32 {
-            SceneKindV1::InGame.code()
+        unsafe extern "C" fn scene(p: *const c_void) -> u32 {
+            (*(p as *const Host)).scene
         }
         unsafe extern "C" fn screen(p: *const c_void) -> u32 {
             (*(p as *const Host)).screen
@@ -2206,6 +2208,7 @@ mod path_audio_tests {
             true
         }
         let mut host = Host {
+            scene: SceneKindV1::InGame.code(),
             screen: ClientSceneKindV1::Main.code(),
             origin: SimOriginKindV1::ClientMatchView.code(),
             tick: 0,
@@ -2310,6 +2313,17 @@ mod path_audio_tests {
         assert!(frame(&mut host, live, SimOriginKindV1::ClientMatchView.code(), 9));
         assert!(frame(&mut host, live, SimOriginKindV1::ClientSpectate.code(), 9));
         assert!(frame(&mut host, live, SimOriginKindV1::ClientReplay.code(), 9));
+        let highlight = ClientSceneKindV1::MvpHighlight.code();
+        assert!(frame(&mut host, highlight, SimOriginKindV1::Unknown.code(), 10));
+        frame(&mut host, highlight, SimOriginKindV1::ClientReplay.code(), 11);
+        frame(&mut host, highlight, SimOriginKindV1::ClientReplay.code(), 11);
+        let after_replay = host.played.len();
+        assert!(after_replay > 0);
+        frame(&mut host, highlight, SimOriginKindV1::ClientReplay.code(), 11);
+        assert_eq!(host.played.len(), after_replay);
+        host.scene = SceneKindV1::Exhibition.code();
+        assert!(!frame(&mut host, highlight, SimOriginKindV1::Unknown.code(), 12));
+        assert_eq!(host.played.len(), after_replay);
         extension.on_end();
     }
 }

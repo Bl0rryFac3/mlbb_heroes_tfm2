@@ -1,6 +1,8 @@
 use super::*;
 use crate::hanzo::tests::{add_unit, Host};
 
+mod observations;
+
 fn host() -> Host {
     let mut host = Host::new();
     host.capture_projectiles = true;
@@ -162,6 +164,7 @@ fn magic_basics_use_one_native_packet_while_structure_hits_stay_physical() {
         (EntityKindV1::Minion, shots::basic(110, 0), true),
         (EntityKindV1::Jungle, shots::basic(110, 0), true),
         (EntityKindV1::Epic, shots::basic(110, 0), true),
+        (EntityKindV1::Serpen, shots::basic(110, 0), true),
         (EntityKindV1::Summon, shots::basic(110, 0), true),
         (EntityKindV1::Tower, 110, false),
         (EntityKindV1::Nexus, 110, false),
@@ -344,4 +347,78 @@ fn each_cast_has_a_default_voice_in_a_visible_match() {
         let cue = format!("mlbb_harley_voice_{slot}");
         assert_eq!(host.played_sfx.iter().filter(|s| **s == cue).count(), 1, "{slot}");
     }
+}
+
+#[test]
+fn jungle_ai_casts_cards_at_the_stock_camp_without_champion_combo() {
+    for kind in [EntityKindV1::Jungle, EntityKindV1::Epic, EntityKindV1::Serpen] {
+        let mut host = host();
+        host.set_unit_kind(2, kind);
+        let base = InputV1::action(InputKindV1::Attack, InputTargetV1::target(2));
+        let input = host.think_with(&mut cards::HarleyAi, Some(base)).unwrap();
+        assert_eq!(input.kind, InputKindV1::Skill.code(), "{kind:?}");
+        cast(&mut host, Cast::Cards, input.target);
+        tick(&mut host, 0);
+        assert_eq!(host.damage_packets().len(), 3, "{kind:?}");
+        assert!(host.projectiles.is_empty(), "the champion ring must not target {kind:?}");
+    }
+}
+
+#[test]
+fn jungle_ai_preserves_basics_on_card_cooldown_and_does_not_acquire_camps_while_walking() {
+    let mut host = host();
+    host.set_unit_kind(2, EntityKindV1::Jungle);
+    host.set_test_skill1_remaining(100);
+    let attack = InputV1::action(InputKindV1::Attack, InputTargetV1::target(2));
+    assert_eq!(host.think_with(&mut cards::HarleyAi, Some(attack)), Some(attack));
+    host.set_test_skill1_remaining(0);
+    let walk = InputV1::move_to(150_000, 200_000);
+    assert_eq!(host.think_with(&mut cards::HarleyAi, Some(walk)), Some(walk));
+    assert_eq!(host.think_with(&mut cards::HarleyAi, None), None);
+}
+
+#[test]
+fn jungle_ai_preserves_stock_directional_skill_when_no_champion_is_available() {
+    let mut host = host();
+    host.set_unit_kind(2, EntityKindV1::Jungle);
+    let base = InputV1::action(InputKindV1::Skill, InputTargetV1::dir(100_000, 0));
+    let input = host.think_with(&mut cards::HarleyAi, Some(base)).unwrap();
+    assert_eq!(input.kind, InputKindV1::Skill.code());
+    // A stale/non-contact aim is still the stock AI's decision, never an
+    // invented move-to-self order that stalls the clear.
+    host.set_unit_position(2, (350_000, 200_000));
+    assert_eq!(host.think_with(&mut cards::HarleyAi, Some(base)), Some(base));
+}
+
+#[test]
+fn healthy_champion_combo_still_opens_with_deadly_magic() {
+    let mut host = host();
+    let base = InputV1::action(InputKindV1::Attack, InputTargetV1::target(2));
+    let input = host.think_with(&mut cards::HarleyAi, Some(base)).unwrap();
+    assert_eq!(input, InputV1::action(InputKindV1::Ult, InputTargetV1::target(2)));
+}
+
+#[test]
+fn deadly_magic_rejects_every_monster_category() {
+    for kind in [EntityKindV1::Jungle, EntityKindV1::Epic, EntityKindV1::Serpen] {
+        let mut host = host();
+        host.set_unit_kind(2, kind);
+        cast(&mut host, Cast::Ring, InputTargetV1::target(2));
+        land(&mut host, shots::Shot::Ring, 2);
+        assert!(host.projectiles.is_empty());
+        assert!(host.damage_packets().is_empty());
+    }
+}
+
+#[test]
+fn an_active_champion_ring_combo_takes_priority_over_a_stale_camp_order() {
+    let mut host = host();
+    add_unit(&mut host, 3, EntityKindV1::Jungle, 1, (200_000, 215_000));
+    let camp_attack = InputV1::action(InputKindV1::Attack, InputTargetV1::target(3));
+    cast(&mut host, Cast::Ring, InputTargetV1::target(2));
+    assert_eq!(host.think_with(&mut cards::HarleyAi, Some(camp_attack)), Some(camp_attack));
+    land(&mut host, shots::Shot::Ring, 2);
+    let input = host.think_with(&mut cards::HarleyAi, Some(camp_attack)).unwrap();
+    assert_eq!(input.kind, InputKindV1::Skill.code());
+    assert!(input.target.dir_x > input.target.dir_y.abs(), "cards follow the marked champion to the right, not the camp below");
 }

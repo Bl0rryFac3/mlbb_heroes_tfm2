@@ -75,8 +75,8 @@ pub use ai_ctx::{
 };
 pub use client::{ClientCtxV1, ExtensionRegV1, ExtensionVtableV1, UiClickHandlerFn};
 pub use client_ctx::{
-    StableChampionBrief, StableClient, StableInputEvent, StableModEvent, StableSpriteParams,
-    StableUiEvent,
+    SaveNamespaceStatus, StableChampionBrief, StableClient, StableInputEvent, StableModEvent, StableSpriteParams,
+    StableManagerProfile, StableUiEvent,
 };
 pub use contract::contract_dump;
 pub use draw::DrawVtableV1;
@@ -87,18 +87,18 @@ pub use entry::{
 pub use export::ModExportV1;
 pub use gameplay::{
     ActionRegV1, ActionVtableV1, ChampionRegV1, ChampionVtableV1, EffectSpecV1, EffectTypeRegV1,
-    EffectTypeVtableV1, EntityViewV1, EntityViewVtableV1, ItemRegV1, ItemVtableV1, MatchHookRegV1,
-    MatchHookVtableV1, NativeEffectRegV1, NativePassiveRegV1, PassiveRegV1, PassiveVtableV1,
-    SimCtxV1,
+    EffectTypeVtableV1, EntityViewV1, EntityViewVtableV1, ItemRegV1, ItemVtableV1,
+    MatchHookRegV1, MatchHookVtableV1, NativeEffectRegV1, NativePassiveRegV1, PassiveRegV1,
+    PassiveVtableV1, SimCtxV1,
 };
 pub use handle::{EntityHandleV1, PlayerHandleV1, ProjectileHandleV1};
+pub use json_doc::{
+    JsonDocCtxV1, JsonDocVtableV1, MapCustomizerRegV1, MapCustomizerVtableV1, StableJsonDoc,
+};
 pub use host::{
     AssetVtableV1, DataVtableV1, FrameVtableV1, GameVersionV1, HostApiV1, ModServiceV1,
     NetVtableV1, SaveVtableV1, SceneVtableV1, ServiceVersionV1, ServiceVtableV1, SimVtableV1,
     UiVtableV1, LOG_LEVEL_DEBUG, LOG_LEVEL_ERROR, LOG_LEVEL_INFO, LOG_LEVEL_WARN,
-};
-pub use json_doc::{
-    JsonDocCtxV1, JsonDocVtableV1, MapCustomizerRegV1, MapCustomizerVtableV1, StableJsonDoc,
 };
 pub use server::{ServerCtxV1, ServerExtRegV1, ServerExtVtableV1, ServerVtableV1};
 pub use server_ctx::{StableCommand, StableManagementEvent, StableServerCtx};
@@ -112,18 +112,22 @@ pub use values::{
     AiDecisionKindV1, AttackTypeV1, BuffDurationV1, BuffV1, CastingTargetV1, CastingTypeV1,
     CcKindV1, CcV1, ChampionBriefV1, ChampionCategoryV1, ChampionTagV1, ClientSceneKindV1,
     CommandResultV1, DamageTypeV1, DifficultyV1, DraftDecisionKindV1, DraftPhaseV1,
-    EventTargetKindV1, GameModeKindV1, InputEventKindV1, InputKindV1, InputTargetKindV1,
-    InputTargetV1, InputV1, ItemCategoryV1, ItemTagV1, KillLogV1, LaneV1, ManagementEventKindV1,
-    ProjectileInfoV1, ProjectileMoveKindV1, ProjectileSpawnV1, RecordKindV1, SceneKindV1,
-    SettingTargetV1, StableEventTarget, StatV1, StrV1, TextAlignXV1, TextAlignYV1, UiEventKindV1,
-    UnitAttackV1, BUFF_NAME_CAP, CHAMPION_BRIEF_TAG_CAP,
+    EventTargetKindV1,
+    GameModeKindV1, InputEventKindV1, InputKindV1, InputTargetKindV1, InputTargetV1, InputV1,
+    ItemCategoryV1, ItemTagV1, KillLogV1, LaneV1, ManagementEventKindV1, ProjectileInfoV1,
+    ProjectileMoveKindV1,
+    ProjectileSpawnV1, RecordKindV1, SceneKindV1, SettingTargetV1, StableEventTarget, StatV1,
+    StrV1, TextAlignXV1, TextAlignYV1, UiEventKindV1, UnitAttackV1, BUFF_NAME_CAP,
+    CHAMPION_BRIEF_TAG_CAP,
 };
-pub use values::{CooldownV1, EntityKindV1, SkillSlotV1};
-pub use values::{SimOriginKindV1, SimOriginV1};
 pub use wrapper::{LogLevel, StableHost, StableMod};
+pub use values::{SimOriginKindV1, SimOriginV1};
+pub use values::{CooldownV1, EntityKindV1, SkillSlotV1};
+pub use values::{ManagerChangeReasonV1, ManagerChangeV1, ManagerContractDemandV1, ManagerMoveV1,
+    ManagerOfferV1, ManagerProfileV1, ManagerRenewalV1};
 
 /// Current ABI level of this crate. Bumped (+1) every time the host appends
-/// slots/fields/types to the contract. Level 1 is the initial contract.
+/// slots, fields, types, or enum codes to the contract. Level 1 is the initial contract.
 ///
 /// Level 2 appends the Support item category and
 /// `ClientSceneKindV1::ChampionshipCelebration`, shield/attack-speed/raw-damage
@@ -178,7 +182,7 @@ pub use wrapper::{LogLevel, StableHost, StableMod};
 ///   AI cast gates — the AI skips an action or target the mod rejects) and
 ///   `can_use_with_move_ex` (move-cast decided per caster, per start);
 /// - `EffectTypeVtableV1` `may_adjust_range` / `range_adjust` (per-pair
-///   extra range read by every range check), with `EntityViewV1` giving
+///   extra reach when testing an entity target), with `EntityViewV1` giving
 ///   these simulation-less queries a read-only view of the entities;
 /// - `PassiveVtableV1` `on_unit_kill` (minion / jungle-camp kills) and
 ///   `SimVtableV1` `entity_kind` to tell victims apart;
@@ -188,4 +192,17 @@ pub use wrapper::{LogLevel, StableHost, StableMod};
 ///   and `DraftCtxV1` lineups (athlete ids, team ids) and lane slots;
 /// - `SettingTargetV1::AutoPatch`, the save's balance auto-patcher
 ///   parameters as a setting document.
-pub const ABI_LEVEL: u32 = 10;
+///
+/// Level 11 adds `ChampionCategoryV1::Tank` (code 5). Mods that require the
+/// Tank category can declare ABI level 11 as their minimum.
+///
+/// Level 12 adds client readiness queries, caster-only effect range bonuses,
+/// the server-session SoloRank setting document, and manager career queries
+/// and replies to pending club offers.
+///
+/// Level 13 appends `ClientSceneKindV1::MvpHighlight` — the set MVP highlight
+/// replay that plays right after a set ends, before the result screen
+/// (or the championship celebration). Mods must keep skipping unknown codes.
+/// The same level also appends `SceneKindV1::Exhibition` (the title screen's
+/// exhibition setup — pick two teams, play one series outside any save).
+pub const ABI_LEVEL: u32 = 13;

@@ -207,6 +207,55 @@ fn ready(actor: &StableEntity<'_, '_>, slot: SkillSlotV1) -> bool {
         .is_some_and(|cd| cd.unlocked && cd.remaining == 0 && cd.charges > 0)
 }
 
+fn camp(kind: Option<EntityKindV1>) -> bool {
+    matches!(kind, Some(EntityKindV1::Jungle | EntityKindV1::Epic | EntityKindV1::Serpen))
+}
+
+/// Follow the camp selected by the stock AI; do not choose a new camp or
+/// turn an ordinary travel/retreat order into a jungle engagement.
+fn stock_camp(sim: &StableSim<'_>, team: usize, at: Point, base: Option<InputV1>) -> Option<usize> {
+    let order = base?;
+    let kind = InputKindV1::from_code(order.kind)?;
+    if !matches!(kind, InputKindV1::Attack | InputKindV1::Skill) {
+        return None;
+    }
+    let id = if order.target.kind == InputTargetKindV1::Target.code() {
+        order.target.target_id
+    } else if kind == InputKindV1::Skill {
+        contact(sim, team, at, aim(sim, at, order.target)?, RANGE)?.0
+    } else {
+        return None;
+    };
+    let target = sim.get_entity(id)?;
+    (camp(target.kind()) && enemy(&target, team, false) && sim.is_visible(team, id)).then_some(id)
+}
+
+fn card_aim(sim: &StableSim<'_>, team: usize, at: Point, id: usize) -> Option<InputTargetV1> {
+    let target = sim.get_entity(id)?;
+    let toward = point(&target);
+    if distance(at, toward) > RANGE + 8_000. {
+        return None;
+    }
+    let aim = direction(at, toward)?;
+    let lanes = |angle| {
+        [-12., 0., 12.]
+            .into_iter()
+            .filter(|offset| {
+                contact(sim, team, at, rotate(aim, angle + offset), RANGE)
+                    .is_some_and(|(first, _)| first == id)
+            })
+            .count()
+    };
+    let (count, angle) = [0., -6., 6., -12., 12., -18., 18.]
+        .into_iter()
+        .fold((0, 0.), |best, angle| {
+            let count = lanes(angle);
+            if count > best.0 { (count, angle) } else { best }
+        });
+    let spread = rotate(aim, angle);
+    (count > 0).then(|| InputTargetV1::dir((spread.0 * 100_000.) as i64, (spread.1 * 100_000.) as i64))
+}
+
 #[derive(Clone, Copy)]
 pub(super) struct HarleyAi;
 
@@ -229,6 +278,7 @@ impl StablePlayerAi for HarleyAi {
 
     fn think(&mut self, ctx: &mut StableAiContext<'_>, base: Option<InputV1>) -> Option<InputV1> {
         let player = ctx.player_id();
+        let mut preserve_stock = false;
         let proposal = (|| {
             let sim = ctx.sim()?;
             let e = sim.get_player(player)?.champion()?;
@@ -237,10 +287,12 @@ impl StablePlayerAi for HarleyAi {
             }
             let at = point(&e);
             let team = e.team();
-            let (id, toward, reach) = (0..sim.champion_count())
+            let champion = (0..sim.champion_count())
                 .filter_map(|i| sim.get_entity(sim.champion_id_at(i)))
                 .filter(|enemy_actor| {
-                    enemy(enemy_actor, team, false) && sim.is_visible(team, enemy_actor.id())
+                    enemy_actor.is_champion()
+                        && enemy(enemy_actor, team, false)
+                        && sim.is_visible(team, enemy_actor.id())
                 })
                 .map(|enemy_actor| {
                     (
@@ -249,54 +301,51 @@ impl StablePlayerAi for HarleyAi {
                         distance(at, point(&enemy_actor)),
                     )
                 })
-                .min_by(|a, b| a.2.total_cmp(&b.2).then(a.0.cmp(&b.0)))?;
+                .min_by(|a, b| a.2.total_cmp(&b.2).then(a.0.cmp(&b.0)));
             let key = entity_key_ro(&sim, e.id());
-            let retreat =
-                e.hp().0.saturating_mul(100) <= e.hp().1.saturating_mul(32) && reach < 58_000.;
             let blink = ready(&e, SkillSlotV1::Skill2) && !granger::blocked(&sim, e.id(), true);
-            let escape = || {
-                escape::ai_destination(&sim, key, team, at, toward, retreat)
-                    .map(|dest| InputV1::action(InputKindV1::Skill2, pos(dest)))
-            };
+            let retreat = e.hp().0.saturating_mul(100) <= e.hp().1.saturating_mul(32)
+                && champion.is_some_and(|(_, _, reach)| reach < 58_000.);
             if blink && retreat {
-                if let Some(action) = escape() {
-                    return Some(action);
+                if let Some((_, toward, _)) = champion {
+                    if let Some(dest) = escape::ai_destination(&sim, key, team, at, toward, true) {
+                        return Some(InputV1::action(InputKindV1::Skill2, pos(dest)));
+                    }
                 }
             }
             let (pending, marked) = states()
                 .get(&key)
                 .map_or((false, None), |s| s.shots.combo());
+            let marked = marked.filter(|&id| sim.get_entity(id).is_some_and(|target| {
+                target.is_champion() && enemy(&target, team, false) && sim.is_visible(team, id)
+            }));
+            if let Some(id) = (!pending && marked.is_none())
+                .then(|| stock_camp(&sim, team, at, base)).flatten() {
+                // Cards can hit monsters, but the ring and the champion
+                // engage/hat-return sequence must not interrupt the clear.
+                preserve_stock = true;
+                return ready(&e, SkillSlotV1::Skill)
+                    .then(|| card_aim(&sim, team, at, id))
+                    .flatten()
+                    .map(|aim| InputV1::action(InputKindV1::Skill, aim));
+            }
+            preserve_stock = champion.is_none_or(|(_, _, reach)| reach >= 95_000.);
+            let (id, toward, reach) = champion?;
+            let escape = || {
+                escape::ai_destination(&sim, key, team, at, toward, retreat)
+                    .map(|dest| InputV1::action(InputKindV1::Skill2, pos(dest)))
+            };
             if pending {
                 return None;
             }
-            let (id, toward, reach) = marked
+            let (id, reach) = marked
                 .and_then(|id| sim.get_entity(id))
                 .filter(|target| enemy(target, team, false) && sim.is_visible(team, target.id()))
-                .map_or((id, toward, reach), |target| {
-                    (target.id(), point(&target), distance(at, point(&target)))
+                .map_or((id, reach), |target| {
+                    (target.id(), distance(at, point(&target)))
                 });
-            let aim = direction(at, toward)?;
-            let lanes = |angle| {
-                [-12., 0., 12.]
-                    .into_iter()
-                    .filter(|offset| {
-                        contact(&sim, team, at, rotate(aim, angle + offset), RANGE)
-                            .is_some_and(|(first, _)| first == id)
-                    })
-                    .count()
-            };
-            let cast_angle =
-                [0., -6., 6., -12., 12., -18., 18.]
-                    .into_iter()
-                    .fold((0, 0.), |best, angle| {
-                        let count = lanes(angle);
-                        if count > best.0 {
-                            (count, angle)
-                        } else {
-                            best
-                        }
-                    });
-            let cards_ready = ready(&e, SkillSlotV1::Skill) && cast_angle.0 > 0;
+            let cast_aim = card_aim(&sim, team, at, id);
+            let cards_ready = ready(&e, SkillSlotV1::Skill) && cast_aim.is_some();
             if marked.is_none()
                 && ready(&e, SkillSlotV1::Ult)
                 && reach <= shots::RANGE
@@ -305,10 +354,7 @@ impl StablePlayerAi for HarleyAi {
                 return Some(InputV1::action(InputKindV1::Ult, InputTargetV1::target(id)));
             }
             if cards_ready && reach <= RANGE + 8_000. {
-                let spread = rotate(aim, cast_angle.1);
-                let input =
-                    InputTargetV1::dir((spread.0 * 100_000.) as i64, (spread.1 * 100_000.) as i64);
-                return Some(InputV1::action(InputKindV1::Skill, input));
+                return Some(InputV1::action(InputKindV1::Skill, cast_aim?));
             }
             if blink && (retreat || reach < 95_000.) {
                 return escape();
@@ -319,6 +365,9 @@ impl StablePlayerAi for HarleyAi {
             .filter(|input| ctx.is_valid_input(input))
             .or_else(|| {
                 let base = base?;
+                if preserve_stock {
+                    return Some(base);
+                }
                 if !matches!(
                     InputKindV1::from_code(base.kind),
                     Some(InputKindV1::Skill | InputKindV1::Skill2 | InputKindV1::Ult)

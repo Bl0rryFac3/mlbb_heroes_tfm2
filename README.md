@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 43 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 44 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.9.0.** Hayabusa joins the roster with returning shuriken, wall-crossing shadows, and a six-cut ultimate.
+**New in v3.10.0.** Paquito joins the roster. Three skills fill his Champ Stance meter, giving him an extra punch, a dash, or a knock-up.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.7.4** and appears in the Mods menu as **1.1.240**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.8.0** and appears in the Mods menu as **1.1.247**.
 
 ---
 
@@ -55,6 +55,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Nolan** *(Cosmic Wayfinder)* | `mlbb_nolan` | Assassin | Data + native Rust | Slashes and dashes leave rifts. Touching rifts pull enemies in and burst. Damaging bursts shorten his first two skill cooldowns. |
 | **Roger** | `mlbb_roger` | Melee Fighter | Data + native Rust | Ranged gunfire in human form and melee pounces in wolf form. Switching back grants a shield. |
 | **Hayabusa** | `mlbb_hayabusa` | Assassin | — | Returning shuriken, visible Shadow Marks, and a shadow left behind for an escape after **Shadow Kill**. |
+| **Paquito** | `mlbb_paquito` | Melee Fighter | — | **Champ Stance** enhances his next skill. He can stack two shields, dash through minions, or knock enemies airborne with an uppercut. |
 
 ---
 
@@ -480,14 +481,23 @@ Hayabusa joins as a melee assassin. He marks enemies, closes in with his shadows
 - **Ninjutsu: Quad Shadow.** Dashes until he reaches terrain, an enemy champion, or the end of his dash. Leaves a shadow where he started and sends others forward and to either side. Travelling shadows can cross walls and attach to enemy champions. He can swap across a wall to a shadow on clear ground. Each successful swap consumes that shadow and takes **1s** off Phantom Shuriken. Shadows last **5s**. The opening dash costs **25 Energy**. Cooldown **16s**.
 - **Ougi: Shadow Kill.** Vanishes and strikes up to six times. The cuts prioritize marked enemies and spend marks for bonus damage. They can split among nearby enemies. A full sequence takes **1s** from the first cut to the sixth. Costs no Energy. Cooldown **32s**.
 
+### Paquito (`mlbb_paquito`)
+
+Paquito joins as a melee fighter with **835 base HP**. He can dash in with Jab, land two more skills, then use an enhanced Jab to chase or get out.
+
+- **Champ Stance.** Each ordinary skill fills one pip above Paquito. At three pips, he can use an enhanced skill even if it’s on cooldown. The original timer keeps running. For **1.2s** after the enhanced cast, Paquito moves **35% faster** and takes **2% less damage per level**, up to **16%**.
+- **Heavy Left Punch.** Punches enemies in front of him and gains a shield for **2.5s** if he hits. The enhanced punch hits harder and grants a **40% stronger shield**. Both shields can stack. Cooldown **7.5s**.
+- **Jab.** Dashes through minions and stops at a wall, an enemy champion, or a jungle monster. Each enemy takes physical damage once per dash. Jab deals **75 + 85% AD** or **110 + 110% AD** when enhanced. Cooldown **7s**.
+- **Knockout Strike.** Shoves enemies back with an elbow, then lands a haymaker that slows them by **40%** for **0.75s**. The enhanced version follows the elbow with an uppercut that knocks enemies airborne for **0.4s**. Paquito steps back after either finish. Cooldown **18s**.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.9.0.zip` into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.10.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.240**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.247**.
 4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
@@ -505,7 +515,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 43 hero definitions
+│   └── …                            # 44 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -520,6 +530,14 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.10.0
+
+- Updated all 44 heroes for Teamfight Manager 2 **0.8.0**.
+- Added Paquito with three enhanced skills and a visible Champ Stance meter.
+- Fanny can redirect Steel Cable to escape a fight. She keeps walking when there’s no safe hook.
+- Harley aims Poker Trick at his jungle target. Hits that take a moment to register now count toward Magic Master and Deadly Magic.
+- Combat voices can play during Set MVP highlights.
 
 ## v3.9.0
 

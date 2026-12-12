@@ -5,6 +5,7 @@
 //!   snapshot line must reappear verbatim in every future dump.
 //! - `layout T align=N` — immutable once published.
 //! - `const NAME = N` / `symbol NAME` — immutable once published (append-only).
+//! - `enumcode T.Variant = N` — immutable once published (append-only).
 //! - `size T = N` / `abi_level = N` — may grow when fields/slots are appended
 //!   together with an ABI_LEVEL bump; excluded from the frozen-line rule.
 
@@ -71,6 +72,8 @@ pub fn contract_dump() -> String {
         ("GameModeKindV1", GameModeKindV1::VARIANTS),
         ("SettingTargetV1", SettingTargetV1::VARIANTS),
         ("RecordKindV1", RecordKindV1::VARIANTS),
+        ("ManagerChangeReasonV1", ManagerChangeReasonV1::VARIANTS),
+        ("ManagerContractDemandV1", ManagerContractDemandV1::VARIANTS),
         ("TextAlignXV1", TextAlignXV1::VARIANTS),
         ("TextAlignYV1", TextAlignYV1::VARIANTS),
         ("ProjectileMoveKindV1", ProjectileMoveKindV1::VARIANTS),
@@ -86,14 +89,7 @@ pub fn contract_dump() -> String {
         }
     }
 
-    dump_struct!(
-        out,
-        GameVersionV1 {
-            major: u32,
-            minor: u32,
-            patch: u32
-        }
-    );
+    dump_struct!(out, GameVersionV1 { major: u32, minor: u32, patch: u32 });
 
     dump_struct!(out, EntityHandleV1 { 0: u64 });
     dump_struct!(out, PlayerHandleV1 { 0: u64 });
@@ -101,125 +97,98 @@ pub fn contract_dump() -> String {
 
     dump_struct!(out, StrV1 { ptr: *const u8, len: usize });
 
-    dump_struct!(
-        out,
-        StatV1 {
-            attack: usize,
-            magic_power: usize,
-            hp: usize,
-            defence: usize,
-            magic_resistance: usize,
-            move_speed: usize,
-            hp_regen: usize,
-            stack: usize,
-            crit_chance: usize,
-        }
-    );
+    dump_struct!(out, StatV1 {
+        attack: usize,
+        magic_power: usize,
+        hp: usize,
+        defence: usize,
+        magic_resistance: usize,
+        move_speed: usize,
+        hp_regen: usize,
+        stack: usize,
+        crit_chance: usize,
+    });
 
-    dump_struct!(
-        out,
-        BuffV1 {
-            name_buf: [u8; BUFF_NAME_CAP],
-            name_len: usize,
-            duration_kind: u32,
-            duration_tick: usize,
-            attack: i32,
-            attack_mult: i32,
-            magic_power: i32,
-            magic_power_mult: i32,
-            defence: i32,
-            defence_mult: i32,
-            hp: i32,
-            hp_regen: i32,
-            magic_resistance: i32,
-            magic_resistance_mult: i32,
-            vamp: i32,
-            hp_mult: i32,
-            move_speed_mult: i32,
-            attack_speed_mult: i32,
-            skill_cooldown_mult: i32,
-            ult_cooldown_mult: i32,
-            radius_mult: i32,
-            crit_chance: i32,
-            damage_reflect: usize,
-            damaged_amplify: usize,
-            damaged_reduce: usize,
-            defence_penetration: usize,
-            magic_resistance_penetration: usize,
-            toughness: usize,
-            heal_reduce: usize,
-            range: usize,
-            base_attack_enemy_max_hp_damage: usize,
-            self_max_hp_damage: usize,
-            skill_enemy_max_hp_damage: usize,
-            dot_amplify: usize,
-            base_attack_damaged_reduce: usize,
-            skill_damaged_reduce: usize,
-            cc_immune: bool,
-            undying: bool,
-            ignore_wall: bool,
-        }
-    );
+    dump_struct!(out, BuffV1 {
+        name_buf: [u8; BUFF_NAME_CAP],
+        name_len: usize,
+        duration_kind: u32,
+        duration_tick: usize,
+        attack: i32,
+        attack_mult: i32,
+        magic_power: i32,
+        magic_power_mult: i32,
+        defence: i32,
+        defence_mult: i32,
+        hp: i32,
+        hp_regen: i32,
+        magic_resistance: i32,
+        magic_resistance_mult: i32,
+        vamp: i32,
+        hp_mult: i32,
+        move_speed_mult: i32,
+        attack_speed_mult: i32,
+        skill_cooldown_mult: i32,
+        ult_cooldown_mult: i32,
+        radius_mult: i32,
+        crit_chance: i32,
+        damage_reflect: usize,
+        damaged_amplify: usize,
+        damaged_reduce: usize,
+        defence_penetration: usize,
+        magic_resistance_penetration: usize,
+        toughness: usize,
+        heal_reduce: usize,
+        range: usize,
+        base_attack_enemy_max_hp_damage: usize,
+        self_max_hp_damage: usize,
+        skill_enemy_max_hp_damage: usize,
+        dot_amplify: usize,
+        base_attack_damaged_reduce: usize,
+        skill_damaged_reduce: usize,
+        cc_immune: bool,
+        undying: bool,
+        ignore_wall: bool,
+    });
 
-    dump_struct!(
-        out,
-        CcV1 {
-            kind: u32,
-            tick: u64,
-            dx: i64,
-            dy: i64,
-            speed: u64,
-            target: usize,
-            name_buf: [u8; BUFF_NAME_CAP],
-            name_len: usize,
-        }
-    );
+    dump_struct!(out, CcV1 {
+        kind: u32,
+        tick: u64,
+        dx: i64,
+        dy: i64,
+        speed: u64,
+        target: usize,
+        name_buf: [u8; BUFF_NAME_CAP],
+        name_len: usize,
+    });
 
-    dump_struct!(
-        out,
-        SimOriginV1 {
-            size: usize,
-            kind: u32,
-            match_id: u64,
-            replay_id: u64,
-            set_index: u64
-        }
-    );
+    dump_struct!(out, SimOriginV1 { size: usize, kind: u32, match_id: u64, replay_id: u64, set_index: u64 });
 
-    dump_struct!(
-        out,
-        InputTargetV1 {
-            kind: u32,
-            target_id: usize,
-            dir_x: i64,
-            dir_y: i64,
-            x: u64,
-            y: u64,
-        }
-    );
+    dump_struct!(out, InputTargetV1 {
+        kind: u32,
+        target_id: usize,
+        dir_x: i64,
+        dir_y: i64,
+        x: u64,
+        y: u64,
+    });
 
-    dump_struct!(
-        out,
-        KillLogV1 {
-            tick: usize,
-            killer_team: usize,
-            killer_position: u32,
-            killed_position: u32,
-            assist_count: u32,
-            assist_positions: [u32; 4],
-        }
-    );
+    dump_struct!(out, KillLogV1 {
+        tick: usize,
+        killer_team: usize,
+        killer_position: u32,
+        killed_position: u32,
+        assist_count: u32,
+        assist_positions: [u32; 4],
+    });
 
-    dump_struct!(
-        out,
-        ProjectileInfoV1 {
-            x: u64,
-            y: u64,
-            caster_id: usize,
-            team: usize,
-            is_end: bool,
-        }
-    );
+    dump_struct!(out, ProjectileInfoV1 {
+        x: u64,
+        y: u64,
+        caster_id: usize,
+        team: usize,
+        is_end: bool,
+    });
 
     dump_struct!(out, SimCtxV1 {
         size: usize,
@@ -233,33 +202,18 @@ pub fn contract_dump() -> String {
     dump_struct!(out, EffectTypeRegV1 { userdata: *mut std::ffi::c_void, vtable: *const EffectTypeVtableV1 });
     dump_struct!(out, PassiveRegV1 { userdata: *mut std::ffi::c_void, vtable: *const PassiveVtableV1 });
     dump_struct!(out, ItemRegV1 { userdata: *mut std::ffi::c_void, vtable: *const ItemVtableV1 });
-    dump_struct!(
-        out,
-        NativeEffectRegV1 {
-            name: StrV1,
-            effect: EffectTypeRegV1
-        }
-    );
-    dump_struct!(
-        out,
-        NativePassiveRegV1 {
-            name: StrV1,
-            passive: PassiveRegV1
-        }
-    );
+    dump_struct!(out, NativeEffectRegV1 { name: StrV1, effect: EffectTypeRegV1 });
+    dump_struct!(out, NativePassiveRegV1 { name: StrV1, passive: PassiveRegV1 });
 
-    dump_struct!(
-        out,
-        EffectSpecV1 {
-            range: u64,
-            growth_range: u64,
-            start_timing: usize,
-            casting: u32,
-            target: u32,
-            attack_type: u32,
-            effect: EffectTypeRegV1,
-        }
-    );
+    dump_struct!(out, EffectSpecV1 {
+        range: u64,
+        growth_range: u64,
+        start_timing: usize,
+        casting: u32,
+        target: u32,
+        attack_type: u32,
+        effect: EffectTypeRegV1,
+    });
 
     dump_struct!(out, ChampionVtableV1 {
         size: usize,
@@ -314,6 +268,8 @@ pub fn contract_dump() -> String {
         linear_move_speed: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut usize) -> bool>,
         may_adjust_range: Option<unsafe extern "C" fn(*const std::ffi::c_void) -> bool>,
         range_adjust: Option<unsafe extern "C" fn(*const std::ffi::c_void, *const EntityViewV1, *const EntityViewV1) -> u64>,
+        may_bonus_range: Option<unsafe extern "C" fn(*const std::ffi::c_void) -> bool>,
+        range_bonus: Option<unsafe extern "C" fn(*const std::ffi::c_void, *const EntityViewV1) -> u64>,
     });
 
     dump_struct!(out, PassiveVtableV1 {
@@ -458,39 +414,33 @@ pub fn contract_dump() -> String {
         entity_reduce_cooldown: Option<unsafe extern "C" fn(*mut std::ffi::c_void, EntityHandleV1, u32, usize) -> bool>,
     });
 
-    dump_struct!(
-        out,
-        UnitAttackV1 {
-            attack_ratio: usize,
-            attack: usize,
-            range: usize,
-            cooltime: usize,
-            duration: usize,
-            start_timing: usize,
-            cancelable: bool,
-            attack_type: u32,
-        }
-    );
+    dump_struct!(out, UnitAttackV1 {
+        attack_ratio: usize,
+        attack: usize,
+        range: usize,
+        cooltime: usize,
+        duration: usize,
+        start_timing: usize,
+        cancelable: bool,
+        attack_type: u32,
+    });
 
-    dump_struct!(
-        out,
-        ProjectileSpawnV1 {
-            caster_id: usize,
-            team: usize,
-            x: u64,
-            y: u64,
-            radius: u64,
-            speed: u64,
-            move_kind: u32,
-            target_id: usize,
-            target_x: u64,
-            target_y: u64,
-            penetrate: bool,
-            attack_type: u32,
-            casting_type: u32,
-            casting_target: u32,
-        }
-    );
+    dump_struct!(out, ProjectileSpawnV1 {
+        caster_id: usize,
+        team: usize,
+        x: u64,
+        y: u64,
+        radius: u64,
+        speed: u64,
+        move_kind: u32,
+        target_id: usize,
+        target_x: u64,
+        target_y: u64,
+        penetrate: bool,
+        attack_type: u32,
+        casting_type: u32,
+        casting_target: u32,
+    });
 
     dump_struct!(out, FrameVtableV1 {
         size: usize,
@@ -499,14 +449,7 @@ pub fn contract_dump() -> String {
         debug_text: Option<unsafe extern "C" fn(*mut std::ffi::c_void, u64, u64, *const u8, usize, u32)>,
     });
 
-    dump_struct!(
-        out,
-        ServiceVersionV1 {
-            major: u32,
-            minor: u32,
-            patch: u32
-        }
-    );
+    dump_struct!(out, ServiceVersionV1 { major: u32, minor: u32, patch: u32 });
     dump_struct!(out, ModServiceV1 { data: *mut std::ffi::c_void, vtable: *const std::ffi::c_void });
 
     dump_struct!(out, ServiceVtableV1 {
@@ -569,6 +512,7 @@ pub fn contract_dump() -> String {
         remove: Option<unsafe extern "C" fn(*mut std::ffi::c_void, *const u8, usize) -> bool>,
         key_count: Option<unsafe extern "C" fn(*const std::ffi::c_void) -> usize>,
         key_at: Option<unsafe extern "C" fn(*const std::ffi::c_void, usize, *mut u8, usize, *mut usize) -> bool>,
+        save_namespace_ready: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut u64) -> u32>,
     });
 
     dump_struct!(out, NetVtableV1 {
@@ -576,6 +520,7 @@ pub fn contract_dump() -> String {
         send_command: Option<unsafe extern "C" fn(*mut std::ffi::c_void, *const u8, usize, *const u8, usize) -> bool>,
         take_events: Option<unsafe extern "C" fn(*mut std::ffi::c_void) -> usize>,
         taken_event_at: Option<unsafe extern "C" fn(*const std::ffi::c_void, usize, *mut u8, usize, *mut usize, *mut u8, usize, *mut usize) -> bool>,
+        answer_manager_offer: Option<unsafe extern "C" fn(*mut std::ffi::c_void, usize, usize, i32, bool) -> bool>,
     });
 
     dump_struct!(out, DataVtableV1 {
@@ -599,6 +544,12 @@ pub fn contract_dump() -> String {
         client_main_tab_name: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut u8, usize, *mut usize) -> bool>,
         native_effect_count: Option<unsafe extern "C" fn(*const std::ffi::c_void) -> usize>,
         native_effect_name_at: Option<unsafe extern "C" fn(*const std::ffi::c_void, usize, *mut u8, usize, *mut usize) -> bool>,
+        champion_roster_ready: Option<unsafe extern "C" fn(*const std::ffi::c_void) -> bool>,
+        manager_profiles: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut ManagerProfileV1, usize) -> usize>,
+        manager_offers: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut ManagerOfferV1, usize) -> usize>,
+        manager_changes: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut ManagerChangeV1, usize) -> usize>,
+        manager_pending_move: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut ManagerMoveV1) -> bool>,
+        manager_renewal: Option<unsafe extern "C" fn(*const std::ffi::c_void, *mut ManagerRenewalV1) -> bool>,
     });
 
     dump_struct!(out, UiVtableV1 {
@@ -686,32 +637,68 @@ pub fn contract_dump() -> String {
 
     dump_struct!(out, ExtensionRegV1 { userdata: *mut std::ffi::c_void, vtable: *const ExtensionVtableV1 });
 
-    dump_struct!(
-        out,
-        InputV1 {
-            kind: u32,
-            target: InputTargetV1,
-            x: u64,
-            y: u64
-        }
-    );
+    dump_struct!(out, InputV1 { kind: u32, target: InputTargetV1, x: u64, y: u64 });
 
-    out.push_str(&format!(
-        "const CHAMPION_BRIEF_TAG_CAP = {}\n",
-        CHAMPION_BRIEF_TAG_CAP
-    ));
+    out.push_str(&format!("const CHAMPION_BRIEF_TAG_CAP = {}\n", CHAMPION_BRIEF_TAG_CAP));
 
-    dump_struct!(
-        out,
-        ChampionBriefV1 {
-            name: StrV1,
-            category: u32,
-            tag_count: u32,
-            tags: [u32; CHAMPION_BRIEF_TAG_CAP],
-            stat: StatV1,
-            growth: StatV1,
-        }
-    );
+    dump_struct!(out, ManagerProfileV1 {
+        id: usize,
+        name: StrV1,
+        team_id: usize,
+        reputation: i32,
+        warnings: usize,
+        wins: usize,
+        losses: usize,
+        titles: usize,
+        salary: f64,
+        since: i32,
+        contract_until: i32,
+        player: bool,
+    });
+    dump_struct!(out, ManagerOfferV1 {
+        manager_id: usize,
+        team_id: usize,
+        created: i32,
+        deadline: i32,
+        salary: f64,
+        years: usize,
+        forced: bool,
+        approach: bool,
+        offer_index: usize,
+    });
+    dump_struct!(out, ManagerMoveV1 {
+        manager_id: usize,
+        team_id: usize,
+        date: i32,
+        salary: f64,
+        years: usize,
+        demand: u32,
+        fired: bool,
+    });
+    dump_struct!(out, ManagerRenewalV1 {
+        manager_id: usize,
+        team_id: usize,
+        deadline: i32,
+        salary: f64,
+        years: usize,
+        probation: bool,
+    });
+    dump_struct!(out, ManagerChangeV1 {
+        date: i32,
+        team_id: usize,
+        old_manager_id: usize,
+        new_manager_id: usize,
+        reason: u32,
+    });
+
+    dump_struct!(out, ChampionBriefV1 {
+        name: StrV1,
+        category: u32,
+        tag_count: u32,
+        tags: [u32; CHAMPION_BRIEF_TAG_CAP],
+        stat: StatV1,
+        growth: StatV1,
+    });
 
     dump_struct!(out, DraftCtxV1 {
         size: usize,
@@ -785,17 +772,14 @@ pub fn contract_dump() -> String {
 
     dump_struct!(out, DraftHookRegV1 { userdata: *mut std::ffi::c_void, vtable: *const DraftHookVtableV1 });
 
-    dump_struct!(
-        out,
-        AiInitV1 {
-            size: usize,
-            player_id: usize,
-            athlete_id: usize,
-            team: usize,
-            lane: u32,
-            champion_name: StrV1,
-        }
-    );
+    dump_struct!(out, AiInitV1 {
+        size: usize,
+        player_id: usize,
+        athlete_id: usize,
+        team: usize,
+        lane: u32,
+        champion_name: StrV1,
+    });
 
     dump_struct!(out, AiCtxV1 {
         size: usize,
@@ -907,18 +891,15 @@ pub fn contract_dump() -> String {
         native_passives_len: usize,
     });
 
-    dump_struct!(
-        out,
-        CooldownV1 {
-            size: usize,
-            remaining: usize,
-            cooltime: usize,
-            max_charges: usize,
-            charges: usize,
-            next_charge_ticks: usize,
-            unlocked: bool,
-        }
-    );
+    dump_struct!(out, CooldownV1 {
+        size: usize,
+        remaining: usize,
+        cooltime: usize,
+        max_charges: usize,
+        charges: usize,
+        next_charge_ticks: usize,
+        unlocked: bool,
+    });
 
     dump_struct!(out, EntityViewV1 {
         size: usize,

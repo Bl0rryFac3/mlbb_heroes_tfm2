@@ -1,0 +1,246 @@
+{
+  "id": "mlbb_paquito",
+  "category": "Melee",
+  "tags": [
+    "AD",
+    "Melee",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/paquito",
+  "anim_prefix": "",
+  "passive": {
+    "passive_ref": "mlbb_heroes:paquito_stance"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_ready",
+      "anim": "asset/mlbb_heroes/effects/paquito_ready",
+      "tag": "play",
+      "z": 8,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_punch_right",
+      "anim": "asset/mlbb_heroes/effects/paquito_punch",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_punch_left",
+      "anim": "asset/mlbb_heroes/effects/paquito_punch",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_shield",
+      "anim": "asset/mlbb_heroes/effects/paquito_shield",
+      "tag": "play",
+      "z": 2,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_jab_right",
+      "anim": "asset/mlbb_heroes/effects/paquito_jab",
+      "tag": "right",
+      "z": 2,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_jab_left",
+      "anim": "asset/mlbb_heroes/effects/paquito_jab",
+      "tag": "left",
+      "z": 2,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_jab_enhanced_right",
+      "anim": "asset/mlbb_heroes/effects/paquito_jab_enhanced",
+      "tag": "right",
+      "z": 2,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_jab_enhanced_left",
+      "anim": "asset/mlbb_heroes/effects/paquito_jab_enhanced",
+      "tag": "left",
+      "z": 2,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_elbow_right",
+      "anim": "asset/mlbb_heroes/effects/paquito_elbow",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_elbow_left",
+      "anim": "asset/mlbb_heroes/effects/paquito_elbow",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_haymaker_right",
+      "anim": "asset/mlbb_heroes/effects/paquito_haymaker",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_haymaker_left",
+      "anim": "asset/mlbb_heroes/effects/paquito_haymaker",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_uppercut_right",
+      "anim": "asset/mlbb_heroes/effects/paquito_uppercut",
+      "tag": "right",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_paquito_uppercut_left",
+      "anim": "asset/mlbb_heroes/effects/paquito_uppercut",
+      "tag": "left",
+      "z": 2,
+      "is_follow": false
+    }
+  ],
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_paquito_stack_1",
+      "anim": "asset/mlbb_heroes/effects/paquito_stack_1",
+      "tag": "play",
+      "z": 8
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_paquito_stack_2",
+      "anim": "asset/mlbb_heroes/effects/paquito_stack_2",
+      "tag": "play",
+      "z": 8
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_paquito_stack_3",
+      "anim": "asset/mlbb_heroes/effects/paquito_stack_3",
+      "tag": "play",
+      "z": 8
+    }
+  ],
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_paquito_skill",
+    "asset/mlbb_heroes/icons/mlbb_paquito_skill2",
+    "asset/mlbb_heroes/icons/mlbb_paquito_ult"
+  ],
+  "stat": {
+    "hp": 835,
+    "attack": 100,
+    "magic_power": 0,
+    "defence": 31,
+    "magic_resistance": 24,
+    "move_speed": 1080,
+    "hp_regen": 8,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 102,
+    "attack": 5,
+    "magic_power": 0,
+    "defence": 3,
+    "magic_resistance": 2,
+    "move_speed": 0,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "duration": 26,
+    "start_timing": 8,
+    "cooltime": 54,
+    "range": 22000,
+    "cancelable": true,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:paquito_basic"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_paquito.attack"
+  },
+  "skill": {
+    "action_name": "skill",
+    "duration": 18,
+    "start_timing": 1,
+    "cooltime": 450,
+    "range": 36000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:paquito_skill"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_paquito.skill"
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "duration": 19,
+    "start_timing": 1,
+    "cooltime": 420,
+    "range": 55000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:paquito_skill2"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_paquito.skill2"
+  },
+  "ult": {
+    "action_name": "ult",
+    "duration": 26,
+    "start_timing": 1,
+    "cooltime": 1080,
+    "range": 44000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:paquito_ult"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_paquito.ult"
+  }
+}

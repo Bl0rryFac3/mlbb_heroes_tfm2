@@ -1,0 +1,18 @@
+{
+  "passive.png": {
+    "name": "Champ Stance",
+    "source": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_355d974ddddee49aa368a23ce6261325.png"
+  },
+  "skill.png": {
+    "name": "Heavy Left Punch",
+    "source": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_272a8e256ea04a2cc61624913c1a3a0d.png"
+  },
+  "skill2.png": {
+    "name": "Jab",
+    "source": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c25b703eaad4be83ff1d2f9d8376efa6.png"
+  },
+  "ult.png": {
+    "name": "Knockout Strike",
+    "source": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_526a9945a05f076fe151ede742bd3d48.png"
+  }
+}

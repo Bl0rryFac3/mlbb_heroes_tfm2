@@ -11,6 +11,14 @@ use crate::{
     UiVtableV1,
 };
 
+/// Client-local status. A generation identifies one connection to a save.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SaveNamespaceStatus {
+    Unsupported,
+    Pending,
+    Ready { generation: u64, has_namespace: bool },
+}
+
 /// The UI event a `ui_register_path_events` callback is currently handling.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct StableUiEvent {
@@ -46,6 +54,23 @@ pub struct StableChampionBrief {
     pub growth: crate::StatV1,
 }
 
+/// Owned manager profile from the client snapshot. Dates use the same units as [`crate::ManagerProfileV1`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct StableManagerProfile {
+    pub id: usize,
+    pub name: String,
+    pub team_id: Option<usize>,
+    pub reputation: i32,
+    pub warnings: usize,
+    pub wins: usize,
+    pub losses: usize,
+    pub titles: usize,
+    pub salary: f64,
+    pub since: i32,
+    pub contract_until: Option<i32>,
+    pub player: bool,
+}
+
 /// Size-guarded view over the per-callback client context. Valid only inside
 /// the callback that received it.
 pub struct StableClient<'a> {
@@ -63,10 +88,7 @@ impl StableClient<'_> {
         if raw.is_null() || (*raw).size < min {
             return None;
         }
-        Some(Self {
-            raw,
-            _marker: std::marker::PhantomData,
-        })
+        Some(Self { raw, _marker: std::marker::PhantomData })
     }
 
     fn data_table(&self) -> *const DataVtableV1 {
@@ -133,12 +155,8 @@ impl StableClient<'_> {
     }
 
     pub fn new_game_set_with_tutorial(&mut self, with_tutorial: bool) -> bool {
-        slot!(
-            self.scene_table(),
-            SceneVtableV1,
-            new_game_set_with_tutorial
-        )
-        .map_or(false, |f| unsafe { f(self.state(), with_tutorial) })
+        slot!(self.scene_table(), SceneVtableV1, new_game_set_with_tutorial)
+            .map_or(false, |f| unsafe { f(self.state(), with_tutorial) })
     }
 
     pub fn new_game_manager_name(&self) -> Option<String> {
@@ -148,9 +166,7 @@ impl StableClient<'_> {
 
     pub fn new_game_set_manager_name(&mut self, name: &str) -> bool {
         slot!(self.scene_table(), SceneVtableV1, new_game_set_manager_name)
-            .map_or(false, |f| unsafe {
-                f(self.state(), name.as_ptr(), name.len())
-            })
+            .map_or(false, |f| unsafe { f(self.state(), name.as_ptr(), name.len()) })
     }
 
     /// Reads a fragment of the new game's play-option document as JSON.
@@ -163,18 +179,9 @@ impl StableClient<'_> {
 
     /// Replaces a fragment of the play-option document (atomic reject).
     pub fn new_game_option_set_json(&mut self, path: &str, json: &str) -> bool {
-        slot!(self.scene_table(), SceneVtableV1, new_game_option_set_json).map_or(
-            false,
-            |f| unsafe {
-                f(
-                    self.state(),
-                    path.as_ptr(),
-                    path.len(),
-                    json.as_ptr(),
-                    json.len(),
-                )
-            },
-        )
+        slot!(self.scene_table(), SceneVtableV1, new_game_option_set_json).map_or(false, |f| unsafe {
+            f(self.state(), path.as_ptr(), path.len(), json.as_ptr(), json.len())
+        })
     }
 
     // -- raw keyboard events (per frame, hotkey surface) --
@@ -197,10 +204,7 @@ impl StableClient<'_> {
                     kind.set(k);
                     ok
                 })?;
-                Some(StableInputEvent {
-                    kind: crate::InputEventKindV1::from_code(kind.get()),
-                    key,
-                })
+                Some(StableInputEvent { kind: crate::InputEventKindV1::from_code(kind.get()), key })
             })
             .collect()
     }
@@ -216,9 +220,8 @@ impl StableClient<'_> {
     // -- ui --
 
     pub fn ui_exists(&self, path: &str) -> bool {
-        slot!(self.ui_table(), UiVtableV1, query_exists).map_or(false, |f| unsafe {
-            f(self.state(), path.as_ptr(), path.len())
-        })
+        slot!(self.ui_table(), UiVtableV1, query_exists)
+            .map_or(false, |f| unsafe { f(self.state(), path.as_ptr(), path.len()) })
     }
 
     pub fn ui_visible(&self, path: &str) -> Option<bool> {
@@ -228,18 +231,12 @@ impl StableClient<'_> {
     }
 
     pub fn ui_set_visible(&mut self, path: &str, visible: bool) -> bool {
-        slot!(self.ui_table(), UiVtableV1, set_visible).map_or(false, |f| unsafe {
-            f(self.state(), path.as_ptr(), path.len(), visible)
-        })
+        slot!(self.ui_table(), UiVtableV1, set_visible)
+            .map_or(false, |f| unsafe { f(self.state(), path.as_ptr(), path.len(), visible) })
     }
 
     /// Loads a NodeTemplate asset and appends it as a child of `parent_path`.
-    pub fn ui_spawn_template(
-        &mut self,
-        parent_path: &str,
-        template_asset: &str,
-        visible: bool,
-    ) -> bool {
+    pub fn ui_spawn_template(&mut self, parent_path: &str, template_asset: &str, visible: bool) -> bool {
         slot!(self.ui_table(), UiVtableV1, spawn_template).map_or(false, |f| unsafe {
             f(
                 self.state(),
@@ -263,9 +260,7 @@ impl StableClient<'_> {
         let Some(f) = slot!(self.ui_table(), UiVtableV1, register_click) else {
             return false;
         };
-        let userdata = Box::into_raw(Box::new(HandlerData {
-            handler: Box::new(handler),
-        }));
+        let userdata = Box::into_raw(Box::new(HandlerData { handler: Box::new(handler) }));
         unsafe {
             f(
                 self.state(),
@@ -290,13 +285,7 @@ impl StableClient<'_> {
     /// Sets a label node's text.
     pub fn ui_set_text(&mut self, path: &str, text: &str) -> bool {
         slot!(self.ui_table(), UiVtableV1, set_text).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                text.as_ptr(),
-                text.len(),
-            )
+            f(self.state(), path.as_ptr(), path.len(), text.as_ptr(), text.len())
         })
     }
 
@@ -311,17 +300,9 @@ impl StableClient<'_> {
         let Some(f) = slot!(self.ui_table(), UiVtableV1, register_path_events) else {
             return false;
         };
-        let userdata = Box::into_raw(Box::new(HandlerData {
-            handler: Box::new(handler),
-        }));
+        let userdata = Box::into_raw(Box::new(HandlerData { handler: Box::new(handler) }));
         unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                Some(click_trampoline),
-                userdata as *mut c_void,
-            )
+            f(self.state(), path.as_ptr(), path.len(), Some(click_trampoline), userdata as *mut c_void)
         }
     }
 
@@ -346,21 +327,14 @@ impl StableClient<'_> {
     /// layout keys, `visible`/`disable`, and the runner's own properties.
     pub fn ui_set_properties(&mut self, path: &str, source: &str) -> bool {
         slot!(self.ui_table(), UiVtableV1, set_properties).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                source.as_ptr(),
-                source.len(),
-            )
+            f(self.state(), path.as_ptr(), path.len(), source.as_ptr(), source.len())
         })
     }
 
     /// Removes the node at `path` together with its children.
     pub fn ui_remove_node(&mut self, path: &str) -> bool {
-        slot!(self.ui_table(), UiVtableV1, remove_node).map_or(false, |f| unsafe {
-            f(self.state(), path.as_ptr(), path.len())
-        })
+        slot!(self.ui_table(), UiVtableV1, remove_node)
+            .map_or(false, |f| unsafe { f(self.state(), path.as_ptr(), path.len()) })
     }
 
     /// Registered runner name of the node ("label", "checkbox", ...). Empty
@@ -385,13 +359,7 @@ impl StableClient<'_> {
     /// unknown keys/kinds). See [`crate::UiVtableV1::state_set_json`].
     pub fn ui_set_state_json(&mut self, path: &str, json: &str) -> bool {
         slot!(self.ui_table(), UiVtableV1, state_set_json).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                json.as_ptr(),
-                json.len(),
-            )
+            f(self.state(), path.as_ptr(), path.len(), json.as_ptr(), json.len())
         })
     }
 
@@ -465,16 +433,7 @@ impl StableClient<'_> {
         let f = slot!(self.ui_table(), UiVtableV1, node_rect)?;
         let (mut x, mut y, mut w, mut h) = (0f32, 0f32, 0f32, 0f32);
         unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                contents,
-                &mut x,
-                &mut y,
-                &mut w,
-                &mut h,
-            )
+            f(self.state(), path.as_ptr(), path.len(), contents, &mut x, &mut y, &mut w, &mut h)
         }
         .then_some((x, y, w, h))
     }
@@ -488,24 +447,14 @@ impl StableClient<'_> {
 
     /// Ids of all direct children. Empty path addresses the UI root.
     pub fn ui_child_names(&self, path: &str) -> Vec<String> {
-        let Some(count) = self.ui_child_count(path) else {
-            return Vec::new();
-        };
+        let Some(count) = self.ui_child_count(path) else { return Vec::new() };
         let Some(f) = slot!(self.ui_table(), UiVtableV1, child_name_at) else {
             return Vec::new();
         };
         (0..count)
             .filter_map(|index| {
                 read_two_call_string(|buf, cap, out_len| unsafe {
-                    f(
-                        self.state(),
-                        path.as_ptr(),
-                        path.len(),
-                        index,
-                        buf,
-                        cap,
-                        out_len,
-                    )
+                    f(self.state(), path.as_ptr(), path.len(), index, buf, cap, out_len)
                 })
             })
             .collect()
@@ -517,16 +466,7 @@ impl StableClient<'_> {
         let mut kind = u32::MAX;
         let (mut path_len, mut payload_len) = (0usize, 0usize);
         if !unsafe {
-            f(
-                self.state(),
-                &mut kind,
-                std::ptr::null_mut(),
-                0,
-                &mut path_len,
-                std::ptr::null_mut(),
-                0,
-                &mut payload_len,
-            )
+            f(self.state(), &mut kind, std::ptr::null_mut(), 0, &mut path_len, std::ptr::null_mut(), 0, &mut payload_len)
         } {
             return None;
         }
@@ -563,13 +503,7 @@ impl StableClient<'_> {
     /// False on unknown node, a non-image runner, or an older host.
     pub fn ui_set_team_logo(&mut self, path: &str, logo: &str) -> bool {
         slot!(self.ui_table(), UiVtableV1, set_team_logo).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                path.as_ptr(),
-                path.len(),
-                logo.as_ptr(),
-                logo.len(),
-            )
+            f(self.state(), path.as_ptr(), path.len(), logo.as_ptr(), logo.len())
         })
     }
 
@@ -605,9 +539,8 @@ impl StableClient<'_> {
     /// Plays a sound asset once at the given volume (0.0..=1.0). Queued and
     /// played by the game's frame loop, so it works from any hook.
     pub fn play_sound(&mut self, path: &str, volume: f32) -> bool {
-        slot!(self.asset_table(), AssetVtableV1, play_sound).map_or(false, |f| unsafe {
-            f(self.state(), path.as_ptr(), path.len(), volume)
-        })
+        slot!(self.asset_table(), AssetVtableV1, play_sound)
+            .map_or(false, |f| unsafe { f(self.state(), path.as_ptr(), path.len(), volume) })
     }
 
     /// Replaces the background-music playlist with the given sound assets.
@@ -634,6 +567,24 @@ impl StableClient<'_> {
 
     // -- save (this mod's namespace; no-ops outside an active game) --
 
+    /// Poll from a client update hook before reading or writing defaults. Earlier hosts
+    /// return Unsupported so callers can use their own safeguards.
+    pub fn save_namespace_ready(&self) -> SaveNamespaceStatus {
+        let Some(query) = slot!(self.save_table(), SaveVtableV1, save_namespace_ready) else {
+            return SaveNamespaceStatus::Unsupported;
+        };
+        let mut generation = 0;
+        match unsafe { query(self.state(), &mut generation) } {
+            code @ (1 | 2) if generation != 0 => SaveNamespaceStatus::Ready { generation, has_namespace: code == 2 },
+            _ => SaveNamespaceStatus::Pending,
+        }
+    }
+
+    /// None on hosts without the readiness slot.
+    pub fn champion_roster_ready(&self) -> Option<bool> {
+        slot!(self.data_table(), DataVtableV1, champion_roster_ready).map(|f| unsafe { f(self.state()) })
+    }
+
     pub fn save_can_write(&self) -> bool {
         slot!(self.save_table(), SaveVtableV1, can_write)
             .map_or(false, |f| unsafe { f(self.state()) })
@@ -649,9 +600,8 @@ impl StableClient<'_> {
     }
 
     pub fn save_contains_key(&self, key: &str) -> bool {
-        slot!(self.save_table(), SaveVtableV1, contains_key).map_or(false, |f| unsafe {
-            f(self.state(), key.as_ptr(), key.len())
-        })
+        slot!(self.save_table(), SaveVtableV1, contains_key)
+            .map_or(false, |f| unsafe { f(self.state(), key.as_ptr(), key.len()) })
     }
 
     pub fn save_get_bytes(&self, key: &str) -> Option<Vec<u8>> {
@@ -667,13 +617,7 @@ impl StableClient<'_> {
 
     pub fn save_set_bytes(&mut self, key: &str, value: &[u8]) -> bool {
         slot!(self.save_table(), SaveVtableV1, set).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                key.as_ptr(),
-                key.len(),
-                value.as_ptr(),
-                value.len(),
-            )
+            f(self.state(), key.as_ptr(), key.len(), value.as_ptr(), value.len())
         })
     }
 
@@ -682,9 +626,8 @@ impl StableClient<'_> {
     }
 
     pub fn save_remove_key(&mut self, key: &str) -> bool {
-        slot!(self.save_table(), SaveVtableV1, remove).map_or(false, |f| unsafe {
-            f(self.state(), key.as_ptr(), key.len())
-        })
+        slot!(self.save_table(), SaveVtableV1, remove)
+            .map_or(false, |f| unsafe { f(self.state(), key.as_ptr(), key.len()) })
     }
 
     pub fn save_keys(&self) -> Vec<String> {
@@ -705,6 +648,61 @@ impl StableClient<'_> {
     }
 
     // -- management data reads (InGame only) --
+
+    /// None means unsupported. An empty list means no profiles in the current snapshot.
+    pub fn manager_profiles(&self) -> Option<Vec<StableManagerProfile>> {
+        let f = slot!(self.data_table(), DataVtableV1, manager_profiles)?;
+        let profiles = read_manager_list(|out, cap| unsafe { f(self.state(), out, cap) });
+        Some(profiles.into_iter().map(|profile| StableManagerProfile {
+            id: profile.id,
+            name: unsafe { profile.name.as_str() }.to_owned(),
+            team_id: (profile.team_id != usize::MAX).then_some(profile.team_id),
+            reputation: profile.reputation,
+            warnings: profile.warnings,
+            wins: profile.wins,
+            losses: profile.losses,
+            titles: profile.titles,
+            salary: profile.salary,
+            since: profile.since,
+            contract_until: (profile.contract_until != i32::MIN).then_some(profile.contract_until),
+            player: profile.player,
+        }).collect())
+    }
+
+    /// None means unsupported. An empty list means no unanswered club offers.
+    pub fn manager_offers(&self) -> Option<Vec<crate::ManagerOfferV1>> {
+        let f = slot!(self.data_table(), DataVtableV1, manager_offers)?;
+        Some(read_manager_list(|out, cap| unsafe { f(self.state(), out, cap) }))
+    }
+
+    /// None means unsupported. Changes describe arrivals and departures at each club.
+    pub fn manager_changes(&self) -> Option<Vec<crate::ManagerChangeV1>> {
+        let f = slot!(self.data_table(), DataVtableV1, manager_changes)?;
+        Some(read_manager_list(|out, cap| unsafe { f(self.state(), out, cap) }))
+    }
+
+    /// None means unsupported. Some(None) means no current record.
+    pub fn manager_pending_move(&self) -> Option<Option<crate::ManagerMoveV1>> {
+        let f = slot!(self.data_table(), DataVtableV1, manager_pending_move)?;
+        let mut out = std::mem::MaybeUninit::uninit();
+        Some(unsafe { f(self.state(), out.as_mut_ptr()).then(|| out.assume_init()) })
+    }
+
+    /// None means unsupported. Some(None) means no current record.
+    pub fn manager_renewal(&self) -> Option<Option<crate::ManagerRenewalV1>> {
+        let f = slot!(self.data_table(), DataVtableV1, manager_renewal)?;
+        let mut out = std::mem::MaybeUninit::uninit();
+        Some(unsafe { f(self.state(), out.as_mut_ptr()).then(|| out.assume_init()) })
+    }
+
+    /// Queue the messenger's standard accept or decline action. None means
+    /// unsupported, Some(false) means not queued. Some(true) does not confirm
+    /// acceptance by the server. Observe the next career snapshot for the result.
+    pub fn answer_manager_offer(&mut self, offer: &crate::ManagerOfferV1, accept: bool) -> Option<bool> {
+        let f = slot!(self.net_table(), NetVtableV1, answer_manager_offer)?;
+        Some(unsafe { f(self.state(), offer.offer_index, offer.team_id, offer.created, accept) })
+    }
+
 
     pub fn player_team_id(&self) -> Option<usize> {
         let f = slot!(self.data_table(), DataVtableV1, player_team_id)?;
@@ -752,15 +750,7 @@ impl StableClient<'_> {
     pub fn setting_get_json(&self, target: crate::SettingTargetV1, path: &str) -> Option<String> {
         let f = slot!(self.data_table(), DataVtableV1, setting_get_json)?;
         read_two_call_string(|buf, cap, out_len| unsafe {
-            f(
-                self.state(),
-                target.code(),
-                path.as_ptr(),
-                path.len(),
-                buf,
-                cap,
-                out_len,
-            )
+            f(self.state(), target.code(), path.as_ptr(), path.len(), buf, cap, out_len)
         })
     }
 
@@ -786,33 +776,14 @@ impl StableClient<'_> {
     }
 
     /// Reads a management record fragment as JSON (read-only).
-    pub fn record_get_json(
-        &self,
-        kind: RecordKindV1,
-        record_id: usize,
-        path: &str,
-    ) -> Option<String> {
+    pub fn record_get_json(&self, kind: RecordKindV1, record_id: usize, path: &str) -> Option<String> {
         let f = slot!(self.data_table(), DataVtableV1, record_get_json)?;
         read_two_call_string(|buf, cap, out_len| unsafe {
-            f(
-                self.state(),
-                kind.code(),
-                record_id,
-                path.as_ptr(),
-                path.len(),
-                buf,
-                cap,
-                out_len,
-            )
+            f(self.state(), kind.code(), record_id, path.as_ptr(), path.len(), buf, cap, out_len)
         })
     }
 
-    pub fn record_get_string(
-        &self,
-        kind: RecordKindV1,
-        record_id: usize,
-        path: &str,
-    ) -> Option<String> {
+    pub fn record_get_string(&self, kind: RecordKindV1, record_id: usize, path: &str) -> Option<String> {
         crate::json_help::parse_string(&self.record_get_json(kind, record_id, path)?)
     }
 
@@ -849,16 +820,8 @@ impl StableClient<'_> {
     ) -> Option<(usize, usize)> {
         let f = slot!(self.data_table(), DataVtableV1, competition_result)?;
         let (mut champion, mut runner_up) = (0usize, 0usize);
-        unsafe {
-            f(
-                self.state(),
-                is_tournament,
-                competition_id,
-                &mut champion,
-                &mut runner_up,
-            )
-        }
-        .then_some((champion, runner_up))
+        unsafe { f(self.state(), is_tournament, competition_id, &mut champion, &mut runner_up) }
+            .then_some((champion, runner_up))
     }
 
     /// Read-only JSON view of the season schedule document.
@@ -945,13 +908,7 @@ impl StableClient<'_> {
 
     pub fn send_command(&mut self, command: &str, payload: &[u8]) -> bool {
         slot!(self.net_table(), NetVtableV1, send_command).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                command.as_ptr(),
-                command.len(),
-                payload.as_ptr(),
-                payload.len(),
-            )
+            f(self.state(), command.as_ptr(), command.len(), payload.as_ptr(), payload.len())
         })
     }
 
@@ -1031,102 +988,28 @@ impl StableClient<'_> {
     }
 
     /// Points the map's camera at a rect (center + extent) in map units.
-    pub fn draw_set_camera(
-        &mut self,
-        map: &str,
-        center_x: f32,
-        center_y: f32,
-        w: f32,
-        h: f32,
-    ) -> bool {
+    pub fn draw_set_camera(&mut self, map: &str, center_x: f32, center_y: f32, w: f32, h: f32) -> bool {
         slot!(self.draw_table(), DrawVtableV1, set_camera).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                map.as_ptr(),
-                map.len(),
-                center_x,
-                center_y,
-                w,
-                h,
-            )
+            f(self.state(), map.as_ptr(), map.len(), center_x, center_y, w, h)
         })
     }
 
     /// Filled box; `rounding` > 0 rounds the corners. Color is 0xRRGGBBAA.
-    pub fn draw_rect(
-        &mut self,
-        map: &str,
-        x: f32,
-        y: f32,
-        w: f32,
-        h: f32,
-        z: i32,
-        rounding: f32,
-        color: u32,
-    ) -> bool {
+    pub fn draw_rect(&mut self, map: &str, x: f32, y: f32, w: f32, h: f32, z: i32, rounding: f32, color: u32) -> bool {
         slot!(self.draw_table(), DrawVtableV1, rect).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                map.as_ptr(),
-                map.len(),
-                x,
-                y,
-                w,
-                h,
-                z,
-                rounding,
-                color,
-            )
+            f(self.state(), map.as_ptr(), map.len(), x, y, w, h, z, rounding, color)
         })
     }
 
-    pub fn draw_circle(
-        &mut self,
-        map: &str,
-        center_x: f32,
-        center_y: f32,
-        radius: f32,
-        z: i32,
-        color: u32,
-    ) -> bool {
+    pub fn draw_circle(&mut self, map: &str, center_x: f32, center_y: f32, radius: f32, z: i32, color: u32) -> bool {
         slot!(self.draw_table(), DrawVtableV1, circle).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                map.as_ptr(),
-                map.len(),
-                center_x,
-                center_y,
-                radius,
-                z,
-                color,
-            )
+            f(self.state(), map.as_ptr(), map.len(), center_x, center_y, radius, z, color)
         })
     }
 
-    pub fn draw_line(
-        &mut self,
-        map: &str,
-        from_x: f32,
-        from_y: f32,
-        to_x: f32,
-        to_y: f32,
-        width: f32,
-        z: i32,
-        color: u32,
-    ) -> bool {
+    pub fn draw_line(&mut self, map: &str, from_x: f32, from_y: f32, to_x: f32, to_y: f32, width: f32, z: i32, color: u32) -> bool {
         slot!(self.draw_table(), DrawVtableV1, line).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                map.as_ptr(),
-                map.len(),
-                from_x,
-                from_y,
-                to_x,
-                to_y,
-                width,
-                z,
-                color,
-            )
+            f(self.state(), map.as_ptr(), map.len(), from_x, from_y, to_x, to_y, width, z, color)
         })
     }
 
@@ -1168,28 +1051,9 @@ impl StableClient<'_> {
     }
 
     /// SVG asset scaled into the destination rect, tinted by `color`.
-    pub fn draw_svg(
-        &mut self,
-        map: &str,
-        path: &str,
-        rect: (f32, f32, f32, f32),
-        z: i32,
-        color: u32,
-    ) -> bool {
+    pub fn draw_svg(&mut self, map: &str, path: &str, rect: (f32, f32, f32, f32), z: i32, color: u32) -> bool {
         slot!(self.draw_table(), DrawVtableV1, svg).map_or(false, |f| unsafe {
-            f(
-                self.state(),
-                map.as_ptr(),
-                map.len(),
-                path.as_ptr(),
-                path.len(),
-                rect.0,
-                rect.1,
-                rect.2,
-                rect.3,
-                z,
-                color,
-            )
+            f(self.state(), map.as_ptr(), map.len(), path.as_ptr(), path.len(), rect.0, rect.1, rect.2, rect.3, z, color)
         })
     }
 
@@ -1266,6 +1130,17 @@ unsafe extern "C" fn click_trampoline(userdata: *mut c_void, ctx: *mut ClientCtx
         let data = unsafe { &*(userdata as *const HandlerData) };
         (data.handler)(&mut client);
     }));
+}
+
+fn read_manager_list<T>(read: impl Fn(*mut T, usize) -> usize) -> Vec<T> {
+    let total = read(std::ptr::null_mut(), 0);
+    let mut values = Vec::with_capacity(total);
+    if total != 0 {
+        let written = read(values.as_mut_ptr(), total).min(total);
+        // The host initializes up to the requested capacity before returning.
+        unsafe { values.set_len(written) };
+    }
+    values
 }
 
 fn read_two_call_bytes(call: impl Fn(*mut u8, usize, *mut usize) -> bool) -> Option<Vec<u8>> {
