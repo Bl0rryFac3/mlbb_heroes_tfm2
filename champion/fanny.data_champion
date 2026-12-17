@@ -120,37 +120,8 @@
   "attack_type": "Skill",
   "can_use_with_move": true,
   "effect": {
-   "type": "SwitchByBuff",
-   "buff_name": "mlbb_fanny_voice_cable_lock",
-   "effect_none": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_voice_fanny_skill2"
-     },
-     {
-      "type": "AddCasterBuff",
-      "only_to_enemy": false,
-      "buff_state": {
-       "name": "mlbb_fanny_voice_cable_lock",
-       "duration": {
-        "Time": {
-         "tick": 180
-        }
-       }
-      }
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:cable"
-     }
-    ]
-   },
-   "effect_buff": {
-    "type": "Native",
-    "effect_ref": "mlbb_heroes:cable"
-   }
+   "type": "Native",
+   "effect_ref": "mlbb_heroes:cable"
   }
  },
  "ult": {

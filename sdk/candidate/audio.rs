@@ -1228,6 +1228,18 @@ fn global_voice_remaining(sim: &StableSim<'_>) -> Option<usize> {
 /// plus any sequential delays in their .sound_info files.
 pub(crate) fn voice_lock_ticks(line: &str) -> usize {
     match line {
+        "mlbb_thamuz_voice_basic" => 18,
+        "mlbb_thamuz_voice_skill" => 52,
+        "mlbb_thamuz_voice_skill2" => 53,
+        "mlbb_thamuz_voice_ult" => 71,
+        "mlbb_alice_voice_basic" => 36,
+        "mlbb_alice_voice_skill" => 73,
+        "mlbb_alice_voice_skill2" => 60,
+        "mlbb_alice_voice_ult" => 105,
+        "mlbb_novaria_voice_basic" => 104,
+        "mlbb_novaria_voice_skill" => 171,
+        "mlbb_novaria_voice_skill2" => 137,
+        "mlbb_novaria_voice_ult" => 182,
         "mlbb_miya_voice_basic" | "mlbb_miya_voice_skill" => 34,
         "mlbb_miya_voice_skill2" => 35,
         "mlbb_miya_voice_ult" => 105,

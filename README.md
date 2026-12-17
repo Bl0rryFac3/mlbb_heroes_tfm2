@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 44 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 50 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.10.0.** Paquito joins the roster. Three skills fill his Champ Stance meter, giving him an extra punch, a dash, or a knock-up.
+**New in v3.11.0.** Barats, Hylos, Helcurt, Novaria, Alice and Thamuz join the roster. Fanny now lets go when a wall blocks her cable pull.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.8.0** and appears in the Mods menu as **1.1.247**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.8.0** and appears in the Mods menu as **1.1.255**.
 
 ---
 
@@ -56,6 +56,12 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Roger** | `mlbb_roger` | Melee Fighter | Data + native Rust | Ranged gunfire in human form and melee pounces in wolf form. Switching back grants a shield. |
 | **Hayabusa** | `mlbb_hayabusa` | Assassin | — | Returning shuriken, visible Shadow Marks, and a shadow left behind for an escape after **Shadow Kill**. |
 | **Paquito** | `mlbb_paquito` | Melee Fighter | — | **Champ Stance** enhances his next skill. He can stack two shields, dash through minions, or knock enemies airborne with an uppercut. |
+| **Barats** | `mlbb_barats` | Tank | Data + native Rust | Detona grows with each stack of **Big Guy**. At ten stacks he tramples nearby enemies. |
+| **Hylos** | `mlbb_hylos` | Tank | Data + native Rust | **Ring of Punishment** spends HP to slow enemies. **Glorious Pathway** speeds up allies and heals Hylos. |
+| **Helcurt** | `mlbb_helcurt` | Assassin | Data + native Rust | Stalks enemies in **Prowler**, then blinks in and fires up to five piercing stingers. |
+| **Novaria** | `mlbb_novaria` | Magician | Data + native Rust | Crosses walls and fires a sphere that hits harder the farther it travels. |
+| **Alice** | `mlbb_alice` | Tank | Data + native Rust | Drains nearby enemies and can blink to **Crimson Gleam** while charging her ultimate. |
+| **Thamuz** | `mlbb_thamuz` | Melee Fighter | Data + native Rust | Throws and recalls his scythes. Catching them sets up a lava eruption on his next hit. |
 
 ---
 
@@ -81,7 +87,7 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 - **Skill 2 — `Steel Cable` (`mlbb_heroes:cable` + `mlbb_heroes:cable_ai`)**:
   - Fires a grappling claw hook (`"hook"`) and directional thin steel wire (`"wire_0".."wire_11"`) into arena obstacles or outer lane walls within `165,000` range and pulls Fanny at `5,200` speed.
   - **Steel Cable charges**. Holds up to **10 charges**, visible on the skill icon. Charges return one at a time while grounded.
-  - **Cable routing.** Fanny can plan up to three anchors ahead, including sideways hooks. Steel Cable can target movement waypoints during rotations and retreats.
+  - **Cable routing.** A blocked pull releases the cable and cancels queued hooks. The launch line plays only when a hook fires. Fanny can plan up to three anchors ahead, including sideways hooks. Steel Cable can target movement waypoints during rotations and retreats.
 - **Ultimate — `Cut Throat` (`mlbb_heroes:cut_throat`)**:
   - Dashes to an enemy for **105 + 120% AD** physical damage. Each Prey Mark adds **25% AD** damage, up to two marks. The hit consumes the marks.
 
@@ -490,15 +496,58 @@ Paquito joins as a melee fighter with **835 base HP**. He can dash in with Jab, 
 - **Jab.** Dashes through minions and stops at a wall, an enemy champion, or a jungle monster. Each enemy takes physical damage once per dash. Jab deals **75 + 85% AD** or **110 + 110% AD** when enhanced. Cooldown **7s**.
 - **Knockout Strike.** Shoves enemies back with an elbow, then lands a haymaker that slows them by **40%** for **0.75s**. The enhanced version follows the elbow with an uppercut that knocks enemies airborne for **0.4s**. Paquito steps back after either finish. Cooldown **18s**.
 
+### 45. Barats (`mlbb_barats`)
+
+- **Big Guy** gives Detona a stack for each enemy damaged by a skill. Each stack increases his size, Armor and Magic Resistance for 12s. At ten stacks, he gains 20% control resistance and his basic attacks trample nearby enemies, refreshing the timer.
+- **So-Called Teamwork** sprays oil, then sets it on fire. The cone widens as Detona grows.
+- **Missile “Expert”** slows enemies on impact. Half a second later, the exhaust pushes them back toward the launch point.
+- **Detona’s Welcome** swallows the first champion hit for 1.2s and fills Big Guy. Spitting them into a wall or another champion stuns enemies around the impact for 1s. Missing halves the cooldown.
+
+### 46. Hylos (`mlbb_hylos`)
+
+- **Thickened Blood** reduces the HP cost of each Ring pulse by 1 per 50 bonus HP, up to half the base cost.
+- **Law and Order** gives Hylos a burst of speed. His next staff strike deals magic damage, knocks the target back and stuns for 0.8s.
+- **Ring of Punishment** pulses once a second. Repeated hits reduce movement and attack speed and increase Ring damage, up to eight stacks. Only pulses that hit cost HP. Hylos turns the Ring off before it would take him below 25% HP.
+- **Glorious Pathway** lasts 6s. Allies moving forward gain 35% movement speed, enemies slow down and Hylos recovers 3% of his max HP each second on the road.
+
+### 47. Helcurt (`mlbb_helcurt`)
+
+- **Shadow of Styx** lets Helcurt enter Prowler while unseen. He moves faster and recovers HP after 3s without dealing damage. If a champion dies within 3s of taking his damage, the fog left behind can hide him.
+- **Hidden Terror** blinks to a spot and slows nearby enemies. In Prowler it recharges three times as fast and frightens champions for 0.6s.
+- **Deadly Stinger** stores up to five stingers from basic attacks and time in Prowler. He fires all of them in a line through enemies.
+- **Dark Night Falls** grants 40% movement speed for 3s and helps him approach unseen. Attacking, casting, taking champion damage or getting too close to an enemy champion or tower reveals him.
+
+### 48. Novaria (`mlbb_novaria`)
+
+- **Star Trail** slows enemies near an Astral Sphere. Four stars above Novaria show how much distance the sphere has covered.
+- **Astral Meteor** slows and damages enemies six times over 2s, then explodes for extra damage based on the target’s max HP.
+- **Astral Recall** lets her cross terrain for 2s while drawing in a sphere. After catching it she has 5s to fire **Star Shatter**. Both legs of the trip count toward its damage bonus, up to 120%.
+- **Astral Echo** sends out a wave that slows champions and marks them for 5s. Star Shatter can hit marked champions within 2.5 times their normal radius. The wave itself deals no damage.
+
+### 49. Alice (`mlbb_alice`)
+
+- **Crimson Blood Banquet** starts after two damaging casts within 4s. The aura damages nearby enemies and heals Alice every half second when it hits. Skill hits on champions refresh it.
+- **Crimson Gleam** sends a sphere through enemies. Recasting **Scarlet Shadow** blinks Alice to the sphere, even during her ultimate.
+- **Doom Waltz** slows nearby enemies by 70% for 1s. While the aura is active, the hit adds three pulses’ worth of damage and healing.
+- **Throne of Ruin** halves incoming damage and grants control immunity during a 1.5s charge. Alice then lands, damaging nearby enemies and immobilizing them for 1s.
+
+### 50. Thamuz (`mlbb_thamuz`)
+
+- **Grand Lord Lava** gives armed hits a chance to trigger an eruption that deals true damage. Thamuz moves 25% faster without his scythes. Catching them guarantees an eruption on his next armed hit within 3s.
+- **Molten Scythes** throws the blades forward. They slow and cut nearby enemies while spinning and pull them on the way back.
+- **Chasm Trample** leaps onto enemies, slows them and recalls the scythes. Landing and catching the pair reset Molten Scythes once.
+- **Cauterant Inferno** grants extra HP and 50% attack speed for 9s. Thamuz burns nearby enemies and heals when his attacks or blades damage champions or jungle monsters.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.10.0.zip` into the **Teamfight Manager 2** `mods/` directory.
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.11.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Check for build **1.1.247**.
-4. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Restart the game and check for build **1.1.255**.
+4. To start a career with the whole roster, choose **Champion Types → Custom → Champion Settings → Select All**.
+5. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
 ---
 
@@ -515,7 +564,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 44 hero definitions
+│   └── …                            # 50 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -530,6 +579,12 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.11.0
+
+- Added Barats, Hylos, Helcurt, Novaria, Alice and Thamuz, bringing the roster to 50 heroes.
+- Added skill cards for all six in eight languages.
+- Fixed Fanny repeatedly pulling into a blocked wall and playing her launch line when no cable fired.
 
 ## v3.10.0
 

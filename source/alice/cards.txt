@@ -1,0 +1,48 @@
+en|Alice|Basic Attack|Crimson Blood Banquet|Crimson Gleam|Doom Waltz|Throne of Ruin
+Strikes for {ad} physical damage.
+Two damaging casts within {four} start a {four} aura with {speed} move speed. Every {half}, deals {pulse} + {percent} of target max HP as magic damage and heals once for {heal} + {extra} bonus HP on hit. Champion skill hits refresh it. Against non-champions, caps at {cap} and halves healing.
+Fires a piercing sphere for {orb} magic damage. Recast {recast} before it fades to blink to it, even while charging her ultimate.
+Deals {sweep} magic damage nearby and slows by {slow} for {one}. If the aura is already active, adds {triple} pulse damage and heals once for {triple} pulse healing.
+For {delay}, moves {penalty} slower, takes {guard} less damage and is immune to control. Only {recast} remains available. Lands for {land} + {hp} bonus HP as magic damage and immobilizes for {one}.
+fr|Alice|Attaque de base|Banquet écarlate|Lueur cramoisie|Valse funeste|Trône de la ruine
+Inflige {ad} de dégâts physiques.
+Deux sorts infligeant des dégâts en {four} activent une aura de {four} et donnent {speed} de vitesse. Toutes les {half}, inflige {pulse} + {percent} des PV max de la cible en dégâts magiques et récupère une fois {heal} + {extra} des PV bonus si elle touche. Toucher un champion avec un sort relance la durée. Hors champions, plafond de {cap} et soins réduits de moitié.
+Lance une sphère perforante infligeant {orb} de dégâts magiques. Relancer {recast} avant sa disparition pour la rejoindre, même pendant la charge de l’ultime.
+Inflige {sweep} de dégâts magiques autour d’elle et ralentit de {slow} pendant {one}. Si l’aura est déjà active, ajoute {triple} les dégâts d’une pulsation et récupère en une fois {triple} ses soins.
+Pendant {delay}, ralentit de {penalty}, subit {guard} de dégâts en moins et ignore les contrôles. Seule {recast} reste disponible. À l’impact, inflige {land} + {hp} des PV bonus en dégâts magiques et immobilise pendant {one}.
+ja|アリス|通常攻撃|紅血の宴|緋色の輝き|破滅の円舞|滅びの玉座
+敵に{ad}の物理ダメージを与える。
+{four}以内にスキルで2回ダメージを与えると、{four}間オーラをまとい移動速度が{speed}。{half}ごとに{pulse}＋対象の最大HPの{percent}の魔法ダメージを与え、命中時に1度だけ{heal}＋増加HPの{extra}を回復。敵チャンピオンにスキルが命中すると時間を更新。チャンピオン以外には上限{cap}、回復量半減。
+敵を貫通する球を放ち、{orb}の魔法ダメージを与える。消える前に{recast}を発動すると球の位置に瞬間移動する。必殺技の溜め中も使用可能。
+周囲に{sweep}の魔法ダメージを与え、{one}間{slow}減速させる。既にオーラがある場合、波動の{triple}の追加ダメージを与え、波動の回復量の{triple}を1度だけ回復。
+{delay}間、移動速度が{penalty}低下し、被ダメージを{guard}軽減。行動妨害を無効化し、{recast}のみ使用可能。着地時に{land}＋増加HPの{hp}の魔法ダメージを与え、{one}間移動不能にする。
+ko|앨리스|기본 공격|진홍빛 연회|핏빛 섬광|파멸의 왈츠|파멸의 왕좌
+{ad}의 물리 피해를 입힙니다.
+{four} 안에 스킬로 2회 피해를 주면 {four} 동안 오라가 생기고 이동 속도가 {speed} 증가합니다. {half}마다 {pulse} + 대상 최대 체력의 {percent}만큼 마법 피해를 주고 적중 시 한 번만 {heal} + 추가 체력의 {extra}만큼 회복합니다. 챔피언에게 스킬 적중 시 갱신됩니다. 챔피언 이외에는 피해 한도 {cap}, 회복량 절반입니다.
+관통하는 구체로 {orb}의 마법 피해를 줍니다. 사라지기 전에 {recast}을 사용하면 구체로 순간이동합니다. 궁극기 충전 중에도 가능합니다.
+주변에 {sweep}의 마법 피해를 주고 {one} 동안 {slow} 둔화시킵니다. 오라가 이미 활성화된 경우 파동 피해의 {triple}를 추가로 주고 파동 회복량의 {triple}를 한 번 회복합니다.
+{delay} 동안 이동 속도가 {penalty} 감소하고 받는 피해가 {guard} 감소하며 제어 효과에 면역이 됩니다. {recast}만 사용할 수 있습니다. 착지 시 {land} + 추가 체력의 {hp}만큼 마법 피해를 주고 {one} 동안 속박합니다.
+ru|Алиса|Базовая атака|Багровый пир|Алый отблеск|Роковой вальс|Трон погибели
+Наносит {ad} физического урона.
+Два применения навыков с уроном за {four} дают ауру на {four} и {speed} к скорости. Раз в {half} наносит {pulse} + {percent} макс. ОЗ цели магического урона и при попадании один раз восстанавливает {heal} + {extra} доп. ОЗ. Попадание навыком по чемпиону обновляет ауру. По прочим целям предел {cap}, лечение вдвое слабее.
+Пронзающая сфера наносит {orb} магического урона. Пока сфера летит, навык «{recast}» переносит Алису к ней даже при подготовке ультимейта.
+Наносит вокруг себя {sweep} магического урона и замедляет на {slow} на {one}. При активной ауре добавляет {triple} урона импульса и один раз восстанавливает {triple} его лечения.
+На {delay} скорость ниже на {penalty}, входящий урон снижен на {guard}, действует иммунитет к контролю. Доступен лишь навык «{recast}». При приземлении наносит {land} + {hp} доп. ОЗ магического урона и обездвиживает на {one}.
+vi|Alice|Đánh thường|Huyết Yến|Huyết Quang|Vũ Điệu Diệt Vong|Ngai Vàng Hủy Diệt
+Gây {ad} sát thương vật lý.
+Hai lần dùng chiêu gây sát thương trong {four} tạo hào quang trong {four} và tăng {speed} tốc chạy. Mỗi {half}, gây sát thương phép bằng {pulse} + {percent} máu tối đa của mục tiêu. Nếu trúng, hồi một lần {heal} + {extra} máu cộng thêm. Chiêu trúng tướng làm mới thời gian. Với mục tiêu khác, sát thương tối đa {cap}, hồi máu giảm một nửa.
+Phóng quả cầu xuyên địch gây {orb} sát thương phép. Dùng {recast} trước khi cầu biến mất để dịch chuyển đến đó, kể cả khi đang tụ chiêu cuối.
+Gây {sweep} sát thương phép xung quanh và làm chậm {slow} trong {one}. Nếu hào quang đã kích hoạt, gây thêm {triple} sát thương một nhịp và hồi một lần bằng {triple} lượng máu của một nhịp.
+Trong {delay}, giảm {penalty} tốc chạy, giảm {guard} sát thương nhận vào và miễn khống chế. Chỉ dùng được {recast}. Khi đáp xuống, gây sát thương phép bằng {land} + {hp} máu cộng thêm và trói chân trong {one}.
+zh-hans|爱丽丝|普通攻击|绯红血宴|血色微光|末日华尔兹|毁灭王座
+造成{ad}物理伤害。
+{four}内两次施法造成伤害，开启持续{four}的光环，移速{speed}。每{half}造成{pulse}＋目标最大生命值{percent}的魔法伤害，命中后仅回复一次{heal}＋额外生命值的{extra}。技能命中敌方英雄刷新持续时间。对非英雄伤害上限为{cap}，仅命中非英雄时回复减半。
+发射穿透敌人的血球，造成{orb}魔法伤害。血球消失前可施放{recast}瞬移至其位置，大招蓄力时也可使用。
+对周围敌人造成{sweep}魔法伤害并减速{slow}，持续{one}。若光环已开启，额外造成单次脉冲{triple}的伤害，并一次性回复单次脉冲{triple}的生命值。
+蓄力{delay}，移速降低{penalty}，减伤{guard}并免疫控制，期间只能使用{recast}。落地造成{land}＋额外生命值{hp}的魔法伤害并定身{one}。
+zh-hant|愛麗絲|普通攻擊|緋紅血宴|血色微光|末日華爾滋|毀滅王座
+造成{ad}物理傷害。
+{four}內兩次施法造成傷害，開啟持續{four}的光環，移速{speed}。每{half}造成{pulse}＋目標最大生命值{percent}的魔法傷害，命中後僅回復一次{heal}＋額外生命值的{extra}。技能命中敵方英雄刷新持續時間。對非英雄傷害上限為{cap}，僅命中非英雄時回復減半。
+發射穿透敵人的血球，造成{orb}魔法傷害。血球消失前可施放{recast}瞬移至其位置，大招蓄力時也可使用。
+對周圍敵人造成{sweep}魔法傷害並減速{slow}，持續{one}。若光環已開啟，額外造成單次脈衝{triple}的傷害，並一次回復單次脈衝{triple}的生命值。
+蓄力{delay}，移速降低{penalty}，減傷{guard}並免疫控制，期間只能使用{recast}。落地造成{land}＋額外生命值{hp}的魔法傷害並定身{one}。

@@ -24,6 +24,14 @@ pub(super) fn capture(mode: GameModeKindV1, raw: &str) -> bool {
 }
 
 pub(super) fn identify(sim: &StableSim<'_>) -> Option<GameModeKindV1> {
+    identify_for(sim, false)
+}
+
+pub(super) fn cable_mode(sim: &StableSim<'_>) -> Option<GameModeKindV1> {
+    identify_for(sim, true)
+}
+
+fn identify_for(sim: &StableSim<'_>, cable: bool) -> Option<GameModeKindV1> {
     let mut positions = (0..sim.tower_count())
         .map(|index| {
             sim.get_entity(sim.tower_id_at(index))
@@ -32,7 +40,39 @@ pub(super) fn identify(sim: &StableSim<'_>) -> Option<GameModeKindV1> {
         .collect::<Option<TowerLayout>>()?;
     positions.sort_unstable();
     let layouts = LAYOUTS.lock().unwrap_or_else(|error| error.into_inner());
-    identify_layout(&layouts, &positions)
+    if cable {
+        match_cable_layout(&layouts, &positions)
+    } else {
+        identify_layout(&layouts, &positions)
+    }
+}
+
+// Composition Test exposes only this lane's towers, and destroyed towers
+// disappear from the live inventory. A unique surviving subset is stronger
+// evidence than the positions of two champions who happen to be in mid.
+fn match_cable_layout(
+    layouts: &HashMap<u32, TowerLayout>,
+    positions: &[Position],
+) -> Option<GameModeKindV1> {
+    if let Some(exact) = identify_layout(layouts, positions) {
+        return Some(exact);
+    }
+    if positions.is_empty() {
+        // Late 0.8 lane tests can lose every tower. Keep the only layout
+        // supplied by the host. Never break a tie using HashMap order.
+        return if layouts.len() == 1 {
+            GameModeKindV1::from_code(*layouts.keys().next()?)
+        } else {
+            None
+        };
+    }
+    let mut matches = layouts.iter().filter(|(_, layout)| {
+        // Both lists are sorted. Each tower can satisfy only one position.
+        let mut towers = layout.iter();
+        positions.iter().all(|pos| towers.any(|t| t == pos))
+    });
+    let mode = GameModeKindV1::from_code(*matches.next()?.0)?;
+    matches.next().is_none().then_some(mode)
 }
 
 fn identify_layout(
@@ -185,6 +225,27 @@ mod tests {
         ] {
             assert!(parse_layout(raw).is_none(), "{raw}");
         }
+    }
+
+    #[test]
+    fn cable_matches_a_live_lane_after_towers_fall_without_guessing_ties() {
+        let moba = GameModeKindV1::Moba;
+        let lane = GameModeKindV1::SingleLane;
+        let a = (240_000, 720_000);
+        let b = (592_000, 368_000);
+        let c = (720_000, 240_000);
+        let mut maps = HashMap::from([(moba.code(), vec![a, (368_000, 592_000), b, c])]);
+        assert_eq!(match_cable_layout(&maps, &[a,b,c]), Some(moba));
+        assert_eq!(match_cable_layout(&maps, &[a]), Some(moba));
+        assert_eq!(identify_layout(&maps, &[a,b,c]), None);
+        assert_eq!(match_cable_layout(&maps, &[]), Some(moba));
+        assert_eq!(match_cable_layout(&maps, &[a,a]), None);
+        assert_eq!(match_cable_layout(&maps, &[a,(777_000, 4)]), None);
+        maps.insert(lane.code(), vec![a,b]);
+        assert_eq!(match_cable_layout(&maps, &[]), None);
+        assert_eq!(match_cable_layout(&maps, &[a]), None);
+        assert_eq!(match_cable_layout(&maps, &[a,b]), Some(lane));
+        assert_eq!(match_cable_layout(&maps, &[a,c]), Some(moba));
     }
 
     #[test]

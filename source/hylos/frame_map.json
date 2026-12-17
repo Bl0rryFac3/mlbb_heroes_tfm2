@@ -1,0 +1,575 @@
+{
+  "facing": "right",
+  "body_pivot": [
+    36,
+    58
+  ],
+  "fps": 60,
+  "body": {
+    "hylos-idle": {
+      "sha256": "278a1a1babb1aa48b677e210431fefd4b18e535c96742b9cbf22f02659071ed5",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "idle",
+      "ticks": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "hylos-walk": {
+      "sha256": "a0a02e1d11cacac9eda678fe636b50c069e2c28fb7b995c3bc563e81df509b3b",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "run",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "hylos-basicattack": {
+      "sha256": "e0784fe43575ec12c34d7b119d25ddf948dd3001c7f56af988b52fd7de34724b",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "attack",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "commit_tick": 12
+    },
+    "hylos-hit": {
+      "sha256": "3a05378ecd6b01df4cbc0acb6d5e070cc0396fc2b7afa52fb6a69d45dc898048",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hit",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "hylos-death": {
+      "sha256": "83ae6b2e2008c7ff9a77bcc23b42c21fac054a8f4f266093fe9148765fc07a3a",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dead",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        30
+      ]
+    },
+    "hylos-skill1": {
+      "sha256": "fa645a8546c6ab3c080834faf9ae8f214f0c95d5df6d039b4ffa0dfac0fad53c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "skill",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "commit_tick": 1
+    },
+    "hylos-skill2": {
+      "sha256": "d541a3c3ed8e9e04f5947ac3bf2932c04abde76ddaa51457d5b2c439ecc72a69",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "skill2",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "commit_tick": 1
+    },
+    "hylos-ult": {
+      "sha256": "5cfa530bbb151ed8b26e83e86a2139abafaddaa868dff5ec96048b9642b62a66",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "ult",
+      "ticks": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "commit_tick": 9
+    }
+  },
+  "effects": {
+    "01_basic_contact": {
+      "sha256": "4e574a737f369b885c8cb4cac9e6fbc9a63659640e4804b2fcd9e1e8317d8f8d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1,
+      "tag": "contact",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        20,
+        40
+      ],
+      "canvas": [
+        40,
+        40
+      ]
+    },
+    "02_s1_ready": {
+      "sha256": "fd88257aedd44ca1bfcec41f6988afe695bdfc8c6793b078829ddd1c00361e0b",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "ready",
+      "ticks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "pivot": [
+        36,
+        81
+      ],
+      "canvas": [
+        72,
+        96
+      ]
+    },
+    "03_s1_impact": {
+      "sha256": "63e3a734f81088f6b14d221583f930c3ec069a86c43a20870efb3944faf1c92e",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1,
+      "tag": "impact",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        40,
+        60
+      ],
+      "canvas": [
+        80,
+        80
+      ]
+    },
+    "04_s1_stun": {
+      "sha256": "5beac5b4802024e149b918afafbffc865a748f4acbbe6418e547acd4e334f27d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "stun",
+      "ticks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        8
+      ],
+      "pivot": [
+        36,
+        95
+      ],
+      "canvas": [
+        72,
+        100
+      ]
+    },
+    "05_s2_open": {
+      "sha256": "37a5634dabb2681c14f09803078362335dd38305ea1bb45e751d8d4f921a80d6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "open",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        42,
+        72
+      ],
+      "canvas": [
+        84,
+        144
+      ]
+    },
+    "06_s2_ring": {
+      "sha256": "454987f7dcf95a3ec410c3c7c9c589997eca8807fe9e1f20fafd445f70fce358",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "ring",
+      "ticks": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        4
+      ],
+      "pivot": [
+        40,
+        120
+      ],
+      "canvas": [
+        80,
+        240
+      ]
+    },
+    "07_s2_pulse": {
+      "sha256": "69cd1d8dbd89fec0286e7ef00fba5cdfc0f456e59e2153cb53101d9c1c42f19e",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "pulse",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pivot": [
+        54,
+        95
+      ],
+      "canvas": [
+        108,
+        190
+      ]
+    },
+    "12_ult_heal": {
+      "sha256": "c095a3a6dc773b36d4ee9b434645c760ff74d5e1104d838562fc2c60f46a8db4",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "heal",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "pivot": [
+        50,
+        72
+      ],
+      "canvas": [
+        100,
+        100
+      ]
+    },
+    "08_s2_stack": {
+      "sha256": "c6d0de2dde202afcb2412596f4fef2978aca920aa02385da2ab4edc60aa9a0f0",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tags": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "pivot": [
+        20,
+        80
+      ],
+      "interval": 6
+    },
+    "09_ult_aim": {
+      "sha256": "8ce431fbd9f8398cae4f7e2b3e69c8bd77fdac1377024d397f92d11bd23bb3ff",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "pivot": [
+        128,
+        128
+      ],
+      "headings": 16,
+      "role": "aim"
+    },
+    "10_ult_open": {
+      "sha256": "a9ea77ea7eb56fdda82f8ffa748c69d303d54f4028ba8120744c9c44700393bb",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "pivot": [
+        128,
+        128
+      ],
+      "headings": 16,
+      "role": "open"
+    },
+    "11_ult_path": {
+      "sha256": "269ec1d55b9cd468bebf13e58f96936741e9ecc87dfaf585debe9ca4ac60b24c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "pivot": [
+        128,
+        128
+      ],
+      "headings": 16,
+      "role": "travel"
+    }
+  },
+  "body_canvas": [
+    72,
+    80
+  ]
+}

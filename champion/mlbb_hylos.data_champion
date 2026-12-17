@@ -1,0 +1,369 @@
+{
+  "id": "mlbb_hylos",
+  "category": "Tank",
+  "tags": [
+    "AP",
+    "Melee",
+    "CC",
+    "Heal",
+    "Tank"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/hylos",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 960,
+    "attack": 85,
+    "magic_power": 0,
+    "defence": 36,
+    "magic_resistance": 28,
+    "move_speed": 1020,
+    "hp_regen": 8,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 115,
+    "attack": 4,
+    "magic_power": 0,
+    "defence": 5,
+    "magic_resistance": 3,
+    "move_speed": 0,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_hylos_skill",
+    "asset/mlbb_heroes/icons/mlbb_hylos_skill2",
+    "asset/mlbb_heroes/icons/mlbb_hylos_ult"
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:hylos_passive"
+  },
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_hylos_ready",
+      "anim": "asset/mlbb_heroes/effects/hylos_ready",
+      "tag": "play",
+      "z": 5
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_hylos_ring",
+      "anim": "asset/mlbb_heroes/effects/hylos_ring",
+      "tag": "play",
+      "z": 0
+    }
+  ],
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_contact",
+      "anim": "asset/mlbb_heroes/effects/hylos_contact",
+      "tag": "play",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_impact",
+      "anim": "asset/mlbb_heroes/effects/hylos_impact",
+      "tag": "play",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_stun",
+      "anim": "asset/mlbb_heroes/effects/hylos_stun",
+      "tag": "play",
+      "z": 6,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_open",
+      "anim": "asset/mlbb_heroes/effects/hylos_open",
+      "tag": "play",
+      "z": 0,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_pulse",
+      "anim": "asset/mlbb_heroes/effects/hylos_pulse",
+      "tag": "play",
+      "z": 1,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_heal",
+      "anim": "asset/mlbb_heroes/effects/hylos_heal",
+      "tag": "play",
+      "z": 4,
+      "is_follow": true
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p1",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "1",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p2",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "2",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p3",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "3",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p4",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "4",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p5",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "5",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p6",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "6",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p7",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "7",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_p8",
+      "anim": "asset/mlbb_heroes/effects/hylos_pips",
+      "tag": "8",
+      "z": 9,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_0",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_0",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_1",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_1",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_2",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_2",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_3",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_3",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_4",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_4",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_5",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_5",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_6",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_6",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_7",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_7",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_8",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_8",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_9",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_9",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_10",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_10",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_11",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_11",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_12",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_12",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_13",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_13",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_14",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_14",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_hylos_road_15",
+      "anim": "asset/mlbb_heroes/effects/hylos_road_15",
+      "tag": "play",
+      "z": 0,
+      "is_follow": false
+    }
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_hylos.attack",
+    "duration": 25,
+    "start_timing": 12,
+    "cooltime": 70,
+    "cancelable": true,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:hylos_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_hylos.skill",
+    "duration": 12,
+    "start_timing": 1,
+    "cooltime": 540,
+    "cancelable": false,
+    "range": 56000,
+    "casting_type": "None",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:hylos_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_hylos.skill2",
+    "duration": 12,
+    "start_timing": 1,
+    "cooltime": 60,
+    "cancelable": false,
+    "range": 36000,
+    "casting_type": "None",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:hylos_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_hylos.ult",
+    "duration": 24,
+    "start_timing": 9,
+    "cooltime": 2160,
+    "cancelable": false,
+    "range": 100000,
+    "casting_type": "Position",
+    "casting_target": "EnemyChampion",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:hylos_ult"
+    }
+  }
+}

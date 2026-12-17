@@ -1,0 +1,48 @@
+en|Thamuz|Basic Attack|Grand Lord Lava|Molten Scythes|Chasm Trample|Cauterant Inferno
+Deals {ad} physical damage.
+Armed hits have a {chance} chance to crack the ground. Each failure adds {step} points until eruption. After {delay}, the spot deals {lava} true damage. Gain {speed} move speed while unarmed. Catching primes the next armed hit within {window} to erupt and slow by {slow} for {one}.
+Deals {hit} physical damage. The blades slow by {slow} and deal {spin} physical damage every {half}, up to {four} times. Returning blades pull and deal {return} of impact damage.
+Leaps for {jump} physical damage and slows by {mild} for {two}. Recalls outgoing or spinning blades. Landing and catching that pair reset Molten Scythes once.
+Deals {burst} physical damage. For {nine}, gain {hp} max HP, heal by that amount once, fill Rage and gain {haste} attack speed. Deal {pulse} physical damage every {half}. Basic or blade damage to heroes heals {heal} max HP every {lock} at most. Half against jungle monsters.
+fr|Thamuz|Attaque de base|Seigneur de la lave|Faux en fusion|Piétinement abyssal|Fournaise ardente
+Inflige {ad} de dégâts physiques.
+Armé, chaque coup a {chance} de chances de fissurer le sol. Chaque échec ajoute {step} points. Après {delay}, la zone inflige {lava} de dégâts bruts. Sans faux, vitesse de déplacement {speed}. Après récupération, le prochain coup armé sous {window} garantit l’éruption et ralentit de {slow} pendant {one}.
+Inflige {hit} de dégâts physiques. Les faux ralentissent de {slow} et infligent {spin} de dégâts physiques toutes les {half}, jusqu’à {four} fois. Au retour, elles attirent et infligent {return} des dégâts initiaux.
+Saute, inflige {jump} de dégâts physiques et ralentit de {mild} pendant {two}. Rappelle les faux en vol aller ou en rotation. Atterrir et les rattraper réinitialise une fois Faux en fusion.
+Inflige {burst} de dégâts physiques. Pendant {nine}, gagne {hp} PV max et {haste} de vitesse d’attaque. Récupère ces PV une fois et remplit la Rage. Inflige {pulse} de dégâts physiques toutes les {half}. Attaques et faux contre les héros rendent {heal} des PV max au plus toutes les {lock}. Moitié sur les monstres.
+ja|タムズ|通常攻撃|熔岩の王|灼熱の鎌|深淵の跳躍|灼熱地獄
+{ad}の物理ダメージを与える。
+鎌を持つ通常攻撃で{chance}の確率で地面が裂ける。不発ごとに{step}ポイント上昇。{delay}後、その場に{lava}の固定ダメージ。鎌がない間は移動速度{speed}。回収後{window}以内の次の鎌攻撃は必ず噴火し、{one}間{slow}減速させる。
+{hit}の物理ダメージ。鎌は{slow}減速させ、{half}ごとに{spin}の物理ダメージを最大{four}回与える。戻る鎌は敵を引き寄せ、初撃の{return}のダメージ。
+跳躍して{jump}の物理ダメージを与え、{two}間{mild}減速。投擲中か回転中の鎌を呼び戻す。着地と回収の両方で灼熱の鎌の待ち時間を一度リセット。
+{burst}の物理ダメージ。{nine}間、最大HPが{hp}増加し、攻撃速度{haste}。増加分を一度回復し怒りが満タンになる。{half}ごとに{pulse}の物理ダメージ。通常攻撃か鎌でヒーローにダメージを与えると最大HPの{heal}を回復（{lock}に一度、モンスターは半減）。
+ko|타무즈|기본 공격|용암 군주|녹아내린 낫|심연의 도약|작열하는 지옥
+{ad}의 물리 피해를 준다.
+낫으로 공격 시 {chance} 확률로 땅이 갈라진다. 실패할 때마다 {step}%p 상승한다. {delay} 후 해당 지점에 {lava}의 고정 피해를 준다. 낫이 없으면 이동 속도 {speed}. 회수 후 {window} 안에 다음 낫 공격은 반드시 분출하고 {one} 동안 {slow} 둔화시킨다.
+{hit}의 물리 피해를 준다. 낫은 {slow} 둔화시키고 {half}마다 최대 {four}회 {spin}의 물리 피해를 준다. 돌아올 때 적을 끌어당기며 첫 피해의 {return}를 준다.
+도약해 {jump}의 물리 피해를 주고 {two} 동안 {mild} 둔화시킨다. 날아가거나 회전 중인 낫을 불러온다. 착지와 회수를 모두 마치면 낫의 재사용 대기시간이 한 번 초기화된다.
+{burst}의 물리 피해를 준다. {nine} 동안 최대 체력 {hp} 증가, 공격 속도 {haste}. 증가량만큼 한 번 회복하고 분노를 채운다. {half}마다 {pulse}의 물리 피해를 준다. 영웅에게 기본 공격이나 낫으로 피해를 주면 최대 체력의 {heal} 회복({lock}에 한 번, 정글 몬스터는 절반).
+ru|Тамуз|Базовая атака|Владыка лавы|Раскалённые косы|Прыжок бездны|Пылающий ад
+Наносит {ad} физического урона.
+Удар косами с шансом {chance} раскалывает землю. Неудача даёт {step} п. п. Через {delay} участок наносит {lava} чистого урона. Без кос скорость движения {speed}. После возврата первый удар косами за {window} вызывает извержение и замедляет на {slow} на {one}.
+Наносит {hit} физического урона. Косы замедляют на {slow} и наносят {spin} физического урона каждые {half} до {four} раз. На обратном пути притягивают и наносят {return} начального урона.
+Прыгает, нанося {jump} физического урона и замедляя на {mild} на {two}. Возвращает летящие вперёд или вращающиеся косы. Приземление и поимка этих кос один раз сбрасывают перезарядку броска.
+Наносит {burst} физического урона. На {nine} даёт {hp} макс. ОЗ и {haste} скорости атаки. Сразу восполняет прибавку и ярость. Каждые {half} наносит {pulse} физического урона. Урон героям от атак и кос лечит на {heal} макс. ОЗ не чаще раза в {lock}. На монстрах эффект вдвое слабее.
+vi|Thamuz|Đánh thường|Chúa tể dung nham|Lưỡi hái nóng chảy|Giẫm nát vực sâu|Địa ngục rực lửa
+Gây {ad} sát thương vật lý.
+Đánh khi cầm hái có {chance} cơ hội làm nứt đất. Mỗi lần không kích hoạt tăng {step} điểm phần trăm. Sau {delay}, vị trí đó gây {lava} sát thương chuẩn. Khi mất hái, tốc chạy {speed}. Sau khi thu hái, đòn cầm hái kế trong {window} chắc chắn gây phun trào và làm chậm {slow} trong {one}.
+Gây {hit} sát thương vật lý. Hái làm chậm {slow} và gây {spin} sát thương vật lý mỗi {half}, tối đa {four} lần. Khi về, hái kéo địch và gây {return} sát thương ban đầu.
+Nhảy tới gây {jump} sát thương vật lý và làm chậm {mild} trong {two}. Gọi hái đang bay đi hoặc đang xoay trở về. Khi đã đáp đất và bắt lại đúng cặp hái, hồi ngay chiêu ném một lần.
+Gây {burst} sát thương vật lý. Trong {nine}, tăng {hp} máu tối đa và {haste} tốc đánh. Hồi ngay lượng máu tăng thêm và đầy nộ. Gây {pulse} sát thương vật lý mỗi {half}. Đánh thường hoặc hái gây sát thương lên tướng hồi {heal} máu tối đa, tối đa một lần mỗi {lock}. Giảm nửa khi đánh quái rừng.
+zh-hans|塔姆兹|普通攻击|熔岩领主|熔火飞镰|深渊践踏|炽热炼狱
+造成{ad}物理伤害。
+持镰普攻有{chance}概率使地面开裂，每次未触发提高{step}个百分点。{delay}后在原地造成{lava}真实伤害。离镰时移速{speed}。接回后{window}内下次持镰普攻必定触发喷发，并减速{slow}，持续{one}。
+造成{hit}物理伤害。双镰使敌人减速{slow}，每{half}造成{spin}物理伤害，最多{four}次。返回时拉拽敌人并造成首次伤害的{return}。
+跃起造成{jump}物理伤害并减速{mild}，持续{two}。召回飞出或旋转中的双镰。落地并接回这对镰刀后，重置一次熔火飞镰冷却。
+造成{burst}物理伤害。{nine}内最大生命增加{hp}，攻速{haste}。立即回复等量生命并充满怒气。每{half}造成{pulse}物理伤害。普攻或双镰伤害英雄可回复最大生命的{heal}，每{lock}至多一次，对野怪减半。
+zh-hant|塔姆茲|普通攻擊|熔岩領主|熔火飛鐮|深淵踐踏|熾熱煉獄
+造成{ad}物理傷害。
+持鐮普攻有{chance}機率使地面裂開，每次未觸發提高{step}個百分點。{delay}後在原地造成{lava}真實傷害。離鐮時移速{speed}。接回後{window}內下次持鐮普攻必定觸發噴發，並減速{slow}，持續{one}。
+造成{hit}物理傷害。雙鐮使敵人減速{slow}，每{half}造成{spin}物理傷害，最多{four}次。返回時拉回敵人並造成首次傷害的{return}。
+躍起造成{jump}物理傷害並減速{mild}，持續{two}。召回飛出或旋轉中的雙鐮。落地並接回這對鐮刀後，重置一次熔火飛鐮冷卻。
+造成{burst}物理傷害。{nine}內最大生命增加{hp}，攻速{haste}。立即回復等量生命並充滿怒氣。每{half}造成{pulse}物理傷害。普攻或雙鐮傷害英雄可回復最大生命的{heal}，每{lock}至多一次，對野怪減半。

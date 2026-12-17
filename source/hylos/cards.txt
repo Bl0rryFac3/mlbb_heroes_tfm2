@@ -1,0 +1,48 @@
+en|Hylos|Basic Attack|Thickened Blood|Law and Order|Ring of Punishment|Glorious Pathway
+Strikes with his staff for {ad} physical damage.
+Every {50} bonus max HP reduces the cost of each Ring pulse by {1} HP, up to {half} of its base cost.
+Gain {speed} movement speed that fades over {3s}. Your next basic against a non-structure deals {staff} magic damage instead. It pushes vulnerable enemies back and stuns them for {stun}. Cooldown {9s}.
+Pulse now and every second for {ring} magic damage. Each hit slows by {slow}, reduces attack speed by {attack} and increases later Ring damage by {amp} for {duration}, up to {8} stacks. Each pulse that hits costs {price} HP before discounts. Ring stops before spending would leave you below {floor} HP. Toggle cooldown {1s}.
+Lay a road for {6s}. Enemy champions on it are slowed by {road}, or {entry} for the first {1s} if caught on cast. Allies moving forward gain {haste} movement speed. Hylos heals for {heal} max HP each second on the road. Cooldown {36s}.
+zh-hans|海洛斯|普通攻击|厚重血脉|秩序之力|惩罚之环|荣耀之路
+挥动法杖，造成{ad}物理伤害。
+每额外获得{50}点生命上限，惩罚之环每次脉冲少消耗{1}点生命，最多降低基础消耗的{half}。
+移速提高{speed}，在{3s}内逐渐衰减。下次普攻命中非建筑目标时改为造成{staff}魔法伤害，并击退可受控制的敌人，使其眩晕{stun}。冷却{9s}。
+开启时立即对周围敌人造成{ring}魔法伤害，之后每秒触发一次。每次命中降低{slow}移速和{attack}攻速，后续脉冲伤害提高{amp}，持续{duration}，最多{8}层。每次脉冲命中时基础消耗{price}点生命。若消耗后生命将低于{floor}，则自动关闭。开关冷却{1s}。
+开辟一条持续{6s}的道路。路上敌方英雄减速{road}，施放时命中的英雄在最初{1s}内减速{entry}。顺路前进的队友移速提高{haste}。海洛斯在路上每秒回复最大生命值的{heal}。冷却{36s}。
+zh-hant|海洛斯|普通攻擊|厚重血脈|秩序之力|懲罰之環|榮耀之路
+揮動法杖，造成{ad}物理傷害。
+每額外獲得{50}點生命上限，懲罰之環每次脈衝少消耗{1}點生命，最多降低基礎消耗的{half}。
+移動速度提高{speed}，在{3s}內逐漸衰減。下次普攻命中非建築目標時改為造成{staff}魔法傷害，並擊退可受控制的敵人，使其暈眩{stun}。冷卻{9s}。
+開啟時立即對周圍敵人造成{ring}魔法傷害，之後每秒觸發一次。每次命中降低{slow}移速和{attack}攻速，後續脈衝傷害提高{amp}，持續{duration}，最多{8}層。每次脈衝命中時基礎消耗{price}點生命。若消耗後生命將低於{floor}，則自動關閉。切換冷卻{1s}。
+開闢一條持續{6s}的道路。路上敵方英雄緩速{road}，施放時命中的英雄在最初{1s}內緩速{entry}。順路前進的隊友移速提高{haste}。海洛斯在路上每秒回復最大生命值的{heal}。冷卻{36s}。
+ko|하일로스|기본 공격|두터운 혈통|법과 질서|징벌의 고리|영광의 길
+지팡이로 적을 내리쳐 {ad}의 물리 피해를 줍니다.
+추가 최대 체력 {50}마다 고리의 체력 소모량이 회당 {1}씩, 기본 소모량의 최대 {half}까지 감소합니다.
+이동 속도가 {speed} 증가한 뒤 {3s}에 걸쳐 감소합니다. 건물이 아닌 적에게 가하는 다음 기본 공격은 대신 {staff}의 마법 피해를 주고, 제어 가능한 적을 밀쳐 {stun} 동안 기절시킵니다. 재사용 대기시간 {9s}.
+즉시, 이후 매초 주변 적에게 {ring}의 마법 피해를 줍니다. 적중할 때마다 {duration} 동안 이동 속도가 {slow}, 공격 속도가 {attack} 감소하고 다음 고리 피해가 {amp} 증가합니다. 최대 {8}중첩. 적중 시 기본 체력 소모량은 회당 {price}입니다. 소모 후 체력이 {floor} 미만이면 소모 전에 꺼집니다. 전환 대기시간 {1s}.
+{6s} 동안 길을 엽니다. 길 위 적 챔피언은 {road} 둔화되며, 시전 시 적중한 적은 처음 {1s} 동안 {entry} 둔화됩니다. 길을 따라 전진하는 아군의 이동 속도가 {haste} 증가합니다. 하일로스는 길 위에서 매초 최대 체력의 {heal}를 회복합니다. 재사용 대기시간 {36s}.
+ja|ハイロス|通常攻撃|厚き血統|法と秩序|懲罰の輪|栄光の道
+杖で敵を攻撃し、{ad}の物理ダメージを与える。
+追加最大HPが{50}増えるごとに、懲罰の輪の消費HPが1回につき{1}減る。軽減の上限は基本消費量の{half}。
+移動速度が{speed}上昇し、{3s}かけて元に戻る。建物以外への次の通常攻撃は代わりに{staff}の魔法ダメージを与え、行動妨害が効く敵を突き飛ばして{stun}スタンさせる。CD {9s}。
+発動時とその後毎秒、周囲の敵に{ring}の魔法ダメージ。命中するたびに移動速度が{slow}、攻撃速度が{attack}低下し、次からの輪のダメージが{amp}増加。{duration}持続し、最大{8}回重複。命中時の基本消費HPは毎回{price}。消費後にHPが{floor}を下回る場合、消費前に解除する。切替CD {1s}。
+{6s}間、道を開く。道の上の敵チャンピオンは{road}減速し、発動時に巻き込まれた敵は最初の{1s}間、{entry}減速する。道に沿って前進する味方の移動速度が{haste}上昇。ハイロスは道の上で毎秒最大HPの{heal}を回復する。CD {36s}。
+fr|Hylos|Attaque de base|Sang épais|Loi et ordre|Anneau du châtiment|Voie glorieuse
+Frappe avec son bâton et inflige {ad} de dégâts physiques.
+Chaque tranche de {50} PV max supplémentaires réduit de {1} PV le coût de chaque pulsation, jusqu’à {half} du coût de base.
+Gagnez {speed} de vitesse de déplacement. Le bonus décroît en {3s}. Votre prochaine attaque de base hors bâtiments inflige à la place {staff} de dégâts magiques. Elle repousse les ennemis sensibles au contrôle et les étourdit pendant {stun}. Recharge {9s}.
+Inflige {ring} de dégâts magiques aux ennemis proches dès l’activation, puis chaque seconde. Chaque touche réduit leur vitesse de déplacement de {slow} et d’attaque de {attack}, et augmente les prochains dégâts de l’anneau de {amp} pendant {duration}. Cumulable {8} fois. Coût de base de {price} PV par pulsation réussie. L’anneau s’éteint avant de faire passer vos PV sous {floor}. Délai de bascule {1s}.
+Ouvre une voie pendant {6s}. Les champions ennemis y sont ralentis de {road}. Ceux touchés à l’ouverture sont ralentis de {entry} pendant {1s}. Les alliés qui avancent dans le sens de la voie gagnent {haste} de vitesse. Hylos y récupère {heal} de ses PV max par seconde. Recharge {36s}.
+ru|Хилос|Базовая атака|Густая кровь|Закон и порядок|Кольцо наказания|Путь славы
+Удар посохом наносит {ad} физического урона.
+Каждые {50} дополнительных макс. ОЗ снижают затраты на каждый импульс кольца на {1} ОЗ, максимум на {half} от базовой стоимости.
+Скорость передвижения повышается на {speed}. Бонус плавно исчезает за {3s}. Следующая базовая атака по врагу, кроме строений, вместо обычного урона наносит {staff} магического урона. Цель без иммунитета к контролю отбрасывается и оглушается на {stun}. Перезарядка {9s}.
+Сразу и затем каждую секунду наносит {ring} магического урона врагам рядом. Каждое попадание снижает скорость движения на {slow}, скорость атаки на {attack} и увеличивает урон следующих импульсов на {amp}. Эффект длится {duration} и суммируется до {8} раз. Базовые затраты за импульс с попаданием — {price} ОЗ. Кольцо отключается до списания, если осталось бы менее {floor} ОЗ. Смена режима раз в {1s}.
+Открывает путь на {6s}. Чемпионы врага на пути замедляются на {road}, а попавшие под действие при открытии — на {entry} в течение {1s}. Союзники, бегущие вдоль пути вперёд, ускоряются на {haste}. Сам Хилос на пути восстанавливает {heal} макс. ОЗ в секунду. Перезарядка {36s}.
+vi|Hylos|Đánh thường|Huyết Thống|Luật Lệ Và Trật Tự|Vòng Trừng Phạt|Con Đường Vinh Quang
+Dùng trượng đánh kẻ địch, gây {ad} sát thương vật lý.
+Cứ thêm {50} máu tối đa, mỗi nhịp của vòng tiêu hao ít đi {1} máu, giảm tối đa {half} chi phí gốc.
+Tăng {speed} tốc chạy rồi giảm dần trong {3s}. Đòn đánh thường tiếp theo lên mục tiêu không phải công trình chuyển thành {staff} sát thương phép, đẩy lùi và làm choáng kẻ địch không miễn khống chế trong {stun}. Hồi chiêu {9s}.
+Gây {ring} sát thương phép lên kẻ địch xung quanh ngay khi bật và mỗi giây sau đó. Mỗi lần trúng giảm {slow} tốc chạy, giảm {attack} tốc đánh và tăng {amp} sát thương của các nhịp sau trong {duration}, tối đa {8} cộng dồn. Mỗi nhịp đánh trúng tốn {price} máu trước khi giảm phí. Vòng tự tắt trước khi tiêu hao khiến máu xuống dưới {floor}. Thời gian giữa hai lần bật tắt là {1s}.
+Mở đường trong {6s}. Tướng địch trên đường bị làm chậm {road}. Kẻ địch trúng chiêu khi mở đường bị làm chậm {entry} trong {1s} đầu. Đồng đội đi theo hướng mở đường được tăng {haste} tốc chạy. Hylos hồi {heal} máu tối đa mỗi giây khi đứng trên đường. Hồi chiêu {36s}.

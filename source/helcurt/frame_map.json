@@ -1,0 +1,735 @@
+{
+  "facing": "right",
+  "body_pivot": [
+    50,
+    65
+  ],
+  "render_pivot": [
+    42,
+    54
+  ],
+  "fps": 60,
+  "body": {
+    "helcurt-idle": {
+      "sha256": "8534971a047d516ceb5c4994a659be271310882d12442547822daf6923038317",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "idle",
+      "ticks": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "helcurt-walk": {
+      "sha256": "a81149b4493ee1ad54087d1b3b60f700327846380d7ae748ce07365799d261e4",
+      "sheet": [
+        400,
+        288
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "run",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "helcurt-passiveprowlermovement": {
+      "sha256": "b8783ac4ede8acdd2829f56d9d2298ccf03c181932d224375b13d0fa759869b7",
+      "sheet": [
+        400,
+        288
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "stalk",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "helcurt-passiveshadowofstyx": {
+      "sha256": "dd0fe2b09e1a0ce44c2ad4ca222e5aeba84330aeaa305da61447a45d42bd8e99",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "crouch",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "helcurt-basickattack": {
+      "sha256": "5a78d14f0cba71af169909d05ef2a72382386a5b8db456e43dddf7dc7d38e62c",
+      "sheet": [
+        400,
+        288
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "attack",
+      "ticks": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "commit_tick": 8
+    },
+    "helcurt-hit": {
+      "sha256": "286984913ca908e9d071a10c9c89315dbe65f74cfba043201f95c4615224f95e",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hit",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "helcurt-death": {
+      "sha256": "fb971a29ae17b47bc4f65f2aae56705282a6f312acae326b144b59fb5a805be1",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dead",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        30
+      ]
+    },
+    "helcurt-skill1": {
+      "sha256": "4645699296ad0240eb846e54717e394379f2a642b216b11220cd3a12e3bb01f2",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "skill",
+      "ticks": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "commit_tick": 1
+    },
+    "helcurt-skill2": {
+      "sha256": "be828f8961129dfecf17480eb9ee24be01d21e20b1d759d64870b6223db87b94",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "skill2",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "commit_tick": 1
+    },
+    "helcurt-ult": {
+      "sha256": "b011b104c86c5067a794759032ac486ce6d0e86f4909507ccdb7826cea826e0a",
+      "sheet": [
+        300,
+        216
+      ],
+      "cell": [
+        100,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "ult",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "commit_tick": 1
+    }
+  },
+  "effects": {
+    "01_passive_prowler": {
+      "sha256": "7202e64425e54d69e4a666c0ae514e1f0d9768b34b02a516be86879acfb38d86",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "aura",
+      "canvas": [
+        100,
+        72
+      ],
+      "pivot": [
+        50,
+        36
+      ],
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "05_s1_blink_departure": {
+      "sha256": "06cff60871198221ead32920d727e7e6bb23bb9628c7f18dfce5273924c2fb2e",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "departure",
+      "canvas": [
+        96,
+        88
+      ],
+      "pivot": [
+        48,
+        45
+      ],
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "07_s1_ground_ring": {
+      "sha256": "503e358e3fd04c90fdab3a9214b10f643e7a5518c2c376f574c335a66e51e582",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "ring",
+      "canvas": [
+        116,
+        108
+      ],
+      "pivot": [
+        58,
+        54
+      ],
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "08_s1_terrify": {
+      "sha256": "7f9505572be204ddb5c1cec5cc94cf8852f515b951f8c760df8f35d23ac42d9f",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "fear",
+      "canvas": [
+        74,
+        106
+      ],
+      "pivot": [
+        37,
+        105
+      ],
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "09_s2_windup": {
+      "sha256": "130f0be14e3cfc464c96cbf22f5fc3c3e2aba3cc2f963ce2ba88ba22b8fbdaf3",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "windup",
+      "canvas": [
+        74,
+        74
+      ],
+      "pivot": [
+        37,
+        56
+      ],
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "11_s2_impact": {
+      "sha256": "b66f439ca8a118f9197d396b4e20122c10eb68b3267cf592b7c78761e2212a89",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1,
+      "name": "impact",
+      "canvas": [
+        50,
+        50
+      ],
+      "pivot": [
+        25,
+        42
+      ],
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "13_ult_night_sigil": {
+      "sha256": "1b62b95b02b33dfe8343379ebe424ab4644db6ea4c7177c80bd8f0c122d7bf8c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "sigil",
+      "canvas": [
+        100,
+        124
+      ],
+      "pivot": [
+        50,
+        123
+      ],
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "14_ult_night_loop": {
+      "sha256": "2052606d8f39d9f6c12bd973154ea28213783e6b563b24860c845c39ab7a7ad7",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "name": "night",
+      "canvas": [
+        150,
+        116
+      ],
+      "pivot": [
+        75,
+        60
+      ],
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "16_passive_heal": {
+      "sha256": "940cff0e144b9d5c600350ee8c8792c3003f2438034b9cbb995c8ac97e1078d4",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1,
+      "name": "heal",
+      "canvas": [
+        62,
+        62
+      ],
+      "pivot": [
+        31,
+        50
+      ],
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "06_s1_arrival_sweep": {
+      "sha256": "b7f5778e7c86034d941c2cfe71e31d61a25fdeef9654173b88a906943e7e61fa",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "use": "omitted, baked into body"
+    },
+    "15_basic_claw_slash": {
+      "sha256": "782982aa70aeb0d2cdc613a99718216249ffe2ef5e60625a99481e1e1d30bae5",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1,
+      "use": "omitted, baked into body"
+    },
+    "02_passive_fog_spread": {
+      "sha256": "aea11ffd49873c094082bed0432c54ba6880bb194812d410bf569d2588d31c34",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        6
+      ],
+      "pivot": [
+        52,
+        80
+      ],
+      "hold": "reuse spread 6-8"
+    },
+    "04_passive_fog_fade": {
+      "sha256": "09e89e15f4d4ce0efdeded9be828d59b127b584090ce2bdfbcb6041827cd349d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "fog tail"
+    },
+    "10_s2_stinger": {
+      "sha256": "4dcc2f5e3f1a95ead9a605f61e0de754d5e5911971929b0459efb1aff4abd0a2",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "pivot": [
+        11,
+        31
+      ],
+      "orientations": 32,
+      "step": 6000,
+      "ticks": 8
+    },
+    "12_s2_ammo_mark": {
+      "sha256": "430aa6ba8310f4470c0b77c229d382495fd9a315077cbe8547e4c4edc1058c67",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "pivot": [
+        22,
+        77
+      ],
+      "slots": 5
+    }
+  },
+  "events": {
+    "attack": 8,
+    "blink": 6,
+    "impact": 9,
+    "stingers": [
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "night": 1
+  }
+}

@@ -1,0 +1,48 @@
+en|Helcurt|Basic Attack|Shadow of Styx|Hidden Terror|Deadly Stinger|Dark Night Falls
+Slashes for {ad} physical damage. Once Deadly Stinger is learned, hitting a non-structure grants one stinger.
+Unseen, Helcurt enters Prowler and moves {prowl} faster. After {pause} without dealing damage, he heals for {heal} each second. On detection, Prowler lingers for {grace}. He gains {burst} attack and movement speed for {duration}. The movement bonus fades. A champion who dies within {window} of taking his damage leaves fog that conceals him for up to {fog}. Cooldown {fogcd}.
+Blinks and slashes nearby enemies for {blink} physical damage, slowing them by {slow} for {grace}. In Prowler, recharges {rate} as fast and frightens champions for {fear}.
+Stores up to {cap} stingers. Prowler grants one every {reload}. Fires them all in a line. Each pierces enemies for {dart} physical damage. Deals {camp} damage to minions and monsters. Cannot crit.
+For {night}, Helcurt moves {haste} faster and tries to hide as he approaches. Attacking, casting, taking champion damage or getting close to an enemy champion or tower ends concealment.
+zh-hans|赫尔克特|普通攻击|冥河之影|暗影突袭|致命毒刺|暗夜降临
+挥爪造成{ad}物理伤害。学会致命毒刺后，普攻击中非建筑单位可获得一枚毒刺。
+脱离敌方视野后进入潜行，移速提高{prowl}。连续{pause}未造成伤害后，每秒回复相当于{heal}的生命值。被发现后潜行持续{grace}，攻速和移速提高{burst}，持续{duration}，移速加成逐渐衰减。受他伤害的敌方英雄在{window}内死亡时留下暗雾，他在雾中可隐身最多{fog}。冷却{fogcd}。
+瞬移并横扫周围敌人，造成{blink}物理伤害并减速{slow}，持续{grace}。潜行时冷却恢复速度为平时的{rate}，并恐惧敌方英雄{fear}。
+最多储存{cap}枚毒刺，潜行时每{reload}获得一枚。向前射出所有毒刺，每枚穿透敌人，造成{dart}物理伤害。对小兵和野怪造成{camp}伤害。无法暴击。
+移速提高{haste}，持续{night}，接近目标时尝试隐身。攻击、施法、受到敌方英雄伤害或靠近敌方英雄或防御塔时解除隐身。
+zh-hant|赫爾克特|普通攻擊|冥河之影|暗影突襲|致命毒刺|暗夜降臨
+揮爪造成{ad}物理傷害。學會致命毒刺後，普攻命中非建築單位可獲得一枚毒刺。
+脫離敵方視野後進入潛行，跑速提高{prowl}。連續{pause}未造成傷害後，每秒回復相當於{heal}的生命值。被發現後潛行持續{grace}，攻速和跑速提高{burst}，持續{duration}，跑速加成逐漸衰減。受他傷害的敵方英雄在{window}內死亡時留下暗霧，他在霧中可隱身最多{fog}。冷卻{fogcd}。
+瞬移並橫掃周圍敵人，造成{blink}物理傷害並緩速{slow}，持續{grace}。潛行時冷卻恢復速度為平時的{rate}，並恐懼敵方英雄{fear}。
+最多儲存{cap}枚毒刺，潛行時每{reload}獲得一枚。向前射出所有毒刺，每枚穿透敵人，造成{dart}物理傷害。對小兵和野怪造成{camp}傷害。無法暴擊。
+跑速提高{haste}，持續{night}，接近目標時嘗試隱身。攻擊、施法、受到敵方英雄傷害或靠近敵方英雄或防禦塔時解除隱身。
+ko|헬커트|기본 공격|스틱스의 그림자|숨은 공포|죽음의 독침|어둠의 강림
+발톱으로 할퀴어 {ad}의 물리 피해를 줍니다. 죽음의 독침을 배우면 건물 이외의 적을 공격할 때 독침을 하나 얻습니다.
+적의 시야에서 벗어나면 잠복하여 이동 속도가 {prowl} 증가합니다. {pause} 동안 피해를 주지 않으면 매초 {heal}만큼 체력을 회복합니다. 발각 후 {grace} 동안 잠복이 유지되며 {duration} 동안 공격 및 이동 속도가 {burst} 증가합니다. 이동 속도는 점차 감소합니다. 피해를 준 적 챔피언이 {window} 이내에 죽으면 안개가 생겨 그 안에서 최대 {fog} 동안 은신합니다. 재사용 대기시간 {fogcd}.
+순간이동해 주변 적에게 {blink}의 물리 피해를 주고 {grace} 동안 {slow} 둔화시킵니다. 잠복 중에는 재사용 대기시간이 {rate} 속도로 줄고 적 챔피언에게 {fear} 동안 공포를 겁니다.
+독침을 최대 {cap}개 모으며 잠복 중 {reload}마다 하나 얻습니다. 모든 독침을 일직선으로 발사합니다. 각각 적을 관통해 {dart}의 물리 피해를 줍니다. 미니언과 몬스터에게는 {camp}의 피해를 줍니다. 치명타가 발생하지 않습니다.
+{night} 동안 이동 속도가 {haste} 증가하고 은신을 시도합니다. 공격하거나 스킬을 쓰거나 적 챔피언에게 피해를 받거나 적 챔피언 또는 포탑에 접근하면 은신이 풀립니다.
+ja|ヘルカート|通常攻撃|冥河の影|潜む恐怖|デッドリースティンガー|闇夜の降臨
+爪で切り裂き、{ad}の物理ダメージを与える。デッドリースティンガー習得後は建物以外への通常攻撃で毒針を1本得る。
+敵の視界から外れると潜伏し、移動速度が{prowl}上昇。{pause}間ダメージを与えずにいると毎秒{heal}分のHPを回復する。発見後も{grace}間は潜伏が続き、攻撃速度と移動速度が{duration}間{burst}上昇する。移動速度の上昇量は徐々に減る。ダメージを与えた敵チャンピオンが{window}以内に倒れると霧が発生し、中にいると最大{fog}間姿を隠す。クールダウン{fogcd}。
+瞬間移動して周囲の敵に{blink}の物理ダメージを与え、{grace}間{slow}減速させる。潜伏中はクールダウンの進行が{rate}になり、敵チャンピオンに{fear}間恐怖を与える。
+毒針を最大{cap}本蓄え、潜伏中は{reload}ごとに1本得る。全弾を直線上に発射し、敵を貫通して1本ごとに{dart}の物理ダメージを与える。ミニオンとモンスターへのダメージは{camp}。クリティカルは発生しない。
+{night}間移動速度が{haste}上昇し、姿を隠して接近を試みる。攻撃やスキルの使用、敵チャンピオンからの被ダメージ、敵チャンピオンやタワーへの接近で解除される。
+fr|Helcurt|Attaque de base|Ombre du Styx|Terreur cachée|Dards mortels|Tombée de la nuit
+Inflige {ad} de dégâts physiques. Une fois Dards mortels appris, frapper une unité autre qu’un bâtiment confère un dard.
+Hors de vue, Helcurt passe en Traque et se déplace {prowl} plus vite. Après {pause} sans infliger de dégâts, il récupère {heal} PV par seconde. Une fois repéré, il reste en Traque {grace} et gagne {burst} de vitesse d’attaque et de déplacement pendant {duration}. Le bonus de déplacement diminue. Un champion qui meurt dans les {window} après avoir subi ses dégâts laisse une brume qui le dissimule jusqu’à {fog}. Recharge {fogcd}.
+Se téléporte et inflige {blink} de dégâts physiques aux ennemis proches. Les ralentit de {slow} pendant {grace}. En Traque, la recharge est accélérée ({rate}) et les champions subissent une peur de {fear}.
+Stocke jusqu’à {cap} dards. En Traque, gagne un dard toutes les {reload}. Tire tous les dards en ligne droite. Chacun transperce les ennemis et inflige {dart} de dégâts physiques, réduits à {camp} contre les sbires et les monstres. Aucun coup critique.
+Gagne {haste} de vitesse de déplacement pendant {night} et tente de se dissimuler. Il réapparaît s’il attaque, lance une compétence, subit les dégâts d’un champion ou s’approche d’une tour ou d’un champion ennemi.
+ru|Хелкарт|Базовая атака|Тень Стикса|Скрытый ужас|Смертельные жала|Наступление ночи
+Наносит {ad} физического урона. Изучив «Смертельные жала», получает одно жало за удар по любой цели, кроме построек.
+Вне поля зрения врагов Хелкарт начинает охоту и движется на {prowl} быстрее. Если он не наносит урон {pause}, то восстанавливает {heal} ОЗ в секунду. После обнаружения охота длится ещё {grace}. Скорость атаки и движения растёт на {burst} на {duration}. Бонус к движению постепенно снижается. Если чемпион погибает в течение {window} после удара Хелкарта, на месте гибели возникает туман, скрывающий Хелкарта до {fog}. Перезарядка {fogcd}.
+Перемещается рывком, наносит врагам вокруг {blink} физического урона и замедляет их на {slow} на {grace}. На охоте перезарядка ускоряется ({rate}), а чемпионы испытывают страх {fear}.
+Накапливает до {cap} жал. На охоте получает одно каждые {reload}. Выпускает все жала по прямой. Каждое пронзает врагов и наносит {dart} физического урона. Миньоны и монстры получают {camp} урона. Критические удары невозможны.
+Скорость движения растёт на {haste} на {night}. Хелкарт пытается скрыться. Маскировка спадает при атаке, применении навыка, получении урона от чемпиона или приближении к вражеской башне или чемпиону.
+vi|Helcurt|Đánh thường|Bóng Đêm Styx|Nỗi Kinh Hoàng|Độc Châm|Màn Đêm Buông Xuống
+Cào mục tiêu, gây {ad} sát thương vật lý. Sau khi học Độc Châm, mỗi đòn đánh trúng đơn vị ngoài công trình cho một gai độc.
+Khi khuất tầm nhìn địch, Helcurt vào trạng thái Rình Rập và tăng {prowl} tốc chạy. Sau {pause} không gây sát thương, hắn hồi {heal} máu mỗi giây. Khi bị phát hiện, Rình Rập kéo dài thêm {grace}. Hắn tăng {burst} tốc đánh và tốc chạy trong {duration}. Tốc chạy cộng thêm giảm dần. Tướng địch chết trong vòng {window} sau khi nhận sát thương từ hắn để lại sương mù giúp hắn ẩn thân bên trong tối đa {fog}. Hồi chiêu {fogcd}.
+Dịch chuyển và chém kẻ địch xung quanh, gây {blink} sát thương vật lý và làm chậm {slow} trong {grace}. Khi Rình Rập, chiêu hồi nhanh hơn ({rate}) và gây hoảng sợ cho tướng địch trong {fear}.
+Tích tối đa {cap} gai độc. Khi Rình Rập, nhận một gai mỗi {reload}. Phóng tất cả gai theo đường thẳng. Mỗi gai xuyên qua kẻ địch, gây {dart} sát thương vật lý. Lính và quái nhận {camp} sát thương. Không thể chí mạng.
+Tăng {haste} tốc chạy trong {night} và tìm cách ẩn thân khi áp sát. Hắn hiện hình khi đánh, dùng chiêu, nhận sát thương từ tướng địch hoặc đến gần tướng hay trụ địch.

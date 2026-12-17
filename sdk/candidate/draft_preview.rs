@@ -19,6 +19,11 @@ pub(crate) enum Hero {
     YuZhong,
     Xborg,
     Minotaur,
+    Barats,
+    Helcurt,
+    Novaria,
+    Alice,
+    Thamuz,
 }
 
 impl Hero {
@@ -31,6 +36,11 @@ impl Hero {
             "Yu Zhong" | "mlbb_yu_zhong" => Some(Self::YuZhong),
             "X.Borg" | "mlbb_xborg" => Some(Self::Xborg),
             "Minotaur" | "mlbb_minotaur" => Some(Self::Minotaur),
+            "Helcurt" | "mlbb_helcurt" | "赫尔克特" | "赫爾克特" | "헬커트" | "ヘルカート" | "Хелкарт" => Some(Self::Helcurt),
+            "Alice" | "mlbb_alice" | "爱丽丝" | "愛麗絲" | "앨리스" | "アリス" | "Алиса" => Some(Self::Alice),
+            "Thamuz" | "mlbb_thamuz" | "塔姆兹" | "塔姆茲" | "타무즈" | "タムズ" | "Тамуз" => Some(Self::Thamuz),
+            "Novaria" | "mlbb_novaria" | "诺瓦莉亚" | "諾瓦莉亞" | "노바리아" | "ノヴァリア" | "Новария" => Some(Self::Novaria),
+            "Barats" | "mlbb_barats" | "巴拉特" | "바라츠" | "バラッツ" | "Баратс" => Some(Self::Barats),
             _ => None,
         }
     }
@@ -45,6 +55,11 @@ impl Hero {
             Self::Atlas => ("atlas_draft_idle", frame, 96. / 88.),
             Self::YuZhong => ("yu_zhong_draft_idle", frame, 1.),
             Self::Xborg => ("xborg_draft_idle", frame, 96. / 80.),
+            Self::Helcurt => ("helcurt_draft_idle", frame, 60. / 54.),
+            Self::Alice => ("alice_draft_idle", frame, 64. / 52.),
+            Self::Thamuz => ("thamuz_draft_idle", frame, 64. / 52.),
+            Self::Novaria => ("novaria_draft_idle", frame, 1.),
+            Self::Barats => ("barats_draft_idle", frame, 62. / 46.),
             Self::Minotaur => ("minotaur_draft_idle", frame, 96. / 88.),
         };
         (format!("asset/mlbb_heroes/icons/{name}_{frame}"), aspect)
@@ -351,6 +366,16 @@ pub(crate) fn clear() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn barats_preview_covers_every_roster_language_and_idle_frame() {
+        for label in ["Barats", "mlbb_barats", "巴拉特", "바라츠", "バラッツ", "Баратс"] {
+            assert_eq!(Hero::from_name(label), Some(Hero::Barats));
+        }
+        for i in 0..9 {
+            assert_eq!(Hero::Barats.art((1_200_000*i+8)/9).0,
+                       format!("asset/mlbb_heroes/icons/barats_draft_idle_{i}"));
+        }
+    }
     use std::collections::BTreeMap;
 
     #[derive(Default)]

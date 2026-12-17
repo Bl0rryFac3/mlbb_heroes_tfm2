@@ -1,0 +1,3254 @@
+{
+  "id": "mlbb_alice",
+  "category": "Tank",
+  "tags": [
+    "AP",
+    "Melee",
+    "CC",
+    "Heal",
+    "Tank"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/alice_carrier",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 900,
+    "attack": 84,
+    "magic_power": 30,
+    "defence": 34,
+    "magic_resistance": 27,
+    "move_speed": 1020,
+    "hp_regen": 7,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 110,
+    "attack": 4,
+    "magic_power": 6,
+    "defence": 5,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_alice_skill",
+    "asset/mlbb_heroes/icons/mlbb_alice_skill2",
+    "asset/mlbb_heroes/icons/mlbb_alice_ult"
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:alice_passive"
+  },
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_idler",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "idler",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_runr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "runr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_attackr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "attackr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_striker",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "striker",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_skillr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "skillr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_shadowr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "shadowr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_skill2r",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "skill2r",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_riser",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "riser",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_landr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "landr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_hitr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "hitr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_deadr",
+      "anim": "asset/mlbb_heroes/effects/alice_body_r",
+      "tag": "deadr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_idlel",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "idlel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_runl",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "runl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_attackl",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "attackl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_strikel",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "strikel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_skilll",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "skilll",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_shadowl",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "shadowl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_skill2l",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "skill2l",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_risel",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "risel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_landl",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "landl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_hitl",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "hitl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_body_deadl",
+      "anim": "asset/mlbb_heroes/effects/alice_body_l",
+      "tag": "deadl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_ring",
+      "anim": "asset/mlbb_heroes/effects/alice_ring",
+      "tag": "play",
+      "z": 0
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_sweep",
+      "anim": "asset/mlbb_heroes/effects/alice_sweep",
+      "tag": "play",
+      "z": 2
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_boundary",
+      "anim": "asset/mlbb_heroes/effects/alice_boundary",
+      "tag": "play",
+      "z": 0
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_vortex",
+      "anim": "asset/mlbb_heroes/effects/alice_vortex",
+      "tag": "play",
+      "z": 0
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_armor",
+      "anim": "asset/mlbb_heroes/effects/alice_armor",
+      "tag": "play",
+      "z": 4
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_meter_1",
+      "anim": "asset/mlbb_heroes/effects/alice_meter",
+      "tag": "1",
+      "z": 9
+    },
+    {
+      "type": "Animated",
+      "name": "mlbb_alice_meter_2",
+      "anim": "asset/mlbb_heroes/effects/alice_meter",
+      "tag": "2",
+      "z": 9
+    }
+  ],
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_contact",
+      "anim": "asset/mlbb_heroes/effects/alice_contact",
+      "tag": "play",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_depart",
+      "anim": "asset/mlbb_heroes/effects/alice_depart",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_arrive",
+      "anim": "asset/mlbb_heroes/effects/alice_arrive",
+      "tag": "play",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_scorch",
+      "anim": "asset/mlbb_heroes/effects/alice_scorch",
+      "tag": "play",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_strike",
+      "anim": "asset/mlbb_heroes/effects/alice_strike",
+      "tag": "play",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_rupture",
+      "anim": "asset/mlbb_heroes/effects/alice_rupture",
+      "tag": "play",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_0",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_1",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_2",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_3",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_4",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_5",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_6",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_7",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_root_8",
+      "anim": "asset/mlbb_heroes/effects/alice_bind",
+      "tag": "8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_0_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "0_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_1_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "1_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_2_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "2_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_3_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "3_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_4_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "4_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_5_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "5_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_6_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "6_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_7_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "7_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_8_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "8_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_9_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "9_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_10_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "10_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_11_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "11_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_12_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "12_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_13_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "13_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_14_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "14_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_15_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "15_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_16_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "16_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_17_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "17_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_18_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "18_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_19_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "19_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_20_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "20_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_21_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "21_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_22_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "22_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_23_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "23_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_24_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "24_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_25_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "25_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_26_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "26_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_27_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "27_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_28_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "28_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_29_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "29_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_30_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "30_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_0",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_0",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_1",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_2",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_3",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_4",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_5",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_5",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_6",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_6",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_7",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_7",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_flight_31_8",
+      "anim": "asset/mlbb_heroes/effects/alice_flight",
+      "tag": "31_8",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_0_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "0_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_0_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "0_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_0_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "0_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_0_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "0_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_1_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "1_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_1_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "1_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_1_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "1_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_1_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "1_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_2_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "2_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_2_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "2_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_2_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "2_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_2_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "2_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_3_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "3_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_3_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "3_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_3_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "3_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_3_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "3_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_4_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "4_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_4_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "4_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_4_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "4_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_4_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "4_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_5_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "5_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_5_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "5_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_5_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "5_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_5_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "5_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_6_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "6_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_6_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "6_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_6_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "6_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_6_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "6_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_7_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "7_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_7_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "7_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_7_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "7_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_7_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "7_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_8_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "8_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_8_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "8_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_8_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "8_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_8_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "8_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_9_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "9_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_9_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "9_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_9_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "9_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_9_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "9_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_10_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "10_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_10_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "10_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_10_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "10_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_10_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "10_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_11_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "11_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_11_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "11_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_11_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "11_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_11_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "11_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_12_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "12_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_12_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "12_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_12_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "12_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_12_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "12_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_13_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "13_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_13_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "13_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_13_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "13_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_13_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "13_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_14_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "14_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_14_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "14_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_14_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "14_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_14_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "14_4",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_15_1",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "15_1",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_15_2",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "15_2",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_15_3",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "15_3",
+      "z": 4,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_alice_link_15_4",
+      "anim": "asset/mlbb_heroes/effects/alice_link",
+      "tag": "15_4",
+      "z": 4,
+      "is_follow": false
+    }
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_alice.attack",
+    "duration": 20,
+    "start_timing": 8,
+    "cooltime": 70,
+    "cancelable": true,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:alice_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_alice.skill",
+    "duration": 18,
+    "start_timing": 1,
+    "cooltime": 600,
+    "cancelable": false,
+    "range": 126000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:alice_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_alice.skill2",
+    "duration": 18,
+    "start_timing": 1,
+    "cooltime": 228,
+    "cancelable": false,
+    "range": 35000,
+    "casting_type": "None",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:alice_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_alice.ult",
+    "duration": 2,
+    "start_timing": 1,
+    "cooltime": 2700,
+    "cancelable": false,
+    "range": 43000,
+    "casting_type": "None",
+    "casting_target": "EnemyChampion",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:alice_ult"
+    }
+  }
+}

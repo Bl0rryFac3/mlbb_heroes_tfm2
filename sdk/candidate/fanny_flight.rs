@@ -111,10 +111,15 @@ impl Flight {
         self.travel_goal.filter(|_| self.escaping)
     }
 
-    fn pull_origin(&self, observed: Point, walk_speed: f64) -> Point {
-        // The host can apply a walking step between two latched cable updates.
-        // Larger displacements belong to the game and become the new origin.
-        self.last_pull_position.filter(|&last| distance(last, observed) <= walk_speed + 2.0).unwrap_or(observed)
+    fn pull_origin(&self, observed: Point, walk_speed: f64) -> Option<Point> {
+        // The host runs normal walking between updates. A correction beyond
+        // one walk step means the last pull did not stick (e.g. a wall).
+        // End this trajectory at the authoritative body, never push it again.
+        match self.last_pull_position {
+            Some(last) if distance(last, observed) > walk_speed + 2.0 => None,
+            Some(last) => Some(last),
+            None => Some(observed),
+        }
     }
 
     pub(super) fn travel_goal(&self) -> Option<Point> {
@@ -138,7 +143,8 @@ impl Flight {
     }
 
     fn can_fire(&self, now: usize) -> bool {
-        self.casts < MAX_CABLE_CHARGES
+        self.pending.back().is_none_or(|s| s.fired < now)
+            && self.casts < MAX_CABLE_CHARGES
             && self.pending.len() < 2
             && now.saturating_sub(self.start) < MAX_FLIGHT_TICKS
     }
@@ -724,25 +730,35 @@ pub(super) fn launch(
 }
 
 pub(super) fn grid(sim: &StableSim<'_>, flight: Option<&Flight>, all: &[UnitSnap]) -> Grid {
-    flight.map_or_else(
-        || {
-            let mut grid = fanny_map::identify(sim).map_or_else(
-                || current_grid(all),
-                |mode| {
-                    MAP_GRIDS
-                        .lock()
-                        .unwrap_or_else(|p| p.into_inner())
-                        .get(&mode.code())
-                        .cloned()
-                        .unwrap_or_else(|| Grid::builtin(mode))
-                },
-            );
-            let cols = grid.cells.iter().map(Vec::len).max().unwrap_or(0);
-            grid.bounds = Some((0.0, 0.0, cols as f64 * CELL, grid.cells.len() as f64 * CELL));
-            grid
+    if let Some(flight) = flight {
+        return (*flight.grid).clone();
+    }
+    grid_for_mode(fanny_map::identify(sim), all)
+}
+
+// Shared terrain callers keep their exact-layout contract.
+pub(super) fn cable_grid(sim: &StableSim<'_>, flight: Option<&Flight>, all: &[UnitSnap]) -> Grid {
+    if let Some(flight) = flight {
+        return (*flight.grid).clone();
+    }
+    grid_for_mode(fanny_map::cable_mode(sim), all)
+}
+
+fn grid_for_mode(mode: Option<GameModeKindV1>, all: &[UnitSnap]) -> Grid {
+    let mut grid = mode.map_or_else(
+        || current_grid(all),
+        |mode| {
+            MAP_GRIDS
+                .lock()
+                .unwrap_or_else(|p| p.into_inner())
+                .get(&mode.code())
+                .cloned()
+                .unwrap_or_else(|| Grid::builtin(mode))
         },
-        |flight| (*flight.grid).clone(),
-    )
+    );
+    let cols = grid.cells.iter().map(Vec::len).max().unwrap_or(0);
+    grid.bounds = Some((0.0, 0.0, cols as f64 * CELL, grid.cells.len() as f64 * CELL));
+    grid
 }
 
 pub(super) fn advance(
@@ -761,7 +777,10 @@ pub(super) fn advance(
         return None;
     }
     let speed = sim.get_entity(id).map_or(0, |u| u.stat().move_speed);
-    let here = flight.pull_origin(here, speed as f64);
+    let Some(here) = flight.pull_origin(here, speed as f64) else {
+        clear(sim, id, key);
+        return None;
+    };
     for anchor in &mut flight.anchors {
         if anchor
             .and_then(|anchor| anchor.tower)
@@ -864,14 +883,49 @@ mod tests {
     }
 
     #[test]
+    fn lane_wall_blocks_the_recorded_pull_on_both_axes() {
+        let mid = grid_for_mode(Some(GameModeKindV1::Moba), &[]);
+        let corridor = grid_for_mode(Some(GameModeKindV1::SingleLane), &[]);
+        let from = (638_742., 434_889.);
+        let to = (644_710., 432_863.);
+        assert!(clear_step(&corridor, from, to));
+        assert!(!clear_step(&mid, from, to));
+        assert!(!clear_step(&mid, (425_750., 639_950.), (422_425., 643_948.)));
+    }
+
+    #[test]
     fn walking_between_latched_updates_does_not_restart_the_pull() {
         let mut flight = Flight::new(open_grid(), 0);
         let last = (100_000.0, 120_000.0);
         let walk = (99_200.0, 120_770.0);
-        assert_eq!(flight.pull_origin(walk, 1110.0), walk);
+        assert_eq!(flight.pull_origin(walk, 1110.0), Some(walk));
         flight.last_pull_position = Some(last);
-        assert_eq!(flight.pull_origin(walk, 1110.0), last);
-        assert_eq!(flight.pull_origin((80_000.0, 120_000.0), 1110.0), (80_000.0, 120_000.0));
+        assert_eq!(flight.pull_origin(walk, 1110.0), Some(last));
+        assert_eq!(flight.pull_origin((80_000.0, 120_000.0), 1110.0), None);
+        // TFM2 0.8 mid lane: the next update came back just west of cell 20.
+        flight.last_pull_position = Some((644_710.0, 432_863.0));
+        assert_eq!(flight.pull_origin((639_950.0, 433_442.0), 1140.0), None);
+    }
+
+    #[test]
+    fn directional_wire_and_head_expire_at_the_next_sample() {
+        let file = include_str!("../../effects/fanny_hook#anim.fanim");
+        for (prefix, count) in [("wire", 12), ("hook", 24)] {
+            for i in 0..count {
+                let key = format!("\"{prefix}_{i}\"");
+                let track = file.split_once(&key).expect("missing cable direction").1;
+                let value = track.split_once("\"duration\":").unwrap().1.split(',').next().unwrap();
+                assert!((value.trim().parse::<f64>().unwrap() * 60. - DRAW_EVERY as f64).abs() < 1e-6);
+            }
+        }
+    }
+
+    #[test]
+    fn one_launch_per_tick_does_not_block_a_second_pending_hook() {
+        let mut f = Flight::new(open_grid(), 0);
+        f.fire((100_000.,100_000.), hook((240_000.,100_000.), (225_000.,100_000.)), 1);
+        assert!(!f.can_fire(1));
+        assert!(f.can_fire(7));
     }
 
     #[test]

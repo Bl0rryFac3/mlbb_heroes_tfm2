@@ -352,6 +352,54 @@
         "skill": "<#5ad0e6ff>Heavy Left Punch<> — Punches enemies in front for <#ff9028ff>70 + 50% AD<> physical damage. Hitting an enemy grants a shield of <#ff9028ff>75 + 45% AD<> for <#ffb900ff>2.5s<>. The enhanced punch deals <#ff9028ff>105 + 80% AD<> and grants <#ffb900ff>140%<> of the ordinary shield. Both shields can stack. Cooldown <#ffb900ff>7.5s<>.",
         "skill2": "<#5ad0e6ff>Jab<> — Dashes and jabs, dealing <#ff9028ff>75 + 85% AD<> physical damage once per enemy. The dash stops at the first enemy champion or jungle monster or at terrain. The enhanced jab deals <#ff9028ff>110 + 110% AD<>. Cooldown <#ffb900ff>7s<>.",
         "ult": "<#5ad0e6ff>Knockout Strike<> — Rushes forward and drives enemies back with an elbow that deals <#ff9028ff>45 + 35% AD<> physical damage. The second punch deals <#ff9028ff>75 + 65% AD<> and slows by <#ffb900ff>40%<> for <#ffb900ff>0.75s<>. The enhanced uppercut instead deals <#ff9028ff>95 + 80% AD<> and knocks enemies airborne for <#ffb900ff>0.4s<>. Paquito then steps back. Cooldown <#ffb900ff>18s<>."
+      },
+      "mlbb_barats": {
+        "name": "Barats",
+        "attack": "Bites for <#ff9028ff>100% AD<> physical damage. At <#ffb900ff>10<> stacks, Trample hits nearby enemies for <#ff9028ff>140% AD<> + <#76df9cff>3.5% max HP<> and slows them by <#ffb900ff>40%<> for <#ffb900ff>0.2s<>. Structures take a normal bite.",
+        "passive": "<#5ad0e6ff>Big Guy<> — Each enemy unit that loses HP to a skill grants a stack for <#ffb900ff>12s<>, up to <#ffb900ff>10<>. Each stack grows Detona and adds <#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<> Armor and Magic Resistance at levels <#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>. At <#ffb900ff>10<>, gain <#ffb900ff>20%<> control resistance. Trample hits refresh the timer.",
+        "skill": "<#5ad0e6ff>So-Called Teamwork<> — Sprays oil for <#ffb900ff>20<> + <#76df9cff>3% of Barats’s max HP<>. Fire hits the same area for <#ffb900ff>40<> + <#ff9028ff>70% AD<>, halved against jungle monsters. Big Guy widens the cone. Cooldown <#ffb900ff>7s<>.",
+        "skill2": "<#5ad0e6ff>Missile “Expert”<> — Two missiles land for <#ffb900ff>35<> + <#ff9028ff>35% AD<> and slow by <#ffb900ff>40%<> for <#ffb900ff>1s<>. After <#ffb900ff>0.5s<> the exhaust deals the same damage and pushes enemies back toward the launch point. Cooldown <#ffb900ff>11s<>.",
+        "ult": "<#5ad0e6ff>Detona’s Welcome<> — Charges and bites the first champion for <#ffb900ff>40<> + <#ff9028ff>35% AD<> + <#76df9cff>1% max HP<>. Swallows them for <#ffb900ff>1.2s<> and fills Big Guy. Spitting them into a wall or another enemy champion deals <#ffb900ff>65<> + <#ff9028ff>55% AD<> + <#76df9cff>3% max HP<> nearby and stuns for <#ffb900ff>1s<>. Cooldown <#ffb900ff>26s<>, halved on a miss."
+      },
+      "mlbb_hylos": {
+        "name": "Hylos",
+        "attack": "Strikes with his staff for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Thickened Blood<> — Every <#76df9cff>50<> bonus max HP reduces the cost of each Ring pulse by <#76df9cff>1<> HP, up to <#76df9cff>50%<> of its base cost.",
+        "skill": "<#5ad0e6ff>Law and Order<> — Gain <#ffb900ff>50%<> movement speed that fades over <#ffb900ff>3s<>. Your next basic against a non-structure deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<> magic damage instead. It pushes vulnerable enemies back and stuns them for <#ef5350ff>0.8s<>. Cooldown <#ffb900ff>9s<>.",
+        "skill2": "<#5ad0e6ff>Ring of Punishment<> — Pulse now and every second for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<> magic damage. Each hit slows by <#ef5350ff>3%<>, reduces attack speed by <#ef5350ff>4%<> and increases later Ring damage by <#a974ffff>5%<> for <#ffb900ff>2.5s<>, up to <#ffb900ff>8<> stacks. Each pulse that hits costs <#76df9cff>10–21<> HP before discounts. Ring stops before spending would leave you below <#76df9cff>25%<> HP. Toggle cooldown <#ffb900ff>1s<>.",
+        "ult": "<#5ad0e6ff>Glorious Pathway<> — Lay a road for <#ffb900ff>6s<>. Enemy champions on it are slowed by <#ef5350ff>20%<>, or <#ef5350ff>50%<> for the first <#ffb900ff>1s<> if caught on cast. Allies moving forward gain <#ffb900ff>35%<> movement speed. Hylos heals for <#76df9cff>3%<> max HP each second on the road. Cooldown <#ffb900ff>36s<>."
+      },
+      "mlbb_helcurt": {
+        "name": "Helcurt",
+        "attack": "Slashes for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage. Once Deadly Stinger is learned, hitting a non-structure grants one stinger.",
+        "passive": "<#5ad0e6ff>Shadow of Styx<> — Unseen, Helcurt enters Prowler and moves <#ffb900ff>15%<> faster. After <#ffb900ff>3s<> without dealing damage, he heals for <#76df9cff>30% AD<> each second. On detection, Prowler lingers for <#ffb900ff>0.75s<>. He gains <#ffb900ff>50%<> attack and movement speed for <#ffb900ff>4s<>. The movement bonus fades. A champion who dies within <#ffb900ff>3s<> of taking his damage leaves fog that conceals him for up to <#ffb900ff>2s<>. Cooldown <#ffb900ff>10s<>.",
+        "skill": "<#5ad0e6ff>Hidden Terror<> — Blinks and slashes nearby enemies for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<> physical damage, slowing them by <#ef5350ff>60%<> for <#ffb900ff>0.75s<>. In Prowler, recharges <#ffb900ff>3×<> as fast and frightens champions for <#ef5350ff>0.6s<>.",
+        "skill2": "<#5ad0e6ff>Deadly Stinger<> — Stores up to <#ffb900ff>5<> stingers. Prowler grants one every <#ffb900ff>1.5s<>. Fires them all in a line. Each pierces enemies for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% bonus AD<> physical damage. Deals <#ff9028ff>70%<> damage to minions and monsters. Cannot crit.",
+        "ult": "<#5ad0e6ff>Dark Night Falls<> — For <#ffb900ff>3s<>, Helcurt moves <#ffb900ff>40%<> faster and tries to hide as he approaches. Attacking, casting, taking champion damage or getting close to an enemy champion or tower ends concealment."
+      },
+      "mlbb_novaria": {
+        "name": "Novaria",
+        "attack": "Fires a star for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage. Range <#ffb900ff>62<>.",
+        "passive": "<#5ad0e6ff>Star Trail<> — Astral Spheres slow nearby enemies by <#ef5350ff>20%<>. Four stars show up to <#ffb900ff>8<> distance tiers while holding a sphere.",
+        "skill": "<#5ad0e6ff>Astral Meteor<> — Places a sphere within <#ffb900ff>72<>. It deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<> magic damage <#ffb900ff>6<> times over <#ffb900ff>2s<> and slows by up to <#ef5350ff>50%<>. It explodes for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<> + <#a974ffff>4%<> of the target’s max HP as magic damage. The HP bonus caps at <#ffb900ff>60<> against non-champions.",
+        "skill2": "<#5ad0e6ff>Astral Recall<> — Draws a sphere. For <#ffb900ff>2s<>, crosses terrain with <#ffb900ff>+80%<> movement speed fading to <#ffb900ff>+30%<>. Within <#ffb900ff>5s<> of catching it, casts <#5ad0e6ff>Star Shatter<> up to <#ffb900ff>132<>. The first champion hit and nearby champions take <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<> + <#a974ffff>5%<> of their max HP as magic damage. Each <#ffb900ff>25<> traveled in both directions adds <#ffb900ff>15%<>, up to <#ffb900ff>120%<>.",
+        "ult": "<#5ad0e6ff>Astral Echo<> — Sends a wave up to <#ffb900ff>145<>. It slows champions by <#ef5350ff>50%<> for <#ffb900ff>0.75s<>. For <#ffb900ff>5s<>, Star Shatter counts each marked champion’s radius as <#ffb900ff>2.5×<> its usual size. No direct damage."
+      },
+      "mlbb_alice": {
+        "name": "Alice",
+        "attack": "Strikes for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Crimson Blood Banquet<> — Two damaging casts within <#ffb900ff>4s<> start a <#ffb900ff>4s<> aura with <#ffb900ff>+8%<> move speed. Every <#ffb900ff>0.5s<>, deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<> + <#a974ffff>0.5–1.6%<> of target max HP as magic damage and heals once for <#76df9cff>9–20<> + <#76df9cff>3%<> bonus HP on hit. Champion skill hits refresh it. Against non-champions, caps at <#ffb900ff>32–65<> and halves healing.",
+        "skill": "<#5ad0e6ff>Crimson Gleam<> — Fires a piercing sphere for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<> magic damage. Recast <#5ad0e6ff>Scarlet Shadow<> before it fades to blink to it, even while charging her ultimate.",
+        "skill2": "<#5ad0e6ff>Doom Waltz<> — Deals <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<> magic damage nearby and slows by <#ef5350ff>70%<> for <#ffb900ff>1s<>. If the aura is already active, adds <#ffb900ff>3×<> pulse damage and heals once for <#ffb900ff>3×<> pulse healing.",
+        "ult": "<#5ad0e6ff>Throne of Ruin<> — For <#ffb900ff>1.5s<>, moves <#ef5350ff>50%<> slower, takes <#ffb900ff>50%<> less damage and is immune to control. Only <#5ad0e6ff>Scarlet Shadow<> remains available. Lands for <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<> + <#a974ffff>15%<> bonus HP as magic damage and immobilizes for <#ffb900ff>1s<>."
+      },
+      "mlbb_thamuz": {
+        "name": "Thamuz",
+        "attack": "Deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> physical damage.",
+        "passive": "<#5ad0e6ff>Grand Lord Lava<> — Armed hits have a <#ffb900ff>10–60%<> chance to crack the ground. Each failure adds <#ffb900ff>10<> points until eruption. After <#ffb900ff>0.75s<>, the spot deals <#ffb900ff>23–67 + 30% AD<> true damage. Gain <#ffb900ff>+25%<> move speed while unarmed. Catching primes the next armed hit within <#ffb900ff>3s<> to erupt and slow by <#ef5350ff>30%<> for <#ffb900ff>1s<>.",
+        "skill": "<#5ad0e6ff>Molten Scythes<> — Deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<> physical damage. The blades slow by <#ef5350ff>30%<> and deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% bonus AD<> physical damage every <#ffb900ff>0.5s<>, up to <#ffb900ff>4<> times. Returning blades pull and deal <#ff9028ff>50%<> of impact damage.",
+        "skill2": "<#5ad0e6ff>Chasm Trample<> — Leaps for <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% bonus AD<> physical damage and slows by <#ef5350ff>25%<> for <#ffb900ff>2s<>. Recalls outgoing or spinning blades. Landing and catching that pair reset Molten Scythes once.",
+        "ult": "<#5ad0e6ff>Cauterant Inferno<> — Deals <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<> physical damage. For <#ffb900ff>9s<>, gain <#76df9cff>130–262 + min(75, 25% bonus HP)<> max HP, heal by that amount once, fill Rage and gain <#ffb900ff>+50%<> attack speed. Deal <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% bonus AD<> physical damage every <#ffb900ff>0.5s<>. Basic or blade damage to heroes heals <#76df9cff>1.5%<> max HP every <#ffb900ff>0.4s<> at most. Half against jungle monsters."
       }
     },
     "skill_name": {
@@ -626,6 +674,48 @@
         "skill1": "Heavy Left Punch",
         "skill2": "Jab",
         "ult": "Knockout Strike"
+      },
+      "mlbb_barats": {
+        "attack": "Basic Attack",
+        "passive": "Big Guy",
+        "skill1": "So-Called Teamwork",
+        "skill2": "Missile “Expert”",
+        "ult": "Detona’s Welcome"
+      },
+      "mlbb_hylos": {
+        "attack": "Basic Attack",
+        "passive": "Thickened Blood",
+        "skill1": "Law and Order",
+        "skill2": "Ring of Punishment",
+        "ult": "Glorious Pathway"
+      },
+      "mlbb_helcurt": {
+        "attack": "Basic Attack",
+        "passive": "Shadow of Styx",
+        "skill1": "Hidden Terror",
+        "skill2": "Deadly Stinger",
+        "ult": "Dark Night Falls"
+      },
+      "mlbb_novaria": {
+        "attack": "Basic Attack",
+        "passive": "Star Trail",
+        "skill1": "Astral Meteor",
+        "skill2": "Astral Recall",
+        "ult": "Astral Echo"
+      },
+      "mlbb_alice": {
+        "attack": "Basic Attack",
+        "passive": "Crimson Blood Banquet",
+        "skill1": "Crimson Gleam",
+        "skill2": "Doom Waltz",
+        "ult": "Throne of Ruin"
+      },
+      "mlbb_thamuz": {
+        "attack": "Basic Attack",
+        "passive": "Grand Lord Lava",
+        "skill1": "Molten Scythes",
+        "skill2": "Chasm Trample",
+        "ult": "Cauterant Inferno"
       }
     }
   },
@@ -982,6 +1072,54 @@
         "skill": "<#5ad0e6ff>重力左拳<> — 挥拳攻击前方敌人，造成<#ff9028ff>70 + 50% AD<>物理伤害。命中敌人时获得<#ff9028ff>75 + 45% AD<>护盾，持续<#ffb900ff>2.5秒<>。强化拳造成<#ff9028ff>105 + 80% AD<>伤害，并获得普通护盾<#ffb900ff>140%<>的护盾。两种护盾可以叠加。冷却<#ffb900ff>7.5秒<>。",
         "skill2": "<#5ad0e6ff>刺拳<> — 向前冲刺并刺拳，每个敌人只受到一次<#ff9028ff>75 + 85% AD<>物理伤害。冲刺遇到首个敌方英雄、野怪或地形时停止。强化刺拳造成<#ff9028ff>110 + 110% AD<>伤害。冷却<#ffb900ff>7秒<>。",
         "ult": "<#5ad0e6ff>击倒重拳<> — 向前突进，以肘击击退敌人并造成<#ff9028ff>45 + 35% AD<>物理伤害。第二拳造成<#ff9028ff>75 + 65% AD<>伤害和<#ffb900ff>40%<>减速，持续<#ffb900ff>0.75秒<>。强化时，第二拳改为上勾拳，造成<#ff9028ff>95 + 80% AD<>伤害并击飞<#ffb900ff>0.4秒<>。最后帕奎托向后撤步。冷却<#ffb900ff>18秒<>。"
+      },
+      "mlbb_barats": {
+        "name": "巴拉特",
+        "attack": "撕咬目标，造成<#ff9028ff>100% AD<>伤害。叠满<#ffb900ff>10<>层后改为践踏，对周围敌人造成<#ff9028ff>140% AD<> + <#76df9cff>3.5%最大生命值<>伤害，并使其减速<#ffb900ff>40%<>，持续<#ffb900ff>0.2秒<>。对建筑仍使用撕咬。",
+        "passive": "<#5ad0e6ff>大块头<> — 技能每使一个敌方单位损失生命值，获得<#ffb900ff>1<>层，持续<#ffb900ff>12秒<>，最多<#ffb900ff>10<>层。每层使德托纳变大，并在<#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>级时增加<#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<>点护甲和魔抗。满层时获得<#ffb900ff>20%<>韧性，践踏命中可刷新持续时间。",
+        "skill": "<#5ad0e6ff>所谓的合作<> — 向扇形区域喷油，造成<#ffb900ff>20<> + <#76df9cff>3%最大生命值<>伤害。随后点燃该区域，造成<#ffb900ff>40<> + <#ff9028ff>70% AD<>伤害，对野怪减半。层数越多，范围越大。冷却<#ffb900ff>7秒<>。",
+        "skill2": "<#5ad0e6ff>导弹“专家”<> — 两枚导弹落地，共造成<#ffb900ff>35<> + <#ff9028ff>35% AD<>伤害并使敌人减速<#ffb900ff>40%<>，持续<#ffb900ff>1秒<>。<#ffb900ff>0.5秒<>后，尾焰再次造成相同伤害，并将敌人推向发射点。冷却<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>德托纳的款待<> — 冲向前方，咬住首个敌方英雄，造成<#ffb900ff>40<> + <#ff9028ff>35% AD<> + <#76df9cff>1%最大生命值<>伤害。吞下目标<#ffb900ff>1.2秒<>并叠满被动。吐出时若撞到墙壁或另一名敌方英雄，对周围造成<#ffb900ff>65<> + <#ff9028ff>55% AD<> + <#76df9cff>3%最大生命值<>伤害并眩晕<#ffb900ff>1秒<>。冷却<#ffb900ff>26秒<>，未命中时减半。"
+      },
+      "mlbb_hylos": {
+        "name": "海洛斯",
+        "attack": "挥动法杖，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>厚重血脉<> — 每额外获得<#76df9cff>50<>点生命上限，惩罚之环每次脉冲少消耗<#76df9cff>1<>点生命，最多降低基础消耗的<#76df9cff>50%<>。",
+        "skill": "<#5ad0e6ff>秩序之力<> — 移速提高<#ffb900ff>50%<>，在<#ffb900ff>3秒<>内逐渐衰减。下次普攻命中非建筑目标时改为造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<>魔法伤害，并击退可受控制的敌人，使其眩晕<#ef5350ff>0.8秒<>。冷却<#ffb900ff>9秒<>。",
+        "skill2": "<#5ad0e6ff>惩罚之环<> — 开启时立即对周围敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<>魔法伤害，之后每秒触发一次。每次命中降低<#ef5350ff>3%<>移速和<#ef5350ff>4%<>攻速，后续脉冲伤害提高<#a974ffff>5%<>，持续<#ffb900ff>2.5秒<>，最多<#ffb900ff>8<>层。每次脉冲命中时基础消耗<#76df9cff>10–21<>点生命。若消耗后生命将低于<#76df9cff>25%<>，则自动关闭。开关冷却<#ffb900ff>1秒<>。",
+        "ult": "<#5ad0e6ff>荣耀之路<> — 开辟一条持续<#ffb900ff>6秒<>的道路。路上敌方英雄减速<#ef5350ff>20%<>，施放时命中的英雄在最初<#ffb900ff>1秒<>内减速<#ef5350ff>50%<>。顺路前进的队友移速提高<#ffb900ff>35%<>。海洛斯在路上每秒回复最大生命值的<#76df9cff>3%<>。冷却<#ffb900ff>36秒<>。"
+      },
+      "mlbb_helcurt": {
+        "name": "赫尔克特",
+        "attack": "挥爪造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。学会致命毒刺后，普攻击中非建筑单位可获得一枚毒刺。",
+        "passive": "<#5ad0e6ff>冥河之影<> — 脱离敌方视野后进入潜行，移速提高<#ffb900ff>15%<>。连续<#ffb900ff>3秒<>未造成伤害后，每秒回复相当于<#76df9cff>30% AD<>的生命值。被发现后潜行持续<#ffb900ff>0.75秒<>，攻速和移速提高<#ffb900ff>50%<>，持续<#ffb900ff>4秒<>，移速加成逐渐衰减。受他伤害的敌方英雄在<#ffb900ff>3秒<>内死亡时留下暗雾，他在雾中可隐身最多<#ffb900ff>2秒<>。冷却<#ffb900ff>10秒<>。",
+        "skill": "<#5ad0e6ff>暗影突袭<> — 瞬移并横扫周围敌人，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<>物理伤害并减速<#ef5350ff>60%<>，持续<#ffb900ff>0.75秒<>。潜行时冷却恢复速度为平时的<#ffb900ff>3×<>，并恐惧敌方英雄<#ef5350ff>0.6秒<>。",
+        "skill2": "<#5ad0e6ff>致命毒刺<> — 最多储存<#ffb900ff>5<>枚毒刺，潜行时每<#ffb900ff>1.5秒<>获得一枚。向前射出所有毒刺，每枚穿透敌人，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% 额外物理攻击<>物理伤害。对小兵和野怪造成<#ff9028ff>70%<>伤害。无法暴击。",
+        "ult": "<#5ad0e6ff>暗夜降临<> — 移速提高<#ffb900ff>40%<>，持续<#ffb900ff>3秒<>，接近目标时尝试隐身。攻击、施法、受到敌方英雄伤害或靠近敌方英雄或防御塔时解除隐身。"
+      },
+      "mlbb_novaria": {
+        "name": "诺瓦莉亚",
+        "attack": "发射星弹，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。射程<#ffb900ff>62<>。",
+        "passive": "<#5ad0e6ff>星之轨迹<> — 星球使附近敌人减速<#ef5350ff>20%<>。持球时，四颗星显示飞行距离，最多<#ffb900ff>8<>层。",
+        "skill": "<#5ad0e6ff>星陨<> — 在<#ffb900ff>72<>范围内放置星球，<#ffb900ff>2秒<>内造成<#ffb900ff>6<>次<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<>魔法伤害，最多减速<#ef5350ff>50%<>。爆炸造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<>加目标最大生命值<#a974ffff>4%<>的魔法伤害。对非英雄目标，生命值加成伤害上限为<#ffb900ff>60<>。",
+        "skill2": "<#5ad0e6ff>星辰召回<> — 召回星球，<#ffb900ff>2秒<>内可穿越地形，移速加成从<#ffb900ff>+80%<>衰减至<#ffb900ff>+30%<>。接球后<#ffb900ff>5秒<>内可施放<#5ad0e6ff>碎星<>，射程<#ffb900ff>132<>。首个命中的敌方英雄及附近敌方英雄受到<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<>加各自最大生命值<#a974ffff>5%<>的魔法伤害。往返总距离每达<#ffb900ff>25<>，伤害增加<#ffb900ff>15%<>，最多增加<#ffb900ff>120%<>。",
+        "ult": "<#5ad0e6ff>星之回响<> — 发射射程<#ffb900ff>145<>的星波，使敌方英雄减速<#ef5350ff>50%<>，持续<#ffb900ff>0.75秒<>。接下来<#ffb900ff>5秒<>内，碎星对标记目标的命中判定半径变为原来的<#ffb900ff>2.5<>倍。不直接造成伤害。"
+      },
+      "mlbb_alice": {
+        "name": "爱丽丝",
+        "attack": "造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>绯红血宴<> — <#ffb900ff>4秒<>内两次施法造成伤害，开启持续<#ffb900ff>4秒<>的光环，移速<#ffb900ff>+8%<>。每<#ffb900ff>0.5秒<>造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<>＋目标最大生命值<#a974ffff>0.5–1.6%<>的魔法伤害，命中后仅回复一次<#76df9cff>9–20<>＋额外生命值的<#76df9cff>3%<>。技能命中敌方英雄刷新持续时间。对非英雄伤害上限为<#ffb900ff>32–65<>，仅命中非英雄时回复减半。",
+        "skill": "<#5ad0e6ff>血色微光<> — 发射穿透敌人的血球，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<>魔法伤害。血球消失前可施放<#5ad0e6ff>猩红之影<>瞬移至其位置，大招蓄力时也可使用。",
+        "skill2": "<#5ad0e6ff>末日华尔兹<> — 对周围敌人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<>魔法伤害并减速<#ef5350ff>70%<>，持续<#ffb900ff>1秒<>。若光环已开启，额外造成单次脉冲<#ffb900ff>3倍<>的伤害，并一次性回复单次脉冲<#ffb900ff>3倍<>的生命值。",
+        "ult": "<#5ad0e6ff>毁灭王座<> — 蓄力<#ffb900ff>1.5秒<>，移速降低<#ef5350ff>50%<>，减伤<#ffb900ff>50%<>并免疫控制，期间只能使用<#5ad0e6ff>猩红之影<>。落地造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<>＋额外生命值<#a974ffff>15%<>的魔法伤害并定身<#ffb900ff>1秒<>。"
+      },
+      "mlbb_thamuz": {
+        "name": "塔姆兹",
+        "attack": "造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理伤害。",
+        "passive": "<#5ad0e6ff>熔岩领主<> — 持镰普攻有<#ffb900ff>10–60%<>概率使地面开裂，每次未触发提高<#ffb900ff>10<>个百分点。<#ffb900ff>0.75秒<>后在原地造成<#ffb900ff>23–67 + 30% AD<>真实伤害。离镰时移速<#ffb900ff>+25%<>。接回后<#ffb900ff>3秒<>内下次持镰普攻必定触发喷发，并减速<#ef5350ff>30%<>，持续<#ffb900ff>1秒<>。",
+        "skill": "<#5ad0e6ff>熔火飞镰<> — 造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<>物理伤害。双镰使敌人减速<#ef5350ff>30%<>，每<#ffb900ff>0.5秒<>造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% 额外物攻<>物理伤害，最多<#ffb900ff>4<>次。返回时拉拽敌人并造成首次伤害的<#ff9028ff>50%<>。",
+        "skill2": "<#5ad0e6ff>深渊践踏<> — 跃起造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% 额外物攻<>物理伤害并减速<#ef5350ff>25%<>，持续<#ffb900ff>2秒<>。召回飞出或旋转中的双镰。落地并接回这对镰刀后，重置一次熔火飞镰冷却。",
+        "ult": "<#5ad0e6ff>炽热炼狱<> — 造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<>物理伤害。<#ffb900ff>9秒<>内最大生命增加<#76df9cff>130–262 + min(75, 25% 额外生命)<>，攻速<#ffb900ff>+50%<>。立即回复等量生命并充满怒气。每<#ffb900ff>0.5秒<>造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% 额外物攻<>物理伤害。普攻或双镰伤害英雄可回复最大生命的<#76df9cff>1.5%<>，每<#ffb900ff>0.4秒<>至多一次，对野怪减半。"
       }
     },
     "skill_name": {
@@ -1256,6 +1394,48 @@
         "skill1": "重力左拳",
         "skill2": "刺拳",
         "ult": "击倒重拳"
+      },
+      "mlbb_barats": {
+        "attack": "普通攻击",
+        "passive": "大块头",
+        "skill1": "所谓的合作",
+        "skill2": "导弹“专家”",
+        "ult": "德托纳的款待"
+      },
+      "mlbb_hylos": {
+        "attack": "普通攻击",
+        "passive": "厚重血脉",
+        "skill1": "秩序之力",
+        "skill2": "惩罚之环",
+        "ult": "荣耀之路"
+      },
+      "mlbb_helcurt": {
+        "attack": "普通攻击",
+        "passive": "冥河之影",
+        "skill1": "暗影突袭",
+        "skill2": "致命毒刺",
+        "ult": "暗夜降临"
+      },
+      "mlbb_novaria": {
+        "attack": "普通攻击",
+        "passive": "星之轨迹",
+        "skill1": "星陨",
+        "skill2": "星辰召回",
+        "ult": "星之回响"
+      },
+      "mlbb_alice": {
+        "attack": "普通攻击",
+        "passive": "绯红血宴",
+        "skill1": "血色微光",
+        "skill2": "末日华尔兹",
+        "ult": "毁灭王座"
+      },
+      "mlbb_thamuz": {
+        "attack": "普通攻击",
+        "passive": "熔岩领主",
+        "skill1": "熔火飞镰",
+        "skill2": "深渊践踏",
+        "ult": "炽热炼狱"
       }
     }
   },
@@ -1612,6 +1792,54 @@
         "skill": "<#5ad0e6ff>重力左拳<> — 揮拳攻擊前方敵人，造成<#ff9028ff>70 + 50% AD<>物理傷害。命中敵人時取得<#ff9028ff>75 + 45% AD<>護盾，持續<#ffb900ff>2.5秒<>。強化拳造成<#ff9028ff>105 + 80% AD<>傷害，並取得普通護盾<#ffb900ff>140%<>的護盾。兩種護盾可以疊加。冷卻<#ffb900ff>7.5秒<>。",
         "skill2": "<#5ad0e6ff>刺拳<> — 向前衝刺並揮出刺拳，每個敵人只受到一次<#ff9028ff>75 + 85% AD<>物理傷害。衝刺遇到首個敵方英雄、野怪或地形時停止。強化刺拳造成<#ff9028ff>110 + 110% AD<>傷害。冷卻<#ffb900ff>7秒<>。",
         "ult": "<#5ad0e6ff>擊倒重拳<> — 向前突進，以肘擊擊退敵人並造成<#ff9028ff>45 + 35% AD<>物理傷害。第二拳造成<#ff9028ff>75 + 65% AD<>傷害和<#ffb900ff>40%<>緩速，持續<#ffb900ff>0.75秒<>。強化時，第二拳改為上鉤拳，造成<#ff9028ff>95 + 80% AD<>傷害並擊飛<#ffb900ff>0.4秒<>。最後帕奎托向後撤步。冷卻<#ffb900ff>18秒<>。"
+      },
+      "mlbb_barats": {
+        "name": "巴拉特",
+        "attack": "撕咬目標，造成<#ff9028ff>100% AD<>傷害。疊滿<#ffb900ff>10<>層後改為踐踏，對周圍敵人造成<#ff9028ff>140% AD<> + <#76df9cff>3.5%最大生命值<>傷害，並緩速<#ffb900ff>40%<>，持續<#ffb900ff>0.2秒<>。對建築仍使用撕咬。",
+        "passive": "<#5ad0e6ff>大塊頭<> — 技能每使一個敵方單位損失生命值，獲得<#ffb900ff>1<>層，持續<#ffb900ff>12秒<>，最多<#ffb900ff>10<>層。每層使德托納變大，並在<#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>級時增加<#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<>點護甲和魔抗。滿層時獲得<#ffb900ff>20%<>韌性，踐踏命中可刷新持續時間。",
+        "skill": "<#5ad0e6ff>所謂的合作<> — 向扇形區域噴油，造成<#ffb900ff>20<> + <#76df9cff>3%最大生命值<>傷害。接著點燃該區域，造成<#ffb900ff>40<> + <#ff9028ff>70% AD<>傷害，對野怪減半。層數越多，範圍越大。冷卻<#ffb900ff>7秒<>。",
+        "skill2": "<#5ad0e6ff>飛彈「專家」<> — 兩枚飛彈落地，共造成<#ffb900ff>35<> + <#ff9028ff>35% AD<>傷害並緩速<#ffb900ff>40%<>，持續<#ffb900ff>1秒<>。<#ffb900ff>0.5秒<>後，尾焰再次造成相同傷害，並將敵人推向發射點。冷卻<#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>德托納的款待<> — 向前衝刺，咬住第一名敵方英雄，造成<#ffb900ff>40<> + <#ff9028ff>35% AD<> + <#76df9cff>1%最大生命值<>傷害。吞下目標<#ffb900ff>1.2秒<>並疊滿被動。吐出時若撞到牆壁或另一名敵方英雄，對周圍造成<#ffb900ff>65<> + <#ff9028ff>55% AD<> + <#76df9cff>3%最大生命值<>傷害並暈眩<#ffb900ff>1秒<>。冷卻<#ffb900ff>26秒<>，未命中時減半。"
+      },
+      "mlbb_hylos": {
+        "name": "海洛斯",
+        "attack": "揮動法杖，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>厚重血脈<> — 每額外獲得<#76df9cff>50<>點生命上限，懲罰之環每次脈衝少消耗<#76df9cff>1<>點生命，最多降低基礎消耗的<#76df9cff>50%<>。",
+        "skill": "<#5ad0e6ff>秩序之力<> — 移動速度提高<#ffb900ff>50%<>，在<#ffb900ff>3秒<>內逐漸衰減。下次普攻命中非建築目標時改為造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<>魔法傷害，並擊退可受控制的敵人，使其暈眩<#ef5350ff>0.8秒<>。冷卻<#ffb900ff>9秒<>。",
+        "skill2": "<#5ad0e6ff>懲罰之環<> — 開啟時立即對周圍敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<>魔法傷害，之後每秒觸發一次。每次命中降低<#ef5350ff>3%<>移速和<#ef5350ff>4%<>攻速，後續脈衝傷害提高<#a974ffff>5%<>，持續<#ffb900ff>2.5秒<>，最多<#ffb900ff>8<>層。每次脈衝命中時基礎消耗<#76df9cff>10–21<>點生命。若消耗後生命將低於<#76df9cff>25%<>，則自動關閉。切換冷卻<#ffb900ff>1秒<>。",
+        "ult": "<#5ad0e6ff>榮耀之路<> — 開闢一條持續<#ffb900ff>6秒<>的道路。路上敵方英雄緩速<#ef5350ff>20%<>，施放時命中的英雄在最初<#ffb900ff>1秒<>內緩速<#ef5350ff>50%<>。順路前進的隊友移速提高<#ffb900ff>35%<>。海洛斯在路上每秒回復最大生命值的<#76df9cff>3%<>。冷卻<#ffb900ff>36秒<>。"
+      },
+      "mlbb_helcurt": {
+        "name": "赫爾克特",
+        "attack": "揮爪造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。學會致命毒刺後，普攻命中非建築單位可獲得一枚毒刺。",
+        "passive": "<#5ad0e6ff>冥河之影<> — 脫離敵方視野後進入潛行，跑速提高<#ffb900ff>15%<>。連續<#ffb900ff>3秒<>未造成傷害後，每秒回復相當於<#76df9cff>30% AD<>的生命值。被發現後潛行持續<#ffb900ff>0.75秒<>，攻速和跑速提高<#ffb900ff>50%<>，持續<#ffb900ff>4秒<>，跑速加成逐漸衰減。受他傷害的敵方英雄在<#ffb900ff>3秒<>內死亡時留下暗霧，他在霧中可隱身最多<#ffb900ff>2秒<>。冷卻<#ffb900ff>10秒<>。",
+        "skill": "<#5ad0e6ff>暗影突襲<> — 瞬移並橫掃周圍敵人，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<>物理傷害並緩速<#ef5350ff>60%<>，持續<#ffb900ff>0.75秒<>。潛行時冷卻恢復速度為平時的<#ffb900ff>3×<>，並恐懼敵方英雄<#ef5350ff>0.6秒<>。",
+        "skill2": "<#5ad0e6ff>致命毒刺<> — 最多儲存<#ffb900ff>5<>枚毒刺，潛行時每<#ffb900ff>1.5秒<>獲得一枚。向前射出所有毒刺，每枚穿透敵人，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% 額外物理攻擊<>物理傷害。對小兵和野怪造成<#ff9028ff>70%<>傷害。無法暴擊。",
+        "ult": "<#5ad0e6ff>暗夜降臨<> — 跑速提高<#ffb900ff>40%<>，持續<#ffb900ff>3秒<>，接近目標時嘗試隱身。攻擊、施法、受到敵方英雄傷害或靠近敵方英雄或防禦塔時解除隱身。"
+      },
+      "mlbb_novaria": {
+        "name": "諾瓦莉亞",
+        "attack": "發射星彈，造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。射程<#ffb900ff>62<>。",
+        "passive": "<#5ad0e6ff>星之軌跡<> — 星球使附近敵人緩速<#ef5350ff>20%<>。持球時，四顆星顯示飛行距離，最多<#ffb900ff>8<>層。",
+        "skill": "<#5ad0e6ff>星隕<> — 在<#ffb900ff>72<>範圍內放置星球，<#ffb900ff>2秒<>內造成<#ffb900ff>6<>次<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<>魔法傷害，最多緩速<#ef5350ff>50%<>。爆炸造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<>加目標最大生命值<#a974ffff>4%<>的魔法傷害。對非英雄目標，生命值加成傷害上限為<#ffb900ff>60<>。",
+        "skill2": "<#5ad0e6ff>星辰召回<> — 召回星球，<#ffb900ff>2秒<>內可穿越地形，跑速加成從<#ffb900ff>+80%<>衰減至<#ffb900ff>+30%<>。接球後<#ffb900ff>5秒<>內可施放<#5ad0e6ff>碎星<>，射程<#ffb900ff>132<>。首個命中的敵方英雄及附近敵方英雄受到<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<>加各自最大生命值<#a974ffff>5%<>的魔法傷害。往返總距離每達<#ffb900ff>25<>，傷害增加<#ffb900ff>15%<>，最多增加<#ffb900ff>120%<>。",
+        "ult": "<#5ad0e6ff>星之迴響<> — 發射射程<#ffb900ff>145<>的星波，使敵方英雄緩速<#ef5350ff>50%<>，持續<#ffb900ff>0.75秒<>。接下來<#ffb900ff>5秒<>內，碎星對標記目標的命中判定半徑變為原本的<#ffb900ff>2.5<>倍。不直接造成傷害。"
+      },
+      "mlbb_alice": {
+        "name": "愛麗絲",
+        "attack": "造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>緋紅血宴<> — <#ffb900ff>4秒<>內兩次施法造成傷害，開啟持續<#ffb900ff>4秒<>的光環，移速<#ffb900ff>+8%<>。每<#ffb900ff>0.5秒<>造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<>＋目標最大生命值<#a974ffff>0.5–1.6%<>的魔法傷害，命中後僅回復一次<#76df9cff>9–20<>＋額外生命值的<#76df9cff>3%<>。技能命中敵方英雄刷新持續時間。對非英雄傷害上限為<#ffb900ff>32–65<>，僅命中非英雄時回復減半。",
+        "skill": "<#5ad0e6ff>血色微光<> — 發射穿透敵人的血球，造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<>魔法傷害。血球消失前可施放<#5ad0e6ff>猩紅之影<>瞬移至其位置，大招蓄力時也可使用。",
+        "skill2": "<#5ad0e6ff>末日華爾滋<> — 對周圍敵人造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<>魔法傷害並減速<#ef5350ff>70%<>，持續<#ffb900ff>1秒<>。若光環已開啟，額外造成單次脈衝<#ffb900ff>3倍<>的傷害，並一次回復單次脈衝<#ffb900ff>3倍<>的生命值。",
+        "ult": "<#5ad0e6ff>毀滅王座<> — 蓄力<#ffb900ff>1.5秒<>，移速降低<#ef5350ff>50%<>，減傷<#ffb900ff>50%<>並免疫控制，期間只能使用<#5ad0e6ff>猩紅之影<>。落地造成<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<>＋額外生命值<#a974ffff>15%<>的魔法傷害並定身<#ffb900ff>1秒<>。"
+      },
+      "mlbb_thamuz": {
+        "name": "塔姆茲",
+        "attack": "造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>物理傷害。",
+        "passive": "<#5ad0e6ff>熔岩領主<> — 持鐮普攻有<#ffb900ff>10–60%<>機率使地面裂開，每次未觸發提高<#ffb900ff>10<>個百分點。<#ffb900ff>0.75秒<>後在原地造成<#ffb900ff>23–67 + 30% AD<>真實傷害。離鐮時移速<#ffb900ff>+25%<>。接回後<#ffb900ff>3秒<>內下次持鐮普攻必定觸發噴發，並減速<#ef5350ff>30%<>，持續<#ffb900ff>1秒<>。",
+        "skill": "<#5ad0e6ff>熔火飛鐮<> — 造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<>物理傷害。雙鐮使敵人減速<#ef5350ff>30%<>，每<#ffb900ff>0.5秒<>造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% 額外物攻<>物理傷害，最多<#ffb900ff>4<>次。返回時拉回敵人並造成首次傷害的<#ff9028ff>50%<>。",
+        "skill2": "<#5ad0e6ff>深淵踐踏<> — 躍起造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% 額外物攻<>物理傷害並減速<#ef5350ff>25%<>，持續<#ffb900ff>2秒<>。召回飛出或旋轉中的雙鐮。落地並接回這對鐮刀後，重置一次熔火飛鐮冷卻。",
+        "ult": "<#5ad0e6ff>熾熱煉獄<> — 造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<>物理傷害。<#ffb900ff>9秒<>內最大生命增加<#76df9cff>130–262 + min(75, 25% 額外生命)<>，攻速<#ffb900ff>+50%<>。立即回復等量生命並充滿怒氣。每<#ffb900ff>0.5秒<>造成<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% 額外物攻<>物理傷害。普攻或雙鐮傷害英雄可回復最大生命的<#76df9cff>1.5%<>，每<#ffb900ff>0.4秒<>至多一次，對野怪減半。"
       }
     },
     "skill_name": {
@@ -1886,6 +2114,48 @@
         "skill1": "重力左拳",
         "skill2": "刺拳",
         "ult": "擊倒重拳"
+      },
+      "mlbb_barats": {
+        "attack": "普通攻擊",
+        "passive": "大塊頭",
+        "skill1": "所謂的合作",
+        "skill2": "飛彈「專家」",
+        "ult": "德托納的款待"
+      },
+      "mlbb_hylos": {
+        "attack": "普通攻擊",
+        "passive": "厚重血脈",
+        "skill1": "秩序之力",
+        "skill2": "懲罰之環",
+        "ult": "榮耀之路"
+      },
+      "mlbb_helcurt": {
+        "attack": "普通攻擊",
+        "passive": "冥河之影",
+        "skill1": "暗影突襲",
+        "skill2": "致命毒刺",
+        "ult": "暗夜降臨"
+      },
+      "mlbb_novaria": {
+        "attack": "普通攻擊",
+        "passive": "星之軌跡",
+        "skill1": "星隕",
+        "skill2": "星辰召回",
+        "ult": "星之迴響"
+      },
+      "mlbb_alice": {
+        "attack": "普通攻擊",
+        "passive": "緋紅血宴",
+        "skill1": "血色微光",
+        "skill2": "末日華爾滋",
+        "ult": "毀滅王座"
+      },
+      "mlbb_thamuz": {
+        "attack": "普通攻擊",
+        "passive": "熔岩領主",
+        "skill1": "熔火飛鐮",
+        "skill2": "深淵踐踏",
+        "ult": "熾熱煉獄"
       }
     }
   },
@@ -2242,6 +2512,54 @@
         "skill": "<#5ad0e6ff>강력한 왼손 펀치<> — 앞에 있는 적에게 주먹을 휘둘러 <#ff9028ff>70 + 50% AD<>의 물리 피해를 줍니다. 적에게 적중하면 <#ffb900ff>2.5초<> 동안 <#ff9028ff>75 + 45% AD<>의 보호막을 얻습니다. 강화 펀치는 <#ff9028ff>105 + 80% AD<>의 피해를 주고 일반 보호막의 <#ffb900ff>140%<>에 해당하는 보호막을 얻습니다. 두 보호막은 중첩됩니다. 재사용 대기시간 <#ffb900ff>7.5초<>.",
         "skill2": "<#5ad0e6ff>잽<> — 돌진하며 잽을 날려 적마다 한 번씩 <#ff9028ff>75 + 85% AD<>의 물리 피해를 줍니다. 적 챔피언이나 정글 몬스터, 지형에 처음 닿으면 돌진을 멈춥니다. 강화 잽은 <#ff9028ff>110 + 110% AD<>의 피해를 줍니다. 재사용 대기시간 <#ffb900ff>7초<>.",
         "ult": "<#5ad0e6ff>녹아웃 스트라이크<> — 앞으로 돌진해 팔꿈치로 적을 밀쳐내고 <#ff9028ff>45 + 35% AD<>의 물리 피해를 줍니다. 두 번째 펀치는 <#ff9028ff>75 + 65% AD<>의 피해를 주고 <#ffb900ff>0.75초<> 동안 <#ffb900ff>40%<> 둔화시킵니다. 강화 시 두 번째 펀치 대신 어퍼컷으로 <#ff9028ff>95 + 80% AD<>의 피해를 주고 <#ffb900ff>0.4초<> 동안 공중에 띄웁니다. 이후 뒤로 물러납니다. 재사용 대기시간 <#ffb900ff>18초<>."
+      },
+      "mlbb_barats": {
+        "name": "바라츠",
+        "attack": "적을 물어 <#ff9028ff>100% AD<>의 피해를 줍니다. <#ffb900ff>10<>중첩에서는 발을 굴러 주변에 <#ff9028ff>140% AD<> + 최대 체력의 <#ffb900ff>3.5%<> 피해를 주고 <#ffb900ff>0.2초<>간 <#ffb900ff>40%<> 둔화시킵니다. 구조물은 그대로 물어뜯습니다.",
+        "passive": "<#5ad0e6ff>덩치 자랑<> — 스킬로 체력을 깎은 적 유닛 하나당 <#ffb900ff>12초<>간 <#ffb900ff>1<>중첩을 얻습니다(최대 <#ffb900ff>10<>중첩). 중첩마다 데토나가 커지고 방어력과 마법 저항력이 <#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>레벨에 <#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<>씩 증가합니다. 최대 중첩 시 강인함이 <#ffb900ff>20%<> 증가하며 발 구르기 적중 시 지속 시간이 갱신됩니다.",
+        "skill": "<#5ad0e6ff>환상의 호흡<> — 부채꼴로 기름을 뿜어 <#ffb900ff>20<> + 최대 체력의 <#ffb900ff>3%<> 피해를 줍니다. 이어서 불을 붙여 <#ffb900ff>40<> + <#ff9028ff>70% AD<>의 피해를 줍니다. 몬스터에게는 화염 피해가 절반으로 감소합니다. 중첩에 따라 범위가 넓어집니다. 재사용 대기시간 <#ffb900ff>7초<>.",
+        "skill2": "<#5ad0e6ff>미사일 “전문가”<> — 미사일 두 발이 함께 떨어져 <#ffb900ff>35<> + <#ff9028ff>35% AD<>의 피해를 주고 <#ffb900ff>1초<>간 <#ffb900ff>40%<> 둔화시킵니다. <#ffb900ff>0.5초<> 후 분사 화염이 같은 피해를 주고 적을 발사 지점 쪽으로 밀어냅니다. 재사용 대기시간 <#ffb900ff>11초<>.",
+        "ult": "<#5ad0e6ff>데토나의 환영 인사<> — 돌진해 처음 만난 적 챔피언에게 <#ffb900ff>40<> + <#ff9028ff>35% AD<> + 최대 체력의 <#ffb900ff>1%<> 피해를 줍니다. <#ffb900ff>1.2초<>간 삼키고 최대 중첩을 얻습니다. 뱉은 적이 벽이나 다른 적 챔피언과 부딪히면 주변에 <#ffb900ff>65<> + <#ff9028ff>55% AD<> + 최대 체력의 <#ffb900ff>3%<> 피해를 주고 <#ffb900ff>1초<>간 기절시킵니다. 재사용 대기시간 <#ffb900ff>26초<>. 빗나가면 절반으로 줄어듭니다."
+      },
+      "mlbb_hylos": {
+        "name": "하일로스",
+        "attack": "지팡이로 적을 내리쳐 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 줍니다.",
+        "passive": "<#5ad0e6ff>두터운 혈통<> — 추가 최대 체력 <#76df9cff>50<>마다 고리의 체력 소모량이 회당 <#76df9cff>1<>씩, 기본 소모량의 최대 <#76df9cff>50%<>까지 감소합니다.",
+        "skill": "<#5ad0e6ff>법과 질서<> — 이동 속도가 <#ffb900ff>50%<> 증가한 뒤 <#ffb900ff>3초<>에 걸쳐 감소합니다. 건물이 아닌 적에게 가하는 다음 기본 공격은 대신 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<>의 마법 피해를 주고, 제어 가능한 적을 밀쳐 <#ef5350ff>0.8초<> 동안 기절시킵니다. 재사용 대기시간 <#ffb900ff>9초<>.",
+        "skill2": "<#5ad0e6ff>징벌의 고리<> — 즉시, 이후 매초 주변 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<>의 마법 피해를 줍니다. 적중할 때마다 <#ffb900ff>2.5초<> 동안 이동 속도가 <#ef5350ff>3%<>, 공격 속도가 <#ef5350ff>4%<> 감소하고 다음 고리 피해가 <#a974ffff>5%<> 증가합니다. 최대 <#ffb900ff>8<>중첩. 적중 시 기본 체력 소모량은 회당 <#76df9cff>10–21<>입니다. 소모 후 체력이 <#76df9cff>25%<> 미만이면 소모 전에 꺼집니다. 전환 대기시간 <#ffb900ff>1초<>.",
+        "ult": "<#5ad0e6ff>영광의 길<> — <#ffb900ff>6초<> 동안 길을 엽니다. 길 위 적 챔피언은 <#ef5350ff>20%<> 둔화되며, 시전 시 적중한 적은 처음 <#ffb900ff>1초<> 동안 <#ef5350ff>50%<> 둔화됩니다. 길을 따라 전진하는 아군의 이동 속도가 <#ffb900ff>35%<> 증가합니다. 하일로스는 길 위에서 매초 최대 체력의 <#76df9cff>3%<>를 회복합니다. 재사용 대기시간 <#ffb900ff>36초<>."
+      },
+      "mlbb_helcurt": {
+        "name": "헬커트",
+        "attack": "발톱으로 할퀴어 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 줍니다. 죽음의 독침을 배우면 건물 이외의 적을 공격할 때 독침을 하나 얻습니다.",
+        "passive": "<#5ad0e6ff>스틱스의 그림자<> — 적의 시야에서 벗어나면 잠복하여 이동 속도가 <#ffb900ff>15%<> 증가합니다. <#ffb900ff>3초<> 동안 피해를 주지 않으면 매초 <#76df9cff>30% AD<>만큼 체력을 회복합니다. 발각 후 <#ffb900ff>0.75초<> 동안 잠복이 유지되며 <#ffb900ff>4초<> 동안 공격 및 이동 속도가 <#ffb900ff>50%<> 증가합니다. 이동 속도는 점차 감소합니다. 피해를 준 적 챔피언이 <#ffb900ff>3초<> 이내에 죽으면 안개가 생겨 그 안에서 최대 <#ffb900ff>2초<> 동안 은신합니다. 재사용 대기시간 <#ffb900ff>10초<>.",
+        "skill": "<#5ad0e6ff>숨은 공포<> — 순간이동해 주변 적에게 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<>의 물리 피해를 주고 <#ffb900ff>0.75초<> 동안 <#ef5350ff>60%<> 둔화시킵니다. 잠복 중에는 재사용 대기시간이 <#ffb900ff>3×<> 속도로 줄고 적 챔피언에게 <#ef5350ff>0.6초<> 동안 공포를 겁니다.",
+        "skill2": "<#5ad0e6ff>죽음의 독침<> — 독침을 최대 <#ffb900ff>5<>개 모으며 잠복 중 <#ffb900ff>1.5초<>마다 하나 얻습니다. 모든 독침을 일직선으로 발사합니다. 각각 적을 관통해 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% 추가 공격력<>의 물리 피해를 줍니다. 미니언과 몬스터에게는 <#ff9028ff>70%<>의 피해를 줍니다. 치명타가 발생하지 않습니다.",
+        "ult": "<#5ad0e6ff>어둠의 강림<> — <#ffb900ff>3초<> 동안 이동 속도가 <#ffb900ff>40%<> 증가하고 은신을 시도합니다. 공격하거나 스킬을 쓰거나 적 챔피언에게 피해를 받거나 적 챔피언 또는 포탑에 접근하면 은신이 풀립니다."
+      },
+      "mlbb_novaria": {
+        "name": "노바리아",
+        "attack": "별을 발사해 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 줍니다. 사거리 <#ffb900ff>62<>.",
+        "passive": "<#5ad0e6ff>별의 궤적<> — 별의 구체가 주변 적을 <#ef5350ff>20%<> 둔화시킵니다. 구체를 들고 있으면 별 4개가 이동 거리를 최대 <#ffb900ff>8<>단계로 표시합니다.",
+        "skill": "<#5ad0e6ff>별의 유성<> — 사거리 <#ffb900ff>72<> 안에 구체를 소환합니다. <#ffb900ff>2초<> 동안 <#ffb900ff>6<>회에 걸쳐 매번 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<>의 마법 피해를 주고 최대 <#ef5350ff>50%<> 둔화시킵니다. 폭발 시 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<> + 대상 최대 체력의 <#a974ffff>4%<>만큼 마법 피해를 줍니다. 챔피언 외 대상에게는 체력 비례 피해가 <#ffb900ff>60<>로 제한됩니다.",
+        "skill2": "<#5ad0e6ff>별의 귀환<> — 구체를 끌어당기고 <#ffb900ff>2초<> 동안 지형을 통과합니다. 추가 이동 속도는 <#ffb900ff>+80%<>에서 <#ffb900ff>+30%<>로 감소합니다. 구체를 받은 후 <#ffb900ff>5초<> 안에 사거리 <#ffb900ff>132<>의 <#5ad0e6ff>별의 파열<>을 발사합니다. 처음 맞은 적 챔피언과 주변 적 챔피언에게 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<> + 대상 최대 체력의 <#a974ffff>5%<>만큼 마법 피해를 줍니다. 왕복 거리 <#ffb900ff>25<>마다 피해가 <#ffb900ff>15%<>씩 최대 <#ffb900ff>120%<> 증가합니다.",
+        "ult": "<#5ad0e6ff>별의 메아리<> — 사거리 <#ffb900ff>145<>의 파동으로 적 챔피언을 <#ffb900ff>0.75초<> 동안 <#ef5350ff>50%<> 둔화시킵니다. <#ffb900ff>5초<> 동안 별의 파열에 대한 피격 반경이 <#ffb900ff>2.5배<>로 늘어납니다. 직접 피해는 없습니다."
+      },
+      "mlbb_alice": {
+        "name": "앨리스",
+        "attack": "<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 입힙니다.",
+        "passive": "<#5ad0e6ff>진홍빛 연회<> — <#ffb900ff>4초<> 안에 스킬로 2회 피해를 주면 <#ffb900ff>4초<> 동안 오라가 생기고 이동 속도가 <#ffb900ff>+8%<> 증가합니다. <#ffb900ff>0.5초<>마다 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<> + 대상 최대 체력의 <#a974ffff>0.5–1.6%<>만큼 마법 피해를 주고 적중 시 한 번만 <#76df9cff>9–20<> + 추가 체력의 <#76df9cff>3%<>만큼 회복합니다. 챔피언에게 스킬 적중 시 갱신됩니다. 챔피언 이외에는 피해 한도 <#ffb900ff>32–65<>, 회복량 절반입니다.",
+        "skill": "<#5ad0e6ff>핏빛 섬광<> — 관통하는 구체로 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<>의 마법 피해를 줍니다. 사라지기 전에 <#5ad0e6ff>핏빛 그림자<>을 사용하면 구체로 순간이동합니다. 궁극기 충전 중에도 가능합니다.",
+        "skill2": "<#5ad0e6ff>파멸의 왈츠<> — 주변에 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<>의 마법 피해를 주고 <#ffb900ff>1초<> 동안 <#ef5350ff>70%<> 둔화시킵니다. 오라가 이미 활성화된 경우 파동 피해의 <#ffb900ff>3배<>를 추가로 주고 파동 회복량의 <#ffb900ff>3배<>를 한 번 회복합니다.",
+        "ult": "<#5ad0e6ff>파멸의 왕좌<> — <#ffb900ff>1.5초<> 동안 이동 속도가 <#ef5350ff>50%<> 감소하고 받는 피해가 <#ffb900ff>50%<> 감소하며 제어 효과에 면역이 됩니다. <#5ad0e6ff>핏빛 그림자<>만 사용할 수 있습니다. 착지 시 <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<> + 추가 체력의 <#a974ffff>15%<>만큼 마법 피해를 주고 <#ffb900ff>1초<> 동안 속박합니다."
+      },
+      "mlbb_thamuz": {
+        "name": "타무즈",
+        "attack": "<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>의 물리 피해를 준다.",
+        "passive": "<#5ad0e6ff>용암 군주<> — 낫으로 공격 시 <#ffb900ff>10–60%<> 확률로 땅이 갈라진다. 실패할 때마다 <#ffb900ff>10<>%p 상승한다. <#ffb900ff>0.75초<> 후 해당 지점에 <#ffb900ff>23–67 + 30% AD<>의 고정 피해를 준다. 낫이 없으면 이동 속도 <#ffb900ff>+25%<>. 회수 후 <#ffb900ff>3초<> 안에 다음 낫 공격은 반드시 분출하고 <#ffb900ff>1초<> 동안 <#ef5350ff>30%<> 둔화시킨다.",
+        "skill": "<#5ad0e6ff>녹아내린 낫<> — <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<>의 물리 피해를 준다. 낫은 <#ef5350ff>30%<> 둔화시키고 <#ffb900ff>0.5초<>마다 최대 <#ffb900ff>4<>회 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% 추가 공격력<>의 물리 피해를 준다. 돌아올 때 적을 끌어당기며 첫 피해의 <#ff9028ff>50%<>를 준다.",
+        "skill2": "<#5ad0e6ff>심연의 도약<> — 도약해 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% 추가 공격력<>의 물리 피해를 주고 <#ffb900ff>2초<> 동안 <#ef5350ff>25%<> 둔화시킨다. 날아가거나 회전 중인 낫을 불러온다. 착지와 회수를 모두 마치면 낫의 재사용 대기시간이 한 번 초기화된다.",
+        "ult": "<#5ad0e6ff>작열하는 지옥<> — <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<>의 물리 피해를 준다. <#ffb900ff>9초<> 동안 최대 체력 <#76df9cff>130–262 + min(75, 25% 추가 체력)<> 증가, 공격 속도 <#ffb900ff>+50%<>. 증가량만큼 한 번 회복하고 분노를 채운다. <#ffb900ff>0.5초<>마다 <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% 추가 공격력<>의 물리 피해를 준다. 영웅에게 기본 공격이나 낫으로 피해를 주면 최대 체력의 <#76df9cff>1.5%<> 회복(<#ffb900ff>0.4초<>에 한 번, 정글 몬스터는 절반)."
       }
     },
     "skill_name": {
@@ -2516,6 +2834,48 @@
         "skill1": "강력한 왼손 펀치",
         "skill2": "잽",
         "ult": "녹아웃 스트라이크"
+      },
+      "mlbb_barats": {
+        "attack": "기본 공격",
+        "passive": "덩치 자랑",
+        "skill1": "환상의 호흡",
+        "skill2": "미사일 “전문가”",
+        "ult": "데토나의 환영 인사"
+      },
+      "mlbb_hylos": {
+        "attack": "기본 공격",
+        "passive": "두터운 혈통",
+        "skill1": "법과 질서",
+        "skill2": "징벌의 고리",
+        "ult": "영광의 길"
+      },
+      "mlbb_helcurt": {
+        "attack": "기본 공격",
+        "passive": "스틱스의 그림자",
+        "skill1": "숨은 공포",
+        "skill2": "죽음의 독침",
+        "ult": "어둠의 강림"
+      },
+      "mlbb_novaria": {
+        "attack": "기본 공격",
+        "passive": "별의 궤적",
+        "skill1": "별의 유성",
+        "skill2": "별의 귀환",
+        "ult": "별의 메아리"
+      },
+      "mlbb_alice": {
+        "attack": "기본 공격",
+        "passive": "진홍빛 연회",
+        "skill1": "핏빛 섬광",
+        "skill2": "파멸의 왈츠",
+        "ult": "파멸의 왕좌"
+      },
+      "mlbb_thamuz": {
+        "attack": "기본 공격",
+        "passive": "용암 군주",
+        "skill1": "녹아내린 낫",
+        "skill2": "심연의 도약",
+        "ult": "작열하는 지옥"
       }
     }
   },
@@ -2872,6 +3232,54 @@
         "skill": "<#5ad0e6ff>ヘビーレフトパンチ<> — 前方の敵を殴り、<#ff9028ff>70 + 50% AD<>の物理ダメージを与える。敵に命中すると<#ff9028ff>75 + 45% AD<>のシールドを<#ffb900ff>2.5秒<>間得る。強化パンチは<#ff9028ff>105 + 80% AD<>のダメージを与え、通常の<#ffb900ff>140%<>のシールドを付与する。両方のシールドは重なる。クールダウン<#ffb900ff>7.5秒<>。",
         "skill2": "<#5ad0e6ff>ジャブ<> — ダッシュしてジャブを放ち、敵1体につき1回、<#ff9028ff>75 + 85% AD<>の物理ダメージを与える。敵チャンピオン、ジャングルモンスター、地形に当たると停止する。強化ジャブは<#ff9028ff>110 + 110% AD<>のダメージを与える。クールダウン<#ffb900ff>7秒<>。",
         "ult": "<#5ad0e6ff>ノックアウトストライク<> — 前進して肘打ちで敵を押し戻し、<#ff9028ff>45 + 35% AD<>の物理ダメージを与える。続くパンチは<#ff9028ff>75 + 65% AD<>のダメージを与え、<#ffb900ff>0.75秒<>間<#ffb900ff>40%<>スローにする。強化版では2発目がアッパーカットに変わり、<#ff9028ff>95 + 80% AD<>のダメージを与えて<#ffb900ff>0.4秒<>間ノックアップする。その後、後ろに下がる。クールダウン<#ffb900ff>18秒<>。"
+      },
+      "mlbb_barats": {
+        "name": "バラッツ",
+        "attack": "噛みついて<#ff9028ff>100% AD<>のダメージを与える。<#ffb900ff>10<>スタック時は踏みつけで周囲に<#ff9028ff>140% AD<> + 最大HPの<#ffb900ff>3.5%<>のダメージを与え、<#ffb900ff>0.2秒<>間<#ffb900ff>40%<>減速させる。建造物には噛みつく。",
+        "passive": "<#5ad0e6ff>ビッグガイ<> — スキルでHPを減らした敵ユニット<#ffb900ff>1<>体につき、<#ffb900ff>12秒<>間<#ffb900ff>1<>スタックを獲得（最大<#ffb900ff>10<>）。スタックごとにデトナが大きくなり、物理防御と魔法防御がレベル<#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>で<#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<>上がる。最大時は行動妨害耐性が<#ffb900ff>20%<>上がり、踏みつけが命中すると持続時間が更新される。",
+        "skill": "<#5ad0e6ff>息の合った連携<> — 扇状に油を吐き、<#ffb900ff>20<> + 最大HPの<#ffb900ff>3%<>のダメージを与える。続いて油に火をつけ、<#ffb900ff>40<> + <#ff9028ff>70% AD<>のダメージを与える。野生モンスターへの炎のダメージは半減。スタックに応じて範囲が広がる。CD <#ffb900ff>7秒<>。",
+        "skill2": "<#5ad0e6ff>ミサイルの「名手」<> — ミサイル<#ffb900ff>2<>発の着弾で合計<#ffb900ff>35<> + <#ff9028ff>35% AD<>のダメージを与え、<#ffb900ff>1秒<>間<#ffb900ff>40%<>減速させる。<#ffb900ff>0.5秒<>後、噴射炎が同じダメージを与え、敵を発射地点に向けて押し戻す。CD <#ffb900ff>11秒<>。",
+        "ult": "<#5ad0e6ff>デトナのおもてなし<> — 突進して最初の敵チャンピオンに<#ffb900ff>40<> + <#ff9028ff>35% AD<> + 最大HPの<#ffb900ff>1%<>のダメージを与える。<#ffb900ff>1.2秒<>間飲み込み、スタックが最大になる。吐き出した敵が壁か別の敵チャンピオンに当たると周囲に<#ffb900ff>65<> + <#ff9028ff>55% AD<> + 最大HPの<#ffb900ff>3%<>のダメージを与え、<#ffb900ff>1秒<>間スタンさせる。CD <#ffb900ff>26秒<>。外すと半減。"
+      },
+      "mlbb_hylos": {
+        "name": "ハイロス",
+        "attack": "杖で敵を攻撃し、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>厚き血統<> — 追加最大HPが<#76df9cff>50<>増えるごとに、懲罰の輪の消費HPが1回につき<#76df9cff>1<>減る。軽減の上限は基本消費量の<#76df9cff>50%<>。",
+        "skill": "<#5ad0e6ff>法と秩序<> — 移動速度が<#ffb900ff>50%<>上昇し、<#ffb900ff>3秒<>かけて元に戻る。建物以外への次の通常攻撃は代わりに<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<>の魔法ダメージを与え、行動妨害が効く敵を突き飛ばして<#ef5350ff>0.8秒<>スタンさせる。CD <#ffb900ff>9秒<>。",
+        "skill2": "<#5ad0e6ff>懲罰の輪<> — 発動時とその後毎秒、周囲の敵に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<>の魔法ダメージ。命中するたびに移動速度が<#ef5350ff>3%<>、攻撃速度が<#ef5350ff>4%<>低下し、次からの輪のダメージが<#a974ffff>5%<>増加。<#ffb900ff>2.5秒<>持続し、最大<#ffb900ff>8<>回重複。命中時の基本消費HPは毎回<#76df9cff>10–21<>。消費後にHPが<#76df9cff>25%<>を下回る場合、消費前に解除する。切替CD <#ffb900ff>1秒<>。",
+        "ult": "<#5ad0e6ff>栄光の道<> — <#ffb900ff>6秒<>間、道を開く。道の上の敵チャンピオンは<#ef5350ff>20%<>減速し、発動時に巻き込まれた敵は最初の<#ffb900ff>1秒<>間、<#ef5350ff>50%<>減速する。道に沿って前進する味方の移動速度が<#ffb900ff>35%<>上昇。ハイロスは道の上で毎秒最大HPの<#76df9cff>3%<>を回復する。CD <#ffb900ff>36秒<>。"
+      },
+      "mlbb_helcurt": {
+        "name": "ヘルカート",
+        "attack": "爪で切り裂き、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。デッドリースティンガー習得後は建物以外への通常攻撃で毒針を1本得る。",
+        "passive": "<#5ad0e6ff>冥河の影<> — 敵の視界から外れると潜伏し、移動速度が<#ffb900ff>15%<>上昇。<#ffb900ff>3秒<>間ダメージを与えずにいると毎秒<#76df9cff>30% AD<>分のHPを回復する。発見後も<#ffb900ff>0.75秒<>間は潜伏が続き、攻撃速度と移動速度が<#ffb900ff>4秒<>間<#ffb900ff>50%<>上昇する。移動速度の上昇量は徐々に減る。ダメージを与えた敵チャンピオンが<#ffb900ff>3秒<>以内に倒れると霧が発生し、中にいると最大<#ffb900ff>2秒<>間姿を隠す。クールダウン<#ffb900ff>10秒<>。",
+        "skill": "<#5ad0e6ff>潜む恐怖<> — 瞬間移動して周囲の敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<>の物理ダメージを与え、<#ffb900ff>0.75秒<>間<#ef5350ff>60%<>減速させる。潜伏中はクールダウンの進行が<#ffb900ff>3×<>になり、敵チャンピオンに<#ef5350ff>0.6秒<>間恐怖を与える。",
+        "skill2": "<#5ad0e6ff>デッドリースティンガー<> — 毒針を最大<#ffb900ff>5<>本蓄え、潜伏中は<#ffb900ff>1.5秒<>ごとに1本得る。全弾を直線上に発射し、敵を貫通して1本ごとに<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% 追加物理攻撃<>の物理ダメージを与える。ミニオンとモンスターへのダメージは<#ff9028ff>70%<>。クリティカルは発生しない。",
+        "ult": "<#5ad0e6ff>闇夜の降臨<> — <#ffb900ff>3秒<>間移動速度が<#ffb900ff>40%<>上昇し、姿を隠して接近を試みる。攻撃やスキルの使用、敵チャンピオンからの被ダメージ、敵チャンピオンやタワーへの接近で解除される。"
+      },
+      "mlbb_novaria": {
+        "name": "ノヴァリア",
+        "attack": "星を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。射程<#ffb900ff>62<>。",
+        "passive": "<#5ad0e6ff>星の軌跡<> — 星の球が付近の敵を<#ef5350ff>20%<>減速させる。球を保持中は4つの星が飛距離を最大<#ffb900ff>8<>段階で示す。",
+        "skill": "<#5ad0e6ff>アストラルメテオ<> — 射程<#ffb900ff>72<>内に球を設置。<#ffb900ff>2秒<>間に<#ffb900ff>6<>回、<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<>の魔法ダメージを与え、最大<#ef5350ff>50%<>減速させる。爆発時に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<>＋対象の最大HPの<#a974ffff>4%<>の魔法ダメージを与える。チャンピオン以外にはHP分の上限が<#ffb900ff>60<>。",
+        "skill2": "<#5ad0e6ff>アストラルリコール<> — 球を引き寄せ、<#ffb900ff>2秒<>間地形を通り抜ける。移動速度ボーナスは<#ffb900ff>+80%<>から<#ffb900ff>+30%<>に減衰。受け取ってから<#ffb900ff>5秒<>以内に射程<#ffb900ff>132<>の<#5ad0e6ff>スターブレイク<>を放つ。最初に当たった敵チャンピオンと周囲の敵チャンピオンに<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<>＋対象の最大HPの<#a974ffff>5%<>の魔法ダメージ。往復距離<#ffb900ff>25<>ごとに<#ffb900ff>15%<>、最大<#ffb900ff>120%<>増加。",
+        "ult": "<#5ad0e6ff>アストラルエコー<> — 射程<#ffb900ff>145<>の波が敵チャンピオンを<#ffb900ff>0.75秒<>間<#ef5350ff>50%<>減速させる。<#ffb900ff>5秒<>間、スターブレイクに対する当たり判定の半径が<#ffb900ff>2.5倍<>になる。直接ダメージなし。"
+      },
+      "mlbb_alice": {
+        "name": "アリス",
+        "attack": "敵に<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>紅血の宴<> — <#ffb900ff>4秒<>以内にスキルで2回ダメージを与えると、<#ffb900ff>4秒<>間オーラをまとい移動速度が<#ffb900ff>+8%<>。<#ffb900ff>0.5秒<>ごとに<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<>＋対象の最大HPの<#a974ffff>0.5–1.6%<>の魔法ダメージを与え、命中時に1度だけ<#76df9cff>9–20<>＋増加HPの<#76df9cff>3%<>を回復。敵チャンピオンにスキルが命中すると時間を更新。チャンピオン以外には上限<#ffb900ff>32–65<>、回復量半減。",
+        "skill": "<#5ad0e6ff>緋色の輝き<> — 敵を貫通する球を放ち、<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<>の魔法ダメージを与える。消える前に<#5ad0e6ff>紅の影<>を発動すると球の位置に瞬間移動する。必殺技の溜め中も使用可能。",
+        "skill2": "<#5ad0e6ff>破滅の円舞<> — 周囲に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<>の魔法ダメージを与え、<#ffb900ff>1秒<>間<#ef5350ff>70%<>減速させる。既にオーラがある場合、波動の<#ffb900ff>3倍<>の追加ダメージを与え、波動の回復量の<#ffb900ff>3倍<>を1度だけ回復。",
+        "ult": "<#5ad0e6ff>滅びの玉座<> — <#ffb900ff>1.5秒<>間、移動速度が<#ef5350ff>50%<>低下し、被ダメージを<#ffb900ff>50%<>軽減。行動妨害を無効化し、<#5ad0e6ff>紅の影<>のみ使用可能。着地時に<i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<>＋増加HPの<#a974ffff>15%<>の魔法ダメージを与え、<#ffb900ff>1秒<>間移動不能にする。"
+      },
+      "mlbb_thamuz": {
+        "name": "タムズ",
+        "attack": "<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<>の物理ダメージを与える。",
+        "passive": "<#5ad0e6ff>熔岩の王<> — 鎌を持つ通常攻撃で<#ffb900ff>10–60%<>の確率で地面が裂ける。不発ごとに<#ffb900ff>10<>ポイント上昇。<#ffb900ff>0.75秒<>後、その場に<#ffb900ff>23–67 + 30% AD<>の固定ダメージ。鎌がない間は移動速度<#ffb900ff>+25%<>。回収後<#ffb900ff>3秒<>以内の次の鎌攻撃は必ず噴火し、<#ffb900ff>1秒<>間<#ef5350ff>30%<>減速させる。",
+        "skill": "<#5ad0e6ff>灼熱の鎌<> — <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<>の物理ダメージ。鎌は<#ef5350ff>30%<>減速させ、<#ffb900ff>0.5秒<>ごとに<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% 追加攻撃力<>の物理ダメージを最大<#ffb900ff>4<>回与える。戻る鎌は敵を引き寄せ、初撃の<#ff9028ff>50%<>のダメージ。",
+        "skill2": "<#5ad0e6ff>深淵の跳躍<> — 跳躍して<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% 追加攻撃力<>の物理ダメージを与え、<#ffb900ff>2秒<>間<#ef5350ff>25%<>減速。投擲中か回転中の鎌を呼び戻す。着地と回収の両方で灼熱の鎌の待ち時間を一度リセット。",
+        "ult": "<#5ad0e6ff>灼熱地獄<> — <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<>の物理ダメージ。<#ffb900ff>9秒<>間、最大HPが<#76df9cff>130–262 + min(75, 25% 追加HP)<>増加し、攻撃速度<#ffb900ff>+50%<>。増加分を一度回復し怒りが満タンになる。<#ffb900ff>0.5秒<>ごとに<i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% 追加攻撃力<>の物理ダメージ。通常攻撃か鎌でヒーローにダメージを与えると最大HPの<#76df9cff>1.5%<>を回復（<#ffb900ff>0.4秒<>に一度、モンスターは半減）。"
       }
     },
     "skill_name": {
@@ -3146,6 +3554,48 @@
         "skill1": "ヘビーレフトパンチ",
         "skill2": "ジャブ",
         "ult": "ノックアウトストライク"
+      },
+      "mlbb_barats": {
+        "attack": "通常攻撃",
+        "passive": "ビッグガイ",
+        "skill1": "息の合った連携",
+        "skill2": "ミサイルの「名手」",
+        "ult": "デトナのおもてなし"
+      },
+      "mlbb_hylos": {
+        "attack": "通常攻撃",
+        "passive": "厚き血統",
+        "skill1": "法と秩序",
+        "skill2": "懲罰の輪",
+        "ult": "栄光の道"
+      },
+      "mlbb_helcurt": {
+        "attack": "通常攻撃",
+        "passive": "冥河の影",
+        "skill1": "潜む恐怖",
+        "skill2": "デッドリースティンガー",
+        "ult": "闇夜の降臨"
+      },
+      "mlbb_novaria": {
+        "attack": "通常攻撃",
+        "passive": "星の軌跡",
+        "skill1": "アストラルメテオ",
+        "skill2": "アストラルリコール",
+        "ult": "アストラルエコー"
+      },
+      "mlbb_alice": {
+        "attack": "通常攻撃",
+        "passive": "紅血の宴",
+        "skill1": "緋色の輝き",
+        "skill2": "破滅の円舞",
+        "ult": "滅びの玉座"
+      },
+      "mlbb_thamuz": {
+        "attack": "通常攻撃",
+        "passive": "熔岩の王",
+        "skill1": "灼熱の鎌",
+        "skill2": "深淵の跳躍",
+        "ult": "灼熱地獄"
       }
     }
   },
@@ -3502,6 +3952,54 @@
         "skill": "<#5ad0e6ff>Direct du gauche<> — Frappe devant lui et inflige <#ff9028ff>70 + 50% AD<> de dégâts physiques. S’il touche un ennemi, Paquito gagne un bouclier de <#ff9028ff>75 + 45% AD<> pendant <#ffb900ff>2,5 s<>. Le coup renforcé inflige <#ff9028ff>105 + 80% AD<> et son bouclier vaut <#ffb900ff>140%<> du bouclier ordinaire. Les deux boucliers se cumulent. Recharge <#ffb900ff>7,5 s<>.",
         "skill2": "<#5ad0e6ff>Jab<> — Fonce et donne un jab qui inflige <#ff9028ff>75 + 85% AD<> de dégâts physiques une fois par ennemi. Il s’arrête au premier champion ennemi, monstre de la jungle ou obstacle. Le jab renforcé inflige <#ff9028ff>110 + 110% AD<>. Recharge <#ffb900ff>7 s<>.",
         "ult": "<#5ad0e6ff>Coup de grâce<> — Avance d’un coup de coude qui repousse les ennemis et inflige <#ff9028ff>45 + 35% AD<> de dégâts physiques. Le deuxième coup inflige <#ff9028ff>75 + 65% AD<> et ralentit de <#ffb900ff>40%<> pendant <#ffb900ff>0,75 s<>. En posture renforcée, un uppercut le remplace, inflige <#ff9028ff>95 + 80% AD<> et projette les ennemis en l’air pendant <#ffb900ff>0,4 s<>. Paquito recule ensuite. Recharge <#ffb900ff>18 s<>."
+      },
+      "mlbb_barats": {
+        "name": "Barats",
+        "attack": "Mord pour <#ff9028ff>100% AD<>. À <#ffb900ff>10<> cumuls, le Piétinement inflige <#ff9028ff>140% AD<> + <#76df9cff>3,5% des PV max<> autour de Detona et ralentit de <#ffb900ff>40%<> pendant <#ffb900ff>0,2 s<>. Il mord toujours les bâtiments.",
+        "passive": "<#5ad0e6ff>Poids lourd<> — Chaque ennemi qui perd des PV à cause d’une compétence donne un cumul pendant <#ffb900ff>12 s<> (max. <#ffb900ff>10<>). Chaque cumul fait grandir Detona et ajoute <#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<> en armure et en résistance magique aux niveaux <#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>. À <#ffb900ff>10<>, la ténacité augmente de <#ffb900ff>20%<>. Toucher avec Piétinement renouvelle la durée.",
+        "skill": "<#5ad0e6ff>Travail d’équipe<> — Crache de l’huile en cône pour <#ffb900ff>20<> + <#76df9cff>3% des PV max<>, puis l’enflamme pour <#ffb900ff>40<> + <#ff9028ff>70% AD<>. Le feu inflige moitié moins aux monstres. Le cône grandit avec les cumuls. Recharge <#ffb900ff>7 s<>.",
+        "skill2": "<#5ad0e6ff>« Expert » en missiles<> — Les deux missiles infligent ensemble <#ffb900ff>35<> + <#ff9028ff>35% AD<> et ralentissent de <#ffb900ff>40%<> pendant <#ffb900ff>1 s<>. Après <#ffb900ff>0,5 s<>, le souffle inflige les mêmes dégâts et repousse vers le point de tir. Recharge <#ffb900ff>11 s<>.",
+        "ult": "<#5ad0e6ff>Bienvenue chez Detona<> — Charge et mord le premier champion pour <#ffb900ff>40<> + <#ff9028ff>35% AD<> + <#76df9cff>1% des PV max<>. L’avale pendant <#ffb900ff>1,2 s<> et gagne tous ses cumuls. Si la cible recrachée heurte un mur ou un autre champion ennemi, inflige <#ffb900ff>65<> + <#ff9028ff>55% AD<> + <#76df9cff>3% des PV max<> en zone et étourdit <#ffb900ff>1 s<>. Recharge <#ffb900ff>26 s<>, réduite de moitié en cas d’échec."
+      },
+      "mlbb_hylos": {
+        "name": "Hylos",
+        "attack": "Frappe avec son bâton et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Sang épais<> — Chaque tranche de <#76df9cff>50<> PV max supplémentaires réduit de <#76df9cff>1<> PV le coût de chaque pulsation, jusqu’à <#76df9cff>50%<> du coût de base.",
+        "skill": "<#5ad0e6ff>Loi et ordre<> — Gagnez <#ffb900ff>50%<> de vitesse de déplacement. Le bonus décroît en <#ffb900ff>3 s<>. Votre prochaine attaque de base hors bâtiments inflige à la place <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<> de dégâts magiques. Elle repousse les ennemis sensibles au contrôle et les étourdit pendant <#ef5350ff>0,8 s<>. Recharge <#ffb900ff>9 s<>.",
+        "skill2": "<#5ad0e6ff>Anneau du châtiment<> — Inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<> de dégâts magiques aux ennemis proches dès l’activation, puis chaque seconde. Chaque touche réduit leur vitesse de déplacement de <#ef5350ff>3%<> et d’attaque de <#ef5350ff>4%<>, et augmente les prochains dégâts de l’anneau de <#a974ffff>5%<> pendant <#ffb900ff>2,5 s<>. Cumulable <#ffb900ff>8<> fois. Coût de base de <#76df9cff>10–21<> PV par pulsation réussie. L’anneau s’éteint avant de faire passer vos PV sous <#76df9cff>25%<>. Délai de bascule <#ffb900ff>1 s<>.",
+        "ult": "<#5ad0e6ff>Voie glorieuse<> — Ouvre une voie pendant <#ffb900ff>6 s<>. Les champions ennemis y sont ralentis de <#ef5350ff>20%<>. Ceux touchés à l’ouverture sont ralentis de <#ef5350ff>50%<> pendant <#ffb900ff>1 s<>. Les alliés qui avancent dans le sens de la voie gagnent <#ffb900ff>35%<> de vitesse. Hylos y récupère <#76df9cff>3%<> de ses PV max par seconde. Recharge <#ffb900ff>36 s<>."
+      },
+      "mlbb_helcurt": {
+        "name": "Helcurt",
+        "attack": "Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques. Une fois Dards mortels appris, frapper une unité autre qu’un bâtiment confère un dard.",
+        "passive": "<#5ad0e6ff>Ombre du Styx<> — Hors de vue, Helcurt passe en Traque et se déplace <#ffb900ff>15%<> plus vite. Après <#ffb900ff>3 s<> sans infliger de dégâts, il récupère <#76df9cff>30% AD<> PV par seconde. Une fois repéré, il reste en Traque <#ffb900ff>0,75 s<> et gagne <#ffb900ff>50%<> de vitesse d’attaque et de déplacement pendant <#ffb900ff>4 s<>. Le bonus de déplacement diminue. Un champion qui meurt dans les <#ffb900ff>3 s<> après avoir subi ses dégâts laisse une brume qui le dissimule jusqu’à <#ffb900ff>2 s<>. Recharge <#ffb900ff>10 s<>.",
+        "skill": "<#5ad0e6ff>Terreur cachée<> — Se téléporte et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<> de dégâts physiques aux ennemis proches. Les ralentit de <#ef5350ff>60%<> pendant <#ffb900ff>0,75 s<>. En Traque, la recharge est accélérée (<#ffb900ff>3×<>) et les champions subissent une peur de <#ef5350ff>0,6 s<>.",
+        "skill2": "<#5ad0e6ff>Dards mortels<> — Stocke jusqu’à <#ffb900ff>5<> dards. En Traque, gagne un dard toutes les <#ffb900ff>1,5 s<>. Tire tous les dards en ligne droite. Chacun transperce les ennemis et inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% AD supplémentaires<> de dégâts physiques, réduits à <#ff9028ff>70%<> contre les sbires et les monstres. Aucun coup critique.",
+        "ult": "<#5ad0e6ff>Tombée de la nuit<> — Gagne <#ffb900ff>40%<> de vitesse de déplacement pendant <#ffb900ff>3 s<> et tente de se dissimuler. Il réapparaît s’il attaque, lance une compétence, subit les dégâts d’un champion ou s’approche d’une tour ou d’un champion ennemi."
+      },
+      "mlbb_novaria": {
+        "name": "Novaria",
+        "attack": "Lance une étoile qui inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques. Portée <#ffb900ff>62<>.",
+        "passive": "<#5ad0e6ff>Sillage stellaire<> — Les sphères astrales ralentissent les ennemis proches de <#ef5350ff>20%<>. Quatre étoiles indiquent les <#ffb900ff>8<> paliers de distance de la sphère tenue.",
+        "skill": "<#5ad0e6ff>Météore astral<> — Place à portée <#ffb900ff>72<> une sphère qui inflige <#ffb900ff>6<> fois <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<> de dégâts magiques en <#ffb900ff>2 s<> et ralentit de <#ef5350ff>50%<> au maximum. L’explosion inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<> + <#a974ffff>4%<> des PV max de la cible en dégâts magiques. Bonus de PV limité à <#ffb900ff>60<> contre les non-champions.",
+        "skill2": "<#5ad0e6ff>Rappel astral<> — Attire une sphère et traverse les obstacles pendant <#ffb900ff>2 s<>. Le bonus de vitesse passe de <#ffb900ff>+80%<> à <#ffb900ff>+30%<>. Après réception, dispose de <#ffb900ff>5 s<> pour lancer <#5ad0e6ff>Fracas stellaire<> à portée <#ffb900ff>132<>. Le premier champion touché et ses voisins subissent <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<> + <#a974ffff>5%<> de leurs PV max en dégâts magiques. Bonus de <#ffb900ff>15%<> par tranche de <#ffb900ff>25<> parcourue au total, jusqu’à <#ffb900ff>120%<>.",
+        "ult": "<#5ad0e6ff>Écho astral<> — L’onde parcourt <#ffb900ff>145<> et ralentit les champions de <#ef5350ff>50%<> pendant <#ffb900ff>0,75 s<>. Pendant <#ffb900ff>5 s<>, Fracas stellaire utilise un rayon de collision multiplié par <#ffb900ff>2,5<> contre eux. Aucun dégât direct."
+      },
+      "mlbb_alice": {
+        "name": "Alice",
+        "attack": "Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Banquet écarlate<> — Deux sorts infligeant des dégâts en <#ffb900ff>4 s<> activent une aura de <#ffb900ff>4 s<> et donnent <#ffb900ff>+8%<> de vitesse. Toutes les <#ffb900ff>0,5 s<>, inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<> + <#a974ffff>0,5–1,6%<> des PV max de la cible en dégâts magiques et récupère une fois <#76df9cff>9–20<> + <#76df9cff>3%<> des PV bonus si elle touche. Toucher un champion avec un sort relance la durée. Hors champions, plafond de <#ffb900ff>32–65<> et soins réduits de moitié.",
+        "skill": "<#5ad0e6ff>Lueur cramoisie<> — Lance une sphère perforante infligeant <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<> de dégâts magiques. Relancer <#5ad0e6ff>Ombre écarlate<> avant sa disparition pour la rejoindre, même pendant la charge de l’ultime.",
+        "skill2": "<#5ad0e6ff>Valse funeste<> — Inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<> de dégâts magiques autour d’elle et ralentit de <#ef5350ff>70%<> pendant <#ffb900ff>1 s<>. Si l’aura est déjà active, ajoute <#ffb900ff>3 fois<> les dégâts d’une pulsation et récupère en une fois <#ffb900ff>3 fois<> ses soins.",
+        "ult": "<#5ad0e6ff>Trône de la ruine<> — Pendant <#ffb900ff>1,5 s<>, ralentit de <#ef5350ff>50%<>, subit <#ffb900ff>50%<> de dégâts en moins et ignore les contrôles. Seule <#5ad0e6ff>Ombre écarlate<> reste disponible. À l’impact, inflige <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<> + <#a974ffff>15%<> des PV bonus en dégâts magiques et immobilise pendant <#ffb900ff>1 s<>."
+      },
+      "mlbb_thamuz": {
+        "name": "Thamuz",
+        "attack": "Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> de dégâts physiques.",
+        "passive": "<#5ad0e6ff>Seigneur de la lave<> — Armé, chaque coup a <#ffb900ff>10–60%<> de chances de fissurer le sol. Chaque échec ajoute <#ffb900ff>10<> points. Après <#ffb900ff>0,75 s<>, la zone inflige <#ffb900ff>23–67 + 30% AD<> de dégâts bruts. Sans faux, vitesse de déplacement <#ffb900ff>+25%<>. Après récupération, le prochain coup armé sous <#ffb900ff>3 s<> garantit l’éruption et ralentit de <#ef5350ff>30%<> pendant <#ffb900ff>1 s<>.",
+        "skill": "<#5ad0e6ff>Faux en fusion<> — Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<> de dégâts physiques. Les faux ralentissent de <#ef5350ff>30%<> et infligent <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% AD bonus<> de dégâts physiques toutes les <#ffb900ff>0,5 s<>, jusqu’à <#ffb900ff>4<> fois. Au retour, elles attirent et infligent <#ff9028ff>50%<> des dégâts initiaux.",
+        "skill2": "<#5ad0e6ff>Piétinement abyssal<> — Saute, inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% AD bonus<> de dégâts physiques et ralentit de <#ef5350ff>25%<> pendant <#ffb900ff>2 s<>. Rappelle les faux en vol aller ou en rotation. Atterrir et les rattraper réinitialise une fois Faux en fusion.",
+        "ult": "<#5ad0e6ff>Fournaise ardente<> — Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<> de dégâts physiques. Pendant <#ffb900ff>9 s<>, gagne <#76df9cff>130–262 + min(75, 25% PV bonus)<> PV max et <#ffb900ff>+50%<> de vitesse d’attaque. Récupère ces PV une fois et remplit la Rage. Inflige <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% AD bonus<> de dégâts physiques toutes les <#ffb900ff>0,5 s<>. Attaques et faux contre les héros rendent <#76df9cff>1,5%<> des PV max au plus toutes les <#ffb900ff>0,4 s<>. Moitié sur les monstres."
       }
     },
     "skill_name": {
@@ -3776,6 +4274,48 @@
         "skill1": "Direct du gauche",
         "skill2": "Jab",
         "ult": "Coup de grâce"
+      },
+      "mlbb_barats": {
+        "attack": "Attaque de base",
+        "passive": "Poids lourd",
+        "skill1": "Travail d’équipe",
+        "skill2": "« Expert » en missiles",
+        "ult": "Bienvenue chez Detona"
+      },
+      "mlbb_hylos": {
+        "attack": "Attaque de base",
+        "passive": "Sang épais",
+        "skill1": "Loi et ordre",
+        "skill2": "Anneau du châtiment",
+        "ult": "Voie glorieuse"
+      },
+      "mlbb_helcurt": {
+        "attack": "Attaque de base",
+        "passive": "Ombre du Styx",
+        "skill1": "Terreur cachée",
+        "skill2": "Dards mortels",
+        "ult": "Tombée de la nuit"
+      },
+      "mlbb_novaria": {
+        "attack": "Attaque de base",
+        "passive": "Sillage stellaire",
+        "skill1": "Météore astral",
+        "skill2": "Rappel astral",
+        "ult": "Écho astral"
+      },
+      "mlbb_alice": {
+        "attack": "Attaque de base",
+        "passive": "Banquet écarlate",
+        "skill1": "Lueur cramoisie",
+        "skill2": "Valse funeste",
+        "ult": "Trône de la ruine"
+      },
+      "mlbb_thamuz": {
+        "attack": "Attaque de base",
+        "passive": "Seigneur de la lave",
+        "skill1": "Faux en fusion",
+        "skill2": "Piétinement abyssal",
+        "ult": "Fournaise ardente"
       }
     }
   },
@@ -4132,6 +4672,54 @@
         "skill": "<#5ad0e6ff>Мощный удар левой<> — Бьёт врагов перед собой, нанося <#ff9028ff>70 + 50% AD<> физического урона. Попадание даёт щит <#ff9028ff>75 + 45% AD<> на <#ffb900ff>2,5 с<>. Усиленный удар наносит <#ff9028ff>105 + 80% AD<>, а его щит равен <#ffb900ff>140%<> обычного. Оба щита складываются. Перезарядка <#ffb900ff>7,5 с<>.",
         "skill2": "<#5ad0e6ff>Джеб<> — Делает рывок и наносит <#ff9028ff>75 + 85% AD<> физического урона каждому врагу не более одного раза. Останавливается при встрече с вражеским чемпионом, лесным монстром или препятствием. Усиленный джеб наносит <#ff9028ff>110 + 110% AD<>. Перезарядка <#ffb900ff>7 с<>.",
         "ult": "<#5ad0e6ff>Нокаутирующий удар<> — Ударом локтя отталкивает врагов и наносит <#ff9028ff>45 + 35% AD<> физического урона. Второй удар наносит <#ff9028ff>75 + 65% AD<> и замедляет на <#ffb900ff>40%<> на <#ffb900ff>0,75 с<>. Усиленный апперкот заменяет второй удар, наносит <#ff9028ff>95 + 80% AD<> и подбрасывает на <#ffb900ff>0,4 с<>. Затем Пакито отступает. Перезарядка <#ffb900ff>18 с<>."
+      },
+      "mlbb_barats": {
+        "name": "Баратс",
+        "attack": "Укус наносит <#ff9028ff>100% AD<>. При <#ffb900ff>10<> зарядах топот наносит <#ff9028ff>140% AD<> + <#76df9cff>3,5% макс. ОЗ<> врагам рядом и замедляет их на <#ffb900ff>40%<> на <#ffb900ff>0,2 с<>. Строения Детона кусает как обычно.",
+        "passive": "<#5ad0e6ff>Здоровяк<> — За каждого врага, потерявшего ОЗ от навыка, Баратс получает заряд на <#ffb900ff>12 с<> (до <#ffb900ff>10<>). Каждый заряд увеличивает Детону и даёт <#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<> ед. брони и магической защиты на уровнях <#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>. При <#ffb900ff>10<> зарядах стойкость растёт на <#ffb900ff>20%<>, а попадание топотом обновляет время действия.",
+        "skill": "<#5ad0e6ff>Командная работа<> — Плюёт маслом по конусу на <#ffb900ff>20<> + <#76df9cff>3% макс. ОЗ<>, затем поджигает его на <#ffb900ff>40<> + <#ff9028ff>70% AD<>. Огонь наносит монстрам половину урона. Заряды расширяют конус. Перезарядка <#ffb900ff>7 с<>.",
+        "skill2": "<#5ad0e6ff>Ракетный «эксперт»<> — Две ракеты вместе наносят <#ffb900ff>35<> + <#ff9028ff>35% AD<> и замедляют на <#ffb900ff>40%<> на <#ffb900ff>1 с<>. Через <#ffb900ff>0,5 с<> струя газа наносит такой же урон и отбрасывает врагов к месту запуска. Перезарядка <#ffb900ff>11 с<>.",
+        "ult": "<#5ad0e6ff>Приём Детоны<> — В рывке кусает первого чемпиона на <#ffb900ff>40<> + <#ff9028ff>35% AD<> + <#76df9cff>1% макс. ОЗ<>. Глотает его на <#ffb900ff>1,2 с<> и получает все заряды. При столкновении выплюнутой цели со стеной или другим вражеским чемпионом наносит <#ffb900ff>65<> + <#ff9028ff>55% AD<> + <#76df9cff>3% макс. ОЗ<> по области и оглушает на <#ffb900ff>1 с<>. Перезарядка <#ffb900ff>26 с<>, при промахе вдвое меньше."
+      },
+      "mlbb_hylos": {
+        "name": "Хилос",
+        "attack": "Удар посохом наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Густая кровь<> — Каждые <#76df9cff>50<> дополнительных макс. ОЗ снижают затраты на каждый импульс кольца на <#76df9cff>1<> ОЗ, максимум на <#76df9cff>50%<> от базовой стоимости.",
+        "skill": "<#5ad0e6ff>Закон и порядок<> — Скорость передвижения повышается на <#ffb900ff>50%<>. Бонус плавно исчезает за <#ffb900ff>3 с<>. Следующая базовая атака по врагу, кроме строений, вместо обычного урона наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<> магического урона. Цель без иммунитета к контролю отбрасывается и оглушается на <#ef5350ff>0,8 с<>. Перезарядка <#ffb900ff>9 с<>.",
+        "skill2": "<#5ad0e6ff>Кольцо наказания<> — Сразу и затем каждую секунду наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<> магического урона врагам рядом. Каждое попадание снижает скорость движения на <#ef5350ff>3%<>, скорость атаки на <#ef5350ff>4%<> и увеличивает урон следующих импульсов на <#a974ffff>5%<>. Эффект длится <#ffb900ff>2,5 с<> и суммируется до <#ffb900ff>8<> раз. Базовые затраты за импульс с попаданием — <#76df9cff>10–21<> ОЗ. Кольцо отключается до списания, если осталось бы менее <#76df9cff>25%<> ОЗ. Смена режима раз в <#ffb900ff>1 с<>.",
+        "ult": "<#5ad0e6ff>Путь славы<> — Открывает путь на <#ffb900ff>6 с<>. Чемпионы врага на пути замедляются на <#ef5350ff>20%<>, а попавшие под действие при открытии — на <#ef5350ff>50%<> в течение <#ffb900ff>1 с<>. Союзники, бегущие вдоль пути вперёд, ускоряются на <#ffb900ff>35%<>. Сам Хилос на пути восстанавливает <#76df9cff>3%<> макс. ОЗ в секунду. Перезарядка <#ffb900ff>36 с<>."
+      },
+      "mlbb_helcurt": {
+        "name": "Хелкарт",
+        "attack": "Наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона. Изучив «Смертельные жала», получает одно жало за удар по любой цели, кроме построек.",
+        "passive": "<#5ad0e6ff>Тень Стикса<> — Вне поля зрения врагов Хелкарт начинает охоту и движется на <#ffb900ff>15%<> быстрее. Если он не наносит урон <#ffb900ff>3 с<>, то восстанавливает <#76df9cff>30% AD<> ОЗ в секунду. После обнаружения охота длится ещё <#ffb900ff>0,75 с<>. Скорость атаки и движения растёт на <#ffb900ff>50%<> на <#ffb900ff>4 с<>. Бонус к движению постепенно снижается. Если чемпион погибает в течение <#ffb900ff>3 с<> после удара Хелкарта, на месте гибели возникает туман, скрывающий Хелкарта до <#ffb900ff>2 с<>. Перезарядка <#ffb900ff>10 с<>.",
+        "skill": "<#5ad0e6ff>Скрытый ужас<> — Перемещается рывком, наносит врагам вокруг <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<> физического урона и замедляет их на <#ef5350ff>60%<> на <#ffb900ff>0,75 с<>. На охоте перезарядка ускоряется (<#ffb900ff>3×<>), а чемпионы испытывают страх <#ef5350ff>0,6 с<>.",
+        "skill2": "<#5ad0e6ff>Смертельные жала<> — Накапливает до <#ffb900ff>5<> жал. На охоте получает одно каждые <#ffb900ff>1,5 с<>. Выпускает все жала по прямой. Каждое пронзает врагов и наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% доп. физ. атаки<> физического урона. Миньоны и монстры получают <#ff9028ff>70%<> урона. Критические удары невозможны.",
+        "ult": "<#5ad0e6ff>Наступление ночи<> — Скорость движения растёт на <#ffb900ff>40%<> на <#ffb900ff>3 с<>. Хелкарт пытается скрыться. Маскировка спадает при атаке, применении навыка, получении урона от чемпиона или приближении к вражеской башне или чемпиону."
+      },
+      "mlbb_novaria": {
+        "name": "Новария",
+        "attack": "Выпускает звезду, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона. Дальность <#ffb900ff>62<>.",
+        "passive": "<#5ad0e6ff>Звёздный след<> — Сферы замедляют врагов рядом на <#ef5350ff>20%<>. Пока Новария держит сферу, четыре звезды показывают до <#ffb900ff>8<> уровней пройденного пути.",
+        "skill": "<#5ad0e6ff>Астральный метеор<> — Создаёт сферу на расстоянии до <#ffb900ff>72<>. За <#ffb900ff>2 с<> она <#ffb900ff>6<> раз наносит по <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<> магического урона и замедляет до <#ef5350ff>50%<>. Взрыв наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<> + <#a974ffff>4%<> от макс. здоровья цели в виде магического урона. Для целей, кроме чемпионов, бонус ограничен значением <#ffb900ff>60<>.",
+        "skill2": "<#5ad0e6ff>Астральный призыв<> — Притягивает сферу и проходит сквозь препятствия <#ffb900ff>2 с<>. Бонус скорости падает с <#ffb900ff>+80%<> до <#ffb900ff>+30%<>. Поймав сферу, в течение <#ffb900ff>5 с<> применяет «<#5ad0e6ff>Раскол звезды<>» на дальность до <#ffb900ff>132<>. Первый задетый чемпион и чемпионы рядом получают <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<> + <#a974ffff>5%<> от своего макс. здоровья в виде магического урона. Каждые <#ffb900ff>25<> ед. общего пути дают <#ffb900ff>15%<> к урону, максимум <#ffb900ff>120%<>.",
+        "ult": "<#5ad0e6ff>Астральное эхо<> — Волна летит на <#ffb900ff>145<> и замедляет чемпионов на <#ef5350ff>50%<> на <#ffb900ff>0,75 с<>. В течение <#ffb900ff>5 с<> «Раскол звезды» считает радиус цели увеличенным в <#ffb900ff>2,5<> раза. Прямого урона нет."
+      },
+      "mlbb_alice": {
+        "name": "Алиса",
+        "attack": "Наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Багровый пир<> — Два применения навыков с уроном за <#ffb900ff>4 с<> дают ауру на <#ffb900ff>4 с<> и <#ffb900ff>+8%<> к скорости. Раз в <#ffb900ff>0,5 с<> наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<> + <#a974ffff>0,5–1,6%<> макс. ОЗ цели магического урона и при попадании один раз восстанавливает <#76df9cff>9–20<> + <#76df9cff>3%<> доп. ОЗ. Попадание навыком по чемпиону обновляет ауру. По прочим целям предел <#ffb900ff>32–65<>, лечение вдвое слабее.",
+        "skill": "<#5ad0e6ff>Алый отблеск<> — Пронзающая сфера наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<> магического урона. Пока сфера летит, навык «<#5ad0e6ff>Алая тень<>» переносит Алису к ней даже при подготовке ультимейта.",
+        "skill2": "<#5ad0e6ff>Роковой вальс<> — Наносит вокруг себя <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<> магического урона и замедляет на <#ef5350ff>70%<> на <#ffb900ff>1 с<>. При активной ауре добавляет <#ffb900ff>3×<> урона импульса и один раз восстанавливает <#ffb900ff>3×<> его лечения.",
+        "ult": "<#5ad0e6ff>Трон погибели<> — На <#ffb900ff>1,5 с<> скорость ниже на <#ef5350ff>50%<>, входящий урон снижен на <#ffb900ff>50%<>, действует иммунитет к контролю. Доступен лишь навык «<#5ad0e6ff>Алая тень<>». При приземлении наносит <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<> + <#a974ffff>15%<> доп. ОЗ магического урона и обездвиживает на <#ffb900ff>1 с<>."
+      },
+      "mlbb_thamuz": {
+        "name": "Тамуз",
+        "attack": "Наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> физического урона.",
+        "passive": "<#5ad0e6ff>Владыка лавы<> — Удар косами с шансом <#ffb900ff>10–60%<> раскалывает землю. Неудача даёт <#ffb900ff>10<> п. п. Через <#ffb900ff>0,75 с<> участок наносит <#ffb900ff>23–67 + 30% AD<> чистого урона. Без кос скорость движения <#ffb900ff>+25%<>. После возврата первый удар косами за <#ffb900ff>3 с<> вызывает извержение и замедляет на <#ef5350ff>30%<> на <#ffb900ff>1 с<>.",
+        "skill": "<#5ad0e6ff>Раскалённые косы<> — Наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<> физического урона. Косы замедляют на <#ef5350ff>30%<> и наносят <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% доп, атаки<> физического урона каждые <#ffb900ff>0,5 с<> до <#ffb900ff>4<> раз. На обратном пути притягивают и наносят <#ff9028ff>50%<> начального урона.",
+        "skill2": "<#5ad0e6ff>Прыжок бездны<> — Прыгает, нанося <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% доп, атаки<> физического урона и замедляя на <#ef5350ff>25%<> на <#ffb900ff>2 с<>. Возвращает летящие вперёд или вращающиеся косы. Приземление и поимка этих кос один раз сбрасывают перезарядку броска.",
+        "ult": "<#5ad0e6ff>Пылающий ад<> — Наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<> физического урона. На <#ffb900ff>9 с<> даёт <#76df9cff>130–262 + min(75, 25% доп, ОЗ)<> макс. ОЗ и <#ffb900ff>+50%<> скорости атаки. Сразу восполняет прибавку и ярость. Каждые <#ffb900ff>0,5 с<> наносит <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% доп, атаки<> физического урона. Урон героям от атак и кос лечит на <#76df9cff>1,5%<> макс. ОЗ не чаще раза в <#ffb900ff>0,4 с<>. На монстрах эффект вдвое слабее."
       }
     },
     "skill_name": {
@@ -4406,6 +4994,48 @@
         "skill1": "Мощный удар левой",
         "skill2": "Джеб",
         "ult": "Нокаутирующий удар"
+      },
+      "mlbb_barats": {
+        "attack": "Базовая атака",
+        "passive": "Здоровяк",
+        "skill1": "Командная работа",
+        "skill2": "Ракетный «эксперт»",
+        "ult": "Приём Детоны"
+      },
+      "mlbb_hylos": {
+        "attack": "Базовая атака",
+        "passive": "Густая кровь",
+        "skill1": "Закон и порядок",
+        "skill2": "Кольцо наказания",
+        "ult": "Путь славы"
+      },
+      "mlbb_helcurt": {
+        "attack": "Базовая атака",
+        "passive": "Тень Стикса",
+        "skill1": "Скрытый ужас",
+        "skill2": "Смертельные жала",
+        "ult": "Наступление ночи"
+      },
+      "mlbb_novaria": {
+        "attack": "Базовая атака",
+        "passive": "Звёздный след",
+        "skill1": "Астральный метеор",
+        "skill2": "Астральный призыв",
+        "ult": "Астральное эхо"
+      },
+      "mlbb_alice": {
+        "attack": "Базовая атака",
+        "passive": "Багровый пир",
+        "skill1": "Алый отблеск",
+        "skill2": "Роковой вальс",
+        "ult": "Трон погибели"
+      },
+      "mlbb_thamuz": {
+        "attack": "Базовая атака",
+        "passive": "Владыка лавы",
+        "skill1": "Раскалённые косы",
+        "skill2": "Прыжок бездны",
+        "ult": "Пылающий ад"
       }
     }
   },
@@ -4762,6 +5392,54 @@
         "skill": "<#5ad0e6ff>Cú Đấm Trái<> — Đấm kẻ địch phía trước, gây <#ff9028ff>70 + 50% AD<> sát thương vật lý. Đánh trúng địch tạo lá chắn <#ff9028ff>75 + 45% AD<> trong <#ffb900ff>2,5 giây<>. Cú đấm cường hóa gây <#ff9028ff>105 + 80% AD<> và cho lá chắn bằng <#ffb900ff>140%<> lá chắn thường. Hai lá chắn cộng dồn. Hồi chiêu <#ffb900ff>7,5 giây<>.",
         "skill2": "<#5ad0e6ff>Cú Đấm Thẳng<> — Lướt tới và tung cú đấm thẳng, gây <#ff9028ff>75 + 85% AD<> sát thương vật lý một lần lên mỗi kẻ địch. Dừng khi chạm tướng địch, quái rừng hoặc địa hình đầu tiên. Cú đấm cường hóa gây <#ff9028ff>110 + 110% AD<>. Hồi chiêu <#ffb900ff>7 giây<>.",
         "ult": "<#5ad0e6ff>Đòn Hạ Gục<> — Lao lên thúc cùi chỏ, đẩy lùi địch và gây <#ff9028ff>45 + 35% AD<> sát thương vật lý. Cú đấm thứ hai gây <#ff9028ff>75 + 65% AD<> và làm chậm <#ffb900ff>40%<> trong <#ffb900ff>0,75 giây<>. Bản cường hóa thay cú đấm này bằng đòn móc, gây <#ff9028ff>95 + 80% AD<> và hất tung <#ffb900ff>0,4 giây<>. Sau đó Paquito lùi lại. Hồi chiêu <#ffb900ff>18 giây<>."
+      },
+      "mlbb_barats": {
+        "name": "Barats",
+        "attack": "Cắn mục tiêu gây <#ff9028ff>100% AD<>. Khi đủ <#ffb900ff>10<> cộng dồn, Giậm Chân gây <#ff9028ff>140% AD<> + <#76df9cff>3,5% máu tối đa<> lên địch xung quanh và làm chậm <#ffb900ff>40%<> trong <#ffb900ff>0,2 giây<>. Vẫn cắn công trình như thường.",
+        "passive": "<#5ad0e6ff>Khổng Lồ<> — Mỗi đơn vị địch mất máu do kỹ năng cho <#ffb900ff>1<> cộng dồn trong <#ffb900ff>12 giây<>, tối đa <#ffb900ff>10<>. Mỗi cộng dồn giúp Detona lớn hơn và tăng <#ffb900ff>4<>/<#ffb900ff>6<>/<#ffb900ff>8<>/<#ffb900ff>10<> Giáp và Kháng Phép ở cấp <#ffb900ff>1<>/<#ffb900ff>5<>/<#ffb900ff>8<>/<#ffb900ff>11<>. Khi đủ <#ffb900ff>10<>, nhận <#ffb900ff>20%<> kháng hiệu ứng. Giậm Chân trúng địch sẽ làm mới thời gian.",
+        "skill": "<#5ad0e6ff>Phối Hợp Ăn Ý<> — Phun dầu hình quạt gây <#ffb900ff>20<> + <#76df9cff>3% máu tối đa<>, sau đó đốt cháy gây <#ffb900ff>40<> + <#ff9028ff>70% AD<>. Quái rừng chịu một nửa sát thương lửa. Phạm vi tăng theo cộng dồn. Hồi chiêu <#ffb900ff>7 giây<>.",
+        "skill2": "<#5ad0e6ff>“Chuyên Gia” Tên Lửa<> — Hai tên lửa cùng đáp xuống gây tổng cộng <#ffb900ff>35<> + <#ff9028ff>35% AD<> và làm chậm <#ffb900ff>40%<> trong <#ffb900ff>1 giây<>. Sau <#ffb900ff>0,5 giây<>, luồng khí gây cùng lượng sát thương và đẩy địch về điểm phóng. Hồi chiêu <#ffb900ff>11 giây<>.",
+        "ult": "<#5ad0e6ff>Detona Tiếp Đón<> — Lao tới cắn tướng địch đầu tiên gây <#ffb900ff>40<> + <#ff9028ff>35% AD<> + <#76df9cff>1% máu tối đa<>. Nuốt mục tiêu trong <#ffb900ff>1,2 giây<> và nhận đủ cộng dồn. Nếu mục tiêu bị nhả trúng tường hoặc một tướng địch khác, gây <#ffb900ff>65<> + <#ff9028ff>55% AD<> + <#76df9cff>3% máu tối đa<> quanh điểm va chạm và choáng <#ffb900ff>1 giây<>. Hồi chiêu <#ffb900ff>26 giây<>, giảm một nửa nếu trượt."
+      },
+      "mlbb_hylos": {
+        "name": "Hylos",
+        "attack": "Dùng trượng đánh kẻ địch, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Huyết Thống<> — Cứ thêm <#76df9cff>50<> máu tối đa, mỗi nhịp của vòng tiêu hao ít đi <#76df9cff>1<> máu, giảm tối đa <#76df9cff>50%<> chi phí gốc.",
+        "skill": "<#5ad0e6ff>Luật Lệ Và Trật Tự<> — Tăng <#ffb900ff>50%<> tốc chạy rồi giảm dần trong <#ffb900ff>3 giây<>. Đòn đánh thường tiếp theo lên mục tiêu không phải công trình chuyển thành <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–217 + 70% AP<> sát thương phép, đẩy lùi và làm choáng kẻ địch không miễn khống chế trong <#ef5350ff>0,8 giây<>. Hồi chiêu <#ffb900ff>9 giây<>.",
+        "skill2": "<#5ad0e6ff>Vòng Trừng Phạt<> — Gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>30–52 + 20% AP<> sát thương phép lên kẻ địch xung quanh ngay khi bật và mỗi giây sau đó. Mỗi lần trúng giảm <#ef5350ff>3%<> tốc chạy, giảm <#ef5350ff>4%<> tốc đánh và tăng <#a974ffff>5%<> sát thương của các nhịp sau trong <#ffb900ff>2,5 giây<>, tối đa <#ffb900ff>8<> cộng dồn. Mỗi nhịp đánh trúng tốn <#76df9cff>10–21<> máu trước khi giảm phí. Vòng tự tắt trước khi tiêu hao khiến máu xuống dưới <#76df9cff>25%<>. Thời gian giữa hai lần bật tắt là <#ffb900ff>1 giây<>.",
+        "ult": "<#5ad0e6ff>Con Đường Vinh Quang<> — Mở đường trong <#ffb900ff>6 giây<>. Tướng địch trên đường bị làm chậm <#ef5350ff>20%<>. Kẻ địch trúng chiêu khi mở đường bị làm chậm <#ef5350ff>50%<> trong <#ffb900ff>1 giây<> đầu. Đồng đội đi theo hướng mở đường được tăng <#ffb900ff>35%<> tốc chạy. Hylos hồi <#76df9cff>3%<> máu tối đa mỗi giây khi đứng trên đường. Hồi chiêu <#ffb900ff>36 giây<>."
+      },
+      "mlbb_helcurt": {
+        "name": "Helcurt",
+        "attack": "Cào mục tiêu, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý. Sau khi học Độc Châm, mỗi đòn đánh trúng đơn vị ngoài công trình cho một gai độc.",
+        "passive": "<#5ad0e6ff>Bóng Đêm Styx<> — Khi khuất tầm nhìn địch, Helcurt vào trạng thái Rình Rập và tăng <#ffb900ff>15%<> tốc chạy. Sau <#ffb900ff>3 giây<> không gây sát thương, hắn hồi <#76df9cff>30% AD<> máu mỗi giây. Khi bị phát hiện, Rình Rập kéo dài thêm <#ffb900ff>0,75 giây<>. Hắn tăng <#ffb900ff>50%<> tốc đánh và tốc chạy trong <#ffb900ff>4 giây<>. Tốc chạy cộng thêm giảm dần. Tướng địch chết trong vòng <#ffb900ff>3 giây<> sau khi nhận sát thương từ hắn để lại sương mù giúp hắn ẩn thân bên trong tối đa <#ffb900ff>2 giây<>. Hồi chiêu <#ffb900ff>10 giây<>.",
+        "skill": "<#5ad0e6ff>Nỗi Kinh Hoàng<> — Dịch chuyển và chém kẻ địch xung quanh, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>60–115 + 70% AD<> sát thương vật lý và làm chậm <#ef5350ff>60%<> trong <#ffb900ff>0,75 giây<>. Khi Rình Rập, chiêu hồi nhanh hơn (<#ffb900ff>3×<>) và gây hoảng sợ cho tướng địch trong <#ef5350ff>0,6 giây<>.",
+        "skill2": "<#5ad0e6ff>Độc Châm<> — Tích tối đa <#ffb900ff>5<> gai độc. Khi Rình Rập, nhận một gai mỗi <#ffb900ff>1,5 giây<>. Phóng tất cả gai theo đường thẳng. Mỗi gai xuyên qua kẻ địch, gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>64–130 + 50% công vật lý cộng thêm<> sát thương vật lý. Lính và quái nhận <#ff9028ff>70%<> sát thương. Không thể chí mạng.",
+        "ult": "<#5ad0e6ff>Màn Đêm Buông Xuống<> — Tăng <#ffb900ff>40%<> tốc chạy trong <#ffb900ff>3 giây<> và tìm cách ẩn thân khi áp sát. Hắn hiện hình khi đánh, dùng chiêu, nhận sát thương từ tướng địch hoặc đến gần tướng hay trụ địch."
+      },
+      "mlbb_novaria": {
+        "name": "Novaria",
+        "attack": "Bắn một ngôi sao gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý. Tầm đánh <#ffb900ff>62<>.",
+        "passive": "<#5ad0e6ff>Vệt Sao<> — Quả cầu làm chậm kẻ địch gần đó <#ef5350ff>20%<>. Khi giữ cầu, bốn ngôi sao hiển thị tối đa <#ffb900ff>8<> bậc quãng đường.",
+        "skill": "<#5ad0e6ff>Thiên Thạch Tinh Tú<> — Đặt quả cầu trong tầm <#ffb900ff>72<>, gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>8–19 + 12% AP<> sát thương phép mỗi lần, tổng cộng <#ffb900ff>6<> lần trong <#ffb900ff>2 giây<>, làm chậm tối đa <#ef5350ff>50%<>. Cầu phát nổ gây sát thương phép bằng <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–85 + 45% AP<> + <#a974ffff>4%<> máu tối đa của mục tiêu. Phần sát thương theo máu tối đa là <#ffb900ff>60<> với mục tiêu không phải tướng.",
+        "skill2": "<#5ad0e6ff>Triệu Hồi Tinh Tú<> — Kéo cầu về và xuyên địa hình trong <#ffb900ff>2 giây<>. Tốc chạy cộng thêm giảm từ <#ffb900ff>+80%<> xuống <#ffb900ff>+30%<>. Trong <#ffb900ff>5 giây<> sau khi bắt cầu, tung <#5ad0e6ff>Phá Tinh<> với tầm <#ffb900ff>132<>. Tướng đầu tiên trúng chiêu và các tướng gần đó chịu sát thương phép bằng <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>62–106 + 55% AP<> + <#a974ffff>5%<> máu tối đa của từng mục tiêu. Mỗi <#ffb900ff>25<> đơn vị cầu đi cả hai chiều tăng <#ffb900ff>15%<> sát thương, tối đa <#ffb900ff>120%<>.",
+        "ult": "<#5ad0e6ff>Dư Âm Tinh Tú<> — Sóng đi <#ffb900ff>145<> đơn vị, làm chậm tướng địch <#ef5350ff>50%<> trong <#ffb900ff>0,75 giây<>. Trong <#ffb900ff>5 giây<>, bán kính trúng Phá Tinh của mục tiêu tăng lên <#ffb900ff>2,5<> lần. Không gây sát thương trực tiếp."
+      },
+      "mlbb_alice": {
+        "name": "Alice",
+        "attack": "Gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Huyết Yến<> — Hai lần dùng chiêu gây sát thương trong <#ffb900ff>4 giây<> tạo hào quang trong <#ffb900ff>4 giây<> và tăng <#ffb900ff>+8%<> tốc chạy. Mỗi <#ffb900ff>0,5 giây<>, gây sát thương phép bằng <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>10–21 + 18% AP<> + <#a974ffff>0,5–1,6%<> máu tối đa của mục tiêu. Nếu trúng, hồi một lần <#76df9cff>9–20<> + <#76df9cff>3%<> máu cộng thêm. Chiêu trúng tướng làm mới thời gian. Với mục tiêu khác, sát thương tối đa <#ffb900ff>32–65<>, hồi máu giảm một nửa.",
+        "skill": "<#5ad0e6ff>Huyết Quang<> — Phóng quả cầu xuyên địch gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>52–96 + 45% AP<> sát thương phép. Dùng <#5ad0e6ff>Huyết Ảnh<> trước khi cầu biến mất để dịch chuyển đến đó, kể cả khi đang tụ chiêu cuối.",
+        "skill2": "<#5ad0e6ff>Vũ Điệu Diệt Vong<> — Gây <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>82–170 + 65% AP<> sát thương phép xung quanh và làm chậm <#ef5350ff>70%<> trong <#ffb900ff>1 giây<>. Nếu hào quang đã kích hoạt, gây thêm <#ffb900ff>3 lần<> sát thương một nhịp và hồi một lần bằng <#ffb900ff>3 lần<> lượng máu của một nhịp.",
+        "ult": "<#5ad0e6ff>Ngai Vàng Hủy Diệt<> — Trong <#ffb900ff>1,5 giây<>, giảm <#ef5350ff>50%<> tốc chạy, giảm <#ffb900ff>50%<> sát thương nhận vào và miễn khống chế. Chỉ dùng được <#5ad0e6ff>Huyết Ảnh<>. Khi đáp xuống, gây sát thương phép bằng <i#asset/base/ui/banpick/champion_stat_icon:ap_0><#a974ffff>140–294 + 110% AP<> + <#a974ffff>15%<> máu cộng thêm và trói chân trong <#ffb900ff>1 giây<>."
+      },
+      "mlbb_thamuz": {
+        "name": "Thamuz",
+        "attack": "Gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>100% AD<> sát thương vật lý.",
+        "passive": "<#5ad0e6ff>Chúa tể dung nham<> — Đánh khi cầm hái có <#ffb900ff>10–60%<> cơ hội làm nứt đất. Mỗi lần không kích hoạt tăng <#ffb900ff>10<> điểm phần trăm. Sau <#ffb900ff>0,75 giây<>, vị trí đó gây <#ffb900ff>23–67 + 30% AD<> sát thương chuẩn. Khi mất hái, tốc chạy <#ffb900ff>+25%<>. Sau khi thu hái, đòn cầm hái kế trong <#ffb900ff>3 giây<> chắc chắn gây phun trào và làm chậm <#ef5350ff>30%<> trong <#ffb900ff>1 giây<>.",
+        "skill": "<#5ad0e6ff>Lưỡi hái nóng chảy<> — Gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>34–67 + 45% AD<> sát thương vật lý. Hái làm chậm <#ef5350ff>30%<> và gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>9–20 + 15% công vật lý cộng thêm<> sát thương vật lý mỗi <#ffb900ff>0,5 giây<>, tối đa <#ffb900ff>4<> lần. Khi về, hái kéo địch và gây <#ff9028ff>50%<> sát thương ban đầu.",
+        "skill2": "<#5ad0e6ff>Giẫm nát vực sâu<> — Nhảy tới gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>66–121 + 55% công vật lý cộng thêm<> sát thương vật lý và làm chậm <#ef5350ff>25%<> trong <#ffb900ff>2 giây<>. Gọi hái đang bay đi hoặc đang xoay trở về. Khi đã đáp đất và bắt lại đúng cặp hái, hồi ngay chiêu ném một lần.",
+        "ult": "<#5ad0e6ff>Địa ngục rực lửa<> — Gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>82–159 + 50% AD<> sát thương vật lý. Trong <#ffb900ff>9 giây<>, tăng <#76df9cff>130–262 + min(75, 25% máu cộng thêm)<> máu tối đa và <#ffb900ff>+50%<> tốc đánh. Hồi ngay lượng máu tăng thêm và đầy nộ. Gây <i#asset/base/ui/banpick/champion_stat_icon:ad_0><#ff9028ff>10–21 + 10% công vật lý cộng thêm<> sát thương vật lý mỗi <#ffb900ff>0,5 giây<>. Đánh thường hoặc hái gây sát thương lên tướng hồi <#76df9cff>1,5%<> máu tối đa, tối đa một lần mỗi <#ffb900ff>0,4 giây<>. Giảm nửa khi đánh quái rừng."
       }
     },
     "skill_name": {
@@ -5036,6 +5714,48 @@
         "skill1": "Cú Đấm Trái",
         "skill2": "Cú Đấm Thẳng",
         "ult": "Đòn Hạ Gục"
+      },
+      "mlbb_barats": {
+        "attack": "Đánh thường",
+        "passive": "Khổng Lồ",
+        "skill1": "Phối Hợp Ăn Ý",
+        "skill2": "“Chuyên Gia” Tên Lửa",
+        "ult": "Detona Tiếp Đón"
+      },
+      "mlbb_hylos": {
+        "attack": "Đánh thường",
+        "passive": "Huyết Thống",
+        "skill1": "Luật Lệ Và Trật Tự",
+        "skill2": "Vòng Trừng Phạt",
+        "ult": "Con Đường Vinh Quang"
+      },
+      "mlbb_helcurt": {
+        "attack": "Đánh thường",
+        "passive": "Bóng Đêm Styx",
+        "skill1": "Nỗi Kinh Hoàng",
+        "skill2": "Độc Châm",
+        "ult": "Màn Đêm Buông Xuống"
+      },
+      "mlbb_novaria": {
+        "attack": "Đánh thường",
+        "passive": "Vệt Sao",
+        "skill1": "Thiên Thạch Tinh Tú",
+        "skill2": "Triệu Hồi Tinh Tú",
+        "ult": "Dư Âm Tinh Tú"
+      },
+      "mlbb_alice": {
+        "attack": "Đánh thường",
+        "passive": "Huyết Yến",
+        "skill1": "Huyết Quang",
+        "skill2": "Vũ Điệu Diệt Vong",
+        "ult": "Ngai Vàng Hủy Diệt"
+      },
+      "mlbb_thamuz": {
+        "attack": "Đánh thường",
+        "passive": "Chúa tể dung nham",
+        "skill1": "Lưỡi hái nóng chảy",
+        "skill2": "Giẫm nát vực sâu",
+        "ult": "Địa ngục rực lửa"
       }
     }
   }

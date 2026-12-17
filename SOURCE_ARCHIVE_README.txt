@@ -1,7 +1,7 @@
-MLBB Heroes v3.10.0 — Paquito
-Teamfight Manager 2 0.8.0 · 44 heroes · mod 1.1.247
+MLBB Heroes v3.11.0
+Teamfight Manager 2 0.8.0 · 50 heroes · mod 1.1.255
 
-The Windows download is mlbb_heroes_tfm2_v3.10.0.zip.
+The Windows download is mlbb_heroes_tfm2_v3.11.0.zip.
 Both GitHub source archives contain the editable mod, art and stable ABI 13 SDK.
 
 From the extracted repository root, run
@@ -10,4 +10,4 @@ From the extracted repository root, run
 To rebuild on Windows with Rust and the MSVC build tools, run these commands in PowerShell
     .\sdk\candidate\build.ps1
     Copy-Item .\sdk\candidate\mlbb_heroes.dll .\mlbb_heroes.dll -Force
-    python tools/build_release_zip.py --library mlbb_heroes.dll mlbb_heroes_tfm2_v3.10.0.zip
+    python tools/build_release_zip.py --library mlbb_heroes.dll mlbb_heroes_tfm2_v3.11.0.zip

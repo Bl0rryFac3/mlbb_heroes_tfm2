@@ -47,7 +47,7 @@ EXCLUDED_SUFFIXES = {".pyc"}
 EXCLUDED_NAMES = {"mlbb_heroes.log"}
 OPTIONAL_ARCHIVE_DIRS = {"docs", "patches", "reports", "sfx", "src"}
 
-EXPECTED_CHAMPIONS = 44
+EXPECTED_CHAMPIONS = 50
 
 
 def collect() -> list[Path]:

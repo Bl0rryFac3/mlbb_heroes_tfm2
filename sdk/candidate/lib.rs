@@ -17,6 +17,12 @@ mod moskov;
 mod harley;
 mod hayabusa;
 mod paquito;
+mod barats;
+mod hylos;
+mod helcurt;
+mod novaria;
+mod alice;
+mod thamuz;
 mod nolan;
 mod roger;
 mod minotaur;
@@ -1070,7 +1076,7 @@ impl StableEffectType for SteelCable {
         }
         let key = entity_key(sim, caster_id);
         let flight = fanny_flight::read(key);
-        let grid = fanny_flight::grid(sim, flight.as_ref(), &all);
+        let grid = fanny_flight::cable_grid(sim, flight.as_ref(), &all);
         use fanny_flight::CableAim;
         let prior = flight.as_ref().and_then(fanny_flight::Flight::target);
         let traveling = flight.as_ref().and_then(fanny_flight::Flight::travel_goal).is_some();
@@ -1117,6 +1123,13 @@ impl StableEffectType for SteelCable {
                 sim_head(sim, caster_id), caster.hp, caster.max_hp, caster.pos.0, caster.pos.1,
                 goal.0, goal.1, enemy.id, distance(caster.pos, enemy.pos)));
         }
+        // Spend the cue only on a committed hook. Rejected stock attempts
+        // must not play the launch voice or steal the next real cast's lock.
+        const CUE_LOCK: &str = "mlbb_fanny_voice_cable_lock";
+        if !has_named_buff(sim, caster_id, CUE_LOCK) {
+            audio::play_voice(sim, caster_id, "mlbb_fanny_voice_skill2");
+            sim.add_buff(caster_id, &BuffV1::timed(CUE_LOCK, 180));
+        }
         let remaining_charges = caster.stack - 1;
         set_cable_charges(sim, caster_id, remaining_charges);
         sim.entity_remove_buff(caster_id, CABLE_CHAIN);
@@ -1140,6 +1153,11 @@ impl StableEffectType for SteelCable {
     }
 
     fn expected_damage(&self, caster_stat: &StatV1) -> (usize, usize) {
+        // Empty actions cannot trigger the contact spin. Keep the charged
+        // evaluation, speed and movement estimates unchanged.
+        if caster_stat.stack == 0 {
+            return (0, 0);
+        }
         (
             FLIGHT_TORNADO_FLAT + caster_stat.attack * FLIGHT_TORNADO_AD / 100,
             0,
@@ -1444,6 +1462,53 @@ fn stock_move_goal(base: InputV1) -> Option<(f64, f64)> {
     (base.kind == InputKindV1::Move.code()).then_some((base.x as f64, base.y as f64))
 }
 
+// The host sees the six-tick action cooldown, not the mod's charge bank.
+// Intercept only impossible empty-bank requests. Never veto a charged
+// positional order based on a preview, or manufacture Move(here).
+fn empty_cable_alternative(ctx: &mut StableAiContext<'_>, order: InputV1) -> Option<InputV1> {
+    let player = ctx.player_id();
+    {
+        let sim = ctx.sim()?;
+        let e = sim.get_player(player)?.champion()?;
+        if !e.is_alive() || e.stat().stack != 0 || order.target.kind != InputTargetKindV1::Pos.code() {
+            return None;
+        }
+    }
+    let retreat_order = ctx.run_away_input() == Some(order);
+    let walk = ctx.run_away_without_skill_input().filter(|w| ctx.is_valid_input(w));
+    let goal = (order.target.x as f64, order.target.y as f64);
+    let alternative = {
+        let sim = ctx.sim()?;
+        let e = sim.get_player(player)?.champion()?;
+        let all = units(&sim);
+        let caster = all.iter().find(|a| a.id == e.id())?;
+        let here = caster.pos;
+        let exit = fanny_flight::read(entity_key_ro(&sim, e.id())).and_then(|f| f.escape_goal());
+        let threatened = retreat_threat(&sim, &all, caster);
+        if let Some(step) = walk.and_then(stock_move_goal) {
+            if distance(here, step) > 1.0 && ((retreat_order && retreat_destination(here, step, goal).is_some())
+                || exit.is_some_and(|p| retreat_destination(here, step, p).is_some())
+                || threatened.is_some_and(|u| distance(step, u.pos) > distance(here, u.pos))) {
+                return walk;
+            }
+        }
+        if exit.is_some() || threatened.is_some() {
+            return None;
+        }
+        let victim = cable_goal_target(&all, caster, goal, None, |t| is_unit_visible(&sim, caster.team, t))?;
+        let range = distance(here, victim.pos);
+        if range <= 24_000.0 && e.cooldown(SkillSlotV1::Attack).is_some_and(|cd| cd.remaining == 0) {
+            InputV1::action(InputKindV1::Attack, InputTargetV1::target(victim.id))
+        } else if range > 24_000.0 && range <= CABLE_RANGE
+            && !is_unsafe_tower_route(&all, caster, victim.pos, 0.) {
+            InputV1::move_to(world_u64(victim.pos.0), world_u64(victim.pos.1))
+        } else {
+            return None;
+        }
+    };
+    ctx.is_valid_input(&alternative).then_some(alternative)
+}
+
 impl StablePlayerAi for FannyCableAi {
     fn clone_box(&self) -> Box<dyn StablePlayerAi> {
         Box::new(self.clone())
@@ -1467,6 +1532,9 @@ impl StablePlayerAi for FannyCableAi {
         base_input: Option<InputV1>,
     ) -> Option<InputV1> {
         use fanny_flight::CableAim;
+        if let Some(order) = base_input.filter(|a| a.kind == InputKindV1::Skill2.code()) {
+            return empty_cable_alternative(ctx, order);
+        }
         let stock_goal = match base_input {
             Some(input) => Some(stock_move_goal(input)?),
             None => None,
@@ -1522,7 +1590,7 @@ impl StablePlayerAi for FannyCableAi {
             if distance(caster.pos, goal) > SKILL2_RANGE {
                 return None;
             }
-            let grid = fanny_flight::grid(&sim, flight.as_ref(), &all);
+            let grid = fanny_flight::cable_grid(&sim, flight.as_ref(), &all);
             if let Some((_, threat)) = escape {
                 fanny_flight::escape_anchor(&grid, flight.as_ref(), &all, caster, goal, threat, sim.tick(), entity.stat().move_speed, 1)?;
             } else {
@@ -1895,6 +1963,12 @@ fn init(host: &StableHost) -> StableMod {
     harley::register(&mut module);
     hayabusa::register(&mut module);
     paquito::register(&mut module);
+    barats::register(&mut module);
+    hylos::register(&mut module);
+    helcurt::register(&mut module);
+    novaria::register(&mut module);
+    alice::register(&mut module);
+    thamuz::register(&mut module);
     nolan::register(&mut module);
     roger::register(&mut module);
     nana::register(&mut module);
@@ -2226,6 +2300,55 @@ mod fanny_reference_regression {
     }
 
     #[test]
+    fn empty_cable_preserves_an_exit_and_never_brakes_at_own_feet() {
+        let mut h = Host::new();
+        h.actors[0].stack = 0;
+        let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(700_000, 64_000));
+        assert_eq!(h.ai(Some(stock)), h.retreat_walk);
+        let own = InputV1::move_to(310_000, 64_000);
+        h.retreat_walk = Some(own);
+        assert_ne!(h.ai(Some(stock)), Some(own));
+        assert_eq!(h.ai(Some(InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(310_000, 64_000)))), None);
+        h.actors[0].stack = 1;
+        assert_eq!(h.ai(Some(stock)), None, "first restored charge immediately belongs to the game");
+    }
+
+    #[test]
+    fn empty_stock_cable_uses_only_the_intended_visible_enemy() {
+        let mut h = Host::new();
+        h.actors[0].stack = 0;
+        h.actors[0].hp = 750;
+        h.actors[2].pos = (330_000., 64_000.);
+        let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(330_000, 64_000));
+        assert_eq!(h.ai(Some(stock)), Some(InputV1::action(InputKindV1::Attack, InputTargetV1::target(3))));
+        h.hidden = true;
+        assert_eq!(h.ai(Some(stock)), None);
+    }
+
+    #[test]
+    fn host_clipping_a_latched_pull_ends_the_chain_at_the_real_body() {
+        let mut h = Host::new();
+        h.actors[0].hp = 750;
+        h.cast_cable(InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(780_000, 64_000)));
+        for t in 2..24 {
+            h.now = t;
+            let Some((from, to)) = h.advance() else { panic!("missing test flight"); };
+            if distance(from, to) < 4_000.0 { continue; }
+            // Repeat the 0.8 host correction: almost the entire last step was rejected.
+            h.actors[0].pos = from;
+            let charges = h.actors[0].stack;
+            h.now += 1;
+            assert!(h.advance().is_none(), "must not retry the same clipped step");
+            assert!(h.flight().is_none());
+            assert_eq!(h.actors[0].pos, from);
+            assert_eq!(h.actors[0].stack, charges);
+            assert!(!h.sim(|s| has_named_buff(s,1,FLYING)));
+            return;
+        }
+        panic!("test needs a latch");
+    }
+
+    #[test]
     fn stock_cable_is_not_replaced_by_a_stationary_move_when_a_preview_rejects_it() {
         let mut h = Host::new();
         let stock = InputV1::action(InputKindV1::Skill2, InputTargetV1::pos(330_000, 64_000));
@@ -2243,6 +2366,14 @@ mod fanny_reference_regression {
     }
 
     #[test]
+    fn empty_bank_does_not_advertise_tornado_damage_to_stock_ai() {
+        let mut s = StatV1 { stack: 0, attack: 200, ..StatV1::default() };
+        assert_eq!(SteelCable.expected_damage(&s), (0, 0));
+        s.stack = 1;
+        assert_eq!(SteelCable.expected_damage(&s), (218, 0));
+    }
+
+    #[test]
     fn steel_cable_exports_v310_combat_evaluation_metadata() {
         // Exercise the same native-effect ABI the host queries. Other AI
         // tests begin after the stock action was chosen, so they cannot catch
@@ -2254,7 +2385,7 @@ mod fanny_reference_regression {
             let effect = (*(*export).native_effects_ptr).effect;
             let table = &*effect.vtable;
             let damage = [40, 200].map(|attack| {
-                let stat = StatV1 { attack, ..StatV1::default() };
+                let stat = StatV1 { attack, stack: 1, ..StatV1::default() };
                 let (mut ad, mut ap) = (usize::MAX, usize::MAX);
                 table.expected_damage.unwrap()(effect.userdata, &stat, &mut ad, &mut ap);
                 (ad, ap)

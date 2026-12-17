@@ -1,0 +1,48 @@
+en|Novaria|Basic Attack|Star Trail|Astral Meteor|Astral Recall|Astral Echo
+Fires a star for {ad} physical damage. Range {basic}.
+Astral Spheres slow nearby enemies by {slow}. Four stars show up to {tiers} distance tiers while holding a sphere.
+Places a sphere within {meteor}. It deals {pulse} magic damage {six} times over {two} and slows by up to {maxslow}. It explodes for {boom} + {four} of the target’s max HP as magic damage. The HP bonus caps at {cap} against non-champions.
+Draws a sphere. For {two}, crosses terrain with {fast} movement speed fading to {end}. Within {hold} of catching it, casts {recast} up to {range}. The first champion hit and nearby champions take {shot} + {five} of their max HP as magic damage. Each {step} traveled in both directions adds {gain}, up to {limit}.
+Sends a wave up to {wave}. It slows champions by {maxslow} for {brief}. For {hold}, Star Shatter counts each marked champion’s radius as {mult} its usual size. No direct damage.
+fr|Novaria|Attaque de base|Sillage stellaire|Météore astral|Rappel astral|Écho astral
+Lance une étoile qui inflige {ad} de dégâts physiques. Portée {basic}.
+Les sphères astrales ralentissent les ennemis proches de {slow}. Quatre étoiles indiquent les {tiers} paliers de distance de la sphère tenue.
+Place à portée {meteor} une sphère qui inflige {six} fois {pulse} de dégâts magiques en {two} et ralentit de {maxslow} au maximum. L’explosion inflige {boom} + {four} des PV max de la cible en dégâts magiques. Bonus de PV limité à {cap} contre les non-champions.
+Attire une sphère et traverse les obstacles pendant {two}. Le bonus de vitesse passe de {fast} à {end}. Après réception, dispose de {hold} pour lancer {recast} à portée {range}. Le premier champion touché et ses voisins subissent {shot} + {five} de leurs PV max en dégâts magiques. Bonus de {gain} par tranche de {step} parcourue au total, jusqu’à {limit}.
+L’onde parcourt {wave} et ralentit les champions de {maxslow} pendant {brief}. Pendant {hold}, Fracas stellaire utilise un rayon de collision multiplié par {mult} contre eux. Aucun dégât direct.
+ja|ノヴァリア|通常攻撃|星の軌跡|アストラルメテオ|アストラルリコール|アストラルエコー
+星を放ち、{ad}の物理ダメージを与える。射程{basic}。
+星の球が付近の敵を{slow}減速させる。球を保持中は4つの星が飛距離を最大{tiers}段階で示す。
+射程{meteor}内に球を設置。{two}間に{six}回、{pulse}の魔法ダメージを与え、最大{maxslow}減速させる。爆発時に{boom}＋対象の最大HPの{four}の魔法ダメージを与える。チャンピオン以外にはHP分の上限が{cap}。
+球を引き寄せ、{two}間地形を通り抜ける。移動速度ボーナスは{fast}から{end}に減衰。受け取ってから{hold}以内に射程{range}の{recast}を放つ。最初に当たった敵チャンピオンと周囲の敵チャンピオンに{shot}＋対象の最大HPの{five}の魔法ダメージ。往復距離{step}ごとに{gain}、最大{limit}増加。
+射程{wave}の波が敵チャンピオンを{brief}間{maxslow}減速させる。{hold}間、スターブレイクに対する当たり判定の半径が{mult}になる。直接ダメージなし。
+ko|노바리아|기본 공격|별의 궤적|별의 유성|별의 귀환|별의 메아리
+별을 발사해 {ad}의 물리 피해를 줍니다. 사거리 {basic}.
+별의 구체가 주변 적을 {slow} 둔화시킵니다. 구체를 들고 있으면 별 4개가 이동 거리를 최대 {tiers}단계로 표시합니다.
+사거리 {meteor} 안에 구체를 소환합니다. {two} 동안 {six}회에 걸쳐 매번 {pulse}의 마법 피해를 주고 최대 {maxslow} 둔화시킵니다. 폭발 시 {boom} + 대상 최대 체력의 {four}만큼 마법 피해를 줍니다. 챔피언 외 대상에게는 체력 비례 피해가 {cap}로 제한됩니다.
+구체를 끌어당기고 {two} 동안 지형을 통과합니다. 추가 이동 속도는 {fast}에서 {end}로 감소합니다. 구체를 받은 후 {hold} 안에 사거리 {range}의 {recast}을 발사합니다. 처음 맞은 적 챔피언과 주변 적 챔피언에게 {shot} + 대상 최대 체력의 {five}만큼 마법 피해를 줍니다. 왕복 거리 {step}마다 피해가 {gain}씩 최대 {limit} 증가합니다.
+사거리 {wave}의 파동으로 적 챔피언을 {brief} 동안 {maxslow} 둔화시킵니다. {hold} 동안 별의 파열에 대한 피격 반경이 {mult}로 늘어납니다. 직접 피해는 없습니다.
+ru|Новария|Базовая атака|Звёздный след|Астральный метеор|Астральный призыв|Астральное эхо
+Выпускает звезду, нанося {ad} физического урона. Дальность {basic}.
+Сферы замедляют врагов рядом на {slow}. Пока Новария держит сферу, четыре звезды показывают до {tiers} уровней пройденного пути.
+Создаёт сферу на расстоянии до {meteor}. За {two} она {six} раз наносит по {pulse} магического урона и замедляет до {maxslow}. Взрыв наносит {boom} + {four} от макс. здоровья цели в виде магического урона. Для целей, кроме чемпионов, бонус ограничен значением {cap}.
+Притягивает сферу и проходит сквозь препятствия {two}. Бонус скорости падает с {fast} до {end}. Поймав сферу, в течение {hold} применяет «{recast}» на дальность до {range}. Первый задетый чемпион и чемпионы рядом получают {shot} + {five} от своего макс. здоровья в виде магического урона. Каждые {step} ед. общего пути дают {gain} к урону, максимум {limit}.
+Волна летит на {wave} и замедляет чемпионов на {maxslow} на {brief}. В течение {hold} «Раскол звезды» считает радиус цели увеличенным в {mult} раза. Прямого урона нет.
+vi|Novaria|Đánh thường|Vệt Sao|Thiên Thạch Tinh Tú|Triệu Hồi Tinh Tú|Dư Âm Tinh Tú
+Bắn một ngôi sao gây {ad} sát thương vật lý. Tầm đánh {basic}.
+Quả cầu làm chậm kẻ địch gần đó {slow}. Khi giữ cầu, bốn ngôi sao hiển thị tối đa {tiers} bậc quãng đường.
+Đặt quả cầu trong tầm {meteor}, gây {pulse} sát thương phép mỗi lần, tổng cộng {six} lần trong {two}, làm chậm tối đa {maxslow}. Cầu phát nổ gây sát thương phép bằng {boom} + {four} máu tối đa của mục tiêu. Phần sát thương theo máu tối đa là {cap} với mục tiêu không phải tướng.
+Kéo cầu về và xuyên địa hình trong {two}. Tốc chạy cộng thêm giảm từ {fast} xuống {end}. Trong {hold} sau khi bắt cầu, tung {recast} với tầm {range}. Tướng đầu tiên trúng chiêu và các tướng gần đó chịu sát thương phép bằng {shot} + {five} máu tối đa của từng mục tiêu. Mỗi {step} đơn vị cầu đi cả hai chiều tăng {gain} sát thương, tối đa {limit}.
+Sóng đi {wave} đơn vị, làm chậm tướng địch {maxslow} trong {brief}. Trong {hold}, bán kính trúng Phá Tinh của mục tiêu tăng lên {mult} lần. Không gây sát thương trực tiếp.
+zh-hans|诺瓦莉亚|普通攻击|星之轨迹|星陨|星辰召回|星之回响
+发射星弹，造成{ad}物理伤害。射程{basic}。
+星球使附近敌人减速{slow}。持球时，四颗星显示飞行距离，最多{tiers}层。
+在{meteor}范围内放置星球，{two}内造成{six}次{pulse}魔法伤害，最多减速{maxslow}。爆炸造成{boom}加目标最大生命值{four}的魔法伤害。对非英雄目标，生命值加成伤害上限为{cap}。
+召回星球，{two}内可穿越地形，移速加成从{fast}衰减至{end}。接球后{hold}内可施放{recast}，射程{range}。首个命中的敌方英雄及附近敌方英雄受到{shot}加各自最大生命值{five}的魔法伤害。往返总距离每达{step}，伤害增加{gain}，最多增加{limit}。
+发射射程{wave}的星波，使敌方英雄减速{maxslow}，持续{brief}。接下来{hold}内，碎星对标记目标的命中判定半径变为原来的{mult}倍。不直接造成伤害。
+zh-hant|諾瓦莉亞|普通攻擊|星之軌跡|星隕|星辰召回|星之迴響
+發射星彈，造成{ad}物理傷害。射程{basic}。
+星球使附近敵人緩速{slow}。持球時，四顆星顯示飛行距離，最多{tiers}層。
+在{meteor}範圍內放置星球，{two}內造成{six}次{pulse}魔法傷害，最多緩速{maxslow}。爆炸造成{boom}加目標最大生命值{four}的魔法傷害。對非英雄目標，生命值加成傷害上限為{cap}。
+召回星球，{two}內可穿越地形，跑速加成從{fast}衰減至{end}。接球後{hold}內可施放{recast}，射程{range}。首個命中的敵方英雄及附近敵方英雄受到{shot}加各自最大生命值{five}的魔法傷害。往返總距離每達{step}，傷害增加{gain}，最多增加{limit}。
+發射射程{wave}的星波，使敵方英雄緩速{maxslow}，持續{brief}。接下來{hold}內，碎星對標記目標的命中判定半徑變為原本的{mult}倍。不直接造成傷害。
