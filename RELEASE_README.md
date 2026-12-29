@@ -1,28 +1,31 @@
-# MLBB Heroes v3.11.0
+# MLBB Heroes v3.12.0
 
-## What's new
+**Yin, Faramis, Benedetta, Fredrinn and Clint** bring the roster to **55 heroes**. Fanny, Estes and Gusion also have new sprites and skill effects.
 
-Six new heroes bring the roster to **50**.
+## New heroes
 
-- **45 · Barats** grows as his skills hit enemies. At 10 stacks, Detona tramples nearby enemies with each basic attack. He can swallow a champion and spit them into a wall or another champion to stun everyone caught in the impact.
-- **46 · Hylos** spends HP to keep Ring of Punishment running. The longer enemies stay inside, the slower they move and attack. Glorious Pathway heals Hylos and speeds up teammates running down the road.
-- **47 · Helcurt** builds up to five stingers while unseen. He can blink in from hiding, frighten nearby champions and fire all five in a line. Enemy champions who die shortly after he hits them leave fog he can hide in.
-- **48 · Novaria** can move through walls as she draws her sphere back. The farther it travels on the way in and out, the harder Star Shatter hits. Astral Echo makes marked champions easier to hit for five seconds.
-- **49 · Alice** drains nearby enemies after two damaging casts. She can send Crimson Gleam through a fight, start charging her ultimate and blink to the sphere just before she lands.
-- **50 · Thamuz** throws his scythes and pulls enemies along as the blades return. Catching them sets up a lava eruption on his next hit. His ultimate gives him extra HP, faster attacks and healing in fights.
+- **51 · Yin** can take one enemy into his domain for up to 8 seconds. Win the duel and he stays as Lieh for another 8 seconds with both skills ready again.
+- **52 · Faramis** collects souls to heal and gain Ability Power. Nether Realm follows him and can save each teammate once if their shield breaks inside it. Leaving the realm ends that protection.
+- **53 · Benedetta** builds Sword Intent as she fights. She can parry a stun, stun the attacker with her counter and dash through the fight again.
+- **54 · Fredrinn** stores lost HP as Crystal Energy. He can spend a Combo Point to taunt nearby enemies or save three for Appraiser’s Wrath. The middle of the slam hits hardest.
+- **55 · Clint** gets a piercing rifle shot after each skill. He can net an enemy while jumping back, then hit them with the rifle from outside his usual range.
 
-All six have skill descriptions in the eight supported languages.
+## Returning heroes
 
-## Fanny
+- **Gusion** can mark an enemy, dash behind them and call his daggers back through them. Using Incandescence between throws lets him recall all ten daggers together.
+- **Fanny** checks for a usable hook before starting a cable from the ground. She keeps her jungle target between attacks and can still change direction in midair or cable out of a fight.
+- **Estes** has a new healing link, a clearer edge around his slowing field and new effects on allies healed by his ultimate.
+- **Nolan** could miss a normal basic attack when his target moved slightly during the swing. Those hits now connect more reliably. Silence alone no longer cancels a normal basic.
+- **Alice and Thamuz** have updated skill icons and English combat lines. **Barats** now uses the same Attack Damage icon as the rest of the roster.
 
-Fixed a case where Steel Cable kept pulling Fanny into a wall. She now drops the blocked pull and clears the remaining hooks. She can still change direction in midair. The cable voice line only plays when a hook launches.
+## Before updating
+
+Back up your save. Watching a match and simulating it in the background can give different results. Saved replays can also differ from the match you played. Go by the original Match Result.
 
 ## Windows installation
 
-For Teamfight Manager 2 **0.8.0**. Close the game, move the old `mlbb_heroes` folder out of `mods` and extract `mlbb_heroes_tfm2_v3.11.0.zip` there. Enable **MLBB Heroes** in Mods and restart. The game shows build **1.1.255**.
+For **Teamfight Manager 2 0.8.0**. Close the game and move your old `mlbb_heroes` folder out of `mods`. Extract `mlbb_heroes_tfm2_v3.12.0.zip` into `mods`, enable **MLBB Heroes** and restart. Check for **1.1.282** in the Mods menu.
 
-To start a new career with all champions available, choose **Champion Types → Custom → Champion Settings → Select All**.
+For a new career with everyone available, choose **Champion Types → Custom → Champion Settings → Select All**.
 
 For Teamfight Manager 2 **0.7.4**, use **v3.9.0**.
-
-See `Install_Guide.html` for illustrated installation steps.

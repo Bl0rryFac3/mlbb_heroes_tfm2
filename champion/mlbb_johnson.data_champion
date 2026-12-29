@@ -116,8 +116,8 @@
        "applied_effects": [
         {
          "effect": {
-          "type": "Stun",
-          "duration": 48
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_stun_48"
          },
          "casting_type": "Targeting"
         }

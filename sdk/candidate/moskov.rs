@@ -476,7 +476,7 @@ impl StableEffectType for Shot {
         };
 
         save(key, state);
-        sim.deal_damage(owner, id, damage, 0, self.attack_type());
+        sim.checked_deal_damage(owner, id, damage, 0, self.attack_type());
         trace(|| {
             format!("MOSKOV contact {self:?} tick={now} caster={owner} target={id} kind={kind:?} raw={damage} first={first_champion}")
         });
@@ -607,7 +607,7 @@ fn apply_impact(sim: &mut StableSim<'_>, owner: usize, push: &Push, hit: Impact,
     let id = push.target.entity_id;
     if let Impact::Champion(other) = hit {
         for target in [id, other] {
-            sim.deal_damage(
+            sim.checked_deal_damage(
                 owner,
                 target,
                 38 + push.ad * 35 / 100,
@@ -616,10 +616,10 @@ fn apply_impact(sim: &mut StableSim<'_>, owner: usize, push: &Push, hit: Impact,
             );
         }
         if sim.get_entity(other).is_some_and(|e| !immune(&e)) {
-            sim.apply_cc(other, &CcV1::stun(STUN));
+            sim.checked_apply_cc(owner, other, &CcV1::stun(STUN));
         }
     }
-    sim.apply_cc(id, &CcV1::stun(STUN));
+    sim.checked_apply_cc(owner, id, &CcV1::stun(STUN));
     view(sim, owner, "mlbb_moskov_collision", (at.0, at.1 - 13_000.));
     trace(|| {
         format!(
@@ -656,7 +656,7 @@ fn issue_step(
     move_cc.dx = (push.direction.0 * length).round() as i64;
     move_cc.dy = (push.direction.1 * length).round() as i64;
     move_cc.speed = length.round() as u64;
-    sim.apply_cc(push.target.entity_id, &move_cc);
+    sim.checked_apply_cc(owner, push.target.entity_id, &move_cc);
     push.previous = from;
     push.issued = sim.tick();
     push.remaining -= 1;
@@ -998,7 +998,7 @@ pub(crate) fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:mlbb_moskov_passive", Passive);
     module.add_player_input_ai(MoskovAi);
     for shot in [Shot::Basic, Shot::Rear, Shot::Misery, Shot::Destruction] {
-        module.add_native_effect(shot.contact(), shot);
+        module.scoped().add_native_effect(shot.contact(), shot);
     }
     for (slot, effect) in [
         ("attack", Cast::Projectile(Shot::Basic)),
@@ -1006,7 +1006,7 @@ pub(crate) fn register(module: &mut StableMod) {
         ("skill2", Cast::Projectile(Shot::Misery)),
         ("ult", Cast::Projectile(Shot::Destruction)),
     ] {
-        module.add_native_effect(format!("mlbb_heroes:mlbb_moskov_{slot}"), effect);
+        module.scoped().add_native_effect(format!("mlbb_heroes:mlbb_moskov_{slot}"), effect);
     }
 }
 
@@ -1270,3 +1270,7 @@ mod tests {
         assert!(host.cc.is_empty());
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

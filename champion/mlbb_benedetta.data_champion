@@ -1,0 +1,1721 @@
+{
+  "id": "mlbb_benedetta",
+  "category": "Assassin",
+  "tags": [
+    "AD",
+    "Melee",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/benedetta_carrier",
+  "anim_prefix": "",
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "bene_shadowr",
+      "anim": "asset/mlbb_heroes/effects/bene_shadow",
+      "tag": "shadowr",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_shadowl",
+      "anim": "asset/mlbb_heroes/effects/bene_shadow",
+      "tag": "shadowl",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_ready",
+      "anim": "asset/mlbb_heroes/effects/bene_ready",
+      "tag": "ready",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_brace",
+      "anim": "asset/mlbb_heroes/effects/bene_brace",
+      "tag": "brace",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_block",
+      "anim": "asset/mlbb_heroes/effects/bene_block",
+      "tag": "block",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_cut",
+      "anim": "asset/mlbb_heroes/effects/bene_cut",
+      "tag": "cut",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge0",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge1",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge2",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge3",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge4",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge5",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge6",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge7",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge8",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge9",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge10",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge11",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge12",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge13",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge14",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_edge15",
+      "anim": "asset/mlbb_heroes/effects/bene_edge",
+      "tag": "edge15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail0",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail1",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail2",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail3",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail4",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail5",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail6",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail7",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail8",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail9",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail10",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail11",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail12",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail13",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail14",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_trail15",
+      "anim": "asset/mlbb_heroes/effects/bene_trail",
+      "tag": "trail15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan0",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan1",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan2",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan3",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan4",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan5",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan6",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan7",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan8",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan9",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan10",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan11",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan12",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan13",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan14",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fan15",
+      "anim": "asset/mlbb_heroes/effects/bene_fan",
+      "tag": "fan15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return0",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return1",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return2",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return3",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return4",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return5",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return6",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return7",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return8",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return9",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return10",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return11",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return12",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return13",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return14",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_return15",
+      "anim": "asset/mlbb_heroes/effects/bene_return",
+      "tag": "return15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab0",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab1",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab2",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab3",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab4",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab5",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab6",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab7",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab8",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab9",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab10",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab11",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab12",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab13",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab14",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_stab15",
+      "anim": "asset/mlbb_heroes/effects/bene_stab",
+      "tag": "stab15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash0",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash1",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash2",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash3",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash4",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash5",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash6",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash7",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash8",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash9",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash10",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash11",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash12",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash13",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash14",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_dash15",
+      "anim": "asset/mlbb_heroes/effects/bene_dash",
+      "tag": "dash15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong0",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong1",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong2",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong3",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong4",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong5",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong6",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong7",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong8",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong9",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong10",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong11",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong12",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong13",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong14",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldlong15",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldlong",
+      "tag": "fieldlong15",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort0",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort1",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort2",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort3",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort4",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort5",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort6",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort7",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort8",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort9",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort10",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort11",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort12",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort13",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort14",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fieldshort15",
+      "anim": "asset/mlbb_heroes/effects/bene_fieldshort",
+      "tag": "fieldshort15",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong0",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong1",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong2",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong3",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong4",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong5",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong6",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong7",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong8",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong9",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong10",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong11",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong12",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong13",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong14",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadelong15",
+      "anim": "asset/mlbb_heroes/effects/bene_fadelong",
+      "tag": "fadelong15",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort0",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort1",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort2",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort3",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort4",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort5",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort6",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort7",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort8",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort9",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort10",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort11",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort12",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort13",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort14",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "bene_fadeshort15",
+      "anim": "asset/mlbb_heroes/effects/bene_fadeshort",
+      "tag": "fadeshort15",
+      "z": 0,
+      "is_follow": false
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:benedetta_passive"
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_benedetta_skill",
+    "asset/mlbb_heroes/icons/mlbb_benedetta_skill2",
+    "asset/mlbb_heroes/icons/mlbb_benedetta_ult"
+  ],
+  "stat": {
+    "hp": 810,
+    "attack": 90,
+    "magic_power": 0,
+    "defence": 24,
+    "magic_resistance": 21,
+    "move_speed": 1120,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 96,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 5,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "start_timing": 7,
+    "duration": 20,
+    "cooltime": 56,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "description": "#asset/base/text/champion?description.mlbb_benedetta.attack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:benedetta_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "start_timing": 0,
+    "duration": 24,
+    "cooltime": 420,
+    "range": 31000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_benedetta.skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:benedetta_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "start_timing": 0,
+    "duration": 60,
+    "cooltime": 720,
+    "range": 31500,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_benedetta.skill2",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:benedetta_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "start_timing": 0,
+    "duration": 28,
+    "cooltime": 1680,
+    "range": 50000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_benedetta.ult",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:benedetta_ult"
+    }
+  },
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "be_body_idler",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "idler",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_idlel",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "idlel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_runr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "runr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_runl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "runl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_hitr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "hitr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_hitl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "hitl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_deadr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "deadr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_deadl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "deadl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_attackr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "attackr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_attackl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "attackl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_movingr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "movingr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_movingl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "movingl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_holdr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "holdr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_holdl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "holdl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_sprintr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "sprintr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_sprintl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "sprintl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_slashr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "slashr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_slashl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "slashl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_backr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "backr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_backl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "backl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_returnr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "returnr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_returnl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "returnl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_bracer",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "bracer",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_bracel",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "bracel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_guardr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "guardr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_guardl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "guardl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_stabr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "stabr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_stabl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "stabl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_prepr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "prepr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_prepl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "prepl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_dashr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "dashr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_dashl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "dashl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_landr",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "landr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_body_landl",
+      "anim": "asset/mlbb_heroes/effects/bene_body",
+      "tag": "landl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "be_meter_1",
+      "anim": "asset/mlbb_heroes/effects/bene_meter",
+      "tag": "1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "be_meter_2",
+      "anim": "asset/mlbb_heroes/effects/bene_meter",
+      "tag": "2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "be_meter_3",
+      "anim": "asset/mlbb_heroes/effects/bene_meter",
+      "tag": "3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "be_meter_4",
+      "anim": "asset/mlbb_heroes/effects/bene_meter",
+      "tag": "4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "be_meter_5",
+      "anim": "asset/mlbb_heroes/effects/bene_meter",
+      "tag": "5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "be_meter_6",
+      "anim": "asset/mlbb_heroes/effects/bene_meter",
+      "tag": "6",
+      "z": 6
+    }
+  ]
+}

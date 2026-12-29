@@ -1,0 +1,639 @@
+{
+  "source_facing": "right",
+  "foot": [
+    36,
+    61
+  ],
+  "chest": [
+    36,
+    35
+  ],
+  "body": {
+    "bene-idle": {
+      "sha256": "f007b542e2d4a58574583527a1758a6e519ee73aacfd2c0e104f926304d693f6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "idle",
+      "ticks": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "bene-walk": {
+      "sha256": "e9db69bf2e60b5b89b2fa72ff6a2051ccf472f873396ff35ca624caa74606626",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "run",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "bene-hit": {
+      "sha256": "46d693a6ac63afa9481c1b3b0d7339617748decb780262dacb544ade8bddc43b",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hit",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "bene-death": {
+      "sha256": "32b9fdd4c7691f98da7cf16b1eba5b1c44bd740e505147d46e63bc30b98651a8",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dead",
+      "ticks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        60
+      ]
+    },
+    "bene-basicattack": {
+      "sha256": "ee8e4a43775b2dee0e4d918af88c580c71e6133114dde79ad77957302307dcee",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "attack",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "bene-optionalmovinghold": {
+      "sha256": "1fff7988cdf0478fdb56e1677a079962c193045b59e139f456f91e7d428c7b72",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "moving",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "bene-swordout": {
+      "sha256": "40bcbc993c728b88a51555e05e1f3cfbbb970db0161da4e72b9ce5badbb511e4",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hold",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "bene-optionalrun": {
+      "sha256": "4b82088a1860b34916e86d40ec85b00a55f50f146d2db7e57185683f76338cd2",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "sprint",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "bene-swordoutslash": {
+      "sha256": "40ddc49c5cdd5bb16d41d6119f61ca7821f0861fa094db5cf5f619d4d1a71b00",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "slash",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        5
+      ]
+    },
+    "bene-backstep": {
+      "sha256": "731fcb097892e733f5019fbafb7549614a15818c95750df111d46d25cea61f2f",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "back",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    "bene-returnslash": {
+      "sha256": "2bdb012e5e2d9b03a4593638338130790aae1f9e15e17a8a75b5c5a26aba5dd1",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "return",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    "bene-guardentry": {
+      "sha256": "95dd26ffff71ed9cddc2a52b092ae55ac35857bc6d13b0256484119d308b8404",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "brace",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "bene-guardhold": {
+      "sha256": "56b86584513baf704fcf85e0ef0ffd1c7e7c066ac079e8c2d67ea1498856e3eb",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "guard",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8
+      ]
+    },
+    "bene-counterthrust": {
+      "sha256": "72b722193b984818047e8ed1537245da4f8156b99fb7b23fd4e78328d58f8401",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "stab",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "bene-ultalectoprep": {
+      "sha256": "f916b25ffd48c86b9c0350dba22036ff090443278c527fe9d2db6a227b9ae094",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "prep",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    "bene-ultalectodash": {
+      "sha256": "1dd279f476975e5a926ba4e7f82d7328ad0263012284a44a9eea62e756a4a3e5",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dash",
+      "ticks": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "used_frames": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "bene-ultalectoland": {
+      "sha256": "b6f978f8c86c0a9e257050736f4f654b30293306144388d57d559a47332395ea",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "land",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "bene-shadowcut": {
+      "sha256": "caf7f7ed5f965b122829d6fb486a1a062bae7cafb4979230ae79da80079eef62",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    }
+  },
+  "fx": {
+    "02_swordout_ready": {
+      "sha256": "a7136cdbbc107c450e7efd5e616b6a4471624522e7850b2a37b9cf4c8f7b9ca3",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "06_s2_brace": {
+      "sha256": "f46724099a9df856ca98826bf75ba0e3fe0be11f03c1feae0af46f77cbecf011",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "07_s2_block": {
+      "sha256": "b4e74225d81e739f4533d9424d338d383c1b6612459841f16fe84fe4f8a5fed6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "11_ult_cut": {
+      "sha256": "86240773aa026f8ff3c7d79926accf4ba11c2e5e1cf96e1426b26fe9fa382735",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "01_basic_edge": {
+      "sha256": "2924f177626b40b1eb42ca632ece630252f7917ac7f8af05669d220c5d33da24",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "03_swordout_trail": {
+      "sha256": "b7f34753491df067aad0ac7184757530e3c128d5bdfdf8ee3ea954104c0a3c7c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "04_s1_fan": {
+      "sha256": "4b468341b68297414edb92d6110f921df7854b89ea2f5e22274715a66933de14",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "05_s1_return": {
+      "sha256": "ede29f90325395592db505d8b389bcfb9e62a2715b84d96bfcee320af801bc99",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "08_s2_stab": {
+      "sha256": "995fd5df41102ace8a505149d56610e7b2993bc64e7baf12dfafe0f3e5813e57",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "09_ult_dash": {
+      "sha256": "0c697cb49b09001252765eeae447e9c213dc60e0884fb9cab1b606f351ffb57d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "10_ult_path": {
+      "sha256": "1bf9d2d3f9a65f2dba7af3e21bb8265e6fe12461ad0f6eb00d641a438a3411a0",
+      "sheet": [
+        432,
+        216
+      ],
+      "cell": [
+        144,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "12_ult_fade": {
+      "sha256": "0963f7277fa98cfcec896527973d04e6e2ed66c078c1d46c60abd49e66b83cc2",
+      "sheet": [
+        432,
+        216
+      ],
+      "cell": [
+        144,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1
+    }
+  },
+  "meter": {
+    "canvas": [
+      28,
+      78
+    ],
+    "anchor": [
+      14,
+      39
+    ],
+    "ink_y": [
+      1,
+      7
+    ],
+    "above_center": 35
+  }
+}

@@ -267,7 +267,7 @@ fn detonate_skill2_shield(sim: &mut StableSim<'_>, caster_id: usize) {
             && (dx * dx + dy * dy) as u128 <= radius_sq;
         drop(target);
         if valid {
-            sim.deal_damage(
+            sim.checked_deal_damage(
                 caster_id,
                 target_id,
                 0,
@@ -300,7 +300,7 @@ impl StableEffectType for UranusBasicAttack {
             .get_entity(caster_id)
             .map_or(0, |caster| caster.stat().attack);
         // Uranus's basic is a physical claw/arm swipe, never an Ionic Mark source.
-        sim.deal_damage(
+        sim.checked_deal_damage(
             caster_id,
             input.target_id,
             attack,
@@ -355,7 +355,7 @@ impl StableEffectType for UranusSkill1Hit {
         let cast_mark = s1_cast_mark_name(caster_id);
         let same_cast_mark = has_buff(sim, target_id, &cast_mark);
         let damage_marks = existing_marks.saturating_sub(usize::from(same_cast_mark));
-        sim.deal_damage(
+        sim.checked_deal_damage(
             caster_id,
             target_id,
             0,
@@ -461,7 +461,7 @@ impl StableEffectType for UranusSkill2PathHit {
             return;
         };
         sim.add_buff(target_id, &BuffV1::timed(&path_hit, 24));
-        sim.deal_damage(
+        sim.checked_deal_damage(
             caster_id,
             target_id,
             0,
@@ -490,7 +490,7 @@ impl StableEffectType for UranusSkill2ArrivalHit {
         else {
             return;
         };
-        sim.deal_damage(
+        sim.checked_deal_damage(
             caster_id,
             input.target_id,
             0,
@@ -519,7 +519,7 @@ impl StableEffectType for UranusUltimate {
         }
         // Current stable API clears all CC, not slow-only; this is the user-approved translation.
         let _ = sim.entity_clear_cc(caster_id);
-        let _ = sim.heal(caster_id, caster_id, ult_heal(level).min(max_hp).max(1));
+        let _ = sim.checked_heal(caster_id, caster_id, ult_heal(level).min(max_hp).max(1));
         let stacks = ult_radiance_stacks(level);
         for _ in 0..stacks {
             let _ = sim.entity_stack_buff(
@@ -640,7 +640,7 @@ impl StablePassive for UranusPassive {
                     heal = heal * 120 / 100;
                 }
                 if heal > 0 {
-                    let _ = sim.heal(entity_id, entity_id, heal);
+                    let _ = sim.checked_heal(entity_id, entity_id, heal);
                 }
             }
         }
@@ -691,16 +691,16 @@ impl StablePassive for UranusPassive {
 }
 
 pub fn register(module: &mut StableMod) {
-    module.add_native_effect("mlbb_heroes:uranus_basic_attack", UranusBasicAttack);
-    module.add_native_effect("mlbb_heroes:uranus_skill1_ai_hint", UranusSkill1AiHint);
-    module.add_native_effect("mlbb_heroes:uranus_skill1_hit", UranusSkill1Hit);
-    module.add_native_effect("mlbb_heroes:uranus_skill2_start", UranusSkill2Start);
-    module.add_native_effect("mlbb_heroes:uranus_skill2_path_hit", UranusSkill2PathHit);
-    module.add_native_effect(
+    module.scoped().add_native_effect("mlbb_heroes:uranus_basic_attack", UranusBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:uranus_skill1_ai_hint", UranusSkill1AiHint);
+    module.scoped().add_native_effect("mlbb_heroes:uranus_skill1_hit", UranusSkill1Hit);
+    module.scoped().add_native_effect("mlbb_heroes:uranus_skill2_start", UranusSkill2Start);
+    module.scoped().add_native_effect("mlbb_heroes:uranus_skill2_path_hit", UranusSkill2PathHit);
+    module.scoped().add_native_effect(
         "mlbb_heroes:uranus_skill2_arrival_hit",
         UranusSkill2ArrivalHit,
     );
-    module.add_native_effect("mlbb_heroes:uranus_ultimate", UranusUltimate);
+    module.scoped().add_native_effect("mlbb_heroes:uranus_ultimate", UranusUltimate);
     module.add_native_passive("mlbb_heroes:uranus_radiance", UranusPassive::default());
 }
 
@@ -805,3 +805,7 @@ mod tests {
         assert_eq!(ult_ai_value(&stat), 260);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

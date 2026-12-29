@@ -161,7 +161,7 @@ fn pulse(sim: &mut StableSim<'_>, owner: usize) {
         .map(|e| e.id())
         .collect();
     for target in targets {
-        sim.deal_damage_typed(owner, target, raw, DamageTypeV1::Ad, AttackTypeV1::Skill);
+        sim.checked_deal_damage_typed(owner, target, raw, DamageTypeV1::Ad, AttackTypeV1::Skill);
     }
 }
 
@@ -448,7 +448,7 @@ impl StablePassive for Passive {
                 let (hp, max) = entity.hp();
                 let heal = heal_bank.min(max.saturating_sub(hp));
                 if heal > 0 {
-                    sim.heal(owner, owner, heal);
+                    sim.checked_heal(owner, owner, heal);
                 }
             }
         }
@@ -534,10 +534,10 @@ impl StableChampion for Argus {
 
 pub(crate) fn register(module: &mut StableMod) {
     module.add_champion(Argus);
-    module.add_native_effect("mlbb_heroes:argus_attack", warmonger::Basic);
-    module.add_native_effect("mlbb_heroes:argus_grip", skills::Skill::Grip);
-    module.add_native_effect("mlbb_heroes:argus_sword", skills::Skill::Sword);
-    module.add_native_effect("mlbb_heroes:argus_ult", EternalEvilCast);
+    module.scoped().add_native_effect("mlbb_heroes:argus_attack", warmonger::Basic);
+    module.scoped().add_native_effect("mlbb_heroes:argus_grip", skills::Skill::Grip);
+    module.scoped().add_native_effect("mlbb_heroes:argus_sword", skills::Skill::Sword);
+    module.scoped().add_native_effect("mlbb_heroes:argus_ult", EternalEvilCast);
     module.add_native_passive("mlbb_heroes:argus_passive", Passive::default());
 }
 
@@ -610,3 +610,7 @@ mod tests {
         assert_eq!(state.heal_bank, 110);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

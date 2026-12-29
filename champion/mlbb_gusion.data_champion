@@ -1,304 +1,742 @@
 {
- "id": "mlbb_gusion",
- "category": "Assassin",
- "tags": [
-  "AP",
-  "Melee"
- ],
- "sprite": "asset/mlbb_heroes/sprite/gusion",
- "anim_prefix": "",
- "skill_icons": [
-  "asset/mlbb_heroes/icons/gusion_skill",
-  "asset/mlbb_heroes/icons/gusion_skill2",
-  "asset/mlbb_heroes/icons/gusion_ult"
- ],
- "stat": {
-  "attack": 58,
-  "magic_power": 78,
-  "hp": 740,
-  "defence": 20,
-  "magic_resistance": 20,
-  "move_speed": 1180,
-  "hp_regen": 6,
-  "stack": 0,
-  "crit_chance": 0
- },
- "growth": {
-  "attack": 4,
-  "magic_power": 8,
-  "hp": 96,
-  "defence": 3,
-  "magic_resistance": 2,
-  "move_speed": 5,
-  "hp_regen": 0,
-  "stack": 0,
-  "crit_chance": 0
- },
- "attack": {
-  "action_name": "attack",
-  "description": "#asset/base/text/champion?description.mlbb_gusion.attack",
-  "duration": 28,
-  "cooltime": 60,
-  "start_timing": 8,
-  "cancelable": true,
-  "range": 24000,
-  "casting_type": "Targeting",
-  "casting_target": "Enemy",
-  "attack_type": "BaseAttack",
-  "effect": {
-   "type": "Combine",
-   "effects": [
+  "id": "mlbb_gusion",
+  "category": "Assassin",
+  "tags": [
+    "AP",
+    "Melee"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/gusion",
+  "anim_prefix": "",
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/gusion_skill",
+    "asset/mlbb_heroes/icons/gusion_skill2",
+    "asset/mlbb_heroes/icons/gusion_ult"
+  ],
+  "stat": {
+    "attack": 58,
+    "magic_power": 78,
+    "hp": 740,
+    "defence": 20,
+    "magic_resistance": 20,
+    "move_speed": 1180,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "attack": 4,
+    "magic_power": 8,
+    "hp": 96,
+    "defence": 3,
+    "magic_resistance": 2,
+    "move_speed": 5,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_gusion.attack",
+    "duration": 28,
+    "cooltime": 60,
+    "start_timing": 8,
+    "cancelable": true,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Combine",
+      "effects": [
+        {
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:audio_sfx_gusion_attack"
+        },
+        {
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:gusion_basic_attack"
+        }
+      ]
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_gusion.skill",
+    "duration": 22,
+    "cooltime": 450,
+    "start_timing": 3,
+    "cancelable": false,
+    "range": 95000,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "can_use_with_move": true,
+    "effect": {
+      "type": "SwitchByBuff",
+      "buff_name": "mlbb_heroes_gusion_s1_recast",
+      "effect_none": {
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:gusion_s1_throw"
+      },
+      "effect_buff": {
+        "type": "Combine",
+        "effects": [
+          {
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:gusion_s1_recast"
+          },
+          {
+            "type": "SwitchByBuff",
+            "buff_name": "gus_dash_confirm",
+            "effect_none": {
+              "type": "Combine",
+              "effects": []
+            },
+            "effect_buff": {
+              "type": "CasterAnimation",
+              "name": "skill_recast",
+              "tick": 9
+            }
+          }
+        ]
+      }
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_gusion.skill2",
+    "duration": 26,
+    "cooltime": 600,
+    "start_timing": 2,
+    "cancelable": false,
+    "range": 78000,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "can_use_with_move": true,
+    "effect": {
+      "type": "SwitchByBuff",
+      "buff_name": "mlbb_heroes_gusion_s2_recast",
+      "effect_none": {
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:gusion_s2_throw"
+      },
+      "effect_buff": {
+        "type": "Combine",
+        "effects": [
+          {
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:audio_sfx_gusion_skill2_recall"
+          },
+          {
+            "type": "CasterAnimation",
+            "name": "skill2_recall",
+            "tick": 24
+          },
+          {
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:gusion_s2_recall"
+          }
+        ]
+      }
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_gusion.ult",
+    "duration": 30,
+    "cooltime": 1440,
+    "start_timing": 3,
+    "cancelable": false,
+    "range": 90000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "can_use_with_move": true,
+    "effect": {
+      "type": "SwitchByBuff",
+      "buff_name": "mlbb_heroes_gusion_ult_recast",
+      "effect_none": {
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:gusion_ult_start"
+      },
+      "effect_buff": {
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:gusion_ult_second"
+      }
+    }
+  },
+  "view_projectiles": [],
+  "view_effects": [
     {
-     "type": "Native",
-     "effect_ref": "mlbb_heroes:audio_sfx_gusion_attack"
+      "type": "Animation",
+      "name": "mlbb_gusion_ult_arrival",
+      "anim": "asset/mlbb_heroes/effects/gusion_ult_arrival",
+      "tag": "effect",
+      "z": 1,
+      "is_follow": false
     },
     {
-     "type": "Native",
-     "effect_ref": "mlbb_heroes:gusion_basic_attack"
+      "type": "Animation",
+      "name": "mlbb_gusion_empowered_hit",
+      "anim": "asset/mlbb_heroes/effects/gusion_empowered_hit",
+      "tag": "effect",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_0",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_0",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_1",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_1",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_2",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_2",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_3",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_3",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_4",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_4",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_5",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_5",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_6",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_6",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_7",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_7",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_8",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_8",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_9",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_9",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_10",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_10",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_11",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_11",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_12",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_12",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_13",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_13",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_14",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_14",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_blade_15",
+      "anim": "asset/mlbb_heroes/effects/gusion_blade_15",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_0",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_0",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_1",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_1",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_2",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_2",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_3",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_3",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_4",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_4",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_5",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_5",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_6",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_6",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_7",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_7",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_8",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_8",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_9",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_9",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_10",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_10",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_11",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_11",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_12",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_12",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_13",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_13",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_14",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_14",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_spike_15",
+      "anim": "asset/mlbb_heroes/effects/gusion_spike_15",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_0",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_0",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_1",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_1",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_2",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_2",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_3",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_3",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_4",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_4",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_5",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_5",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_6",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_6",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_7",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_7",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_8",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_8",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_9",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_9",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_10",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_10",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_11",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_11",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_12",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_12",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_13",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_13",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_14",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_14",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_rest_15",
+      "anim": "asset/mlbb_heroes/effects/gusion_rest_15",
+      "tag": "effect",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_0",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_0",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_1",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_1",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_2",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_2",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_3",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_3",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_4",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_4",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_5",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_5",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_6",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_6",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_7",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_7",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_8",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_8",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_9",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_9",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_10",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_10",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_11",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_11",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_12",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_12",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_13",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_13",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_14",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_14",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "gus_trail_15",
+      "anim": "asset/mlbb_heroes/effects/gusion_trail_15",
+      "tag": "effect",
+      "z": -1,
+      "is_follow": false
     }
-   ]
-  }
- },
- "skill": {
-  "action_name": "skill",
-  "description": "#asset/base/text/champion?description.mlbb_gusion.skill",
-  "duration": 22,
-  "cooltime": 450,
-  "start_timing": 3,
-  "cancelable": false,
-  "range": 95000,
-  "casting_type": "Targeting",
-  "casting_target": "EnemyWithoutTower",
-  "attack_type": "Skill",
-  "can_use_with_move": true,
-  "effect": {
-   "type": "SwitchByBuff",
-   "buff_name": "mlbb_heroes_gusion_s1_recast",
-   "effect_none": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_sfx_gusion_skill1_throw"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_voice_gusion_skill1"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:gusion_s1_throw"
-     }
-    ]
-   },
-   "effect_buff": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_sfx_gusion_skill1_recast"
-     },
-     {
-      "type": "CasterAnimation",
-      "name": "skill_recast",
-      "tick": 8
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:gusion_s1_recast"
-     }
-    ]
-   }
-  }
- },
- "skill2": {
-  "action_name": "skill2",
-  "description": "#asset/base/text/champion?description.mlbb_gusion.skill2",
-  "duration": 26,
-  "cooltime": 600,
-  "start_timing": 2,
-  "cancelable": false,
-  "range": 78000,
-  "casting_type": "Targeting",
-  "casting_target": "EnemyWithoutTower",
-  "attack_type": "Skill",
-  "can_use_with_move": true,
-  "effect": {
-   "type": "SwitchByBuff",
-   "buff_name": "mlbb_heroes_gusion_s2_recast",
-   "effect_none": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_sfx_gusion_skill2_throw"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_voice_gusion_skill2"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:gusion_s2_throw"
-     }
-    ]
-   },
-   "effect_buff": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_sfx_gusion_skill2_recall"
-     },
-     {
-      "type": "CasterAnimation",
-      "name": "skill2_recall",
-      "tick": 24
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:gusion_s2_recall"
-     }
-    ]
-   }
-  }
- },
- "ult": {
-  "action_name": "ult",
-  "description": "#asset/base/text/champion?description.mlbb_gusion.ult",
-  "duration": 30,
-  "cooltime": 1440,
-  "start_timing": 3,
-  "cancelable": false,
-  "range": 90000,
-  "casting_type": "Targeting",
-  "casting_target": "EnemyWithoutTower",
-  "attack_type": "Skill",
-  "can_use_with_move": true,
-  "effect": {
-   "type": "SwitchByBuff",
-   "buff_name": "mlbb_heroes_gusion_ult_recast",
-   "effect_none": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_sfx_gusion_ult"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_voice_gusion_ult"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:gusion_ult_start"
-     },
-     {
-      "type": "RushMoveToBack",
-      "speed": 7600,
-      "applied_effects": [
-       {
-        "type": "ViewEffect",
-        "name": "mlbb_gusion_ult_arrival"
-       }
-      ]
-     }
-    ]
-   },
-   "effect_buff": {
-    "type": "Combine",
-    "effects": [
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_sfx_gusion_ult_recast"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:audio_voice_gusion_ult_recast"
-     },
-     {
-      "type": "Native",
-      "effect_ref": "mlbb_heroes:gusion_ult_second"
-     },
-     {
-      "type": "RushMoveToBack",
-      "speed": 8200,
-      "applied_effects": [
-       {
-        "type": "ViewEffect",
-        "name": "mlbb_gusion_ult_arrival"
-       }
-      ]
-     }
-    ]
-   }
-  }
- },
- "view_projectiles": [
-  {
-   "type": "Sprite",
-   "name": "mlbb_gusion_s1_dagger",
-   "sprite": "asset/mlbb_heroes/effects/gusion_s1_projectile",
-   "z": 1
+  ],
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "mlbb_heroes_gusion_s1_mark",
+      "anim": "asset/mlbb_heroes/effects/gusion_s1_mark",
+      "tag": "effect",
+      "z": 3
+    },
+    {
+      "type": "Animated",
+      "name": "gus_pips1",
+      "anim": "asset/mlbb_heroes/effects/gusion_pips1",
+      "tag": "effect",
+      "z": 3
+    },
+    {
+      "type": "Animated",
+      "name": "gus_pips2",
+      "anim": "asset/mlbb_heroes/effects/gusion_pips2",
+      "tag": "effect",
+      "z": 3
+    },
+    {
+      "type": "Animated",
+      "name": "gus_pips3",
+      "anim": "asset/mlbb_heroes/effects/gusion_pips3",
+      "tag": "effect",
+      "z": 3
+    },
+    {
+      "type": "Animated",
+      "name": "gus_pips4",
+      "anim": "asset/mlbb_heroes/effects/gusion_pips4",
+      "tag": "effect",
+      "z": 3
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:gusion_passive",
+    "params": {}
   },
-  {
-   "type": "Sprite",
-   "name": "mlbb_gusion_s2_dagger",
-   "sprite": "asset/mlbb_heroes/effects/gusion_s1_projectile",
-   "z": 2
-  },
-  {
-   "type": "Sprite",
-   "name": "mlbb_gusion_s2_trail",
-   "sprite": "asset/mlbb_heroes/effects/gusion_s2_streak",
-   "z": -1
-  }
- ],
- "view_effects": [
-  {
-   "type": "Animation",
-   "name": "mlbb_gusion_dash_trail",
-   "anim": "asset/mlbb_heroes/effects/gusion_dash_trail",
-   "tag": "effect",
-   "z": 1,
-   "is_follow": false
-  },
-  {
-   "type": "Animation",
-   "name": "mlbb_gusion_ult_arrival",
-   "anim": "asset/mlbb_heroes/effects/gusion_ult_arrival",
-   "tag": "effect",
-   "z": 1,
-   "is_follow": false
-  },
-  {
-   "type": "Animation",
-   "name": "mlbb_gusion_empowered_hit",
-   "anim": "asset/mlbb_heroes/effects/gusion_empowered_hit",
-   "tag": "effect",
-   "z": 1,
-   "is_follow": false
-  }
- ],
- "view_buffs": [
-  {
-   "type": "Animated",
-   "name": "mlbb_heroes_gusion_rune",
-   "anim": "asset/mlbb_heroes/effects/gusion_passive_rune",
-   "tag": "effect",
-   "z": 3
-  },
-  {
-   "type": "Animated",
-   "name": "mlbb_heroes_gusion_s1_mark",
-   "anim": "asset/mlbb_heroes/effects/gusion_s1_mark",
-   "tag": "effect",
-   "z": 3
-  }
- ],
- "passive": {
-  "passive_ref": "mlbb_heroes:gusion_passive",
-  "params": {}
- },
- "stack_skill_index": 0
+  "stack_skill_index": 0
 }

@@ -275,6 +275,7 @@ fn valid_enemy(sim: &StableSim<'_>, caster: usize, target: usize, p: Pos, range:
             && e.is_champion()
             && e.is_targetable()
             && distance_sq(p, e.pos()) <= range * range
+            && crate::domain::allow(sim,caster,target,"string")
     })
 }
 fn sync_tuning(sim: &StableSim<'_>, id: usize, s: &mut Runtime) {
@@ -343,7 +344,7 @@ fn cast_string(sim: &mut StableSim<'_>, id: usize, target: usize, s: &mut Runtim
         true,
     );
     let ap = sim.get_entity(id).map_or(0, |e| e.stat().magic_power);
-    sim.deal_damage_typed(
+    sim.checked_deal_damage_typed(
         id,
         target,
         95 + percent(ap, 25),
@@ -386,6 +387,7 @@ fn cast_heartguard(sim: &mut StableSim<'_>, id: usize, target: usize, s: &mut Ru
         || !host.is_alive()
         || !host.is_targetable()
         || s.release.is_some()
+        || !crate::domain::allow(sim,id,target,"heartguard")
         || !s.ult.spend()
     {
         return false;
@@ -411,7 +413,7 @@ fn cast_heartguard(sim: &mut StableSim<'_>, id: usize, target: usize, s: &mut Ru
     });
     smart(sim, id, s);
     s.recast_reset = true;
-    sim.entity_banish(id, id, BANISH_TICKS, "", "");
+    sim.checked_entity_banish(id, id, BANISH_TICKS, "", "");
     true
 }
 
@@ -457,14 +459,14 @@ fn tick_string(sim: &mut StableSim<'_>, id: usize, s: &mut Runtime) {
         let ap = sim.get_entity(id).map_or(0, |e| e.stat().magic_power);
         let damage = 140 + percent(ap, 35);
         let bonus = mark_bonus_percent(sim, l.target);
-        sim.deal_damage_typed(
+        sim.checked_deal_damage_typed(
             id,
             l.target,
             damage + percent(damage, bonus),
             DamageTypeV1::Ap,
             AttackTypeV1::Skill,
         );
-        sim.apply_cc(l.target, &CcV1::of_kind(CcKindV1::Bind, ROOT_TICKS as u64));
+        sim.checked_apply_cc(id, l.target, &CcV1::of_kind(CcKindV1::Bind, ROOT_TICKS as u64));
         sim.play_view_effect(
             "angela_immobilize",
             id,
@@ -508,17 +510,17 @@ fn tick_waves(sim: &mut StableSim<'_>, id: usize, s: &mut Runtime) {
                     && e.is_alive()
                     && (e.is_targetable() || e.id() == id)
                     && !w.hit.contains(&e.id())
-                    && wave_contains(w, e.pos(), travel)
+                    && wave_contains(w, e.pos(), travel) && crate::domain::allow(sim,id,e.id(),"Angela_wave")
             })
             .map(|e| (e.id(), e.team() == team))
             .collect();
         for (target, ally) in hits {
             w.hit.insert(target);
             if ally {
-                sim.heal(id, target, w.heal);
+                sim.checked_heal(id, target, w.heal);
             } else {
                 let bonus = mark_bonus_percent(sim, target);
-                sim.deal_damage_typed(
+                sim.checked_deal_damage_typed(
                     id,
                     target,
                     w.damage + percent(w.damage, bonus),
@@ -557,6 +559,7 @@ fn choose_target(sim: &StableSim<'_>, id: usize, p: Pos, enemy: bool) -> Option<
                 && e.is_alive()
                 && e.is_targetable()
                 && (e.team() != team) == enemy
+                && crate::domain::allow(sim,id,e.id(),"angela_aim")
                 && distance_sq(p, e.pos()) <= S1_RANGE * S1_RANGE
                 && (enemy || e.hp().0 < e.hp().1)
         })
@@ -582,6 +585,10 @@ fn tick_runtime(sim: &mut StableSim<'_>, id: usize) {
         return;
     }
     if let Some(r) = s.ride.clone() {
+        if !crate::domain::allow(sim,id,r.host,"ride") {
+            // Use the last pre-transition location for the release.
+            end_ride(sim,id,&mut s);
+        } else {
         let host_ok = sim
             .get_entity(r.host)
             .is_some_and(|e| e.is_alive() && e.is_targetable());
@@ -593,7 +600,7 @@ fn tick_runtime(sim: &mut StableSim<'_>, id: usize) {
         if now >= r.until || !host_ok {
             end_ride(sim, id, &mut s);
         } else {
-            sim.entity_banish(id, id, BANISH_TICKS, "", "");
+            sim.checked_entity_banish(id, id, BANISH_TICKS, "", "");
             if s.recast_reset {
                 sim.entity_reduce_cooldown(id, SkillSlotV1::Ult, usize::MAX);
                 s.recast_reset = false;
@@ -626,6 +633,7 @@ fn tick_runtime(sim: &mut StableSim<'_>, id: usize) {
                     }
                 }
             }
+        }
         }
     }
     if let Some((at, p)) = s.release {
@@ -674,8 +682,8 @@ pub(crate) fn tick_all(sim: &mut StableSim<'_>) {
 #[derive(Clone, Copy, Default)]
 pub struct AngelaLoversMark;
 impl StableEffectType for AngelaLoversMark {
-    fn apply(&self, sim: &mut StableSim<'_>, _: u64, _: usize, input: InputTargetV1) {
-        if input.kind == InputTargetKindV1::Target.code() {
+    fn apply(&self, sim: &mut StableSim<'_>, _: u64, source: usize, input: InputTargetV1) {
+        if input.kind == InputTargetKindV1::Target.code() && crate::domain::allow(sim,source,input.target_id,"angela_mark") {
             apply_mark(sim, input.target_id);
         }
     }
@@ -804,6 +812,7 @@ fn heartguard_host(sim: &StableSim<'_>, id: usize) -> Option<usize> {
         .filter_map(|i| sim.entity_at(i))
         .filter(|e| {
             e.id() != id && e.team() == team && e.is_champion() && e.is_alive() && e.is_targetable()
+                && crate::domain::allow(sim,id,e.id(),"angela_ally")
         })
         .filter_map(|e| {
             let (hp, max) = e.hp();
@@ -931,10 +940,10 @@ impl StablePlayerAi for AngelaAi {
     }
 }
 pub fn register(module: &mut StableMod) {
-    module.add_native_effect("mlbb_heroes:angela_lovers_mark", AngelaLoversMark);
-    module.add_native_effect("mlbb_heroes:angela_love_waves", AngelaLoveWaves);
-    module.add_native_effect("mlbb_heroes:angela_puppet_string", AngelaPuppetString);
-    module.add_native_effect("mlbb_heroes:angela_heartguard", AngelaHeartguard);
+    module.scoped().add_native_effect("mlbb_heroes:angela_lovers_mark", AngelaLoversMark);
+    module.scoped().add_native_effect("mlbb_heroes:angela_love_waves", AngelaLoveWaves);
+    module.scoped().add_native_effect("mlbb_heroes:angela_puppet_string", AngelaPuppetString);
+    module.scoped().add_native_effect("mlbb_heroes:angela_heartguard", AngelaHeartguard);
     module.add_native_passive(
         "mlbb_heroes:angela_smart_heart",
         AngelaSmartHeart::default(),
@@ -946,3 +955,8 @@ pub fn register(module: &mut StableMod) {
 #[cfg(test)]
 #[path = "angela_tests.rs"]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+
+use crate::duel_contacts::Scoped as _;

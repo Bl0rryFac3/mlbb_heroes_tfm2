@@ -199,7 +199,7 @@ impl StablePassive for Nana {
                 let (hp, max_hp) = actor.hp();
                 let applied = amount.min(max_hp.saturating_sub(hp));
                 if applied > 0 {
-                    sim.heal(owner, owner, applied);
+                    sim.checked_heal(owner, owner, applied);
                     trace(sim, format_args!("gift heal owner={owner} before={hp}/{max_hp} applied={applied}"));
                 }
             }
@@ -359,3 +359,5 @@ mod tests {
         assert!(body_names(&mut host, 1).is_empty());
     }
 }
+
+use crate::domain::DomainOps as _;

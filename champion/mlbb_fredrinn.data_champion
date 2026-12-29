@@ -1,0 +1,2110 @@
+{
+  "id": "mlbb_fredrinn",
+  "category": "Tank",
+  "tags": [
+    "AD",
+    "Melee",
+    "CC",
+    "Tank"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/fredrinn_carrier",
+  "anim_prefix": "",
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "fred_store",
+      "anim": "asset/mlbb_heroes/effects/fred_store",
+      "tag": "store",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_restore",
+      "anim": "asset/mlbb_heroes/effects/fred_restore",
+      "tag": "restore",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_ring",
+      "anim": "asset/mlbb_heroes/effects/fred_ring",
+      "tag": "ring",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak0",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak1",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak2",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak3",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak4",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak5",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak6",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak7",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak8",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak9",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak10",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak11",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak12",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak13",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak14",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_streak15",
+      "anim": "asset/mlbb_heroes/effects/fred_streak",
+      "tag": "streak15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc0",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc1",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc2",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc3",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc4",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc5",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc6",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc7",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc8",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc9",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc10",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc11",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc12",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc13",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc14",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_arc15",
+      "anim": "asset/mlbb_heroes/effects/fred_arc",
+      "tag": "arc15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail0",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail1",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail2",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail3",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail4",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail5",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail6",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail7",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail8",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail9",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail9",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail10",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail10",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail11",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail11",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail12",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail12",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail13",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail13",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail14",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail14",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_trail15",
+      "anim": "asset/mlbb_heroes/effects/fred_trail",
+      "tag": "trail15",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan0",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan1",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan2",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan3",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan4",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan5",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan6",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan7",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan8",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan9",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan10",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan11",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan12",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan13",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan14",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_fan15",
+      "anim": "asset/mlbb_heroes/effects/fred_fan",
+      "tag": "fan15",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center0",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center1",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center2",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center3",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center4",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center5",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center6",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center7",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center8",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center9",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center10",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center11",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center12",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center13",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center14",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_center15",
+      "anim": "asset/mlbb_heroes/effects/fred_center",
+      "tag": "center15",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks0",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks1",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks2",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks3",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks4",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks5",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks6",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks7",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks8",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks9",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks9",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks10",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks10",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks11",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks11",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks12",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks12",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks13",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks13",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks14",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks14",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "fred_cracks15",
+      "anim": "asset/mlbb_heroes/effects/fred_cracks",
+      "tag": "cracks15",
+      "z": 0,
+      "is_follow": false
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:fredrinn_passive"
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_fredrinn_skill",
+    "asset/mlbb_heroes/icons/mlbb_fredrinn_skill2",
+    "asset/mlbb_heroes/icons/mlbb_fredrinn_ult"
+  ],
+  "stat": {
+    "hp": 915,
+    "attack": 91,
+    "magic_power": 0,
+    "defence": 34,
+    "magic_resistance": 25,
+    "move_speed": 1030,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 110,
+    "attack": 4,
+    "magic_power": 0,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 0,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "start_timing": 7,
+    "duration": 20,
+    "cooltime": 68,
+    "range": 24000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "description": "#asset/base/text/champion?description.mlbb_fredrinn.attack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:fredrinn_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "start_timing": 0,
+    "duration": 26,
+    "cooltime": 360,
+    "range": 39000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_fredrinn.skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:fredrinn_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "start_timing": 0,
+    "duration": 18,
+    "cooltime": 420,
+    "range": 34000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_fredrinn.skill2",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:fredrinn_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "start_timing": 0,
+    "duration": 62,
+    "cooltime": 1560,
+    "range": 45000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_fredrinn.ult",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:fredrinn_ult"
+    }
+  },
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "fr_body_idler",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "idler",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_idlel",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "idlel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_walkr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "walkr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_walkl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "walkl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_hitr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "hitr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_hitl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "hitl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_deadr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "deadr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_deadl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "deadl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_basicr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "basicr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_basicl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "basicl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_longr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "longr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_longl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "longl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_liftr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "liftr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_liftl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "liftl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_bothr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "bothr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_bothl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "bothl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_thrustr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "thrustr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_thrustl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "thrustl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_dashr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "dashr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_dashl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "dashl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_pulser",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "pulser",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_pulsel",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "pulsel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_raiser",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "raiser",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_raisel",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "raisel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_slamr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "slamr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_slaml",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "slaml",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_recoverr",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "recoverr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_body_recoverl",
+      "anim": "asset/mlbb_heroes/effects/fred_body",
+      "tag": "recoverl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_0_0_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "0_0_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_0_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_0_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_1_1_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "1_1_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_0_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_0_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_2_1_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "2_1_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_0_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_0_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_1_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_1_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_3_2_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "3_2_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_0_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_0_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_1_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_1_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_0",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_1",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_2",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_3",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_4",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_4",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_5",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_5",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_6",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_6",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_7",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_7",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_8",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_8",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_9",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_9",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_10",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_10",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_11",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_11",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_hud_4_2_12",
+      "anim": "asset/mlbb_heroes/effects/fred_hud",
+      "tag": "4_2_12",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "fr_taunt",
+      "anim": "asset/mlbb_heroes/effects/fred_taunt",
+      "tag": "taunt",
+      "z": 5
+    }
+  ]
+}

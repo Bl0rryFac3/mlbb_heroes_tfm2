@@ -3,7 +3,7 @@
     "effect": {
       "frames": [
         {
-          "duration": 0.12,
+          "duration": 0.034,
           "data": {
             "x": 0,
             "y": 0,
@@ -13,5 +13,7 @@
         }
       ]
     }
-  }
+  },
+  "anchor_x": 0.5,
+  "anchor_y": 0.5
 }

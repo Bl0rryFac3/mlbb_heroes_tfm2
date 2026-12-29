@@ -254,7 +254,7 @@ fn damage_with_equinox(
         return 0;
     }
     let before = hp_and_shield(sim, target_id);
-    sim.deal_damage(caster_id, target_id, raw_damage, 0, attack_type);
+    sim.checked_deal_damage(caster_id, target_id, raw_damage, 0, attack_type);
     let after = hp_and_shield(sim, target_id);
     let applied = before.saturating_sub(after);
     let remaining = buff_remaining(sim, caster_id, EQUINOX_BUFF);
@@ -954,7 +954,7 @@ impl StableEffectType for HanabiUltimateHit {
             return;
         };
         let _ = damage_with_equinox(sim, caster_id, target_id, damage, AttackTypeV1::Skill);
-        sim.apply_cc(
+        sim.checked_apply_cc(caster_id, 
             target_id,
             &CcV1::of_kind(CcKindV1::Bind, ULT_ROOT_TICKS as u64),
         );
@@ -1072,15 +1072,15 @@ impl StablePassive for HanabiPassive {
 }
 
 pub fn register(module: &mut StableMod) {
-    module.add_native_effect("mlbb_heroes:hanabi_basic_attack", HanabiBasicAttack);
-    module.add_native_effect("mlbb_heroes:hanabi_basic_hit", HanabiBasicHit);
-    module.add_native_effect("mlbb_heroes:hanabi_petal_hit", HanabiPetalHit);
-    module.add_native_effect("mlbb_heroes:hanabi_equinox", HanabiEquinox);
-    module.add_native_effect("mlbb_heroes:hanabi_soul_scroll", HanabiSoulScroll);
-    module.add_native_effect("mlbb_heroes:hanabi_soul_scroll_hit", HanabiSoulScrollHit);
-    module.add_native_effect("mlbb_heroes:hanabi_ultimate", HanabiUltimate);
-    module.add_native_effect("mlbb_heroes:hanabi_ult_hit", HanabiUltimateHit);
-    module.add_native_effect("mlbb_heroes:hanabi_ult_bloom_hit", HanabiUltimateBloom);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_basic_attack", HanabiBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_basic_hit", HanabiBasicHit);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_petal_hit", HanabiPetalHit);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_equinox", HanabiEquinox);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_soul_scroll", HanabiSoulScroll);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_soul_scroll_hit", HanabiSoulScrollHit);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_ultimate", HanabiUltimate);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_ult_hit", HanabiUltimateHit);
+    module.scoped().add_native_effect("mlbb_heroes:hanabi_ult_bloom_hit", HanabiUltimateBloom);
     module.add_native_passive("mlbb_heroes:hanabi_passive", HanabiPassive);
 }
 
@@ -1221,3 +1221,7 @@ mod tests {
         }
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

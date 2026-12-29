@@ -1,29 +1,31 @@
-# MLBB Heroes v3.10.0
+# MLBB Heroes v3.12.0
 
-Adds 44 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites,
-skill effects and tooltips in eight languages.
+**Yin, Faramis, Benedetta, Fredrinn and Clint** bring the roster to **55 heroes**. Fanny, Estes and Gusion also have new sprites and skill effects.
 
-This Windows release targets Teamfight Manager 2 0.8.0. The Mods menu shows 1.1.247.
+## New heroes
 
-1. Close the game and move any existing `mlbb_heroes` folder out of `mods`.
-2. Extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.10.0.zip` into `mods`.
-3. Launch the game and enable MLBB Heroes in the Mods menu.
+- **51 · Yin** can take one enemy into his domain for up to 8 seconds. Win the duel and he stays as Lieh for another 8 seconds with both skills ready again.
+- **52 · Faramis** collects souls to heal and gain Ability Power. Nether Realm follows him and can save each teammate once if their shield breaks inside it. Leaving the realm ends that protection.
+- **53 · Benedetta** builds Sword Intent as she fights. She can parry a stun, stun the attacker with her counter and dash through the fight again.
+- **54 · Fredrinn** stores lost HP as Crystal Energy. He can spend a Combo Point to taunt nearby enemies or save three for Appraiser’s Wrath. The middle of the slam hits hardest.
+- **55 · Clint** gets a piercing rifle shot after each skill. He can net an enemy while jumping back, then hit them with the rifle from outside his usual range.
 
-See `Install_Guide.html` for illustrated installation steps.
+## Returning heroes
 
-## Hero 44 — Paquito
+- **Gusion** can mark an enemy, dash behind them and call his daggers back through them. Using Incandescence between throws lets him recall all ten daggers together.
+- **Fanny** checks for a usable hook before starting a cable from the ground. She keeps her jungle target between attacks and can still change direction in midair or cable out of a fight.
+- **Estes** has a new healing link, a clearer edge around his slowing field and new effects on allies healed by his ultimate.
+- **Nolan** could miss a normal basic attack when his target moved slightly during the swing. Those hits now connect more reliably. Silence alone no longer cancels a normal basic.
+- **Alice and Thamuz** have updated skill icons and English combat lines. **Barats** now uses the same Attack Damage icon as the rest of the roster.
 
-Paquito joins as a melee fighter with **835 base HP**. He can dash in with Jab, land two more skills, then use an enhanced Jab to chase or get out.
+## Before updating
 
-- **Champ Stance.** Each ordinary skill fills one pip above Paquito. At three pips, he can use an enhanced skill even if it’s on cooldown. The original timer keeps running. For **1.2s** after the enhanced cast, Paquito moves **35% faster** and takes **2% less damage per level**, up to **16%**.
-- **Heavy Left Punch.** Punches enemies in front of him and gains a shield for **2.5s** if he hits. The enhanced punch hits harder and grants a **40% stronger shield**. Both shields can stack. Cooldown **7.5s**.
-- **Jab.** Dashes through minions and stops at a wall, an enemy champion, or a jungle monster. Each enemy takes physical damage once per dash. Jab deals **75 + 85% AD** or **110 + 110% AD** when enhanced. Cooldown **7s**.
-- **Knockout Strike.** Shoves enemies back with an elbow, then lands a haymaker that slows them by **40%** for **0.75s**. The enhanced version follows the elbow with an uppercut that knocks enemies airborne for **0.4s**. Paquito steps back after either finish. Cooldown **18s**.
+Back up your save. Watching a match and simulating it in the background can give different results. Saved replays can also differ from the match you played. Go by the original Match Result.
 
-Paquito has animated sprites, skill effects, and combat sounds. All 44 heroes have skill cards in eight languages.
+## Windows installation
 
-## Other changes
+For **Teamfight Manager 2 0.8.0**. Close the game and move your old `mlbb_heroes` folder out of `mods`. Extract `mlbb_heroes_tfm2_v3.12.0.zip` into `mods`, enable **MLBB Heroes** and restart. Check for **1.1.282** in the Mods menu.
 
-- **Fanny** can use Steel Cable to escape or redirect in midair when a hook gets her to safety faster. She keeps walking if there’s no safe hook or she’s out of charges.
-- **Harley** aims Poker Trick at the jungle monster he’s fighting. Magic Master and Deadly Magic now count hits more reliably when the target loses HP a moment after impact.
-- Combat voices can play during the **Set MVP** highlight.
+For a new career with everyone available, choose **Champion Types → Custom → Champion Settings → Select All**.
+
+For Teamfight Manager 2 **0.7.4**, use **v3.9.0**.

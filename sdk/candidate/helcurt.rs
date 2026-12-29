@@ -294,7 +294,7 @@ impl State {
     fn damage(&mut self, s: &mut Sim, o: usize, v: usize, raw: usize, basic: bool) {
         let Some(e) = s.get_entity(v) else { return };
         let hero = e.is_champion();
-        s.deal_damage(
+        s.checked_deal_damage(
             o,
             v,
             raw,
@@ -380,7 +380,7 @@ impl State {
             }
             if self.h.pulse(t) && hp.0 < hp.1 {
                 let amount = (ad * 3 / 10).min(hp.1 - hp.0);
-                s.heal(o, o, amount);
+                s.checked_heal(o, o, amount);
                 fx(s, o, "heal", p);
                 trace!(s, o, "heal {amount}");
             }
@@ -390,7 +390,11 @@ impl State {
             if speed > 0 {
                 change_speed(s, o, "mlbb_helcurt_haste", speed, 35)
             } else {
-                s.entity_remove_buff(o, "mlbb_helcurt_haste");
+                // Clear the cached movement bonus immediately on leaving Prowler.
+                if s.entity_remove_buff(o, "mlbb_helcurt_haste") != 0 && s.sim_origin().is_some_and(|origin|
+                    matches!(SimOriginKindV1::from_code(origin.kind), Some(SimOriginKindV1::ServerPresim | SimOriginKindV1::ClientMatchView))) {
+                    s.add_buff(o, &BuffV1::timed("mlbb_helcurt_haste_refresh", 1));
+                }
             }
             self.speed = speed;
         }
@@ -502,7 +506,7 @@ impl State {
                     let mut cc = CcV1::of_kind(CcKindV1::Fear, 36);
                     cc.dx = (d.0 * 1000000.) as i64;
                     cc.dy = (d.1 * 1000000.) as i64;
-                    s.apply_cc(v, &cc);
+                    s.checked_apply_cc(o, v, &cc);
                     self.fears.push((v, s.tick()));
                 }
             }
@@ -1063,7 +1067,7 @@ impl StablePlayerAi for Ai {
 pub(crate) fn register(m: &mut StableMod) {
     m.add_champion(Helcurt);
     for cast in [Cast::Basic, Cast::Blink, Cast::Volley, Cast::Night] {
-        m.add_native_effect(&format!("mlbb_heroes:helcurt_{}", cast.name()), cast);
+        m.scoped().add_native_effect(&format!("mlbb_heroes:helcurt_{}", cast.name()), cast);
     }
     m.add_native_passive("mlbb_heroes:helcurt_passive", Passive::default());
     m.add_player_input_ai(Ai);
@@ -1141,3 +1145,7 @@ impl StableChampion for Helcurt {
         ])
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

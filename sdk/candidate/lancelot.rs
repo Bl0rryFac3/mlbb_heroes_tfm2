@@ -58,12 +58,12 @@ fn thorned_rose_damage(level: usize, attack: usize) -> usize {
 }
 
 pub fn register(module: &mut StableMod) {
-    module.add_native_effect("mlbb_heroes:lancelot_soul_cutter_charge", SoulCutterCharge);
-    module.add_native_effect("mlbb_heroes:lancelot_puncture_start", PunctureDashStart);
-    module.add_native_effect("mlbb_heroes:lancelot_puncture_hit", PunctureHit);
-    module.add_native_effect(SKILL_RESET_EFFECT, PunctureCooldownReset);
-    module.add_native_effect("mlbb_heroes:lancelot_thorned_rose_hit", ThornedRoseHit);
-    module.add_native_effect(
+    module.scoped().add_native_effect("mlbb_heroes:lancelot_soul_cutter_charge", SoulCutterCharge);
+    module.scoped().add_native_effect("mlbb_heroes:lancelot_puncture_start", PunctureDashStart);
+    module.scoped().add_native_effect("mlbb_heroes:lancelot_puncture_hit", PunctureHit);
+    module.scoped().add_native_effect(SKILL_RESET_EFFECT, PunctureCooldownReset);
+    module.scoped().add_native_effect("mlbb_heroes:lancelot_thorned_rose_hit", ThornedRoseHit);
+    module.scoped().add_native_effect(
         "mlbb_heroes:lancelot_phantom_execution_hit",
         PhantomExecutionHit,
     );
@@ -110,7 +110,11 @@ fn lancelot_base_stat(level: usize, stack: usize) -> StatV1 {
 fn set_stack_counter(sim: &mut StableSim<'_>, entity_id: usize, stack: usize) {
     let level = sim.get_entity(entity_id).map_or(1, |e| e.level().max(1));
     let stat = lancelot_base_stat(level, stack.min(MAX_SOUL_CUTTER_STACKS));
-    let _ = sim.entity_set_base_stat(entity_id, &stat);
+    // Sync the visible stack counter on the tick the base stat changes.
+    if sim.entity_set_base_stat(entity_id, &stat) && sim.sim_origin().is_some_and(|origin|
+        matches!(SimOriginKindV1::from_code(origin.kind), Some(SimOriginKindV1::ServerPresim | SimOriginKindV1::ClientMatchView))) {
+        sim.add_buff(entity_id, &BuffV1::timed("mlbb_lancelot_stack_refresh", 1));
+    }
 }
 
 fn add_soul_cutter_stack(sim: &mut StableSim<'_>, entity_id: usize) {
@@ -193,7 +197,7 @@ impl StableEffectType for PunctureHit {
 
         let raw = ad_skill_damage(level, attack, 80, 7, 40);
         let damage = with_soul_cutter(raw, soul_stacks(sim, caster_id));
-        sim.deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
     }
 
     fn expected_damage(&self, caster_stat: &StatV1) -> (usize, usize) {
@@ -308,7 +312,7 @@ impl StableEffectType for ThornedRoseHit {
             raw
         };
         let damage = with_soul_cutter(area_scaled, soul_stacks(sim, caster_id));
-        sim.deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
         let mut slow = BuffV1::timed(THORNED_ROSE_SLOW, THORNED_ROSE_SLOW_DURATION);
         slow.move_speed_mult = -20;
         sim.add_buff(target_id, &slow);
@@ -367,7 +371,7 @@ impl StableEffectType for PhantomExecutionHit {
             let position = InputTargetV1::pos(tx, ty);
             let _ = sim.play_view_effect(view_name, caster_id, &position, 0, 0, 0);
         }
-        sim.deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
     }
 
     fn expected_damage(&self, caster_stat: &StatV1) -> (usize, usize) {
@@ -658,3 +662,7 @@ mod tests {
         }
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

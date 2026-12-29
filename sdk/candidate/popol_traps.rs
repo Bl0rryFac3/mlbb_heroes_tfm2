@@ -178,7 +178,7 @@ pub(super) fn tick(
                     .flatten();
                 if let Some(target) = victim.filter(|t| foe(sim, owner, *t, false)) {
                     let amount = 25 + sim.get_entity(owner).unwrap().stat().attack / 5;
-                    sim.deal_damage_typed(
+                    sim.checked_deal_damage_typed(
                         owner,
                         target,
                         amount,
@@ -186,7 +186,7 @@ pub(super) fn tick(
                         AttackTypeV1::Skill,
                     );
                     if sim.get_entity(target).is_some_and(|e| e.is_alive()) {
-                        sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Bind, 36));
+                        sim.checked_apply_cc(key.entity_id, target, &CcV1::of_kind(CcKindV1::Bind, 36));
                     }
                     effect(sim, owner, trap.p, "mlbb_pk_trap_trigger", 36);
                     if state.fields.len() == 2 {
@@ -300,3 +300,5 @@ impl Traps {
         buff(key)
     }
 }
+
+use crate::domain::DomainOps as _;

@@ -1,0 +1,30 @@
+{
+  "basic": {
+    "filename": "vo_1041_006.wav",
+    "mp3_path": "mp3/voice/alice/vo_1041_006.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1043,
+    "transcription": "Ha!"
+  },
+  "skill": {
+    "filename": "vo_1041_030.wav",
+    "mp3_path": "mp3/voice/alice/vo_1041_030.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1688,
+    "transcription": "Bathe in blood!"
+  },
+  "skill2": {
+    "filename": "vo_1041_013.wav",
+    "mp3_path": "mp3/voice/alice/vo_1041_013.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1800,
+    "transcription": "Crimson Embrace!"
+  },
+  "ult": {
+    "filename": "vo_1041_008.wav",
+    "mp3_path": "mp3/voice/alice/vo_1041_008.mp3",
+    "skin_name": "Default",
+    "duration_ms": 2853,
+    "transcription": "Drown in the Crimson Abyss!"
+  }
+}

@@ -413,7 +413,7 @@ fn submit(
         format!("LAYLA contact {:?} tick={} caster={owner} target={id} kind={kind:?} range={:.0} raw={raw}",
         payload.kind, sim.tick(), distance(payload.origin, at))
     });
-    sim.deal_damage(owner, id, raw, 0, payload.kind.attack_type());
+    sim.checked_deal_damage(owner, id, raw, 0, payload.kind.attack_type());
 }
 
 impl StableEffectType for Hit {
@@ -694,7 +694,7 @@ impl StablePassive for Passive {
             for (id, kind, at) in targets(sim, team) {
                 if distance(burst.at, at) <= MARK_RADIUS {
                     if kind == EntityKindV1::Champion {
-                        sim.apply_cc(id, &CcV1::of_kind(CcKindV1::Stun, STUN_TICKS));
+                        sim.checked_apply_cc(owner, id, &CcV1::of_kind(CcKindV1::Stun, STUN_TICKS));
                     }
                     submit(sim, owner, id, kind, at, shot);
                 }
@@ -772,7 +772,7 @@ pub(crate) fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:mlbb_layla_passive", Passive);
     module.add_player_input_ai(LaylaAi);
     for hit in [Hit::Basic, Hit::Bomb, Hit::Orb] {
-        module.add_native_effect(hit.hit_effect(), hit);
+        module.scoped().add_native_effect(hit.hit_effect(), hit);
     }
     for (slot, effect) in [
         ("attack", Cast::Shot(Hit::Basic)),
@@ -780,7 +780,7 @@ pub(crate) fn register(module: &mut StableMod) {
         ("skill2", Cast::Shot(Hit::Orb)),
         ("ult", Cast::Beam),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:mlbb_layla_{slot}"), effect);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:mlbb_layla_{slot}"), effect);
     }
 }
 
@@ -856,3 +856,7 @@ mod tests {
         assert!(!pop_mark(&mut s, &receipt(Hit::Basic), 380));
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

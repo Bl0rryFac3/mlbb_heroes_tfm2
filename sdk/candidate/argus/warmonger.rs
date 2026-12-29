@@ -260,7 +260,7 @@ pub(super) fn update(sim: &mut StableSim<'_>, key: EntityKey, owner: usize) {
                         strike: Strike::Slash { submitted: now },
                     },
                 );
-                if !sim.deal_damage_typed(owner, target, raw, DamageTypeV1::Ad, AttackTypeV1::Skill)
+                if !sim.checked_deal_damage_typed(owner, target, raw, DamageTypeV1::Ad, AttackTypeV1::Skill)
                 {
                     forget(key);
                 }
@@ -282,7 +282,7 @@ pub(super) fn update(sim: &mut StableSim<'_>, key: EntityKey, owner: usize) {
                         owner,
                         format_args!("slash_heal target={target} amount={heal}"),
                     );
-                    sim.heal(owner, owner, heal);
+                    sim.checked_heal(owner, owner, heal);
                 }
             }
         }
@@ -353,7 +353,7 @@ impl StableEffectType for Basic {
         } else {
             stat.attack
         };
-        if !sim.deal_damage_typed(
+        if !sim.checked_deal_damage_typed(
             owner,
             target,
             raw,
@@ -432,3 +432,5 @@ mod tests {
         assert!(!can_trigger_slash(EntityKindV1::Nexus));
     }
 }
+
+use crate::domain::DomainOps as _;

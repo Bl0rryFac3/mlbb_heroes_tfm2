@@ -47,10 +47,8 @@
   "casting_target": "Enemy",
   "attack_type": "BaseAttack",
   "effect": {
-   "type": "Attack",
-   "damage": 0,
-   "attack_ratio": 100,
-   "attack_effect_type": "Target"
+   "type": "Native",
+   "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
   }
  },
  "skill": {
@@ -84,25 +82,15 @@
      "applied_effects": [
       {
        "effect": {
-        "type": "Attack",
-        "damage": 70,
-        "attack_ratio": 80,
-        "attack_effect_type": "Target"
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_ad_skill_70_80"
        },
        "casting_type": "Targeting"
       },
       {
        "effect": {
-        "type": "AddBuff",
-        "buff_state": {
-         "name": "mlbb_alpha_s1_slow",
-         "duration": {
-          "Time": {
-           "tick": 60
-          }
-         },
-         "move_speed_mult": -40
-        }
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_mlbb_alpha_s1_slow_60"
        },
        "casting_type": "Targeting"
       },
@@ -148,10 +136,8 @@
      "target": "Enemy",
      "effects": [
       {
-       "type": "Attack",
-       "damage": 100,
-       "attack_ratio": 80,
-       "attack_effect_type": "Target"
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_ad_skill_100_80"
       },
       {
        "type": "Native",
@@ -213,17 +199,15 @@
      "applied_effects": [
       {
        "effect": {
-        "type": "Attack",
-        "damage": 70,
-        "attack_ratio": 20,
-        "attack_effect_type": "Target"
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_ad_skill_70_20"
        },
        "casting_type": "Targeting"
       },
       {
        "effect": {
-        "type": "Stun",
-        "duration": 60
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_stun_60"
        },
        "casting_type": "Targeting"
       }
@@ -245,26 +229,16 @@
        "apply_type": "AroundCaster",
        "effects": [
         {
-         "type": "Airborne",
-         "duration": 40
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_airborne_40"
         },
         {
-         "type": "Attack",
-         "damage": 130,
-         "attack_ratio": 80,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ad_skill_130_80"
         },
         {
-         "type": "AddBuff",
-         "buff_state": {
-          "name": "mlbb_alpha_ult_slow",
-          "duration": {
-           "Time": {
-            "tick": 75
-           }
-          },
-          "move_speed_mult": -30
-         }
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_mlbb_alpha_ult_slow_75"
         },
         {
          "type": "CasterViewEffect",

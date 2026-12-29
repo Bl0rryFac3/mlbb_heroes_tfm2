@@ -71,7 +71,7 @@ fn settle_feast(sim: &mut StableSim<'_>, id: usize, s: &mut State) {
                 s.skill_ready[0][0] = ready;
             }
             if f.heal > 0 {
-                sim.heal(id, id, f.heal);
+                sim.checked_heal(id, id, f.heal);
             }
         }
         if s.feast_logs < 8 {
@@ -148,7 +148,7 @@ fn contact(
         b.crit_chance = -(crit.min(i32::MAX as usize) as i32);
         sim.add_buff(owner, &b);
     }
-    sim.deal_damage(owner, target, damage, 0, attack);
+    sim.checked_deal_damage(owner, target, damage, 0, attack);
     if nocrit {
         sim.entity_remove_buff(owner, NO_CRIT);
     }
@@ -319,7 +319,7 @@ pub(super) fn cast_feast(sim: &mut StableSim<'_>, id: usize, s: &mut State, inpu
             sim.tick() + effective(sim, id, SkillSlotV1::Skill, 720),
         );
         let submitted = if ordinary {
-            sim.deal_damage_typed(
+            sim.checked_deal_damage_typed(
                 id,
                 target,
                 before.0.saturating_add(before.1),
@@ -333,7 +333,7 @@ pub(super) fn cast_feast(sim: &mut StableSim<'_>, id: usize, s: &mut State, inpu
             } else {
                 170 + 6 * l + bonus_ad
             };
-            sim.deal_damage(
+            sim.checked_deal_damage(
                 id,
                 target,
                 damage,
@@ -517,7 +517,7 @@ fn resolve_snatch(sim: &mut StableSim<'_>, id: usize, s: &mut State, cast: Snatc
         short_ready: None,
         spirit: true,
     });
-    sim.deal_damage(id, target, main + extra, 0, AttackTypeV1::Skill);
+    sim.checked_deal_damage(id, target, main + extra, 0, AttackTypeV1::Skill);
     visual::fx(sim, id, to, "spirit_maw", 36);
     settle_feast(sim, id, s);
 }
@@ -527,7 +527,7 @@ pub(super) fn tick(sim: &mut StableSim<'_>, id: usize, s: &mut State) {
     let now = sim.tick();
     if let Some(mut d) = s.digest.take() {
         if now >= d.next {
-            sim.heal(id, id, d.amount);
+            sim.checked_heal(id, id, d.amount);
             d.remaining -= 1;
             d.next += 30;
         }
@@ -579,7 +579,7 @@ pub(super) fn tick(sim: &mut StableSim<'_>, id: usize, s: &mut State) {
                         false,
                     ) {
                         mark(s, k, now);
-                        sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, 24));
+                        sim.checked_apply_cc(id, target, &CcV1::of_kind(CcKindV1::Airborne, 24));
                         visual::fx(
                             sim,
                             id,
@@ -709,3 +709,5 @@ pub(super) fn death_energy(sim: &StableSim<'_>, id: usize, s: &mut State, victim
         s.watched.insert(k, false);
     }
 }
+
+use crate::domain::DomainOps as _;

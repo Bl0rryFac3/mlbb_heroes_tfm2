@@ -333,7 +333,7 @@ fn record_mystic_hit(sim: &mut StableSim<'_>, caster: usize, target: usize) {
             let amount = proc_damage(magic_power, level);
             // **Fixed**: ignores magic resistance, which is what "True Damage"
             // means. Same call Alpha's Lock-On laser uses.
-            let _ = sim.deal_damage_typed(
+            let _ = sim.checked_deal_damage_typed(
                 caster,
                 target,
                 amount,
@@ -483,7 +483,7 @@ impl StableEffectType for GordBasicHit {
             return;
         }
         let amount = BASIC_DAMAGE_BASE + percent(attack, BASIC_ATTACK_RATIO);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -522,9 +522,9 @@ pub fn register(module: &mut StableMod) {
     // Spelled out literally, not through a constant: verify_effects.py greps
     // the source for `add_native_effect("mlbb_heroes:...")` and a constant here
     // would make the gate blind to it. (Same rule as alpha.rs.)
-    module.add_native_effect("mlbb_heroes:gord_mystic_hit", GordMysticHit);
-    module.add_native_effect("mlbb_heroes:gord_basic_attack", GordBasicAttack);
-    module.add_native_effect("mlbb_heroes:gord_basic_hit", GordBasicHit);
+    module.scoped().add_native_effect("mlbb_heroes:gord_mystic_hit", GordMysticHit);
+    module.scoped().add_native_effect("mlbb_heroes:gord_basic_attack", GordBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:gord_basic_hit", GordBasicHit);
 }
 
 // ---------------------------------------------------------------------------
@@ -1134,3 +1134,7 @@ mod tests {
         );
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

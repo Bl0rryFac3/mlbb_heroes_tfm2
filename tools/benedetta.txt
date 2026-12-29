@@ -1,0 +1,48 @@
+en|Benedetta|bonus AD|Basic Attack|Elapsed Daytime|Phantom Slash|An Eye for An Eye|Alecto: Final Blow
+Slashes for $a physical damage. Attacks on structures keep her charge.
+Moving builds Sword Intent. Each basic or skill hit that damages one or more units grants {34} once. At {100}, Swordout Slash dashes through enemies for $b physical damage, $h against minions and monsters. She can dash to safety.
+Steps back. Her shadow deals $c physical damage and slows by {35%} for {0.5s}. She cuts forward for $d physical damage, doubled against enemies hit by the shadow.
+Guards for {0.8s}, then thrusts for $e physical damage. Blocking damage fills Sword Intent. Parrying control makes the thrust stun for {1s}.
+Dashes out of sight and leaves a trail for {2.5s}. The trail slows by {30%} and deals $f physical damage every {0.25s}, up to {10} hits. The first hit on each enemy champion deals an extra $g physical damage.
+zh-hans|本妮塔|额外攻击力|普通攻击|流逝之昼|幻影斩|以眼还眼|阿勒克托：终焉一击
+挥剑造成$a物理伤害。攻击建筑时保留剑意。
+移动时积攒剑意。普攻或技能每段造成伤害时获得{34}点剑意，命中多人只算一次。满{100}点可拔剑突进，对沿途敌人造成$b物理伤害，对小兵和野怪造成$h物理伤害。也可用来撤退。
+后撤并留下残影。残影造成$c物理伤害，使敌人减速{35%}，持续{0.5秒}。随后向前斩击，造成$d物理伤害。被残影击中的敌人受到双倍斩击伤害。
+格挡{0.8秒}后向前突刺，造成$e物理伤害。挡下伤害时剑意充满，挡下控制时突刺会使敌人眩晕{1秒}。
+隐去身形向前突进，沿途留下持续{2.5秒}的剑痕。剑痕使敌人减速{30%}，每{0.25秒}造成$f物理伤害，最多命中{10}次。每名敌方英雄首次被剑痕击中时额外受到$g物理伤害。
+zh-hant|本妮塔|額外攻擊力|普通攻擊|流逝之晝|幻影斬|以眼還眼|阿勒克托：終焉一擊
+揮劍造成$a物理傷害。攻擊建築時保留劍意。
+移動時累積劍意。普攻或技能每段造成傷害時獲得{34}點劍意，命中多人只算一次。滿{100}點可拔劍突進，對沿途敵人造成$b物理傷害，對小兵與野怪造成$h物理傷害。也能用來撤退。
+後撤並留下殘影。殘影造成$c物理傷害，使敵人緩速{35%}，持續{0.5秒}。隨後向前斬擊，造成$d物理傷害。被殘影擊中的敵人會受到雙倍斬擊傷害。
+格擋{0.8秒}後向前突刺，造成$e物理傷害。擋下傷害時劍意充滿，擋下控制時突刺會使敵人暈眩{1秒}。
+隱去身影向前突進，沿途留下持續{2.5秒}的劍痕。劍痕使敵人緩速{30%}，每{0.25秒}造成$f物理傷害，最多命中{10}次。每名敵方英雄首次被劍痕擊中時額外受到$g物理傷害。
+ko|베네데타|추가 공격력|기본 공격|흐르는 시간|환영 베기|눈에는 눈|알렉토의 최후의 일격
+검을 휘둘러 $a의 물리 피해를 줍니다. 건물을 공격해도 검의 기운이 소모되지 않습니다.
+이동하면 검의 기운이 차오릅니다. 기본 공격이나 스킬로 피해를 줄 때마다 대상 수와 무관하게 {34}씩 얻습니다. {100}이 되면 발도하며 돌진해 경로의 적에게 $b의 물리 피해를 줍니다. 미니언과 몬스터에게는 $h의 물리 피해를 줍니다. 후퇴할 때도 쓸 수 있습니다.
+뒤로 물러나며 환영을 남깁니다. 환영은 $c의 물리 피해를 주고 {0.5초} 동안 적을 {35%} 둔화시킵니다. 이어서 전방을 베어 $d의 물리 피해를 줍니다. 환영에 맞은 적은 베기 피해를 두 배로 받습니다.
+{0.8초} 동안 방어한 후 전방을 찔러 $e의 물리 피해를 줍니다. 피해를 막으면 검의 기운이 가득 찹니다. 군중 제어를 막으면 찌르기에 맞은 적이 {1초} 동안 기절합니다.
+모습을 감추고 돌진하며 {2.5초} 동안 검흔을 남깁니다. 검흔은 적을 {30%} 둔화시키고 {0.25초}마다 $f의 물리 피해를 최대 {10회} 줍니다. 적 영웅마다 처음 적중할 때 $g의 물리 피해를 추가로 줍니다.
+ja|ベネデッタ|追加攻撃力|通常攻撃|過ぎ去りし昼|幻影斬|目には目を|アレクト：最後の一撃
+剣で斬りつけ、$aの物理ダメージを与える。建物を攻撃しても剣意を消費しない。
+移動中に剣意が溜まる。通常攻撃やスキルでダメージを与えると、命中した敵の数にかかわらず一撃ごとに{34}獲得する。{100}で抜刀しながら突進し、経路上の敵に$bの物理ダメージを与える。ミニオンとモンスターには$hの物理ダメージを与える。撤退時にも使える。
+後退して残像を残す。残像は$cの物理ダメージを与え、{0.5秒}間、敵を{35%}減速させる。続けて前方を斬り、$dの物理ダメージを与える。残像が命中した敵には斬撃のダメージが倍になる。
+{0.8秒}間ガードした後、前方を突いて$eの物理ダメージを与える。ダメージを防ぐと剣意が満タンになる。行動妨害を防ぐと、突きが命中した敵を{1秒}間スタンさせる。
+姿を消して突進し、経路上に{2.5秒}間、剣痕を残す。剣痕は敵を{30%}減速させ、{0.25秒}ごとに$fの物理ダメージを最大{10回}与える。敵ヒーローごとに、初回命中時に追加で$gの物理ダメージを与える。
+fr|Benedetta|AD bonus|Attaque de base|Le temps qui passe|Entaille fantôme|Œil pour œil|Alecto : coup final
+Donne un coup d'épée qui inflige $a de dégâts physiques. Attaquer un bâtiment préserve sa charge.
+Se déplacer charge sa lame. Chaque coup porté avec une attaque de base ou une compétence donne {34} points, quel que soit le nombre de cibles. À {100}, elle peut dégainer et foncer à travers les ennemis pour infliger $b de dégâts physiques, $h contre les sbires et les monstres. Elle peut aussi fuir ainsi.
+Recule et laisse une ombre qui inflige $c de dégâts physiques et ralentit de {35 %} pendant {0,5 s}. Benedetta frappe ensuite vers l'avant et inflige $d de dégâts physiques. Ce second coup inflige le double aux ennemis touchés par l'ombre.
+Pare pendant {0,8 s}, puis porte un coup d'estoc qui inflige $e de dégâts physiques. Bloquer des dégâts charge sa lame au maximum. Parer un contrôle permet à l'estoc d'étourdir pendant {1 s}.
+Disparaît en fonçant vers l'avant. La traînée persiste {2,5 s}, ralentit de {30 %} et inflige $f de dégâts physiques toutes les {0,25 s}, jusqu'à {10} fois. Chaque champion ennemi subit $g de dégâts physiques supplémentaires au premier contact.
+ru|Бенедетта|доп. силы атаки|Базовая атака|Уходящий день|Призрачный удар|Око за око|Алекто: последний удар
+Удар мечом наносит $a физического урона. Атаки по строениям не расходуют заряд.
+При движении меч заряжается. Каждый удар базовой атаки или навыка, нанёсший урон, даёт {34} ед. заряда независимо от числа целей. При {100} ед. Бенедетта может совершить рывок и нанести врагам на пути $b физического урона. Миньоны и монстры получают $h физического урона. Рывок доступен и при отступлении.
+Отскакивает назад. Её тень наносит $c физического урона и замедляет врагов на {35%} на {0,5 с}. Затем Бенедетта бросается вперёд и наносит $d физического урона. Враги, задетые тенью, получают двойной урон от второго удара.
+Парирует атаки {0,8 с}, затем наносит колющий удар на $e физического урона. Блокирование урона полностью заряжает меч. Если удалось отразить эффект контроля, удар оглушает на {1 с}.
+Исчезает из виду и совершает рывок, оставляя след на {2,5 с}. След замедляет врагов на {30%} и наносит $f физического урона каждые {0,25 с}, до {10} раз. При первом попадании по каждому вражескому герою наносит ещё $g физического урона.
+vi|Benedetta|công vật lý cộng thêm|Đánh thường|Ngày Tháng Trôi Qua|Ảnh Trảm|Ăn Miếng Trả Miếng|Alecto: Nhát Chém Cuối Cùng
+Vung kiếm gây $a sát thương vật lý. Đánh công trình không tiêu hao Kiếm Ý.
+Di chuyển giúp tích Kiếm Ý. Mỗi lần đòn đánh thường hoặc kỹ năng gây sát thương, Benedetta nhận {34} điểm dù trúng nhiều mục tiêu. Khi đủ {100} điểm, cô có thể rút kiếm lướt đi, gây $b sát thương vật lý lên kẻ địch trên đường lướt. Lính và quái chịu $h sát thương vật lý. Cô cũng có thể lướt để rút lui.
+Lùi lại, để bóng kiếm gây $c sát thương vật lý và làm chậm {35%} trong {0,5 giây}. Sau đó, Benedetta lao tới chém, gây $d sát thương vật lý. Nhát chém thứ hai gây gấp đôi sát thương lên kẻ địch đã trúng bóng kiếm.
+Đỡ đòn trong {0,8 giây} rồi đâm về phía trước, gây $e sát thương vật lý. Chặn sát thương giúp tích đầy Kiếm Ý. Nếu chặn được khống chế, cú đâm làm choáng trong {1 giây}.
+Ẩn mình và lướt tới, để lại một vệt kiếm trong {2,5 giây}. Vệt kiếm làm chậm {30%} và gây $f sát thương vật lý mỗi {0,25 giây}, tối đa {10} lần. Mỗi tướng địch trúng chiêu lần đầu chịu thêm $g sát thương vật lý.

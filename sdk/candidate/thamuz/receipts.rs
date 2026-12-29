@@ -56,13 +56,13 @@ pub(super) fn strike(s: &mut Sim, o: usize, v: usize, n: usize, phase: Packet) {
     queue().entry(k).or_default().push(r);
     match phase {
         Packet::Basic(..) => {
-            s.deal_damage(o, v, n, 0, AttackTypeV1::BaseAttack);
+            s.checked_deal_damage(o, v, n, 0, AttackTypeV1::BaseAttack);
         }
         Packet::Lava => {
-            s.deal_damage_typed(o, v, n, DamageTypeV1::Fixed, AttackTypeV1::Skill);
+            s.checked_deal_damage_typed(o, v, n, DamageTypeV1::Fixed, AttackTypeV1::Skill);
         }
         _ => {
-            s.deal_damage(o, v, n, 0, AttackTypeV1::Skill);
+            s.checked_deal_damage(o, v, n, 0, AttackTypeV1::Skill);
         }
     }
 }
@@ -128,7 +128,7 @@ pub(super) fn settle(s: &mut Sim, o: usize, a: &mut State) {
         }
         let want = (max * 15 / if hero { 1000 } else { 2000 }).min(max - before);
         a.next_heal = tick + 24;
-        s.heal(o, o, want);
+        s.checked_heal(o, o, want);
         let now = s.get_entity(o).unwrap().hp().0;
         if now > before {
             art(s, o, "mlbb_thamuz_heal", 12);
@@ -142,3 +142,5 @@ pub(super) fn settle(s: &mut Sim, o: usize, a: &mut State) {
         );
     }
 }
+
+use crate::domain::DomainOps as _;

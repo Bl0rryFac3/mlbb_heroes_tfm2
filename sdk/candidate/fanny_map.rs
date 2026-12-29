@@ -91,7 +91,7 @@ fn identify_layout(
 
 // The stable map document stores each tower type as an object whose pos field
 // contains one [x, y] pair per team. Other fields describe its gameplay.
-fn parse_layout(raw: &str) -> Option<TowerLayout> {
+pub(super) fn parse_layout(raw: &str) -> Option<TowerLayout> {
     let mut json = TowerJson(raw);
     json.take('[')?;
     let mut positions = Vec::new();

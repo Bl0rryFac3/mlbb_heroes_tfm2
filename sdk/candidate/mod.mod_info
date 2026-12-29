@@ -2,11 +2,11 @@
   "mod_id": "mlbb_heroes",
   "name": "MLBB Heroes",
   "author": "Bl0rryFac3",
-  "version": "1.1.255",
+  "version": "1.1.278",
   "mod_type": "native",
   "contains_code": true,
-  "last_updated": "2026-12-17",
-  "description": "Adds 50 Mobile Legends heroes to Teamfight Manager 2, including Thamuz, Alice and Novaria.",
+  "last_updated": "2026-12-28",
+  "description": "54 Mobile Legends heroes for Teamfight Manager 2. Private Fredrinn playtest.",
   "dependencies": [
     {
       "mod_id": "base",

@@ -1,0 +1,51 @@
+{
+  "basic": {
+    "filename": "vo_2131_002.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_002.mp3",
+    "skin_name": "Default",
+    "duration_ms": 766,
+    "transcription": "Yeah"
+  },
+  "skill": {
+    "filename": "vo_2131_019.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_019.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1417,
+    "transcription": "CATCH THESE FISTS!"
+  },
+  "skill2": {
+    "filename": "vo_2131_007.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_007.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1176,
+    "transcription": "BRACE YOURSELF!"
+  },
+  "ult": {
+    "filename": "vo_2131_034.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_034.mp3",
+    "skin_name": "Default",
+    "duration_ms": 2337,
+    "transcription": "MY TURN NOW!"
+  },
+  "lieh_basic": {
+    "filename": "vo_2131_014.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_014.mp3",
+    "skin_name": "Default",
+    "duration_ms": 764,
+    "transcription": "Yeah"
+  },
+  "lieh_skill": {
+    "filename": "vo_2131_029.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_029.mp3",
+    "skin_name": "Default",
+    "duration_ms": 2268,
+    "transcription": "TASTE TRUE FEAR!"
+  },
+  "lieh_skill2": {
+    "filename": "vo_2131_011.wav",
+    "mp3_path": "mp3/voice/yin/vo_2131_011.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1884,
+    "transcription": "BREAK!"
+  }
+}

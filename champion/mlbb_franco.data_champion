@@ -48,10 +48,8 @@
   "casting_target": "Enemy",
   "attack_type": "BaseAttack",
   "effect": {
-   "type": "Attack",
-   "damage": 0,
-   "attack_ratio": 100,
-   "attack_effect_type": "Target"
+   "type": "Native",
+   "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
   }
  },
  "skill": {
@@ -129,10 +127,8 @@
      },
      "effects": [
       {
-       "type": "Attack",
-       "damage": 160,
-       "attack_ratio": 0,
-       "attack_effect_type": "Target"
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_ad_skill_160_0"
       }
      ],
      "apply_type": "AroundCaster"

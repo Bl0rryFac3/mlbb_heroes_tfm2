@@ -332,3 +332,37 @@ fn combo_damage_matrix() {
         }
     }
 }
+
+#[test]
+fn committed_basic_reaches_the_victims_edge_but_not_a_teleport() {
+    for (gap,connected) in [(24_000,true),(28_000,true),(32_000,true),(34_000,true),(39_468,true),(44_000,true),(45_966,true),(48_001,false),(78_000,false)] {
+        for sign in [-1.,1.] {
+            for kind in [EntityKindV1::Champion,EntityKindV1::Jungle,EntityKindV1::Minion,EntityKindV1::Tower] {
+                let mut host=Host::new();
+                host.set_test_victim(2,kind,1500);
+                host.set_unit_position(2,(world_u64(200_000.+sign*gap as f64),200_000));
+                let mut state=State{leap_at:300,..Default::default()};
+                host.sim(|sim|basic(sim,&mut state,1,0,(200_000.,200_000.),94,2));
+                assert_eq!(host.typed.len(),usize::from(connected),"{gap} {kind:?}");
+                if connected {assert_eq!(host.sim(|sim|sim.get_entity(2).unwrap().hp().0),1406);}
+                assert!(state.rifts.dormant.is_empty());
+            }
+        }
+    }
+}
+
+#[test]
+fn a_skill_only_lock_does_not_erase_the_native_attack() {
+    for (cc,hits) in [(CcKindV1::BlockSkill,1),(CcKindV1::Bind,1),(CcKindV1::Stun,0),(CcKindV1::BlockAttack,0)] {
+        let mut host=Host::new();
+        host.set_test_actor_cc(1,Some(CcV1::of_kind(cc,20)));
+        host.set_test_attack(1,94);
+        let mut passive=Passive::default();
+        host.sim(|sim|{
+            passive.on_spawn(sim,0,1);
+            Cast::Basic.apply(sim,0,1,InputTargetV1::target(2));
+            passive.on_dead(sim,0);
+        });
+        assert_eq!(host.typed.len(),hits,"{cc:?}");
+    }
+}

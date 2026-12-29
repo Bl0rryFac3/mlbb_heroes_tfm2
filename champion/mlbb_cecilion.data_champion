@@ -104,11 +104,8 @@
        "applied_effects": [
         {
          "effect": {
-          "type": "ApAttack",
-          "damage": 30,
-          "attack_ratio": 25,
-          "hp_ratio": 0,
-          "attack_effect_type": "Target"
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_ap_skill_30_25"
          },
          "casting_type": "Targeting"
         },
@@ -160,11 +157,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 55,
-            "attack_ratio": 50,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_55_50"
            },
            "casting_type": "Targeting"
           },
@@ -227,11 +221,8 @@
        "applied_effects": [
         {
          "effect": {
-          "type": "ApAttack",
-          "damage": 60,
-          "attack_ratio": 60,
-          "hp_ratio": 0,
-          "attack_effect_type": "Target"
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_ap_skill_60_60"
          },
          "casting_type": "Targeting"
         },
@@ -244,16 +235,15 @@
         },
         {
          "effect": {
-          "type": "Stun",
-          "duration": 60
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_stun_60"
          },
          "casting_type": "Targeting"
         },
         {
          "effect": {
-          "type": "Pull",
-          "speed": 1400,
-          "tick": 10
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_pull_1400_10"
          },
          "casting_type": "Targeting"
         }
@@ -336,11 +326,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -386,11 +373,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -442,11 +426,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -492,11 +473,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -548,11 +526,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -598,11 +573,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -654,11 +626,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -704,11 +673,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -760,11 +726,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -810,11 +773,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -866,11 +826,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -916,11 +873,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -972,11 +926,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1022,11 +973,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1078,11 +1026,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1128,11 +1073,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1184,11 +1126,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1234,11 +1173,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1290,11 +1226,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1340,11 +1273,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1396,11 +1326,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1446,11 +1373,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1502,11 +1426,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1552,11 +1473,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1608,11 +1526,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1658,11 +1573,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1714,11 +1626,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1764,11 +1673,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1820,11 +1726,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1870,11 +1773,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1926,11 +1826,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -1976,11 +1873,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2032,11 +1926,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2082,11 +1973,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2138,11 +2026,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2188,11 +2073,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2244,11 +2126,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2294,11 +2173,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2350,11 +2226,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },
@@ -2400,11 +2273,8 @@
          "applied_effects": [
           {
            "effect": {
-            "type": "ApAttack",
-            "damage": 5,
-            "attack_ratio": 8,
-            "hp_ratio": 0,
-            "attack_effect_type": "Target"
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_ap_skill_5_8"
            },
            "casting_type": "Targeting"
           },

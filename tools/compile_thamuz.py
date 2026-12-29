@@ -134,13 +134,9 @@ def sounds(entries):
   for k in (clip,name):entries['asset/base/sound/sfx/'+k]={'remapping':'asset/mlbb_heroes/sound/sfx/'+k,'type':'override'}
 def media():
  override=ROOT/'mod.override_info';entries=json.loads(override.read_text())
- for tag in ['basic','skill','skill2','ult']:
-  name=ID+'_voice_'+tag;clip='mlbb_heroes_clip_'+name
-  d=ROOT/'sound/sfx'
-  shutil.copyfile(SRC/'media'/f'take_{tag}.wav',d/(clip+'.wav'))
-  write(d/(name+'.sound_info'),dict(plays=[dict(delay=0.0,clip=clip,volume=.68)]))
-  for k in (clip,name):entries['asset/base/sound/sfx/'+k]={'remapping':'asset/mlbb_heroes/sound/sfx/'+k,'type':'override'}
  sounds(entries);write(override,entries)
+ from default_media import apply
+ apply("thamuz")
 def main():
  e=load();idle=body(e);effects(e);icons(e,idle);media()
  d=json.loads((ROOT/'champion/mlbb_hylos.data_champion').read_text().replace('hylos','thamuz'))

@@ -224,7 +224,7 @@ fn damage(sim: &mut StableSim<'_>, owner: usize, foe: Foe, amount: usize, enhanc
     } else {
         0
     };
-    sim.deal_damage_typed(
+    sim.checked_deal_damage_typed(
         owner,
         foe.id,
         amount + extra,
@@ -408,7 +408,7 @@ pub(super) fn tick(sim: &mut StableSim<'_>, owner: usize, cast: &mut Cast) -> bo
                         cast.direction,
                         InputTargetV1::target(foe.id),
                     );
-                    shove(sim, &grid, foe, cast.direction);
+                    shove(sim,owner, &grid, foe, cast.direction);
                 }
             }
         }
@@ -451,7 +451,7 @@ pub(super) fn tick(sim: &mut StableSim<'_>, owner: usize, cast: &mut Cast) -> bo
                 ) && !immune(sim, foe.id)
                 {
                     if cast.enhanced {
-                        sim.apply_cc(foe.id, &CcV1::of_kind(CcKindV1::Airborne, 24));
+                        sim.checked_apply_cc(owner, foe.id, &CcV1::of_kind(CcKindV1::Airborne, 24));
                     } else {
                         let mut slow = BuffV1::timed("mlbb_paquito_haymaker_slow", 45);
                         slow.move_speed_mult = -40;
@@ -486,7 +486,7 @@ fn immune(sim: &StableSim<'_>, target: usize) -> bool {
     })
 }
 
-fn shove(sim: &mut StableSim<'_>, grid: &crate::Grid, foe: Foe, dir: Direction) {
+fn shove(sim: &mut StableSim<'_>, owner:usize,grid: &crate::Grid, foe: Foe, dir: Direction) {
     if !matches!(
         foe.kind,
         EntityKindV1::Champion | EntityKindV1::Minion | EntityKindV1::Summon
@@ -502,7 +502,7 @@ fn shove(sim: &mut StableSim<'_>, grid: &crate::Grid, foe: Foe, dir: Direction) 
     cc.dx = (dir.0 * 1_000_000.) as i64;
     cc.dy = (dir.1 * 1_000_000.) as i64;
     cc.speed = (allowed / 5.) as u64;
-    sim.apply_cc(foe.id, &cc);
+    sim.checked_apply_cc(owner, foe.id, &cc);
 }
 
 #[cfg(test)]
@@ -547,3 +547,5 @@ mod tests {
         assert_eq!(ad(100, 75, 45) * 140 / 100, 168);
     }
 }
+
+use crate::domain::DomainOps as _;

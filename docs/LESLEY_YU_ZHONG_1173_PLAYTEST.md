@@ -1,6 +1,6 @@
 # Lesley and Yu Zhong Windows candidate 1.1.173
 
-Close Teamfight Manager 2 and move the previous MLBB Heroes folder out of `mods`. Extract the ZIP into `mods`. The Mods menu should show **1.1.173**. Candidate **1.1.172** is the previous private build.
+Close Teamfight Manager 2 and move the previous MLBB Heroes folder out of `mods`. Extract the ZIP into `mods`. The Mods menu should show **1.1.173**. Candidate **1.1.172** is the previous build.
 
 ## Lesley
 

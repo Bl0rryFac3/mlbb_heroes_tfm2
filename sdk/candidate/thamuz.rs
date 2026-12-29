@@ -461,7 +461,7 @@ impl StableAction for Cast {
 pub(crate) fn register(m: &mut StableMod) {
     m.add_champion(Thamuz);
     for cast in [Cast::Basic, Cast::Throw, Cast::Jump, Cast::Inferno] {
-        m.add_native_effect(&format!("mlbb_heroes:thamuz_{}", cast.name()), cast);
+        m.scoped().add_native_effect(&format!("mlbb_heroes:thamuz_{}", cast.name()), cast);
     }
     m.add_native_passive("mlbb_heroes:thamuz_passive", Passive::default());
     m.add_player_input_ai(Ai);
@@ -691,7 +691,7 @@ impl State {
                 let now = s.get_entity(o).unwrap().hp();
                 let missing = gain.saturating_sub(now.0.saturating_sub(old.0));
                 if missing > 0 {
-                    s.heal(o, o, missing);
+                    s.checked_heal(o, o, missing);
                 }
                 self.form = Some((t, stats));
                 self.rage.extra = 50;
@@ -847,7 +847,7 @@ impl State {
                         let pull = can_pull && speed > 0 && alive(s, v) && {
                             let g = terrain(s);
                             (1..=4).all(|i| clear(&g, ray(q, dir(q, p), (speed * i) as f64)))
-                                && s.entity_pull(o, v, speed, 4)
+                                && s.checked_entity_pull(o, v, speed, 4)
                         };
                         if pull {
                             fx(s, o, &format!("pull_{}", heading(dir(q, p)) / 2), q)
@@ -1032,3 +1032,7 @@ impl StableEffectType for Cast {
 }
 #[cfg(test)]
 mod host_tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

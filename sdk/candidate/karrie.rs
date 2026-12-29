@@ -196,7 +196,7 @@ fn apply_lightwheel_mark(sim: &mut StableSim<'_>, caster_id: usize, target_id: u
     let true_damage = lightwheel_true_damage(max_hp, level, cap);
     let _ = sim.entity_remove_buff(target_id, &name);
     if true_damage > 0 {
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster_id,
             target_id,
             true_damage,
@@ -250,14 +250,14 @@ fn nearest_enemy(
 }
 
 pub fn register(module: &mut StableMod) {
-    module.add_native_effect("mlbb_heroes:karrie_basic_attack", KarrieBasicAttack);
-    module.add_native_effect("mlbb_heroes:karrie_basic_hit", KarrieBasicHit);
-    module.add_native_effect("mlbb_heroes:karrie_skill1_cast", KarrieSkill1Cast);
-    module.add_native_effect("mlbb_heroes:karrie_skill1_hit", KarrieSkill1Hit);
-    module.add_native_effect("mlbb_heroes:karrie_skill1_zone_tick", KarrieSkill1ZoneTick);
-    module.add_native_effect("mlbb_heroes:karrie_skill2", KarrieSkill2);
-    module.add_native_effect("mlbb_heroes:karrie_skill2_hit", KarrieSkill2Hit);
-    module.add_native_effect("mlbb_heroes:karrie_ultimate", KarrieUltimate);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_basic_attack", KarrieBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_basic_hit", KarrieBasicHit);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_skill1_cast", KarrieSkill1Cast);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_skill1_hit", KarrieSkill1Hit);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_skill1_zone_tick", KarrieSkill1ZoneTick);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_skill2", KarrieSkill2);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_skill2_hit", KarrieSkill2Hit);
+    module.scoped().add_native_effect("mlbb_heroes:karrie_ultimate", KarrieUltimate);
     module.add_native_passive(
         "mlbb_heroes:karrie_lightwheel_mark",
         KarriePassive::default(),
@@ -429,7 +429,7 @@ impl StableEffectType for KarrieBasicHit {
         }
         let target_id = input.target_id;
         let attack = sim.get_entity(caster_id).map_or(0, |e| e.stat().attack);
-        sim.deal_damage(caster_id, target_id, attack, 0, AttackTypeV1::BaseAttack);
+        sim.checked_deal_damage(caster_id, target_id, attack, 0, AttackTypeV1::BaseAttack);
         apply_lightwheel_mark(sim, caster_id, target_id);
     }
     fn expected_damage(&self, stat: &StatV1) -> (usize, usize) {
@@ -522,7 +522,7 @@ impl StableEffectType for KarrieSkill1Hit {
             }
             let ratio = if id == primary { 80 } else { 35 };
             let flat = if id == primary { 60 } else { 20 };
-            sim.deal_damage(
+            sim.checked_deal_damage(
                 caster_id,
                 id,
                 flat + attack * ratio / 100,
@@ -604,7 +604,7 @@ impl StableEffectType for KarrieSkill1ZoneTick {
             if !valid {
                 continue;
             }
-            sim.deal_damage(
+            sim.checked_deal_damage(
                 caster_id,
                 id,
                 skill1_zone_damage(attack),
@@ -688,7 +688,7 @@ impl StableEffectType for KarrieSkill2Hit {
         } else {
             70
         };
-        sim.deal_damage(
+        sim.checked_deal_damage(
             caster_id,
             target,
             75 + attack * ratio / 100,
@@ -830,3 +830,7 @@ mod tests {
         assert_eq!(lightwheel_true_damage(10_000, 12, None), 1_200);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

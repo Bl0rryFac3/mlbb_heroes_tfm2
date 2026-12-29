@@ -1,0 +1,442 @@
+{
+  "source_facing": "right",
+  "foot": [
+    36,
+    58
+  ],
+  "chest": [
+    36,
+    35
+  ],
+  "body": {
+    "faramis-idle": {
+      "sha256": "141a7f895df42b4928eec945b49bcfab67a18cd755543e4522c9fea41bbf1927",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "idle",
+      "ticks": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "faramis-walk": {
+      "sha256": "be8fa96a18111c8fda250afae0053c5694fc1e88e875eaacce1b1acf8928331a",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "run",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "faramis-hit": {
+      "sha256": "b5c7896e07712c2a3ce7cdab0ee5b87079c131f38c3e02d891a1bafd8e9c3d87",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hit",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "faramis-death": {
+      "sha256": "de2a7fe350785472268c8d41211265395339bb27247f833856fbe5e06c19f813",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dead",
+      "ticks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        60
+      ]
+    },
+    "faramis-basicattack": {
+      "sha256": "07fa68c56fdf37c3350db89f6d7525a4e970036ea736765ed0ed0721a9e6c098",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "attack",
+      "ticks": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "faramis-skill1shadowstampedeentry": {
+      "sha256": "9657d5e17df4fb6ff1b96b01ccc4b2358835e70b851ddda1b0304141515bf6e9",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "skill",
+      "ticks": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "faramis-skill1shadowglide": {
+      "sha256": "1f22ad6362f5253534943152934892990f421dece3446d76566e27371a24b29a",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "glide",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "faramis-skill1recastandpull": {
+      "sha256": "c75054b672f852ae5ed3deb628323d3fa4de015b741e7b7d575a7ab004a8a636",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "pull",
+      "ticks": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "faramis-skill2": {
+      "sha256": "88edb4b04bc6daac6829f80fc2463b9da985f7d18bb9e0c91a97cc152e950858",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "skill2",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "faramis-ult": {
+      "sha256": "d1ba4e4d4b654be588e3e9806a3b4a54893617659d7ecec637b2ec32a245caef",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "ult",
+      "ticks": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fx": {
+    "01_faramis_bolt": {
+      "sha256": "202848dcdd3d4730f67ec83d2f580a61a763952a6db3ad081488db0d640d34a9",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "02_soul_fragment": {
+      "sha256": "7bf8e1a1375eb6620c147af9671f11ade22979da16fa6a1224ec117646afd1ff",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "03_soul_pickup": {
+      "sha256": "05a37351a2ef8f6a468ad6320f72ed141662ce309c66e34cf26e7d83c6d6c939",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1
+    },
+    "06_nether_mark": {
+      "sha256": "830216d4cf1126c9a05ba97468568c9feb4300861ab6f188c0399a7853075075",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "11_realm_edge": {
+      "sha256": "4b599f8188c0226e3a5341d7149ba905818e043b688254a003cbc98707116e7b",
+      "sheet": [
+        432,
+        216
+      ],
+      "cell": [
+        144,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "12_specter": {
+      "sha256": "4988bbe3ee5f5d0f66941e7c251987c08304714d3e6c483e7796db74eafa3f4d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "04_stampede_shift": {
+      "sha256": "19a219c9febb04ee0dcf9a4a53ba3bd4566995c9c03b12c3ad2f23610feca129",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "08_pull_impact": {
+      "sha256": "3208f7686fd8824f3afae641ec2a4af0992b1f48ead359a70c4efc8e5ef73b8d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "13_realm_break": {
+      "sha256": "f1a79410097ab139e1b4ddfcf1b14f7c5d9de53ea493e218f35219c9fc003e67",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "05_stampede_wake": {
+      "sha256": "d5e0ae5d0a536a56065e87721ab13cece1cbc232666b865cec84200e9fe9cd1e",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "09_ghost_fan": {
+      "sha256": "8b9c3b22accff878ebe954249c63029d13f919b5a7919120430a4cda6ac542e6",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1
+    },
+    "07_tether": {
+      "sha256": "92e781ac6fd9c66128c90d4358363a20aa31ea2be998361280a6fd5375a2ec3e",
+      "sheet": [
+        96,
+        48
+      ],
+      "cell": [
+        96,
+        16
+      ],
+      "occupied": 3,
+      "blank": 0
+    },
+    "10_ghost_echo": {
+      "sha256": "b93c0319c63f628eb9a0c7679d37e53c2e4e82482462571af21b883cbb75524c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    }
+  }
+}

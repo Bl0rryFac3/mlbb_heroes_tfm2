@@ -228,7 +228,7 @@ fn eclipse_damage(
         target: entity_key_ro(sim, target),
         arrow: None,
     });
-    sim.deal_damage(owner, target, raw, 0, AttackTypeV1::Skill);
+    sim.checked_deal_damage(owner, target, raw, 0, AttackTypeV1::Skill);
 }
 
 fn stamp_buff(sim: &mut StableSim<'_>, id: usize, buff: &BuffV1) {
@@ -515,7 +515,7 @@ impl StableEffectType for ArrowKind {
                 save(key, state);
                 // TFM2 resolves this packet after the projectile callback.
                 // The owner's damage hook confirms the result.
-                sim.deal_damage(owner, input.target_id, raw, 0, self.attack_type());
+                sim.checked_deal_damage(owner, input.target_id, raw, 0, self.attack_type());
                 return;
             }
         }
@@ -582,7 +582,7 @@ fn update_eclipse(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team
             // Control can still land against a shield or a zero-damage receipt.
             eclipse_damage(sim, state, owner, id, 85 + cast.attack * 45 / 100);
             if sim.get_entity(id).is_some_and(|entity| entity.is_alive()) {
-                sim.apply_cc(id, &CcV1::of_kind(CcKindV1::Bind, 48));
+                sim.checked_apply_cc(owner, id, &CcV1::of_kind(CcKindV1::Bind, 48));
                 if is_rooted(sim, id) {
                     stamp_buff(sim, id, &BuffV1::timed(ROOT, 48));
                     state.roots.push((entity_key(sim, id), now + 48));
@@ -910,7 +910,7 @@ impl StableEffectType for Action {
 pub(crate) fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:mlbb_miya_passive", Passive);
     for arrow in [ArrowKind::Primary, ArrowKind::Split, ArrowKind::Shadow] {
-        module.add_native_effect(arrow.names().1, arrow);
+        module.scoped().add_native_effect(arrow.names().1, arrow);
     }
     for (slot, action) in [
         ("attack", Action::Basic),
@@ -918,10 +918,14 @@ pub(crate) fn register(module: &mut StableMod) {
         ("skill2", Action::Eclipse),
         ("ult", Action::HiddenMoonlight),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:mlbb_miya_{slot}"), action);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:mlbb_miya_{slot}"), action);
     }
 }
 
 #[cfg(test)]
 #[path = "miya_tests.rs"]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

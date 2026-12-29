@@ -146,7 +146,7 @@ impl BalmondBloodthirst {
         if let Some(me) = sim.get_entity(owner) {
             if me.is_alive() {
                 let (_, max) = me.hp();
-                sim.heal(owner, owner, percent(max, pct));
+                sim.checked_heal(owner, owner, percent(max, pct));
             }
         }
     }
@@ -189,7 +189,7 @@ impl BalmondBloodthirst {
             let mut shred = BuffV1::timed(&format!("{S2_SHRED_PREFIX}{owner}_{next}"), S2_DURATION);
             shred.defence_mult = -(5 * next as i32);
             sim.add_buff(id, &shred);
-            sim.deal_damage(owner, id, damage, 0, AttackTypeV1::Skill);
+            sim.checked_deal_damage(owner, id, damage, 0, AttackTypeV1::Skill);
             hit_targets += 1;
         }
         hit_targets
@@ -323,7 +323,7 @@ impl StableEffectType for BalmondSoulLockPath {
             if along < 0.0 || along > stop_at || across > S1_PATH_HALF_WIDTH {
                 continue;
             }
-            sim.deal_damage(caster, id, damage, 0, AttackTypeV1::Skill);
+            sim.checked_deal_damage(caster, id, damage, 0, AttackTypeV1::Skill);
         }
     }
 }
@@ -361,10 +361,10 @@ impl StableEffectType for BalmondSoulLockHit {
             return;
         };
         let damage = soul_lock_damage(attack, level);
-        sim.deal_damage(caster, target, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster, target, damage, 0, AttackTypeV1::Skill);
         apply_slow(sim, target, S1_SLOW, 40, 180);
         // Retain the existing small impact bump on the struck hero.
-        let _ = sim.entity_knockback(caster, target, 1_000, 3);
+        let _ = sim.checked_entity_knockback(caster, target, 1_000, 3);
     }
 }
 
@@ -426,7 +426,7 @@ impl StableEffectType for BalmondLethalCounter {
             return;
         }
         let amount = lethal_counter_damage(attack, max_hp, hp, level, is_champion);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target_id,
             amount,
@@ -441,10 +441,10 @@ pub fn register(module: &mut StableMod) {
         "mlbb_heroes:balmond_bloodthirst",
         BalmondBloodthirst::default(),
     );
-    module.add_native_effect("mlbb_heroes:balmond_soul_lock_path", BalmondSoulLockPath);
-    module.add_native_effect("mlbb_heroes:balmond_soul_lock_hit", BalmondSoulLockHit);
-    module.add_native_effect("mlbb_heroes:balmond_cyclone_start", BalmondCycloneStart);
-    module.add_native_effect("mlbb_heroes:balmond_lethal_counter", BalmondLethalCounter);
+    module.scoped().add_native_effect("mlbb_heroes:balmond_soul_lock_path", BalmondSoulLockPath);
+    module.scoped().add_native_effect("mlbb_heroes:balmond_soul_lock_hit", BalmondSoulLockHit);
+    module.scoped().add_native_effect("mlbb_heroes:balmond_cyclone_start", BalmondCycloneStart);
+    module.scoped().add_native_effect("mlbb_heroes:balmond_lethal_counter", BalmondLethalCounter);
 }
 
 #[cfg(test)]
@@ -502,3 +502,7 @@ mod tests {
         assert_eq!(distance((0, 0), (3000, 4000)), 5000.0);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

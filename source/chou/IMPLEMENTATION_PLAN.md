@@ -76,7 +76,7 @@ The native AI matches Chou, advances S1 recasts when the action reports an avail
 
 ## v1.1.36 experimental timing test
 
-- Keep `/home/user/mlbb_heroes_work/mlbb_heroes_v1.1.35_windows_candidate.zip` untouched as the user-confirmed rollback.
+- Keep `mlbb_heroes_v1.1.35_windows_candidate.zip` untouched as the user-confirmed rollback.
 - S1 clips preserve all 17 frames and scale each frame duration uniformly to 80%; each totals 0.8 seconds / 48 ticks. Skill action duration and `S1_ACTION_LOCK` are 48; the existing AI +2-tick guard remains.
 - Finisher `Delayed` tick is 10 (plus action `start_timing: 2` ≈ 12 ticks total), matching the frame-3 slam onset after retiming. Damage, 30-tick airborne, radius, dash, 3 charges, cooldown, and recast window are unchanged.
 - Static/build validation proves only configuration/source consistency. Compare v1.1.36 against v1.1.35 in TFM2 and roll back if the clip is truncated, impact desynchronizes, or the increased cadence is undesirable. This change does not introduce S2 weaving or change AI action priority.

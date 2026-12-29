@@ -367,7 +367,7 @@ fn finish(sim: &mut StableSim<'_>, id: usize, s: &mut State, to: Pos, reason: Ex
     sim.entity_remove_buff(id, SPIRIT);
     let max = sim.get_entity(id).map_or(1, |e| e.hp().1).max(1);
     sim.entity_set_hp(id, s.stored_hp.min(max).max(1));
-    sim.heal(id, id, 90 + bonus(sim, id) / 2);
+    sim.checked_heal(id, id, 90 + bonus(sim, id) / 2);
     if reason == Exit::Defeated {
         let mut b = BuffV1::timed(PENALTY, 360);
         b.move_speed_mult = -50;
@@ -425,7 +425,7 @@ fn begin_return(sim: &mut StableSim<'_>, id: usize, s: &mut State, reason: Exit)
     if reason == Exit::Defeated {
         visual::fx(sim, id, p, "spirit_failure", 18);
     }
-    let banished = sim.entity_banish(id, id, RETURN_TICKS, "", "");
+    let banished = sim.checked_entity_banish(id, id, RETURN_TICKS, "", "");
     trace(
         sim,
         id,
@@ -895,7 +895,7 @@ pub fn register(m: &mut StableMod) {
         ("dash", Op::Dash),
         ("ult", Op::Ult),
     ] {
-        m.add_native_effect(&format!("mlbb_heroes:hanzo_{name}"), op);
+        m.scoped().add_native_effect(&format!("mlbb_heroes:hanzo_{name}"), op);
     }
     m.add_native_passive("mlbb_heroes:hanzo", Passive::default());
     m.add_player_input_ai(Ai);
@@ -904,3 +904,7 @@ pub fn register(m: &mut StableMod) {
 #[cfg(test)]
 #[path = "hanzo_tests.rs"]
 pub(crate) mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTS = [
-    Path('/home/user/Gusion_Estes_Style_Showcase.gif'),
+    (ROOT / 'previews/Gusion_Estes_Style_Showcase.gif'),
     ROOT / 'previews/gusion/gusion_estes_style_showcase.gif',
 ]
 W, H = 640, 360

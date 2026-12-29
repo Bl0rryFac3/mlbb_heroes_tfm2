@@ -1,864 +1,1168 @@
 {
-  "character_source": {
-    "atlas": "estes_atlas.png",
-    "manifest": "estes_atlas.json",
-    "cell": [
-      72,
-      72
-    ],
-    "columns": 15,
-    "rows": [
-      "idle",
-      "run",
-      "attack",
-      "skill",
-      "skill2",
-      "ult",
-      "hit",
-      "dead"
-    ],
-    "pivot": {
-      "feet_x": 34.0,
-      "ground_y": 55.0,
-      "note": "feet centre at x=34, bottom edge of boots at y=55 inside every 72x72 cell (same as Fanny)"
+  "originals": {
+    "01_estes_basic_projectile.png": "0690ba2db7b598d85dfd8631a62a62fc03ae46dadedf54d9c1e89c91c592affe",
+    "02_estes_passive_proc.png": "025e860992347bdb8c257228647a5622993587826fce4c7eb2201b4ab395788d",
+    "04_estes_domain.png": "6638855bf0afe0cf22d9beec0f00905b9d772ab17425be301a06bf0913fed0a8",
+    "05_estes_moon_back.png": "f465af08c6997ab130ed0cff8cc1be8b0133d48616444a7a4eb0701044da5b5a",
+    "Estes_VFX_Starting_Frames.zip": "4a7d4cd3cfb39ca9cf1effa82e19a69059c3da4c8ef2539b4b8ddebeb4e11914",
+    "Estes_·_PixelLab_SW_Mirrored_·_48×48.png": "e1de6fdbc7206aa9f0ad89f039170d5d78499dc5acab34dfccb0e072961db544",
+    "estes-basicattack.png": "6bd8266acef77e0aff8dc1ae6ed24984ae3aeb51b5eb664c43f0cab03a986603",
+    "estes-death.png": "0254a6ccdbd9ab805631ba80479319ae76f0f952d71dcfc5f1a2a2bbad2e55a2",
+    "estes-hit.png": "4d57360489738badab173cac743791c6ec11d5c0d2a807e350d6b733b45c7f77",
+    "estes-idle.png": "669a5e0a761c2a2f52a5c18206d6668b1eba72c0bfb9a823b40f5bab17c796e8",
+    "estes-skill1.png": "5b509b7595dfa1681eff1c104a7b77f24a3f2e57c9f8cad7f3e53e22026b4de2",
+    "estes-skill2.png": "a836a6a83736262abaf90d90c0f5613dc404b97e04a5da1c6e4c82b9d272bc2b",
+    "estes-ult.png": "fe2b8d7beefdbb0d0aefd9d3ced92d9109c9a4a092cdcc5679b6824ba316f0df",
+    "estes-walk.png": "effff69c4efa01903522b3ed9f1624c31c295acd57cb1f81cb8d0a41364e6760"
+  },
+  "cell": [
+    72,
+    72
+  ],
+  "pivot": [
+    36,
+    56
+  ],
+  "layout": "row-major, facing right",
+  "actions": {
+    "idle": {
+      "file": "estes-idle.png",
+      "source_count": 9,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ms": [
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112
+      ],
+      "event_tick": null,
+      "transparent_padding": [],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          55,
+          56
+        ],
+        [
+          19,
+          15,
+          55,
+          56
+        ],
+        [
+          19,
+          15,
+          55,
+          56
+        ],
+        [
+          19,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
+        ]
+      ]
     },
-    "animations": {
-      "idle": {
-        "frame_count": 8,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              1
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              2
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              3
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 6,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 7,
-            "src": [
-              8
-            ],
-            "hold": 1
-          }
+    "run": {
+      "file": "estes-walk.png",
+      "source_count": 13,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ms": [
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38,
+        38
+      ],
+      "event_tick": null,
+      "transparent_padding": [
+        14,
+        15,
+        16
+      ],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          16,
+          15,
+          54,
+          56
+        ],
+        [
+          15,
+          15,
+          54,
+          56
+        ],
+        [
+          14,
+          15,
+          54,
+          56
+        ],
+        [
+          13,
+          16,
+          54,
+          58
+        ],
+        [
+          13,
+          16,
+          55,
+          57
+        ],
+        [
+          14,
+          16,
+          55,
+          57
+        ],
+        [
+          15,
+          15,
+          55,
+          56
+        ],
+        [
+          16,
+          15,
+          58,
+          56
+        ],
+        [
+          17,
+          15,
+          59,
+          55
+        ],
+        [
+          18,
+          16,
+          59,
+          55
+        ],
+        [
+          18,
+          16,
+          57,
+          55
+        ],
+        [
+          17,
+          15,
+          55,
+          56
         ]
-      },
-      "run": {
-        "frame_count": 6,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              3
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              8
-            ],
-            "hold": 1
-          }
+      ]
+    },
+    "attack": {
+      "file": "estes-basicattack.png",
+      "source_count": 13,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ms": [
+        22,
+        20,
+        20,
+        20,
+        18,
+        25,
+        25,
+        25,
+        25,
+        28,
+        29,
+        32,
+        44
+      ],
+      "event_tick": 6,
+      "transparent_padding": [
+        14,
+        15,
+        16
+      ],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          55,
+          56
+        ],
+        [
+          19,
+          15,
+          55,
+          56
+        ],
+        [
+          20,
+          15,
+          55,
+          56
+        ],
+        [
+          20,
+          15,
+          55,
+          56
+        ],
+        [
+          20,
+          15,
+          55,
+          56
+        ],
+        [
+          20,
+          15,
+          55,
+          56
+        ],
+        [
+          19,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
         ]
-      },
-      "attack": {
-        "frame_count": 13,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              1,
-              2,
-              3
-            ],
-            "hold": 3
-          },
-          {
-            "col": 1,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              8
-            ],
-            "hold": 1
-          },
-          {
-            "col": 6,
-            "src": [
-              9
-            ],
-            "hold": 1
-          },
-          {
-            "col": 7,
-            "src": [
-              10
-            ],
-            "hold": 1
-          },
-          {
-            "col": 8,
-            "src": [
-              11
-            ],
-            "hold": 1
-          },
-          {
-            "col": 9,
-            "src": [
-              12
-            ],
-            "hold": 1
-          },
-          {
-            "col": 10,
-            "src": [
-              13
-            ],
-            "hold": 1
-          },
-          {
-            "col": 11,
-            "src": [
-              14
-            ],
-            "hold": 1
-          },
-          {
-            "col": 12,
-            "src": [
-              15
-            ],
-            "hold": 1
-          }
+      ]
+    },
+    "skill": {
+      "file": "estes-skill1.png",
+      "source_count": 13,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ms": [
+        16,
+        17,
+        22,
+        24,
+        32,
+        34,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        39
+      ],
+      "event_tick": 2,
+      "transparent_padding": [
+        14,
+        15,
+        16
+      ],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          16,
+          16,
+          57,
+          56
+        ],
+        [
+          16,
+          17,
+          60,
+          56
+        ],
+        [
+          18,
+          17,
+          61,
+          56
+        ],
+        [
+          20,
+          17,
+          61,
+          56
+        ],
+        [
+          21,
+          17,
+          61,
+          56
+        ],
+        [
+          23,
+          17,
+          61,
+          56
+        ],
+        [
+          23,
+          17,
+          60,
+          56
+        ],
+        [
+          23,
+          16,
+          59,
+          56
+        ],
+        [
+          21,
+          16,
+          58,
+          56
+        ],
+        [
+          19,
+          15,
+          56,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
         ]
-      },
-      "skill": {
-        "frame_count": 14,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              1
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              2
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              3
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 6,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 7,
-            "src": [
-              8
-            ],
-            "hold": 1
-          },
-          {
-            "col": 8,
-            "src": [
-              9
-            ],
-            "hold": 1
-          },
-          {
-            "col": 9,
-            "src": [
-              10
-            ],
-            "hold": 1
-          },
-          {
-            "col": 10,
-            "src": [
-              11
-            ],
-            "hold": 1
-          },
-          {
-            "col": 11,
-            "src": [
-              12
-            ],
-            "hold": 1
-          },
-          {
-            "col": 12,
-            "src": [
-              13
-            ],
-            "hold": 1
-          },
-          {
-            "col": 13,
-            "src": [
-              14
-            ],
-            "hold": 1
-          }
+      ]
+    },
+    "skill2": {
+      "file": "estes-skill2.png",
+      "source_count": 13,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        2,
+        1
+      ],
+      "ms": [
+        16,
+        17,
+        17,
+        24,
+        28,
+        32,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        28,
+        18,
+        16
+      ],
+      "event_tick": 3,
+      "transparent_padding": [
+        14,
+        15,
+        16
+      ],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          17,
+          15,
+          56,
+          56
+        ],
+        [
+          18,
+          15,
+          65,
+          56
+        ],
+        [
+          20,
+          15,
+          65,
+          56
+        ],
+        [
+          21,
+          15,
+          66,
+          58
+        ],
+        [
+          21,
+          15,
+          66,
+          58
+        ],
+        [
+          21,
+          15,
+          65,
+          58
+        ],
+        [
+          20,
+          15,
+          64,
+          58
+        ],
+        [
+          20,
+          15,
+          64,
+          58
+        ],
+        [
+          20,
+          15,
+          64,
+          58
+        ],
+        [
+          20,
+          15,
+          64,
+          58
+        ],
+        [
+          20,
+          15,
+          64,
+          58
+        ],
+        [
+          19,
+          15,
+          64,
+          58
         ]
-      },
-      "skill2": {
-        "frame_count": 14,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              1
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              2
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              3
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 6,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 7,
-            "src": [
-              8
-            ],
-            "hold": 1
-          },
-          {
-            "col": 8,
-            "src": [
-              9
-            ],
-            "hold": 1
-          },
-          {
-            "col": 9,
-            "src": [
-              10
-            ],
-            "hold": 1
-          },
-          {
-            "col": 10,
-            "src": [
-              11
-            ],
-            "hold": 1
-          },
-          {
-            "col": 11,
-            "src": [
-              12
-            ],
-            "hold": 1
-          },
-          {
-            "col": 12,
-            "src": [
-              13
-            ],
-            "hold": 1
-          },
-          {
-            "col": 13,
-            "src": [
-              14
-            ],
-            "hold": 1
-          }
+      ]
+    },
+    "ult": {
+      "file": "estes-ult.png",
+      "source_count": 13,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ms": [
+        20,
+        20,
+        26,
+        45,
+        60,
+        65,
+        68,
+        68,
+        68,
+        68,
+        68,
+        62,
+        62
+      ],
+      "event_tick": 4,
+      "transparent_padding": [
+        14,
+        15,
+        16
+      ],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          54,
+          56
+        ],
+        [
+          19,
+          16,
+          53,
+          56
+        ],
+        [
+          15,
+          15,
+          64,
+          56
+        ],
+        [
+          15,
+          14,
+          65,
+          56
+        ],
+        [
+          15,
+          14,
+          65,
+          56
+        ],
+        [
+          15,
+          14,
+          65,
+          56
+        ],
+        [
+          14,
+          14,
+          65,
+          56
+        ],
+        [
+          14,
+          14,
+          65,
+          56
+        ],
+        [
+          14,
+          15,
+          65,
+          56
+        ],
+        [
+          15,
+          15,
+          60,
+          56
+        ],
+        [
+          16,
+          15,
+          56,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
         ]
-      },
-      "ult": {
-        "frame_count": 15,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              1
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              2
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              3
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 6,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 7,
-            "src": [
-              8
-            ],
-            "hold": 1
-          },
-          {
-            "col": 8,
-            "src": [
-              9
-            ],
-            "hold": 1
-          },
-          {
-            "col": 9,
-            "src": [
-              10
-            ],
-            "hold": 1
-          },
-          {
-            "col": 10,
-            "src": [
-              11
-            ],
-            "hold": 1
-          },
-          {
-            "col": 11,
-            "src": [
-              12
-            ],
-            "hold": 1
-          },
-          {
-            "col": 12,
-            "src": [
-              13
-            ],
-            "hold": 1
-          },
-          {
-            "col": 13,
-            "src": [
-              14
-            ],
-            "hold": 1
-          },
-          {
-            "col": 14,
-            "src": [
-              15
-            ],
-            "hold": 1
-          }
+      ]
+    },
+    "hit": {
+      "file": "estes-hit.png",
+      "source_count": 9,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ms": [
+        24,
+        24,
+        30,
+        26,
+        24,
+        22,
+        20,
+        20,
+        20
+      ],
+      "event_tick": null,
+      "transparent_padding": [],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          18,
+          15,
+          57,
+          56
+        ],
+        [
+          20,
+          16,
+          59,
+          56
+        ],
+        [
+          20,
+          16,
+          56,
+          56
+        ],
+        [
+          17,
+          15,
+          51,
+          56
+        ],
+        [
+          15,
+          15,
+          48,
+          56
+        ],
+        [
+          14,
+          15,
+          50,
+          56
+        ],
+        [
+          15,
+          15,
+          53,
+          56
+        ],
+        [
+          17,
+          15,
+          55,
+          56
         ]
-      },
-      "hit": {
-        "frame_count": 6,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              "dead 2"
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              "dead 3"
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              "dead 4"
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              "dead 3"
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              "dead 2"
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              "dead 1"
-            ],
-            "hold": 1
-          }
+      ]
+    },
+    "dead": {
+      "file": "estes-death.png",
+      "source_count": 9,
+      "poses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ms": [
+        72,
+        72,
+        80,
+        88,
+        92,
+        96,
+        100,
+        120,
+        560
+      ],
+      "event_tick": null,
+      "transparent_padding": [],
+      "bounds_exclusive": [
+        [
+          17,
+          15,
+          55,
+          56
+        ],
+        [
+          15,
+          15,
+          55,
+          56
+        ],
+        [
+          14,
+          21,
+          56,
+          56
+        ],
+        [
+          15,
+          23,
+          57,
+          56
+        ],
+        [
+          16,
+          23,
+          56,
+          56
+        ],
+        [
+          16,
+          23,
+          56,
+          56
+        ],
+        [
+          16,
+          23,
+          56,
+          56
+        ],
+        [
+          16,
+          23,
+          56,
+          56
+        ],
+        [
+          16,
+          23,
+          56,
+          56
         ]
-      },
-      "dead": {
-        "frame_count": 10,
-        "frames": [
-          {
-            "col": 0,
-            "src": [
-              1
-            ],
-            "hold": 1
-          },
-          {
-            "col": 1,
-            "src": [
-              2
-            ],
-            "hold": 1
-          },
-          {
-            "col": 2,
-            "src": [
-              3
-            ],
-            "hold": 1
-          },
-          {
-            "col": 3,
-            "src": [
-              4
-            ],
-            "hold": 1
-          },
-          {
-            "col": 4,
-            "src": [
-              5
-            ],
-            "hold": 1
-          },
-          {
-            "col": 5,
-            "src": [
-              6
-            ],
-            "hold": 1
-          },
-          {
-            "col": 6,
-            "src": [
-              7
-            ],
-            "hold": 1
-          },
-          {
-            "col": 7,
-            "src": [
-              8
-            ],
-            "hold": 1
-          },
-          {
-            "col": 8,
-            "src": [
-              9
-            ],
-            "hold": 1
-          },
-          {
-            "col": 9,
-            "src": [
-              10,
-              11,
-              12,
-              13,
-              14,
-              15,
-              16
-            ],
-            "hold": 7
-          }
-        ]
-      }
+      ]
     }
   },
   "effects": {
-    "link": {
-      "sheet": "estes_link#sheet.png",
-      "fanim": "estes_link#anim.fanim",
-      "tag": "link",
-      "cell_size": [
-        512,
-        64
-      ],
-      "frame_count": 4,
-      "duration": 0.1,
-      "repeat": true,
-      "anchor": [
-        0.5,
-        0.5
-      ]
-    },
-    "domain": {
-      "sheet": "estes_domain#sheet.png",
-      "fanim": "estes_domain#anim.fanim",
-      "tag": "domain",
-      "cell_size": [
-        128,
-        128
-      ],
-      "frame_count": 3,
-      "duration": 0.12,
-      "repeat": true,
-      "anchor": [
-        0.5,
-        0.5
-      ]
-    },
-    "moon_top": {
-      "sheet": "estes_moon_top#sheet.png",
-      "fanim": "estes_moon_top#anim.fanim",
-      "tag": "moon_top",
-      "cell_size": [
-        64,
-        80
-      ],
-      "frame_count": 1,
-      "duration": 1.0,
-      "repeat": false,
-      "anchor": [
-        0.5,
-        1.0
-      ]
-    },
-    "moon_back": {
-      "sheet": "estes_moon_back#sheet.png",
-      "fanim": "estes_moon_back#anim.fanim",
-      "tag": "moon_back",
-      "cell_size": [
-        72,
-        72
-      ],
-      "frame_count": 4,
-      "duration": 0.12,
-      "repeat": true,
-      "anchor": [
-        0.5,
-        0.5
-      ]
-    },
     "basic_projectile": {
-      "sheet": "estes_basic_projectile#sheet.png",
-      "fanim": "estes_basic_projectile#anim.fanim",
-      "tag": "basic_projectile",
-      "cell_size": [
+      "file": "01_estes_basic_projectile.png",
+      "cell": [
         32,
         16
       ],
-      "frame_count": 4,
-      "duration": 0.07,
-      "repeat": true,
-      "anchor": [
-        0.5,
-        0.5
-      ]
-    },
-    "passive_projectile": {
-      "sheet": "estes_passive_projectile#sheet.png",
-      "fanim": "estes_passive_projectile#anim.fanim",
-      "tag": "passive_projectile",
-      "cell_size": [
-        80,
-        64
-      ],
-      "frame_count": 4,
-      "duration": 0.08,
-      "repeat": true,
-      "anchor": [
-        0.5,
-        0.5
+      "ms": 40,
+      "count": 9,
+      "bounds_exclusive": [
+        [
+          4,
+          4,
+          28,
+          13
+        ],
+        [
+          3,
+          4,
+          28,
+          13
+        ],
+        [
+          4,
+          4,
+          28,
+          13
+        ],
+        [
+          2,
+          3,
+          28,
+          13
+        ],
+        [
+          5,
+          3,
+          28,
+          13
+        ],
+        [
+          9,
+          4,
+          28,
+          13
+        ],
+        [
+          8,
+          4,
+          28,
+          13
+        ],
+        [
+          6,
+          4,
+          28,
+          13
+        ],
+        [
+          4,
+          4,
+          27,
+          13
+        ]
       ]
     },
     "passive_proc": {
-      "sheet": "estes_passive_proc#sheet.png",
-      "fanim": "estes_passive_proc#anim.fanim",
-      "tag": "passive_proc",
-      "cell_size": [
+      "file": "02_estes_passive_proc.png",
+      "cell": [
         72,
         64
       ],
-      "frame_count": 4,
-      "duration": 0.07,
-      "repeat": false,
-      "anchor": [
-        0.5,
-        0.5
+      "ms": 34,
+      "count": 9,
+      "bounds_exclusive": [
+        [
+          28,
+          24,
+          45,
+          41
+        ],
+        [
+          19,
+          14,
+          55,
+          50
+        ],
+        [
+          27,
+          25,
+          46,
+          39
+        ],
+        [
+          22,
+          24,
+          51,
+          40
+        ],
+        [
+          21,
+          24,
+          53,
+          40
+        ],
+        [
+          20,
+          25,
+          54,
+          40
+        ],
+        [
+          19,
+          27,
+          54,
+          37
+        ],
+        [
+          20,
+          30,
+          53,
+          34
+        ],
+        [
+          20,
+          32,
+          54,
+          33
+        ]
       ]
     },
-    "link_wire": {
-      "source_art": "tether_art_original.png",
-      "repeat_tile": "tether_art_repeat_tile.png",
-      "sheet": "estes_link_wire#sheet.png",
-      "fanim": "estes_link_wire#anim.fanim",
-      "tags": [
-        "wire_0",
-        "wire_1",
-        "wire_2",
-        "wire_3",
-        "wire_4",
-        "wire_5",
-        "wire_6",
-        "wire_7",
-        "wire_8",
-        "wire_9",
-        "wire_10",
-        "wire_11"
+    "domain": {
+      "file": "04_estes_domain.png",
+      "cell": [
+        128,
+        128
       ],
-      "frame_size": [
-        48,
+      "ms": 88,
+      "count": 9,
+      "bounds_exclusive": [
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ],
+        [
+          3,
+          28,
+          126,
+          105
+        ]
+      ]
+    },
+    "moon_back": {
+      "file": "05_estes_moon_back.png",
+      "cell": [
+        72,
+        72
+      ],
+      "ms": 92,
+      "count": 9,
+      "bounds_exclusive": [
+        [
+          5,
+          17,
+          67,
+          61
+        ],
+        [
+          6,
+          16,
+          66,
+          61
+        ],
+        [
+          6,
+          14,
+          66,
+          61
+        ],
+        [
+          6,
+          13,
+          66,
+          61
+        ],
+        [
+          6,
+          12,
+          66,
+          61
+        ],
+        [
+          6,
+          14,
+          67,
+          61
+        ],
+        [
+          3,
+          13,
+          69,
+          61
+        ],
+        [
+          4,
+          22,
+          68,
+          61
+        ],
+        [
+          5,
+          17,
+          67,
+          61
+        ]
+      ]
+    },
+    "link_wire#sheet": {
+      "member": "wire/estes_link_wire#sheet.png",
+      "size": [
+        576,
         48
-      ],
-      "frame_count": 12,
-      "duration": 0.05,
-      "direction_bucket_degrees": 15,
-      "runtime": "Native client-side view-effect sprites refreshed every 2 simulation ticks; 12,000 world-unit nominal spacing; overlapping sprites follow live caster/ally positions."
+      ]
+    },
+    "link_repeat": {
+      "member": "wire/estes_link_repeat_48x8.png",
+      "size": [
+        48,
+        8
+      ]
+    },
+    "moon_top#sheet": {
+      "member": "pngs/06_estes_moon_top.png",
+      "size": [
+        64,
+        80
+      ]
     }
-  },
-  "link_binding": {
-    "type": "Native view-effect tether",
-    "effect_names": [
-      "mlbb_heroes_estes_link_wire_0",
-      "mlbb_heroes_estes_link_wire_1",
-      "mlbb_heroes_estes_link_wire_2",
-      "mlbb_heroes_estes_link_wire_3",
-      "mlbb_heroes_estes_link_wire_4",
-      "mlbb_heroes_estes_link_wire_5",
-      "mlbb_heroes_estes_link_wire_6",
-      "mlbb_heroes_estes_link_wire_7",
-      "mlbb_heroes_estes_link_wire_8",
-      "mlbb_heroes_estes_link_wire_9",
-      "mlbb_heroes_estes_link_wire_10",
-      "mlbb_heroes_estes_link_wire_11"
-    ],
-    "refresh_ticks": 2,
-    "direction_buckets": 12,
-    "live_endpoints": true,
-    "source_art": "tether_art_original.png"
-  },
-  "official_icons": {
-    "source_page": "https://mobile-legends.fandom.com/wiki/Estes",
-    "files": [
-      "fandom/estes_passive.png",
-      "fandom/estes_skill.png",
-      "fandom/estes_skill_enhanced.png",
-      "fandom/estes_skill2.png",
-      "fandom/estes_ult.png"
-    ],
-    "active_bindings": [
-      "estes_skill.png",
-      "estes_skill2.png",
-      "estes_ult.png"
-    ]
-  },
-  "notes": [
-    "The user-supplied Estes atlas and its companion JSON are copied unchanged and used directly for the champion animation.",
-    "Official Default skill icons are sourced from the linked Estes Fandom page; the enhanced Skill 1 icon is preserved as an unbound reference asset.",
-    "Skill 2 uses only the final-size lower-row frames from the supplied six-cell zone sheet; the three larger/smaller stage samples are deliberately excluded so the ring never expands.",
-    "Moon-top crescent and moon-back aura are separate assets/bindings. Moon top is static; moon back is a subtle four-frame loop.",
-    "Hit animation is derived from death frames 2,3,4,3,2,1 and is not a supplied hit sheet.",
-    "Skill 1 and Ultimate tethers use the transparent tether artwork in native view effects. The sprite atlas contains 12 directional variants, refreshed from live caster/ally positions every two ticks; no projectile-pulse or debug-line renderer is used. In-game visibility remains to be verified."
-  ]
+  }
 }

@@ -235,7 +235,7 @@ fn blocked_movement(sim: &StableSim<'_>, owner: usize) -> bool {
 }
 
 fn hit(sim: &mut StableSim<'_>, owner: usize, target: usize, raw: usize) {
-    sim.deal_damage_typed(owner, target, raw, DamageTypeV1::Ad, AttackTypeV1::Skill);
+    sim.checked_deal_damage_typed(owner, target, raw, DamageTypeV1::Ad, AttackTypeV1::Skill);
 }
 
 fn unlock_recast(sim: &mut StableSim<'_>, owner: usize, state: &mut State) {
@@ -308,7 +308,7 @@ fn step_claw(
                     Some(EntityKindV1::Champion | EntityKindV1::Minion | EntityKindV1::Jungle)
                 )
             }) {
-                sim.apply_cc(target, &CcV1::stun(16));
+                sim.checked_apply_cc(owner, target, &CcV1::stun(16));
                 sim.entity_remove_buff(target, "mlbb_argus_grip_slow");
                 sim.add_buff(
                     target,
@@ -319,7 +319,7 @@ fn step_claw(
                 );
                 let pull = sun::approach(grid, victim_at, here, 14_000.);
                 if distance(victim_at, pull) >= 13_500. && distance(victim_at, here) > 14_000. {
-                    let pulled = sim.entity_pull(owner, target, 2_000, 7);
+                    let pulled = sim.checked_entity_pull(owner, target, 2_000, 7);
                     warmonger::trace(
                         sim,
                         owner,
@@ -433,7 +433,7 @@ fn release_sword(
         ),
     );
     for &target in &heroes {
-        sim.apply_cc(target, &CcV1::stun(24));
+        sim.checked_apply_cc(owner, target, &CcV1::stun(24));
     }
     if !heroes.is_empty() {
         state.sword_hits = Some((sim.tick() + 1, heroes));
@@ -788,3 +788,5 @@ mod tests {
         assert_eq!(short, (62_000., 50_000.));
     }
 }
+
+use crate::domain::DomainOps as _;

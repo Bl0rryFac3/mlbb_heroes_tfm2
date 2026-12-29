@@ -286,7 +286,7 @@ fn pull(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, a
             cc.dx = dx.round() as i64;
             cc.dy = dy.round() as i64;
             cc.speed = speed;
-            sim.apply_cc(id, &cc);
+            sim.checked_apply_cc(owner, id, &cc);
             trace(
                 sim,
                 owner,
@@ -361,7 +361,7 @@ fn damage(sim: &mut StableSim<'_>, owner: usize, victim: usize, amount: usize) {
         return;
     }
     track_packet(sim, owner, victim, None);
-    sim.deal_damage(owner, victim, amount, 0, AttackTypeV1::Skill);
+    sim.checked_deal_damage(owner, victim, amount, 0, AttackTypeV1::Skill);
 }
 
 fn refund_cooldowns(sim: &mut StableSim<'_>, owner: usize) {
@@ -439,7 +439,7 @@ fn burst(sim: &mut StableSim<'_>, state: &mut State, owner: usize, team: usize, 
             if eligible && !confirmed_hp {
                 let may_remove_hp = Arc::new(AtomicBool::new(false));
                 track_packet(sim, owner, target, Some(Arc::clone(&may_remove_hp)));
-                sim.deal_damage(owner, target, amount, 0, AttackTypeV1::Skill);
+                sim.checked_deal_damage(owner, target, amount, 0, AttackTypeV1::Skill);
                 if receipt.landed(sim) {
                     confirmed_hp = true;
                 } else {
@@ -677,7 +677,15 @@ impl StableEffectType for Cast {
             return;
         };
         let (at, team, ad) = (point(&e), e.team(), e.stat().attack);
-        if granger::blocked(sim, owner, matches!(self, Self::Gauge)) {
+        // Skill silence prevents Cosmic Leap, not a native ordinary hit.
+        // BlockAttack is independent of BlockSkill on ABI 13.
+        let locked = if matches!(self,Self::Basic) {
+            (0..e.cc_count()).filter_map(|i| e.cc_at(i)).any(|cc|
+                matches!(CcKindV1::from_code(cc.kind),Some(CcKindV1::Stun | CcKindV1::Airborne | CcKindV1::BlockAttack | CcKindV1::ForceMove | CcKindV1::Fear | CcKindV1::Charm | CcKindV1::Taunt)))
+        } else {
+            granger::blocked(sim, owner, matches!(self, Self::Gauge))
+        };
+        if locked {
             return;
         }
         let now = sim.tick();
@@ -783,7 +791,13 @@ fn basic(
         return;
     };
     let at = point(&victim);
-    if distance(from, at) > 28_000. {
+    // The engine already selected a target at the start of the attack.
+    // Measure from the hitbox and allow ordinary motion during the 7 tick
+    // windup. A blink beyond the bounded envelope is still a miss.
+    let reach=24_000 + sim.get_entity(owner).map_or(0, |e| e.radius()) + victim.radius() + 4_000;
+    let gap=distance(from,at);
+    trace(sim,owner,format_args!("contact target={target} gap={gap:.0} radius={} limit={reach} hp={} shield={}",victim.radius(),victim.hp().0,victim.shield()));
+    if gap > reach as f64 {
         return;
     }
     let shield = victim.shield();
@@ -791,7 +805,7 @@ fn basic(
     let now = sim.tick();
     let Some(aim) = axis(from, at) else {
         track_packet(sim, owner, target, None);
-        sim.deal_damage_typed(
+        sim.checked_deal_damage_typed(
             owner,
             target,
             ad,
@@ -831,7 +845,7 @@ fn basic(
         None
     };
     track_packet(sim, owner, target, None);
-    if sim.deal_damage_typed(
+    if sim.checked_deal_damage_typed(
         owner,
         target,
         raw,
@@ -956,6 +970,7 @@ impl StablePassive for Passive {
         damage: &mut usize,
     ) {
         let key = entity_key_ro(sim, owner);
+        trace(sim,owner,format_args!("dealt target={target} damage={damage}"));
         let victim = entity_key_ro(sim, target);
         let now = sim.tick();
         let routed = packets().get_mut(&key).and_then(|queue| {
@@ -1210,10 +1225,14 @@ pub(crate) fn register(module: &mut StableMod) {
         ("skill2", Cast::Gauge),
         ("ult", Cast::Fracture),
     ] {
-        module.add_native_effect(format!("mlbb_heroes:{ID}_{slot}"), cast);
+        module.scoped().add_native_effect(format!("mlbb_heroes:{ID}_{slot}"), cast);
     }
     module.add_player_input_ai(NolanAi);
 }
 
 #[cfg(test)]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

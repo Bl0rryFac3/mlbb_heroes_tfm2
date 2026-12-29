@@ -1,0 +1,1126 @@
+{
+  "id": "mlbb_clint",
+  "category": "Range",
+  "tags": [
+    "AD",
+    "Range",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/clint_carrier",
+  "anim_prefix": "",
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "cl_spark",
+      "anim": "asset/mlbb_heroes/effects/cl_spark",
+      "tag": "spark",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_end",
+      "anim": "asset/mlbb_heroes/effects/cl_end",
+      "tag": "end",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trap",
+      "anim": "asset/mlbb_heroes/effects/cl_trap",
+      "tag": "trap",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_break",
+      "anim": "asset/mlbb_heroes/effects/cl_break",
+      "tag": "break",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_dust",
+      "anim": "asset/mlbb_heroes/effects/cl_dust",
+      "tag": "dust",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_burst",
+      "anim": "asset/mlbb_heroes/effects/cl_burst",
+      "tag": "burst",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash0",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash1",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash2",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash3",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash4",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash5",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash6",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash7",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash8",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash9",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash10",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash11",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash12",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash13",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash14",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_flash15",
+      "anim": "asset/mlbb_heroes/effects/cl_flash",
+      "tag": "flash15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round0",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round1",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round2",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round3",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round4",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round5",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round6",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round7",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round8",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round9",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round10",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round11",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round12",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round13",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round14",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_round15",
+      "anim": "asset/mlbb_heroes/effects/cl_round",
+      "tag": "round15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace0",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace1",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace2",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace3",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace4",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace5",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace6",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace7",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace8",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace9",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace10",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace11",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace12",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace13",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace14",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_trace15",
+      "anim": "asset/mlbb_heroes/effects/cl_trace",
+      "tag": "trace15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick0",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick1",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick2",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick3",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick4",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick5",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick6",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick7",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick8",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick9",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick10",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick11",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick12",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick13",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick14",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_quick15",
+      "anim": "asset/mlbb_heroes/effects/cl_quick",
+      "tag": "quick15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net0",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net1",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net2",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net3",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net4",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net5",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net6",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net7",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net8",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net9",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net10",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net11",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net12",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net13",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net14",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_net15",
+      "anim": "asset/mlbb_heroes/effects/cl_net",
+      "tag": "net15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell0",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell1",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell2",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell3",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell4",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell5",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell6",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell7",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell8",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell9",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell10",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell11",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell12",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell13",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell14",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "cl_shell15",
+      "anim": "asset/mlbb_heroes/effects/cl_shell",
+      "tag": "shell15",
+      "z": 3,
+      "is_follow": false
+    }
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:clint_passive"
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_clint_skill",
+    "asset/mlbb_heroes/icons/mlbb_clint_skill2",
+    "asset/mlbb_heroes/icons/mlbb_clint_ult"
+  ],
+  "stat": {
+    "hp": 760,
+    "attack": 96,
+    "magic_power": 0,
+    "defence": 19,
+    "magic_resistance": 18,
+    "move_speed": 1080,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 90,
+    "attack": 5,
+    "magic_power": 0,
+    "defence": 3,
+    "magic_resistance": 2,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "start_timing": 0,
+    "duration": 22,
+    "cooltime": 64,
+    "range": 70000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "description": "#asset/base/text/champion?description.mlbb_clint.attack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:clint_attack"
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "start_timing": 0,
+    "duration": 32,
+    "cooltime": 420,
+    "range": 70000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_clint.skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:clint_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "start_timing": 0,
+    "duration": 22,
+    "cooltime": 600,
+    "range": 51000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_clint.skill2",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:clint_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "start_timing": 0,
+    "duration": 24,
+    "cooltime": 1440,
+    "range": 92000,
+    "casting_type": "Direction",
+    "casting_target": "EnemyWithoutTower",
+    "cancelable": false,
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "description": "#asset/base/text/champion?description.mlbb_clint.ult",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:clint_ult"
+    },
+    "cooltime_use_count": 3
+  },
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "cl_body_idler",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "idler",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_idlel",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "idlel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_walkr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "walkr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_walkl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "walkl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_runr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "runr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_runl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "runl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_hitr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "hitr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_hitl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "hitl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_deadr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "deadr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_deadl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "deadl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_basicr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "basicr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_basicl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "basicl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_rifler",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "rifler",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_riflel",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "riflel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_volleyr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "volleyr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_volleyl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "volleyl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_netr",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "netr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_netl",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "netl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_grenader",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "grenader",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_body_grenadel",
+      "anim": "asset/mlbb_heroes/effects/cl_body",
+      "tag": "grenadel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "cl_stock_0",
+      "anim": "asset/mlbb_heroes/effects/cl_stock_0",
+      "tag": "stock_0",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "cl_stock_1",
+      "anim": "asset/mlbb_heroes/effects/cl_stock_1",
+      "tag": "stock_1",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "cl_stock_2",
+      "anim": "asset/mlbb_heroes/effects/cl_stock_2",
+      "tag": "stock_2",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "cl_stock_3",
+      "anim": "asset/mlbb_heroes/effects/cl_stock_3",
+      "tag": "stock_3",
+      "z": 6
+    },
+    {
+      "type": "Animated",
+      "name": "cl_shine_r",
+      "anim": "asset/mlbb_heroes/effects/cl_shine_r",
+      "tag": "shine_r",
+      "z": 4
+    },
+    {
+      "type": "Animated",
+      "name": "cl_shine_l",
+      "anim": "asset/mlbb_heroes/effects/cl_shine_l",
+      "tag": "shine_l",
+      "z": 4
+    },
+    {
+      "type": "Animated",
+      "name": "cl_trapped",
+      "anim": "asset/mlbb_heroes/effects/cl_trapped",
+      "tag": "trapped",
+      "z": 3
+    },
+    {
+      "type": "Animated",
+      "name": "cl_slow",
+      "anim": "asset/mlbb_heroes/effects/cl_slow",
+      "tag": "slow",
+      "z": 5
+    }
+  ]
+}

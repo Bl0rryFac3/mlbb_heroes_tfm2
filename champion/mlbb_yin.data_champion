@@ -1,0 +1,3424 @@
+{
+  "id": "mlbb_yin",
+  "category": "Melee",
+  "tags": [
+    "AD",
+    "Melee",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/yin_carrier",
+  "anim_prefix": "",
+  "passive": {
+    "passive_ref": "mlbb_heroes:yin_passive"
+  },
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_idle_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_idle_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_9",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_10",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_11",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_r_12",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_r",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_9",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_10",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_11",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_run_l_12",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_run_l",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_9",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_10",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_11",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_r_12",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_r",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_9",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_10",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_11",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_attack_l_12",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_attack_l",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_enhanced_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_enhanced_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_skill2_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_skill2_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_ult_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_ult_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_hit_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_hit_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_dead_r",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_dead_r",
+      "tag": "main",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_yin_dead_l",
+      "anim": "asset/mlbb_heroes/effects/yin_yin_dead_l",
+      "tag": "main",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_idle_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_idle_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_9",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_10",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_11",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_r_12",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_r",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_9",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_10",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_11",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_run_l_12",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_run_l",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_9",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_10",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_11",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_r_12",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_r",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_9",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f9",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_10",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f10",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_11",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f11",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_attack_l_12",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_attack_l",
+      "tag": "f12",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_skill2_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_skill2_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_r",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f0",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f1",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f2",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f3",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f4",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f5",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f6",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f7",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_hit_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_hit_l",
+      "tag": "f8",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_dead_r",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_dead_r",
+      "tag": "main",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_lieh_dead_l",
+      "anim": "asset/mlbb_heroes/effects/yin_lieh_dead_l",
+      "tag": "main",
+      "z": 1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx1_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx1_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx1_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx1_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_r",
+      "tag": "f8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx2_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx2_l",
+      "tag": "f8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_r",
+      "tag": "f8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx3_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx3_l",
+      "tag": "f8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx4_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx4_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx4_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx4_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx5_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx5_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx5_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx5_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_r",
+      "tag": "f8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx6_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx6_l",
+      "tag": "f8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_r",
+      "tag": "f8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx7_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx7_l",
+      "tag": "f8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx8_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx8_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx8_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx8_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_r",
+      "tag": "f8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx9_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx9_l",
+      "tag": "f8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_r_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_r",
+      "tag": "f8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_0",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_1",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_2",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_3",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_4",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_5",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_6",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_7",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx10_l_8",
+      "anim": "asset/mlbb_heroes/effects/yin_fx10_l",
+      "tag": "f8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx11_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx11_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx11_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx11_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx13_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx13_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx13_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx13_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx14_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx14_r",
+      "tag": "main",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx14_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx14_l",
+      "tag": "main",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx15_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx15_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx15_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx15_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx16_r",
+      "anim": "asset/mlbb_heroes/effects/yin_fx16_r",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_fx16_l",
+      "anim": "asset/mlbb_heroes/effects/yin_fx16_l",
+      "tag": "main",
+      "z": 3,
+      "is_follow": false
+    }
+  ],
+  "view_buffs": [],
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_yin_skill",
+    "asset/mlbb_heroes/icons/mlbb_yin_skill2",
+    "asset/mlbb_heroes/icons/mlbb_yin_ult"
+  ],
+  "stat": {
+    "hp": 830,
+    "attack": 104,
+    "magic_power": 0,
+    "defence": 29,
+    "magic_resistance": 21,
+    "move_speed": 1080,
+    "hp_regen": 8,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 99,
+    "attack": 6,
+    "magic_power": 0,
+    "defence": 3,
+    "magic_resistance": 2,
+    "move_speed": 0,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "attack": {
+    "action_name": "attack",
+    "duration": 20,
+    "start_timing": 8,
+    "cooltime": 58,
+    "range": 22000,
+    "cancelable": true,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_basic"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_yin.attack"
+  },
+  "skill": {
+    "action_name": "skill",
+    "duration": 6,
+    "start_timing": 1,
+    "cooltime": 480,
+    "range": 58000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_skill"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_yin.skill"
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "duration": 18,
+    "start_timing": 1,
+    "cooltime": 540,
+    "range": 58000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_skill2"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_yin.skill2"
+  },
+  "ult": {
+    "action_name": "ult",
+    "duration": 30,
+    "start_timing": 1,
+    "cooltime": 2160,
+    "range": 32000,
+    "cancelable": false,
+    "can_use_with_move": false,
+    "casting_type": "Targeting",
+    "casting_target": "EnemyWithoutTower",
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_ult"
+    },
+    "description": "#asset/base/text/champion?description.mlbb_yin.ult"
+  }
+}

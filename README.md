@@ -1,10 +1,10 @@
 # MLBB Heroes — Teamfight Manager 2
 
-Adds 50 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
+Adds 55 Mobile Legends heroes to Teamfight Manager 2, with pixel-art sprites, skill effects, and voice lines.
 
-**New in v3.11.0.** Barats, Hylos, Helcurt, Novaria, Alice and Thamuz join the roster. Fanny now lets go when a wall blocks her cable pull.
+**New in v3.12.0** · Yin, Faramis, Benedetta, Fredrinn and Clint join the roster. Fanny, Estes and Gusion have new sprites, animations and skill effects.
 
-The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.8.0** and appears in the Mods menu as **1.1.255**.
+The roster is available in English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Russian, and Vietnamese. The Windows release targets Teamfight Manager 2 **0.8.0** and appears in the Mods menu as **1.1.282**.
 
 ---
 
@@ -13,10 +13,10 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | Hero | ID | Role / Category | Implementation | Key Mechanics |
 | :--- | :--- | :--- | :--- | :--- |
 | **Aldous** *(Soul Contractor)* | `mlbb_aldous` | Melee (`AD`, `Tank`, `Shield`, `CC`) | Data-Driven + Native Companion (`v4.3.0`) | **Soul Steal** stacks (max `1,000`) add `+2.5` raw damage each to Skill 1 (`+2,500` at cap), **3D Crimson Shield** passive, AoE stun barrier, and global **Chase Fate** spiral drill dash. |
-| **Fanny** *(Blade Dancer)* | `mlbb_fanny` | Assassin (`Melee`, `AD`) | Native Rust Wall-Cable Engine (`v0.2.0`) | **Steel Cable** hooks reach 165,000 units and can chain with three-anchor lookahead. Fanny has 10 charges, mid-flight **Tornado Strike**, **Prey Marks**, and **Cut Throat**. |
+| **Fanny** *(Blade Dancer)* | `mlbb_fanny` | Assassin (`Melee`, `AD`) | Data + native Rust | Hooks walls, changes direction in flight and spends Prey Marks with **Cut Throat**. |
 | **Lancelot** | `mlbb_lancelot` | Assassin (`Melee`, `AD`) | Data-Driven + Native AI/Effects | **Soul Cutter** timed stacks (`+7.5%` damage each, up to `+30%`); target-following **Puncture** and **Phantom Execution**; three-wave **Thorned Rose**. |
-| **Estes** *(Moon Elf King)* | `mlbb_estes` | Support (`AP`, `Heal`, `Shield`, `Range`) | Data-Driven + Native Tether Renderer | **Moonlight Immersion** healing link, **Domain of Moon Goddess** area effect, and **Blessing of Moon Goddess** team healing. |
-| **Gusion** *(Dagger Specialist)* | `mlbb_gusion` | Assassin (`AP`, `Melee`) | Data-Driven + Native Rust Passive/Effects | Four-rune empowered hit; **Sword Spike** mark and recast dash; five-dagger **Shadowblade Slaughter**; two-phase **Incandescence**. |
+| **Estes** *(Moon Elf King)* | `mlbb_estes` | Support (`AP`, `Heal`, `Shield`, `Range`) | Data + native Rust | Links to an ally to heal them and charges a basic that can jump to two more champions. |
+| **Gusion** *(Dagger Specialist)* | `mlbb_gusion` | Assassin (`AP`, `Melee`) | Data + native Rust | Marks an enemy, dashes behind them and can recall two fans of five daggers. |
 | **Alpha** | `mlbb_alpha` | Melee | Data + native Rust | Beta follows Rotary Impact and Force Swing with true damage. His passive laser and ultimate volley deal physical damage. |
 | **Angela** | `mlbb_angela` | Util | Data + native Rust | Heals and marks enemies with **Love Waves** and attaches to an ally with **Heartguard**. |
 | **Arlott** | `mlbb_arlott` | Melee | Data + native Rust | Crowd control marks enemies. **Vengeance** resets and heals against marked targets. |
@@ -62,6 +62,11 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 | **Novaria** | `mlbb_novaria` | Magician | Data + native Rust | Crosses walls and fires a sphere that hits harder the farther it travels. |
 | **Alice** | `mlbb_alice` | Tank | Data + native Rust | Drains nearby enemies and can blink to **Crimson Gleam** while charging her ultimate. |
 | **Thamuz** | `mlbb_thamuz` | Melee Fighter | Data + native Rust | Throws and recalls his scythes. Catching them sets up a lava eruption on his next hit. |
+| **Yin** | `mlbb_yin` | Melee Fighter | Data + native Rust | Pulls one champion into a duel and fights as Lieh. |
+| **Faramis** | `mlbb_faramis` | Support | Data + native Rust | Collects souls, pulls marked enemies and protects allies in **Nether Realm**. |
+| **Benedetta** | `mlbb_benedetta` | Assassin | Data + native Rust | Parries attacks and spends Sword Intent to dash through enemies. |
+| **Fredrinn** | `mlbb_fredrinn` | Tank | Data + native Rust | Stores lost HP as Crystal Energy. Spends Combo Points to taunt or slam. |
+| **Clint** | `mlbb_clint` | Marksman | Data + native Rust | Each skill sets up a longer ranged rifle shot that pierces enemies. |
 
 ---
 
@@ -80,16 +85,11 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 ---
 
 ### 2. Fanny — Blade Dancer (`mlbb_fanny`)
-- **Passive — `Air Superiority` (`mlbb_heroes:air_superiority`)**:
-  - Hitting enemies during **Steel Cable** triggers Tornado Strike and applies up to two Prey Marks to enemy champions for five seconds.
-- **Skill 1 — `Tornado Strike`**:
-  - Whirls her blades for **48 + 85% AD** physical damage. Hits from cable collisions gain **12–24%** damage based on flight speed, plus **12%** per existing Prey Mark. The third and later flight hits on the same champion within three seconds deal **45%** damage.
-- **Skill 2 — `Steel Cable` (`mlbb_heroes:cable` + `mlbb_heroes:cable_ai`)**:
-  - Fires a grappling claw hook (`"hook"`) and directional thin steel wire (`"wire_0".."wire_11"`) into arena obstacles or outer lane walls within `165,000` range and pulls Fanny at `5,200` speed.
-  - **Steel Cable charges**. Holds up to **10 charges**, visible on the skill icon. Charges return one at a time while grounded.
-  - **Cable routing.** A blocked pull releases the cable and cancels queued hooks. The launch line plays only when a hook fires. Fanny can plan up to three anchors ahead, including sideways hooks. Steel Cable can target movement waypoints during rotations and retreats.
-- **Ultimate — `Cut Throat` (`mlbb_heroes:cut_throat`)**:
-  - Dashes to an enemy for **105 + 120% AD** physical damage. Each Prey Mark adds **25% AD** damage, up to two marks. The hit consumes the marks.
+
+- **Air Superiority** triggers Tornado Strike on cable contact and leaves up to two Prey Marks on an enemy champion for 5s.
+- **Tornado Strike** spins through nearby enemies. Flight speed and existing marks increase cable damage.
+- **Steel Cable** hooks terrain or a standing tower. Each launch uses one of ten charges. Fanny can redirect in flight or hook away from danger. Charges recover on the ground.
+- **Cut Throat** dashes to an enemy and consumes Prey Marks for bonus damage.
 
 ---
 
@@ -108,34 +108,20 @@ The roster is available in English, Simplified Chinese, Traditional Chinese, Kor
 ---
 
 ### 4. Estes — Moon Elf King (`mlbb_estes`)
-- **Passive — `Scripture of the Moon Elf`**:
-  - Builds up to **100 Scripture stacks** over time, charging faster while Estes has an active link. A fully charged basic attack deals bonus damage, can ricochet to nearby enemies, and slows its targets.
-- **Skill 1 — `Moonlight Immersion`**:
-  - Heals a targeted ally on cast and periodically afterward, grants the ally bonus defenses, and gives Estes a movement-speed bonus.
-  - The tether uses Estes-inspired artwork rendered as overlapping directional sprites between the live caster and ally positions. The renderer is included in the release.
-- **Skill 2 — `Domain of Moon Goddess`**:
-  - Creates a stationary area that periodically damages and slows enemies inside it.
-- **Ultimate — `Blessing of Moon Goddess`**:
-  - Heals Estes and nearby allies, continues healing over time, grants bonus defenses, and displays the Moon Goddess aura.
-- **Art, icons & audio**:
-  - Includes custom Estes sprites and skill effects, official skill icons, localized descriptions, and the available default voice/SFX clips.
+
+- **Scripture of the Moon Elf** charges twice as fast while linked. At 100, the next basic deals bonus magic damage that can jump to two nearby champions.
+- **Moonlight Immersion** heals an ally or Estes, then keeps healing for 2.5s. Moving too far away breaks the link.
+- **Domain of Moon Goddess** damages and slows enemy champions in the circle for 1.25s.
+- **Blessing of Moon Goddess** heals Estes and nearby allies immediately and over the next 4s. They gain Armor and Magic Resistance.
 
 ---
 
 ### 5. Gusion — Dagger Specialist (`mlbb_gusion`)
-- **Passive — `Dagger Specialist`**:
-  - Gusion builds up to **4 Rune stacks** through his skill phases. His next basic attack consumes the stacks. Each Rune adds magic damage equal to **3% of the target’s maximum HP** and heals Gusion for **50 + 25% AP**.
-- **Skill 1 — `Sword Spike`**:
-  - Throws a target-tracking dagger. On hit it deals magic damage, marks the target, and opens the recast. The recast dashes through the marked enemy and deals additional damage.
-- **Skill 2 — `Shadowblade Slaughter`**:
-  - Throws **five daggers** in a fan with separate trails. The recast sends them back toward Gusion; each dagger can hit on the outward and return paths.
-- **Ultimate — `Incandescence`**:
-  - A two-phase targeted dash with an arrival effect on each phase. The first cast also resets Gusion's other skill cooldowns in the mod data.
-- **Basic attack**:
-  - Uses one strike arc from seven retained poses (0.08 seconds per pose); action duration is 28 ticks, hit timing is tick 8, and cooldown is 60 ticks.
-- **Art, icons & audio**:
-  - Uses the default Gusion Skill 1, Skill 2, and Ultimate icons, custom skill VFX, four default-English voice clips, original action SFX, and localized descriptions.
 
+- **Dagger Specialist** grants a rune on each cast or recast. His next basic against a unit spends up to four runes for bonus magic damage and healing.
+- **Sword Spike** marks the first enemy hit for 5s. Recast to dash behind the target and hit again.
+- **Shadowblade Slaughter** throws five daggers. They slow enemies on the way out and hit again when recalled within 4s.
+- **Incandescence** dashes and resets his first two skills. A second fan lets him recall up to ten daggers together. He can dash again within 2.5s.
 
 ---
 
@@ -538,14 +524,52 @@ Paquito joins as a melee fighter with **835 base HP**. He can dash in with Jab, 
 - **Chasm Trample** leaps onto enemies, slows them and recalls the scythes. Landing and catching the pair reset Molten Scythes once.
 - **Cauterant Inferno** grants extra HP and 50% attack speed for 9s. Thamuz burns nearby enemies and heals when his attacks or blades damage champions or jungle monsters.
 
+### 51. Yin (`mlbb_yin`)
+
+- **Leave It to Me** increases damage and heals Yin from skill hits while no allied champion is close.
+- **Charged Punch** speeds Yin up and adds a shockwave to his next punch. Lieh strikes repeatedly with Frenzy Strike.
+- **Instant Blast** dashes through the target. A ring follows and stuns enemies. Lieh’s kick also knocks them back.
+- **My Turn** takes one enemy champion into a duel for up to 8s. Winning heals Yin, refreshes his skills and lets him stay as Lieh for another 8s.
+
+### 52. Faramis (`mlbb_faramis`)
+
+- **Vicious Retrieval** lets Faramis collect souls for healing and up to 40 Ability Power. On death he spends his stacks for movement speed after respawning.
+- **Shadow Stampede** crosses walls and marks champions on contact. Recast or wait for it to end to pull nearby marked enemies.
+- **Ghost Bursters** blasts a fan of enemies. Hits send echoes to nearby targets.
+- **Nether Realm** follows Faramis for 6s. He and allied champions gain a shield on first entry. If it breaks inside, they survive the hit and recover for 1.3s. Leaving ends the protection.
+
+### 53. Benedetta (`mlbb_benedetta`)
+
+- **Elapsed Daytime** builds Sword Intent. At 100, Swordout Slash lets Benedetta dash through enemies or escape.
+- **Phantom Slash** leaves a shadow as she steps back. Her forward cut hits twice as hard against enemies the shadow hit.
+- **An Eye for An Eye** guards for 0.8s. Blocking damage fills Sword Intent. Parrying control adds a stun to the counter.
+- **Alecto: Final Blow** dashes through the fight and leaves a slowing trail that can hit ten times over 2.5s.
+
+### 54. Fredrinn (`mlbb_fredrinn`)
+
+- **Crystalline Armor** stores lost HP as Crystal Energy. Fredrinn recovers HP by dealing damage. Skill hits on champions or monsters build up to four Combo Points.
+- **Piercing Strike** slows enemies and gives his next basic extra reach.
+- **Brave Assault** dashes to the first champion or monster. His next basic knocks its target airborne.
+- **Energy Eruption** spends one point to taunt enemies for 1s. Hitting a champion or monster shortens the remaining cooldowns of his first two skills.
+- **Appraiser’s Wrath** spends three points to slam the ground. The hit scales with Crystal Energy and deals 175% damage in the center.
+
+### 55. Clint (`mlbb_clint`)
+
+- **Double Shot** readies a piercing rifle shot for 4s after a skill. It reaches 17 units farther than his pistol.
+- **Quick Draw** fires five rounds in a fan. Repeated hits on the same target deal less damage.
+- **Trapping Recoil** jumps back and roots the first enemy hit for 1.2s. Landing the net cuts its cooldown by 40%.
+- **Grenade Bombardment** explodes on contact and slows enemies. Clint holds three grenades and regains one every 8s.
+
 ## Installation
 
-1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.11.0.zip` into the **Teamfight Manager 2** `mods/` directory.
+Back up your save before updating. Watching a match and simulating it in the background can give different results. If a replay differs, use the original Match Result.
+
+1. Move any existing `mlbb_heroes` folder out of `mods/` and extract the `mlbb_heroes` folder from `mlbb_heroes_tfm2_v3.12.0.zip` into the **Teamfight Manager 2** `mods/` directory.
    ```text
    Teamfight Manager 2/mods/mlbb_heroes/
    ```
 2. *(Important)* If you previously installed standalone Aldous, Fanny, Fanny Wall, Lancelot, Estes, or Gusion mods, remove or disable them so their champion IDs do not conflict with `mlbb_heroes`.
-3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Restart the game and check for build **1.1.255**.
+3. Launch **Teamfight Manager 2** and enable **MLBB Heroes** in the in-game **Mod Manager**. Restart the game and check for build **1.1.282**.
 4. To start a career with the whole roster, choose **Champion Types → Custom → Champion Settings → Select All**.
 5. See `Install_Guide.html` for the screenshot guide. The optional MLBB Champ Info companion adds basic attack and passive cards.
 
@@ -564,7 +588,7 @@ mlbb_heroes/
 │   ├── fanny.data_champion
 │   ├── mlbb_lancelot.data_champion
 │   ├── mlbb_estes.data_champion
-│   └── …                            # 50 hero definitions
+│   └── …                            # 55 hero definitions
 ├── champions/                       # Aldous champion animation
 ├── sprite/                          # Fanny, Lancelot, Estes, and Gusion atlases
 ├── effects/                         # Hero skill effects, including Estes tether and Gusion VFX
@@ -579,6 +603,12 @@ mlbb_heroes/
 ```
 
 ---
+
+## v3.12.0
+
+- Added Yin, Faramis, Benedetta, Fredrinn and Clint with skill cards in all eight languages.
+- Updated Fanny’s movement between attacks, Estes’s healing effects and Gusion’s dagger throws and recalls. All three have new sprites.
+- Fixed missed basic attacks for Nolan, updated Alice and Thamuz’s skill icons and voices, and corrected the Attack Damage icon on Barats’s cards.
 
 ## v3.11.0
 

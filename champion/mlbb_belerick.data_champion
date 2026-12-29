@@ -55,27 +55,16 @@
     "type": "Combine",
     "effects": [
      {
-      "type": "ApAttack",
-      "damage": 60,
-      "attack_ratio": 0,
-      "hp_ratio": 0,
-      "attack_effect_type": "Target"
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_ap_basic_60_0"
      },
      {
       "type": "Native",
       "effect_ref": "mlbb_heroes:belerick_nature_heal"
      },
      {
-      "type": "AddBuff",
-      "buff_state": {
-       "name": "mlbb_belerick_nature_slow",
-       "duration": {
-        "Time": {
-         "tick": 84
-        }
-       },
-       "move_speed_mult": -60
-      }
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_mlbb_belerick_nature_slow_84"
      },
      {
       "type": "ViewEffect",
@@ -84,10 +73,8 @@
     ]
    },
    "effect_none": {
-    "type": "Attack",
-    "damage": 0,
-    "attack_ratio": 100,
-    "attack_effect_type": "Target"
+    "type": "Native",
+    "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
    }
   }
  },
@@ -126,26 +113,15 @@
        "applied_effects": [
         {
          "effect": {
-          "type": "ApAttack",
-          "damage": 115,
-          "attack_ratio": 0,
-          "hp_ratio": 0,
-          "attack_effect_type": "Target"
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_ap_skill_115_0"
          },
          "casting_type": "Targeting"
         },
         {
          "effect": {
-          "type": "AddBuff",
-          "buff_state": {
-           "name": "mlbb_belerick_seed_slow",
-           "duration": {
-            "Time": {
-             "tick": 120
-            }
-           },
-           "move_speed_mult": -25
-          }
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_mlbb_belerick_seed_slow_120"
          },
          "casting_type": "Targeting"
         }
@@ -171,32 +147,22 @@
        "applied_effects": [
         {
          "effect": {
-          "type": "ApAttack",
-          "damage": 115,
-          "attack_ratio": 0,
-          "hp_ratio": 0,
-          "attack_effect_type": "Target"
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_ap_skill_115_0"
          },
          "casting_type": "Targeting"
         },
         {
          "effect": {
-          "type": "Taunt",
-          "duration": 72
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_taunt_72"
          },
          "casting_type": "Targeting"
         },
         {
          "effect": {
-          "type": "AddBuff",
-          "buff_state": {
-           "name": "mlbb_belerick_dryad_taunt",
-           "duration": {
-            "Time": {
-             "tick": 72
-            }
-           }
-          }
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:yin_mlbb_belerick_dryad_taunt_72"
          },
          "casting_type": "Targeting"
         }
@@ -317,26 +283,16 @@
        "apply_type": "AroundCaster",
        "effects": [
         {
-         "type": "ApAttack",
-         "damage": 55,
-         "attack_ratio": 0,
-         "hp_ratio": 0,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ap_skill_55_0"
         },
         {
-         "type": "Taunt",
-         "duration": 90
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_taunt_90"
         },
         {
-         "type": "AddBuff",
-         "buff_state": {
-          "name": "mlbb_belerick_dryad_taunt",
-          "duration": {
-           "Time": {
-            "tick": 90
-           }
-          }
-         }
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_mlbb_belerick_dryad_taunt_90"
         },
         {
          "type": "ViewEffect",
@@ -361,26 +317,16 @@
        "apply_type": "AroundCaster",
        "effects": [
         {
-         "type": "ApAttack",
-         "damage": 55,
-         "attack_ratio": 0,
-         "hp_ratio": 0,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ap_skill_55_0"
         },
         {
-         "type": "Taunt",
-         "duration": 90
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_taunt_90"
         },
         {
-         "type": "AddBuff",
-         "buff_state": {
-          "name": "mlbb_belerick_dryad_taunt",
-          "duration": {
-           "Time": {
-            "tick": 90
-           }
-          }
-         }
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_mlbb_belerick_dryad_taunt_90"
         },
         {
          "type": "ViewEffect",
@@ -405,26 +351,16 @@
        "apply_type": "AroundCaster",
        "effects": [
         {
-         "type": "ApAttack",
-         "damage": 55,
-         "attack_ratio": 0,
-         "hp_ratio": 0,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ap_skill_55_0"
         },
         {
-         "type": "Taunt",
-         "duration": 90
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_taunt_90"
         },
         {
-         "type": "AddBuff",
-         "buff_state": {
-          "name": "mlbb_belerick_dryad_taunt",
-          "duration": {
-           "Time": {
-            "tick": 90
-           }
-          }
-         }
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_mlbb_belerick_dryad_taunt_90"
         },
         {
          "type": "ViewEffect",
@@ -449,26 +385,16 @@
        "apply_type": "AroundCaster",
        "effects": [
         {
-         "type": "ApAttack",
-         "damage": 55,
-         "attack_ratio": 0,
-         "hp_ratio": 0,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ap_skill_55_0"
         },
         {
-         "type": "Taunt",
-         "duration": 90
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_taunt_90"
         },
         {
-         "type": "AddBuff",
-         "buff_state": {
-          "name": "mlbb_belerick_dryad_taunt",
-          "duration": {
-           "Time": {
-            "tick": 90
-           }
-          }
-         }
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_mlbb_belerick_dryad_taunt_90"
         },
         {
          "type": "ViewEffect",

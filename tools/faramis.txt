@@ -1,0 +1,48 @@
+en|Faramis|Basic Attack|Vicious Retrieval|Shadow Stampede|Ghost Bursters|Nether Realm
+Fires a bolt that deals @ physical damage.
+Skill damage to a champion or summon’s HP drops a soul once per target every {4s}. Nearby enemy champions drop one on death. Minions and camps have a chance to drop one. Collect within {4s} to heal for $ and gain {1 AP}, up to {40}. Death spends the stacks. Every two grant {1%} speed on respawn, up to {15%} for {3s} or until combat.
+For {3s}, crosses walls, moves {35%} faster, gains {12} Armor and Magic Resistance and collects souls from farther away. Touching an enemy champion deals # magic damage and marks them once. Recast or wait for expiry to pull nearby marked champions and deal the same damage again.
+Blasts a fan for % magic damage. Champions send echoes to up to two other enemies nearby. Other units send one. Each echo deals & magic damage. Each target can take two echoes. Non-champions take {70%} damage.
+A {6s} realm follows Faramis. On first entry, he and allied champions gain a ^ shield and {30%} speed for up to {1s}. If the shield breaks inside, they survive the hit and recover for {1.3s}. Leaving ends the save, even if they return.
+zh-hans|法拉米斯|普通攻击|恶灵回收|幽影突袭|幽魂爆破|幽冥之境
+发射法球，造成 @ 物理伤害。
+技能使敌方英雄或召唤物损失生命时掉落灵魂，同一目标每{4秒}一次。附近敌方英雄阵亡必掉，小兵和野怪死亡有概率掉落。{4秒}内拾取可恢复 $ 生命并增加{1}点法强，最多{40}层。阵亡清空层数，每两层使复活后移速提高{1%}，上限{15%}，持续{3秒}，进入战斗后结束。
+化为幽影{3秒}，可穿墙，移速提高{35%}，护甲和魔抗各增加{12}点，灵魂拾取范围扩大。首次触碰敌方英雄时造成 # 魔法伤害并标记。再次施放或状态结束时拉回附近被标记的英雄，再次造成相同伤害。
+对扇形内的敌人造成 % 魔法伤害。命中英雄可向附近最多两名其他敌人弹射，命中其他单位可弹射一次。每次弹射造成 & 魔法伤害，每个目标最多承受两次。非英雄单位仅受{70%}伤害。
+领域跟随法拉米斯{6秒}。自身和友方英雄首次进入时获得 ^ 护盾，移速提高{30%}，最多持续{1秒}。在领域内破盾时免于死亡，进入{1.3秒}的恢复状态。离开后保命效果消失，重新进入不再触发。
+zh-hant|法拉米斯|普通攻擊|惡靈回收|幽影突襲|幽魂爆破|幽冥之境
+發射法球，造成 @ 物理傷害。
+技能使敵方英雄或召喚物損失生命時掉落靈魂，同一目標每{4秒}一次。附近敵方英雄陣亡必定掉落，小兵和野怪死亡時有機率掉落。{4秒}內拾取可恢復 $ 生命並增加{1}點魔法攻擊，最多{40}層。陣亡時清空，每兩層使復活後跑速提高{1%}，上限{15%}，持續{3秒}，進入戰鬥後結束。
+化為幽影{3秒}，可穿牆，跑速提高{35%}，物防和魔防各增加{12}點，靈魂拾取範圍擴大。首次碰觸敵方英雄時造成 # 魔法傷害並標記。再次施放或狀態結束時拉回附近被標記的英雄，再次造成相同傷害。
+對扇形範圍內的敵人造成 % 魔法傷害。命中英雄可向附近最多兩名其他敵人彈射，命中其他單位可彈射一次。每次彈射造成 & 魔法傷害，每個目標最多承受兩次。非英雄單位僅受{70%}傷害。
+領域跟隨法拉米斯{6秒}。自身和友方英雄首次進入時獲得 ^ 護盾，跑速提高{30%}，最多持續{1秒}。在領域內破盾時免於死亡，進入{1.3秒}的恢復狀態。離開後失去保命效果，再次進入不會重置。
+ko|파라미스|기본 공격|영혼 회수|그림자 돌진|망령 폭발|망자의 영역
+마력탄을 발사해 @ 의 물리 피해를 줍니다.
+스킬로 적 챔피언이나 소환수의 체력을 깎으면 대상마다 {4초}에 한 번 영혼이 떨어집니다. 주변 적 챔피언이 죽으면 반드시, 미니언이나 정글 몬스터가 죽으면 일정 확률로 떨어집니다. {4초} 안에 주우면 체력을 $ 만큼 회복하고 주문력이 {1}씩 최대 {40}까지 오릅니다. 사망 시 중첩을 소모해 부활 후 {3초} 동안 2중첩당 이동 속도가 {1%}씩 최대 {15%} 오릅니다. 전투 시 종료됩니다.
+{3초} 동안 벽을 통과하며 이동 속도가 {35%}, 방어력과 마법 저항력이 각각 {12} 증가합니다. 영혼 획득 범위가 넓어집니다. 적 챔피언과 처음 닿으면 # 의 마법 피해를 주고 표식을 남깁니다. 재사용하거나 효과가 끝나면 근처의 표식 대상을 끌어당겨 같은 피해를 줍니다.
+부채꼴 범위에 % 의 마법 피해를 줍니다. 적중한 챔피언에게서 최대 두 명, 그 외 대상에게서 한 명의 다른 적에게 파편이 튕깁니다. 파편은 & 의 마법 피해를 주며 대상마다 최대 두 번 맞습니다. 챔피언 외에는 피해가 {70%}로 감소합니다.
+파라미스를 따라다니는 영역이 {6초}간 유지됩니다. 자신과 아군 챔피언은 처음 진입할 때 ^ 보호막을 얻고 최대 {1초}간 이동 속도가 {30%} 증가합니다. 영역 안에서 보호막이 깨지면 죽음을 피하고 {1.3초}간 회복 상태가 됩니다. 영역을 벗어나면 생존 효과가 사라지며 다시 들어와도 갱신되지 않습니다.
+ja|ファラミス|通常攻撃|魂の回収|シャドウラッシュ|ゴーストバースト|冥界
+魔弾を放ち、 @ の物理ダメージを与える。
+スキルで敵チャンピオンか召喚物のHPを減らすと、対象ごとに{4秒}に一度、魂が落ちる。付近の敵チャンピオンが倒れると必ず、ミニオンや中立モンスターなら一定確率で落ちる。{4秒}以内に拾うとHPが $ 回復し、魔力が{1}増加（最大{40}）。死亡時に全て消費し、復活後{3秒}間、2個につき移動速度が{1%}上昇（最大{15%}）。戦闘で解除。
+{3秒}間、壁を通過でき、移動速度が{35%}、物理・魔法防御が各{12}上昇。魂の回収範囲も広がる。敵チャンピオンに初めて触れると # の魔法ダメージを与え、印を付ける。再使用時か終了時に近くの印付きの敵を引き寄せ、同じダメージを与える。
+扇状に % の魔法ダメージを与える。命中したチャンピオンからは最大2体、それ以外からは1体の近くの別の敵に反射し、 & の魔法ダメージを与える。反射は1体につき2回まで。チャンピオン以外へのダメージは{70%}。
+ファラミスに追従する領域を{6秒}間展開。自身と味方チャンピオンは初めて入った時に ^ のシールドを獲得し、最大{1秒}間移動速度が{30%}上昇。領域内でシールドが壊れると致死ダメージを耐え、{1.3秒}間回復状態になる。領域を出ると致死ダメージを防ぐ効果は失われ、再入場しても戻らない。
+fr|Faramis|Attaque de base|Moisson des âmes|Ruée de l’ombre|Explosion spectrale|Royaume des morts
+Tire un projectile qui inflige @ de dégâts physiques.
+Si une compétence retire des PV à un champion ou à une invocation, une âme tombe une fois par cible toutes les {4 s}. Les champions ennemis proches en laissent une à leur mort, parfois les sbires et les monstres aussi. La ramasser sous {4 s} rend $ PV et confère {1 AP} (max. {40}). À la mort, chaque paire d’âmes donne {1 %} de vitesse au retour (max. {15 %}) pendant {3 s} ou jusqu’au combat.
+Pendant {3 s}, traverse les murs, gagne {35 %} de vitesse, {12} d’armure et de résistance magique et attire les âmes de plus loin. Le premier contact marque chaque champion ennemi et inflige # de dégâts magiques. Relancer ou attendre la fin attire les champions marqués proches et répète les dégâts.
+Inflige % de dégâts magiques en cône. Chaque champion touché projette un éclat vers deux autres ennemis proches au maximum. Les autres unités en projettent un seul. Chaque éclat inflige & de dégâts magiques, deux par cible au maximum. Les unités hors champions subissent {70 %} des dégâts.
+Le royaume suit Faramis pendant {6 s}. À leur première entrée, lui et ses alliés gagnent un bouclier de ^ et {30 %} de vitesse pendant {1 s} au plus. Si le bouclier cède dans la zone, ils survivent au coup et récupèrent pendant {1,3 s}. Sortir met fin à ce sauvetage, même en cas de retour.
+ru|Фарамис|Базовая атака|Сбор душ|Теневой рывок|Взрыв призраков|Мир теней
+Выпускает снаряд, наносящий @ физического урона.
+Когда навык отнимает здоровье у чемпиона или призванного существа, выпадает душа (раз в {4 с} для каждой цели). При гибели поблизости вражеский чемпион всегда оставляет душу, миньон или монстр — иногда. Подбор за {4 с} восстанавливает $ здоровья и даёт {1 AP} (до {40}). При смерти души сгорают. За каждые две скорость после возрождения растёт на {1%} (до {15%}) на {3 с} или до боя.
+На {3 с} проходит сквозь стены, получает {35%} скорости, {12} брони и сопротивления магии, собирает души издалека. При первом касании ставит метку на вражеского чемпиона и наносит # магического урона. При повторном применении или в конце притягивает отмеченных чемпионов поблизости и повторяет урон.
+Наносит % магического урона в секторе. От каждого задетого чемпиона осколки летят к двум другим врагам рядом, от остальных целей — к одному. Каждый осколок наносит & магического урона, не более двух на цель. Все цели, кроме чемпионов, получают {70%} урона.
+Область следует за Фарамисом {6 с}. При первом входе он и союзники получают щит на ^ и {30%} скорости на срок до {1 с}. Если щит разбит внутри, герой переживает удар и восстанавливается {1,3 с}. При выходе защита от смерти исчезает и при возвращении не возобновляется.
+vi|Faramis|Đánh thường|Thu Thập Linh Hồn|Bóng Ma Xung Kích|Bùng Nổ Oan Hồn|Cõi Âm
+Bắn một tia gây @ sát thương vật lý.
+Khi kỹ năng làm tướng địch hoặc đơn vị triệu hồi mất máu, mục tiêu rơi một linh hồn mỗi {4 giây}. Tướng địch chết gần đó luôn rơi hồn, lính và quái rừng có cơ hội rơi. Nhặt trong {4 giây} để hồi $ máu và nhận {1 AP}, tối đa {40}. Khi chết, tiêu hết số hồn. Cứ hai hồn tăng {1%} tốc chạy khi hồi sinh, tối đa {15%} trong {3 giây} hoặc đến khi giao tranh.
+Trong {3 giây}, đi xuyên tường, tăng {35%} tốc chạy, thêm {12} giáp và kháng phép, đồng thời nhặt hồn từ xa hơn. Lần đầu chạm mỗi tướng địch, đánh dấu và gây # sát thương phép. Tái kích hoạt hoặc chờ hết hiệu lực để kéo các tướng bị đánh dấu ở gần và gây lại lượng sát thương đó.
+Gây % sát thương phép theo hình quạt. Từ mỗi tướng trúng đòn, mảnh hồn nảy sang tối đa hai kẻ địch khác ở gần. Từ các mục tiêu khác, chỉ nảy sang một kẻ địch. Mỗi mảnh gây & sát thương phép, tối đa hai mảnh mỗi mục tiêu. Mục tiêu không phải tướng chịu {70%} sát thương.
+Vùng bảo hộ đi theo Faramis trong {6 giây}. Khi vào lần đầu, bản thân và tướng đồng minh nhận lá chắn ^ cùng {30%} tốc chạy trong tối đa {1 giây}. Nếu lá chắn vỡ trong vùng, tướng sống sót qua đòn đánh đó và hồi phục trong {1,3 giây}. Ra khỏi vùng sẽ mất hiệu ứng cứu mạng dù quay lại.

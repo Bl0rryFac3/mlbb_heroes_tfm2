@@ -40,7 +40,7 @@ static STATES:LazyLock<Mutex<HashMap<EntityKey,Runtime>>>=LazyLock::new(||Mutex:
 fn take(s:&mut StableSim<'_>,c:usize)->(EntityKey,Runtime){let k=crate::entity_key(s,c);let mut m=STATES.lock().unwrap_or_else(|e|e.into_inner());if m.len()>4096{m.retain(|key,_|key.scope==k.scope);}let mut r=m.remove(&k).unwrap_or_default();if r.updated.is_some_and(|t|t>s.tick()){r=Runtime::default();}r.reset_expired(s.tick());(k,r)}
 fn put(k:EntityKey,r:Runtime){STATES.lock().unwrap_or_else(|e|e.into_inner()).insert(k,r);}
 fn cooldown(s:&StableSim<'_>,c:usize)->usize{let Some(e)=s.get_entity(c)else{return 540};let base=540-e.level().saturating_sub(1).min(14)*180/14;base}
-fn hit(s:&mut StableSim<'_>,c:usize,t:usize,n:usize,r:&mut Runtime,awarded:&mut bool){if !enemy(s,c,t){return}let champion=s.get_entity(t).is_some_and(|e|e.is_champion());s.deal_damage_typed(c,t,n,DamageTypeV1::Ap,AttackTypeV1::Skill);let stacks=r.stacks;let pct=OMNIVAMP_BASE+stacks as usize*OMNIVAMP_PER_STACK;let heal=n*pct/100;if heal>0{let(hp,mx)=s.get_entity(c).map(|e|e.hp()).unwrap_or((0,0));if hp<mx{s.heal(c,c,heal.min(mx-hp));}}if champion&&!*awarded{*awarded=true;r.stacks=(if s.tick()>=r.sustain_until{0}else{r.stacks}+1).min(3);r.sustain_until=s.tick()+300;s.entity_remove_buff(c,SUSTAIN);s.add_buff(c,&BuffV1{vamp:(r.stacks*10) as i32,..BuffV1::timed(SUSTAIN,300)});}}
+fn hit(s:&mut StableSim<'_>,c:usize,t:usize,n:usize,r:&mut Runtime,awarded:&mut bool){if !enemy(s,c,t){return}let champion=s.get_entity(t).is_some_and(|e|e.is_champion());s.checked_deal_damage_typed(c,t,n,DamageTypeV1::Ap,AttackTypeV1::Skill);let stacks=r.stacks;let pct=OMNIVAMP_BASE+stacks as usize*OMNIVAMP_PER_STACK;let heal=n*pct/100;if heal>0{let(hp,mx)=s.get_entity(c).map(|e|e.hp()).unwrap_or((0,0));if hp<mx{s.checked_heal(c,c,heal.min(mx-hp));}}if champion&&!*awarded{*awarded=true;r.stacks=(if s.tick()>=r.sustain_until{0}else{r.stacks}+1).min(3);r.sustain_until=s.tick()+300;s.entity_remove_buff(c,SUSTAIN);s.add_buff(c,&BuffV1{vamp:(r.stacks*10) as i32,..BuffV1::timed(SUSTAIN,300)});}}
 fn endpoint(from:Pos,to:Pos)->Pos{let Some((_,g))=crate::choose_current_grid(&[(from.0 as f64,from.1 as f64),(to.0 as f64,to.1 as f64)])else{return from};for step in (0..=20).rev(){let q=step as f64/20.;let p=((from.0 as f64+(to.0 as f64-from.0 as f64)*q) as u64,(from.1 as f64+(to.1 as f64-from.1 as f64)*q) as u64);if !g.solid(p.0 as f64,p.1 as f64){return p}}from}
 fn cast(s:&mut StableSim<'_>,c:usize,i:usize,input:InputTargetV1){
  if !s.get_entity(c).is_some_and(|e|e.is_alive()&&e.is_targetable()){return}let Some((from,to,dir))=aim(s,c,input)else{return};if i==2&&input.kind==InputTargetKindV1::Pos.code()&&!within(from,(input.x,input.y),RANGE){return}
@@ -49,7 +49,7 @@ fn cast(s:&mut StableSim<'_>,c:usize,i:usize,input:InputTargetV1){
  r.accept(i,now,cd);
  match i{
  0=>r.bolts.push(Bolt{start:now,from,dir,last:from,ap,enhanced,hit:HashSet::new(),awarded:false}),
- 1=>{fx(s,&format!("julian_sword{}_{}",if enhanced{"_enhanced"}else{""},bucket(dir)),c,from,if enhanced{36}else{18});if enhanced{r.paths.push(BladePath{next:now,paid:0,from,to:landing,ap,awarded:false});s.entity_banish(c,c,36,"","");}else{let mut awarded=false;for t in foes(s,c){if pos(s,t).is_some_and(|p|segment(from,landing,p,WIDTH).is_some()){hit(s,c,t,spell(SWORD,ap),&mut r,&mut awarded);}}}},
+ 1=>{fx(s,&format!("julian_sword{}_{}",if enhanced{"_enhanced"}else{""},bucket(dir)),c,from,if enhanced{36}else{18});if enhanced{r.paths.push(BladePath{next:now,paid:0,from,to:landing,ap,awarded:false});s.checked_entity_banish(c,c,36,"","");}else{let mut awarded=false;for t in foes(s,c){if pos(s,t).is_some_and(|p|segment(from,landing,p,WIDTH).is_some()){hit(s,c,t,spell(SWORD,ap),&mut r,&mut awarded);}}}},
  2=>{fx(s,"julian_chain_warning",c,to,18);r.zones.push(Zone{start:now+18,next:now+18,paid:0,center:to,dir:(0.,0.),ap,kind:if enhanced{2}else{0},awarded:false});},_=>{}
  }put(k,r)
 }
@@ -72,10 +72,10 @@ fn tick_state(s:&mut StableSim<'_>,k:EntityKey,mut r:Runtime){
   if z.kind==1{fx(s,&format!("julian_scythe_spin_{}",(now.saturating_sub(z.start)/4)%9),c,center,2);}
   let(limit,period)=match z.kind{0=>(1,1),1=>(CONTINUOUS_HITS,CONTINUOUS_PERIOD),_=>(4,12)};
   while z.paid<limit&&now>=z.next{
-   for t in foes(s,c){if pos(s,t).is_some_and(|p|within(center,p,RADIUS)){hit(s,c,t,spell(match z.kind{0=>CHAIN,1=>SPIN,_=>CHAIN_PULSE},z.ap),&mut r,&mut z.awarded);if z.kind==0{s.apply_cc(t,&CcV1::of_kind(CcKindV1::Bind,60));}else{slow(s,c,t,if z.kind==1{50}else{30},18);}}}
+   for t in foes(s,c){if pos(s,t).is_some_and(|p|within(center,p,RADIUS)){hit(s,c,t,spell(match z.kind{0=>CHAIN,1=>SPIN,_=>CHAIN_PULSE},z.ap),&mut r,&mut z.awarded);if z.kind==0{s.checked_apply_cc(k.entity_id, t,&CcV1::of_kind(CcKindV1::Bind,60));}else{slow(s,c,t,if z.kind==1{50}else{30},18);}}}
    if z.paid==0&&z.kind!=1{fx(s,match z.kind{0=>"julian_chain_bind",1=>"julian_scythe_spin",_=>"julian_chain_enhanced"},c,center,match z.kind{0=>60,1=>96,_=>48});}z.paid+=1;z.next=z.start+z.paid*period;
   }
-  if z.kind==2&&z.paid==limit&&now>=z.start+48{for t in foes(s,c){if pos(s,t).is_some_and(|p|within(center,p,RADIUS)){hit(s,c,t,spell(LAUNCH,z.ap),&mut r,&mut z.awarded);s.apply_cc(t,&CcV1::of_kind(CcKindV1::Airborne,48));}}fx(s,"julian_chain_launch",c,z.center,24);false}else if z.kind==2{true}else if z.kind==1{now<z.start+96}else{z.paid<limit}
+  if z.kind==2&&z.paid==limit&&now>=z.start+48{for t in foes(s,c){if pos(s,t).is_some_and(|p|within(center,p,RADIUS)){hit(s,c,t,spell(LAUNCH,z.ap),&mut r,&mut z.awarded);s.checked_apply_cc(k.entity_id, t,&CcV1::of_kind(CcKindV1::Airborne,48));}}fx(s,"julian_chain_launch",c,z.center,24);false}else if z.kind==2{true}else if z.kind==1{now<z.start+96}else{z.paid<limit}
  });r.zones=zones;
  let mut paths=std::mem::take(&mut r.paths);paths.retain_mut(|p|{while p.paid<6&&now>=p.next{for t in foes(s,c){if pos(s,t).is_some_and(|q|segment(p.from,p.to,q,WIDTH*1.5).is_some()){hit(s,c,t,spell(BLADE,p.ap),&mut r,&mut p.awarded);}}p.paid+=1;p.next+=6;}p.paid<6});r.paths=paths;
  if now>=r.sustain_until{r.stacks=0;}
@@ -101,7 +101,7 @@ impl StableEffectType for Op{
   let(ad,ap)=(a.stat().attack,a.stat().magic_power);let(k,r)=take(s,c);let enhanced=s.tick()<r.basic_until&&enemy(s,c,i.target_id);let stacks=r.stacks;put(k,r);
   let pct=OMNIVAMP_BASE+stacks as usize*OMNIVAMP_PER_STACK;
   let dealt=if enhanced{30+ad+ap*55/100}else{ad};
-  if enhanced{s.deal_damage_typed(c,i.target_id,dealt,DamageTypeV1::Ap,AttackTypeV1::BaseAttack);s.entity_pull(c,i.target_id,700,8);}else{s.deal_damage_typed(c,i.target_id,dealt,DamageTypeV1::Ad,AttackTypeV1::BaseAttack);}
+  if enhanced{s.checked_deal_damage_typed(c,i.target_id,dealt,DamageTypeV1::Ap,AttackTypeV1::BaseAttack);s.checked_entity_pull(c,i.target_id,700,8);}else{s.checked_deal_damage_typed(c,i.target_id,dealt,DamageTypeV1::Ad,AttackTypeV1::BaseAttack);}
   // 1.1.128: `dealt=` is MEASURED from the target's hp delta, not echoed from the request, and the
   // heal is suppressed for structures deliberately - the old heal line had no target-kind guard,
   // so simply allowing towers would have handed him free sustain while sieging.
@@ -109,7 +109,7 @@ impl StableEffectType for Op{
   let tgt_hp_after=s.get_entity(tid).map(|e|e.hp().0).unwrap_or(tgt_hp);
   let dealt_actual=tgt_hp.saturating_sub(tgt_hp_after);
   let heal=if structure{0}else{dealt*pct/100};
-  let mut heal_applied=0usize;if heal>0{let(hp,mx)=s.get_entity(c).map(|e|e.hp()).unwrap_or((0,0));if hp<mx{heal_applied=heal.min(mx-hp);s.heal(c,c,heal_applied);}}
+  let mut heal_applied=0usize;if heal>0{let(hp,mx)=s.get_entity(c).map(|e|e.hp()).unwrap_or((0,0));if hp<mx{heal_applied=heal.min(mx-hp);s.checked_heal(c,c,heal_applied);}}
   crate::wlog(&format!("[JULIAN basic] hit caster={c} target={tid} dealt_req={dealt} dealt={dealt_actual} tgt_hp_after={tgt_hp_after} heal={heal_applied} pct={pct} structure={structure}"));
   return
  }cast(s,c,match self{Self::Scythe=>0,Self::Sword=>1,_=>2},i)}
@@ -145,5 +145,9 @@ impl StablePlayerAi for JulianAi{
   base
  }
 }
-pub fn register(m:&mut StableMod){for(n,op)in[("basic",Op::Basic),("scythe",Op::Scythe),("sword",Op::Sword),("chain",Op::Chain)]{m.add_native_effect(&format!("mlbb_heroes:julian_{n}"),op);}m.add_native_passive("mlbb_heroes:julian_legacy",Passive::default());m.add_player_input_ai(JulianAi);}
+pub fn register(m:&mut StableMod){for(n,op)in[("basic",Op::Basic),("scythe",Op::Scythe),("sword",Op::Sword),("chain",Op::Chain)]{m.scoped().add_native_effect(&format!("mlbb_heroes:julian_{n}"),op);}m.add_native_passive("mlbb_heroes:julian_legacy",Passive::default());m.add_player_input_ai(JulianAi);}
 #[cfg(test)]#[path="julian_tests.rs"]mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

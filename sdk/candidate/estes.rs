@@ -11,7 +11,8 @@ const LINK_RANGE: f64 = 120_000.0;
 const ULT_LINK_RANGE: f64 = 105_000.0;
 const SCRIPTURE_RICOCHET_RANGE: f64 = 45_000.0;
 const SCRIPTURE_RICOCHET_MAX: usize = 2;
-const TETHER_SEGMENT_SPACING: f64 = 12_000.0;
+const TEAM_BLESSING: &str = "mlbb_heroes_estes_ult_team_blessing";
+const TETHER_SEGMENT_SPACING: f64 = 22_000.0;
 const TETHER_REFRESH_TICKS: usize = 2;
 const TETHER_WIRE_EFFECTS: [&str; 12] = [
     "mlbb_heroes_estes_link_wire_0",
@@ -28,17 +29,36 @@ const TETHER_WIRE_EFFECTS: [&str; 12] = [
     "mlbb_heroes_estes_link_wire_11",
 ];
 
+// Local 0.8.0 composition replays are assembled with Unknown (0).
+// Emit visual events for that recording, as for Clint. No audio is sent here.
+fn allow_art(origin: Option<SimOriginKindV1>) -> bool {
+    matches!(
+        origin,
+        Some(
+            SimOriginKindV1::Unknown
+                | SimOriginKindV1::ClientMatchView
+                | SimOriginKindV1::ClientSpectate
+                | SimOriginKindV1::ClientReplay
+        )
+    )
+}
+
 fn can_render_tether(sim: &StableSim<'_>) -> bool {
-    sim.sim_origin()
-        .and_then(|origin| SimOriginKindV1::from_code(origin.kind))
-        .is_some_and(|kind| {
-            matches!(
-                kind,
-                SimOriginKindV1::ClientMatchView
-                    | SimOriginKindV1::ClientSpectate
-                    | SimOriginKindV1::ClientReplay
-            )
-        })
+    allow_art(
+        sim.sim_origin()
+            .and_then(|o| SimOriginKindV1::from_code(o.kind)),
+    )
+}
+
+fn wire_layout(dx: f64, dy: f64) -> (usize, usize) {
+    let angle = dy.atan2(dx).rem_euclid(std::f64::consts::PI);
+    let bucket = ((angle * 12.0 / std::f64::consts::PI).round() as usize) % 12;
+    (
+        bucket,
+        (dx.hypot(dy) / TETHER_SEGMENT_SPACING)
+            .ceil()
+            .clamp(1.0, 6.0) as usize,
+    )
 }
 
 fn draw_tether_sprites(
@@ -54,11 +74,7 @@ fn draw_tether_sprites(
         return;
     }
 
-    // Match Fanny's proven angle-bucketed view-effect technique, but use
-    // Estes's seamless bright strand, spaced closely enough to overlap.
-    let theta = dy.atan2(dx).rem_euclid(std::f64::consts::PI);
-    let bucket = (((theta / std::f64::consts::PI) * 12.0).round() as usize) % 12;
-    let count = (length / TETHER_SEGMENT_SPACING).ceil().clamp(1.0, 24.0) as usize;
+    let (bucket, count) = wire_layout(dx, dy);
     for i in 0..count {
         let t = ((i as f64) + 0.5) / count as f64;
         let x = (from.0 as f64 + dx * t).round().clamp(0.0, u64::MAX as f64) as u64;
@@ -168,6 +184,7 @@ impl EstesScripture {
                 ally.team() == team
                     && ally.is_alive()
                     && ally.is_champion()
+                    && crate::domain::allow(sim, entity_id, ally.id(), "estes_link")
                     && has_named_buff(sim, ally.id(), LINK_TARGET)
             })
             .map(|ally| (ally.id(), ally.pos()))
@@ -177,23 +194,21 @@ impl EstesScripture {
             .min_by(|a, b| a.2.total_cmp(&b.2))
     }
 
-    fn ultimate_link_targets(
-        sim: &StableSim<'_>,
-        entity_id: usize,
-        team: usize,
-        origin: (u64, u64),
-    ) -> Vec<(usize, (u64, u64))> {
-        (0..sim.entity_count())
-            .filter_map(|index| sim.entity_at(index))
-            .filter(|ally| {
-                ally.id() != entity_id
-                    && ally.team() == team
-                    && ally.is_alive()
-                    && ally.is_champion()
-            })
-            .map(|ally| (ally.id(), ally.pos()))
-            .filter(|(_, pos)| distance(origin, *pos) <= ULT_LINK_RANGE)
-            .collect()
+    fn draw_link(
+        sim: &mut StableSim<'_>,
+        id: usize,
+        pos: (u64, u64),
+        other: (u64, u64),
+        radius: f64,
+    ) {
+        // The strip itself overlaps the endpoints. Avoid drawing a full tile
+        // inside a stack of nearly coincident bodies.
+        let inset = (radius * 0.92).min(distance(pos, other) * 0.36);
+        if distance_sq(pos, other) >= 18_000.0 * 18_000.0 {
+            if let Some((a, b)) = inset_link_endpoints(pos, other, inset) {
+                draw_tether_sprites(sim, id, a, b);
+            }
+        }
     }
 }
 
@@ -253,24 +268,37 @@ impl StablePassive for EstesScripture {
         }
 
         let ultimate_active = has_named_buff(sim, entity_id, ULT_AURA);
-        let visual_targets = if ultimate_active {
-            Self::ultimate_link_targets(sim, entity_id, team, pos)
-        } else {
-            skill_link
-                .map(|(ally_id, ally_pos, _)| vec![(ally_id, ally_pos)])
-                .unwrap_or_default()
-        };
         let tick = sim.tick();
-        if tick % TETHER_REFRESH_TICKS == 0 && can_render_tether(sim) {
-            // Refresh short-lived native view sprites from current simulation
-            // positions so match and replay tethers track both moving endpoints.
-            for (ally_id, ally_pos) in visual_targets {
-                let ally_radius = sim
-                    .get_entity(ally_id)
-                    .map_or(0.0, |ally| ally.radius() as f64);
-                let inset = (caster_radius + ally_radius) * 0.72;
-                if let Some((from, to)) = inset_link_endpoints(pos, ally_pos, inset) {
-                    draw_tether_sprites(sim, entity_id, from, to);
+        if tick % TETHER_REFRESH_TICKS == 0
+            && (skill_link.is_some() || ultimate_active)
+            && can_render_tether(sim)
+        {
+            // Keep a valid S1 strand even when the patient is outside R.
+            if let Some((_, to, _)) = skill_link {
+                Self::draw_link(sim, entity_id, pos, to, caster_radius);
+            }
+            if ultimate_active {
+                for i in 0..sim.entity_count() {
+                    let Some(ally) = sim.entity_at(i) else {
+                        continue;
+                    };
+                    let id = ally.id();
+                    if id == entity_id
+                        || !ally.is_champion()
+                        || !ally.is_alive()
+                        || ally.team() != team
+                        || skill_link.is_some_and(|s| s.0 == id)
+                    {
+                        continue;
+                    }
+                    let to = ally.pos();
+                    // R attaches at activation. A late entrant is not receiving heals.
+                    if distance_sq(pos, to) <= ULT_LINK_RANGE * ULT_LINK_RANGE
+                        && has_named_buff(sim, id, TEAM_BLESSING)
+                        && crate::domain::allow(sim, entity_id, id, "estes_link")
+                    {
+                        Self::draw_link(sim, entity_id, pos, to, caster_radius);
+                    }
                 }
             }
         }
@@ -298,7 +326,8 @@ impl StablePassive for EstesScripture {
             return;
         }
         self.empowered_pending = false;
-        if target_id == entity_id {
+        if target_id == entity_id || !crate::domain::allow(sim, entity_id, target_id, "estes_basic")
+        {
             return;
         }
         let (team, level, ap, attack, alive) = match sim.get_entity(entity_id) {
@@ -319,7 +348,7 @@ impl StablePassive for EstesScripture {
         }
         let primary_pos = primary.pos();
         let primary_bonus = 65 + level * 11 + attack * 35 / 100 + ap;
-        sim.deal_damage(entity_id, target_id, 0, primary_bonus, AttackTypeV1::Skill);
+        sim.checked_deal_damage(entity_id, target_id, 0, primary_bonus, AttackTypeV1::Skill);
         let slow = BuffV1 {
             move_speed_mult: -40,
             ..BuffV1::timed(PASSIVE_SLOW, 45)
@@ -337,11 +366,14 @@ impl StablePassive for EstesScripture {
                     && e.is_targetable()
             })
             .map(|e| (e.id(), distance(primary_pos, e.pos())))
-            .filter(|(_, d)| *d <= SCRIPTURE_RICOCHET_RANGE)
+            .filter(|(target, d)| {
+                *d <= SCRIPTURE_RICOCHET_RANGE
+                    && crate::domain::allow(sim, entity_id, *target, "estes_bounce")
+            })
             .collect();
         nearby.sort_by(|a, b| a.1.total_cmp(&b.1));
         for (other_id, _) in nearby.into_iter().take(SCRIPTURE_RICOCHET_MAX) {
-            sim.deal_damage(
+            sim.checked_deal_damage(
                 entity_id,
                 other_id,
                 0,
@@ -349,6 +381,16 @@ impl StablePassive for EstesScripture {
                 AttackTypeV1::Skill,
             );
             sim.add_buff(other_id, &slow);
+            if can_render_tether(sim) {
+                let _ = sim.play_view_effect(
+                    "estes_scripture_proc",
+                    entity_id,
+                    &InputTargetV1::target(other_id),
+                    0,
+                    0,
+                    0,
+                );
+            }
         }
         let _ = sim.play_view_effect(
             "estes_scripture_proc",
@@ -389,12 +431,35 @@ mod tests {
     };
 
     #[test]
+    fn records_art_for_local_replay_but_not_server_or_tools() {
+        use super::SimOriginKindV1::*;
+        for o in [Unknown, ClientMatchView, ClientSpectate, ClientReplay] {
+            assert!(super::allow_art(Some(o)));
+        }
+        for o in [None, Some(ServerPresim), Some(Tool)] {
+            assert!(!super::allow_art(o));
+        }
+    }
+
+    #[test]
+    fn wire_angles_are_symmetric_and_emissions_are_bounded() {
+        for deg in 0..360 {
+            let t = (deg as f64).to_radians();
+            let (x, y) = (t.cos() * 120_000., t.sin() * 120_000.);
+            let (index, count) = super::wire_layout(x, y);
+            assert_eq!(index, ((deg + 7) / 15) % 12);
+            assert_eq!((index, count), super::wire_layout(-x, -y));
+            assert!(count <= 6);
+        }
+    }
+
+    #[test]
     fn scripture_charge_caps_at_one_hundred() {
         assert_eq!((SCRIPTURE_MAX - 1 + 2).min(SCRIPTURE_MAX), SCRIPTURE_MAX);
     }
 
     #[test]
-    fn scripture_charges_once_per_second_and_doubles_while_linked() {
+    fn scripture_charges_every_thirty_updates_and_doubles_while_linked() {
         let mut charge = 0;
         let mut elapsed = 0;
         for _ in 0..SCRIPTURE_TICKS_PER_CHARGE - 1 {
@@ -417,3 +482,5 @@ mod tests {
         assert_eq!(inset_link_endpoints((0, 0), (3_000, 4_000), 2_500.0), None);
     }
 }
+
+use crate::domain::DomainOps as _;

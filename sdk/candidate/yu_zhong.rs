@@ -204,7 +204,7 @@ fn targets(sim: &StableSim<'_>, team: usize, champions: bool) -> Vec<(usize, Pos
 }
 fn damage(sim: &mut StableSim<'_>, id: usize, target: usize, base: usize, scale: usize) {
     let attack = sim.get_entity(id).map_or(0, |e| e.stat().attack);
-    sim.deal_damage(
+    sim.checked_deal_damage(
         id,
         target,
         base + attack * scale / 100,
@@ -388,7 +388,7 @@ fn tick_residue(sim: &mut StableSim<'_>, id: usize, team: usize, now: usize, s: 
                         max.saturating_sub(hp)
                     });
                 if missing > 0 {
-                    sim.heal(id, id, missing * RESIDUE_HEAL_PERCENT / 100);
+                    sim.checked_heal(id, id, missing * RESIDUE_HEAL_PERCENT / 100);
                 }
                 if let Some(target_pos) = position(sim, target) {
                     fx(sim, id, target_pos, "eruption_flash");
@@ -586,7 +586,7 @@ fn dive_landed(
     });
     for (target, pos) in targets(sim, team, false) {
         if distance(at, pos) <= DIVE_RADIUS * scale {
-            sim.deal_damage(id, target, landing_damage, 0, AttackTypeV1::Skill);
+            sim.checked_deal_damage(id, target, landing_damage, 0, AttackTypeV1::Skill);
         }
     }
 }
@@ -650,7 +650,7 @@ fn tick_dive(sim: &mut StableSim<'_>, id: usize, team: usize, p: Pos, now: usize
             if distance(center, pos) > DIVE_RADIUS * scale {
                 continue;
             }
-            sim.deal_damage(id, target, damage, 0, AttackTypeV1::Skill);
+            sim.checked_deal_damage(id, target, damage, 0, AttackTypeV1::Skill);
             add_residue(sim, id, target, 1, s);
             if sim.get_entity(target).is_some_and(|e| {
                 e.is_champion()
@@ -659,7 +659,7 @@ fn tick_dive(sim: &mut StableSim<'_>, id: usize, team: usize, p: Pos, now: usize
                         .filter_map(|i| e.buff_at(i))
                         .any(|b| b.cc_immune)
             }) {
-                sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, 30));
+                sim.checked_apply_cc(id, target, &CcV1::of_kind(CcKindV1::Airborne, 30));
             }
         }
     }
@@ -709,7 +709,7 @@ fn tick_forms(sim: &mut StableSim<'_>, id: usize, team: usize, p: Pos, now: usiz
                     s.hit_by_dragon.push(key);
                     damage(sim, id, target, 125, 85);
                     add_residue(sim, id, target, 1, s);
-                    sim.entity_knockback(id, target, 1350, 12);
+                    sim.checked_entity_knockback(id, target, 1350, 12);
                     fx(sim, id, pos, "dragon_contact_fx");
                     s.play(now, "black_dragon_contact", 14);
                 }
@@ -1095,7 +1095,7 @@ pub(crate) fn register(module: &mut StableMod) {
         ("grip", Cast::Grip),
         ("dragon", Cast::Dragon),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:yu_{name}"), cast);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:yu_{name}"), cast);
     }
     module.add_native_passive("mlbb_heroes:yu_zhong", Passive::default());
     module.add_player_input_ai(Ai);
@@ -1339,7 +1339,7 @@ mod tests {
             h.sim(|sim| {
                 sim.add_buff(1, &BuffV1::named(DRAGON_BUFF));
                 sim.add_buff(1, &BuffV1::named(SPEED));
-                sim.deal_damage(2, 1, 999, 0, AttackTypeV1::Skill);
+                sim.checked_deal_damage(2, 1, 999, 0, AttackTypeV1::Skill);
                 // Test both orders. The update handler is also the fallback
                 // when the host misses the explicit callback.
                 if !matches!(form, Form::Dragon(_)) {
@@ -1498,3 +1498,7 @@ mod tests {
         }
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

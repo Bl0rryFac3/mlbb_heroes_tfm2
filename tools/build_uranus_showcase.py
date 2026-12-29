@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTS = [
-    Path('/home/user/Uranus_Showcase.gif'),
+    (ROOT / 'previews/Uranus_Showcase.gif'),
     ROOT / 'previews/uranus/uranus_estes_style_showcase.gif',
 ]
 W, H = 640, 360

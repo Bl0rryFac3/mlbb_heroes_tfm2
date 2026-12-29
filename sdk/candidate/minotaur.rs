@@ -105,6 +105,7 @@ fn within_radius(sim: &StableSim<'_>, owner: Unit, pos: Pos, radius: u64) -> Vec
         .filter_map(|i| Unit::living(sim.entity_at(i)?))
         .filter(|u| {
             u.team != owner.team && u.targetable && !u.structure && near(pos, u.pos, radius)
+                && crate::domain::allow(sim,owner.id,u.id,"stomp")
         })
         .collect();
     enemies.sort_unstable_by_key(|u| u.id);
@@ -120,7 +121,7 @@ fn champions<'s, 'sim>(sim: &'s StableSim<'sim>) -> impl Iterator<Item = Unit> +
 
 fn allies(sim: &StableSim<'_>, caster: Unit, radius: u64) -> Vec<Unit> {
     let mut close: Vec<_> = champions(sim)
-        .filter(|a| a.id != caster.id && a.team == caster.team && near(caster.pos, a.pos, radius))
+        .filter(|a| a.id != caster.id && a.team == caster.team && near(caster.pos, a.pos, radius) && crate::domain::allow(sim,caster.id,a.id,"Minotaur_allies"))
         .collect();
     close.sort_unstable_by_key(|a| a.id);
     close.dedup_by_key(|a| a.id);
@@ -208,15 +209,15 @@ fn slow(sim: &mut StableSim<'_>, target: usize, name: &str, pct: i32, ticks: usi
 
 fn impact(sim: &mut StableSim<'_>, caster: Unit, target: Unit, damage: usize, kind: DamageTypeV1) {
     if kind == DamageTypeV1::Ad {
-        sim.deal_damage(caster.id, target.id, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster.id, target.id, damage, 0, AttackTypeV1::Skill);
     } else {
-        sim.deal_damage_typed(caster.id, target.id, damage, kind, AttackTypeV1::Skill);
+        sim.checked_deal_damage_typed(caster.id, target.id, damage, kind, AttackTypeV1::Skill);
     }
 }
 
-fn airborne(sim: &mut StableSim<'_>, target: Unit, ticks: u64) {
+fn airborne(sim: &mut StableSim<'_>, giver:usize,target: Unit, ticks: u64) {
     if !matches!(target.kind, Some(EntityKindV1::Epic | EntityKindV1::Serpen)) {
-        sim.apply_cc(target.id, &CcV1::of_kind(CcKindV1::Airborne, ticks));
+        sim.checked_apply_cc(giver, target.id, &CcV1::of_kind(CcKindV1::Airborne, ticks));
     }
 }
 
@@ -312,7 +313,7 @@ fn land_stomp(sim: &mut StableSim<'_>, caster: Unit, s: &mut State, position: Po
     for target in within_radius(sim, caster, position, radius) {
         impact(sim, caster, target, amount, DamageTypeV1::Ad);
         if Unit::from_sim(sim, target.id).is_some() {
-            airborne(sim, target, 24);
+            airborne(sim,caster.id, target, 24);
             slow(sim, target.id, "mlbb_minotaur_stomp_slow", 40, 84);
         }
     }
@@ -360,7 +361,7 @@ fn roar(sim: &mut StableSim<'_>, caster: Unit, rage: bool) {
         std::iter::once((caster, self_heal)).chain(targets.into_iter().map(|a| (a, shared)))
     {
         if target.hp < target.max_hp {
-            sim.heal(caster.id, target.id, heal);
+            sim.checked_heal(caster.id, target.id, heal);
             fx(sim, caster.id, "heal", target.pos);
         }
     }
@@ -391,7 +392,7 @@ fn slam(sim: &mut StableSim<'_>, caster: Unit, final_hit: bool) {
         impact(sim, caster, target, amount, kind);
         if Unit::from_sim(sim, target.id).is_some() {
             if final_hit {
-                airborne(sim, target, 42);
+                airborne(sim,caster.id, target, 42);
             } else {
                 slow(sim, target.id, "mlbb_minotaur_fury_slow", 45, 39);
             }
@@ -445,7 +446,7 @@ fn attack(sim: &mut StableSim<'_>, owner: Unit, state: &mut State, input: InputT
     let damage = owner.stat.attack + if charged { bonus_hp(owner.max_hp) } else { 0 };
     voice(sim, owner.id, Cast::Basic);
     // The engine already range-checked this basic, including the tower's hit radius.
-    sim.deal_damage(owner.id, target.id, damage, 0, AttackTypeV1::BaseAttack);
+    sim.checked_deal_damage(owner.id, target.id, damage, 0, AttackTypeV1::BaseAttack);
     if charged {
         state.basics_left -= 1;
         fx(sim, owner.id, "basic_bonus", target.pos);
@@ -496,7 +497,7 @@ impl Passive {
             let heal = total / 100;
             self.fraction = total % 100;
             if heal != 0 {
-                sim.heal(caster.id, caster.id, heal);
+                sim.checked_heal(caster.id, caster.id, heal);
                 fx(sim, caster.id, "heal", caster.pos);
             }
         }
@@ -1017,7 +1018,7 @@ impl StableChampion for Minotaur {
 pub(crate) fn register(mod_: &mut StableMod) {
     mod_.add_champion(Minotaur);
     for cast in [Cast::Basic, Cast::Stomp, Cast::Roar, Cast::Fury] {
-        mod_.add_native_effect(&format!("mlbb_heroes:minotaur_{}", cast.name()), cast);
+        mod_.scoped().add_native_effect(&format!("mlbb_heroes:minotaur_{}", cast.name()), cast);
     }
     mod_.add_native_passive("mlbb_heroes:minotaur_passive", Passive::default());
     mod_.add_player_input_ai(Ai);
@@ -1025,3 +1026,7 @@ pub(crate) fn register(mod_: &mut StableMod) {
 
 #[cfg(test)]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

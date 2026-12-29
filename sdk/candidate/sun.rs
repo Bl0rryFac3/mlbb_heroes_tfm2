@@ -193,6 +193,7 @@ fn move_to(sim: &mut StableSim<'_>, id: usize, destination: Point) {
 }
 
 fn visible_target(sim: &StableSim<'_>, owner: usize, target: usize) -> Option<EntityKindV1> {
+    if !crate::domain::allow(sim,owner,target,"sun_target"){return None;}
     let (owner, target) = (sim.get_entity(owner)?, sim.get_entity(target)?);
     (owner.is_alive()
         && target.is_alive()
@@ -271,6 +272,7 @@ fn damage(
     raw: usize,
     kind: AttackTypeV1,
 ) -> bool {
+    if !crate::domain::summon(sim,owner,body,target){return false;}
     let Some(target_kind) = visible_target(sim, owner, target) else {
         return false;
     };
@@ -280,7 +282,7 @@ fn damage(
     else {
         return false;
     };
-    sim.deal_damage(body, target, raw, 0, kind);
+    sim.checked_deal_damage(body, target, raw, 0, kind);
     let after = sim
         .get_entity(target)
         .map_or(0, |e| e.hp().0.saturating_add(e.shield()));
@@ -309,7 +311,7 @@ fn heal_from_clone(sim: &mut StableSim<'_>, owner: usize, attack: usize) {
         let (hp, max) = e.hp();
         e.is_alive() && hp < max
     }) {
-        sim.heal(owner, owner, 10 + attack * 8 / 100);
+        sim.checked_heal(owner, owner, 10 + attack * 8 / 100);
         view(
             sim,
             owner,
@@ -320,6 +322,7 @@ fn heal_from_clone(sim: &mut StableSim<'_>, owner: usize, attack: usize) {
 }
 
 fn spawn(sim: &mut StableSim<'_>, owner: usize, state: &mut State, slot: Slot, p: Point) -> bool {
+    if !crate::domain::can_summon(sim,owner){return false;}
     let Some(e) = sim.get_entity(owner).filter(|e| e.is_alive()) else {
         return false;
     };
@@ -336,6 +339,8 @@ fn spawn(sim: &mut StableSim<'_>, owner: usize, state: &mut State, slot: Slot, p
         attack: 0,
         range: 0,
         cooltime: 360_000,
+        duration: 360_000,
+        start_timing: 359_999,
         ..UnitAttackV1::default()
     };
     let p_input = input(p);
@@ -507,6 +512,7 @@ fn update_clone(sim: &mut StableSim<'_>, owner: usize, state: &mut State, slot: 
         start_cooldown(sim, owner, slot);
         return;
     }
+    if !crate::domain::allow(sim,owner,body.id,"clone"){state.clones[index]=Some(body);return;}
     if !body.seen {
         mark_clone(sim, &mut body, slot.settings().4);
     }
@@ -935,10 +941,10 @@ impl StableEffectType for Action {
 
 pub(super) fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:sun_passive", SunPassive::default());
-    module.add_native_effect("mlbb_heroes:sun_basic", Action::Basic);
-    module.add_native_effect("mlbb_heroes:sun_staff", Action::Staff);
-    module.add_native_effect("mlbb_heroes:sun_strike", Action::Strike);
-    module.add_native_effect("mlbb_heroes:sun_ultimate", Action::Ultimate);
+    module.scoped().add_native_effect("mlbb_heroes:sun_basic", Action::Basic);
+    module.scoped().add_native_effect("mlbb_heroes:sun_staff", Action::Staff);
+    module.scoped().add_native_effect("mlbb_heroes:sun_strike", Action::Strike);
+    module.scoped().add_native_effect("mlbb_heroes:sun_ultimate", Action::Ultimate);
 }
 
 #[cfg(test)]
@@ -968,3 +974,7 @@ mod tests {
         assert!(staff_power < ult_power);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

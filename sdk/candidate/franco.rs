@@ -544,14 +544,14 @@ impl StableEffectType for FrancoHook {
         refresh_timed(sim, caster, HOOK_SPENT_BUFF, HOOK_SPENT_TICKS);
 
         // Canon: "The hook first applies stun, then the pulling effect."
-        sim.apply_cc(target, &CcV1::stun(HOOK_STUN_TICKS));
+        sim.checked_apply_cc(caster, target, &CcV1::stun(HOOK_STUN_TICKS));
         speak(sim, caster, VOICE_SKILL1);
 
         // Canon S1: 400 + 100% AD, against this one target.
         if let Some(attack) = sim.get_entity(caster).map(|e| e.stat().attack) {
             let amount = HOOK_HIT_FLAT.saturating_add(percent(attack, HOOK_HIT_AD_RATIO));
             if amount > 0 {
-                let _ = sim.deal_damage_typed(
+                let _ = sim.checked_deal_damage_typed(
                     caster,
                     target,
                     amount,
@@ -577,7 +577,7 @@ impl StableEffectType for FrancoHook {
         // fixed 21-tick pull moved 21,000 units — a third of the new reach.
         // Respects cc_immune internally; a `false` return is a target that
         // cannot be moved, not an error.
-        let _ = sim.entity_grab(caster, target, HOOK_GRAB_SPEED, 0);
+        let _ = sim.checked_entity_grab(caster, target, HOOK_GRAB_SPEED, 0);
     }
 }
 
@@ -620,7 +620,7 @@ impl StableEffectType for FrancoFuryShock {
             // damage, and it hits squishies and tanks identically.
             let amount = percent(caster_max_hp, FURY_SELF_MAX_HP_PCT);
             if amount > 0 {
-                let _ = sim.deal_damage_typed(
+                let _ = sim.checked_deal_damage_typed(
                     caster,
                     id,
                     amount,
@@ -660,9 +660,10 @@ impl StableEffectType for FrancoFuryShock {
 
 /// Grounded suppression as used by Bloody Hunt. The stable API exposes
 /// Stun and Bind individually, with the host's usual control rules.
-pub(super) fn apply_suppression(sim: &mut StableSim<'_>, target: usize, ticks: u64) {
-    sim.apply_cc(target, &CcV1::stun(ticks));
-    sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Bind, ticks));
+pub(super) fn apply_suppression(sim: &mut StableSim<'_>, caster:usize,target: usize, ticks: u64) {
+    sim.checked_apply_cc(caster, target, &CcV1::stun(ticks));
+    sim.checked_apply_cc(caster, target, &CcV1::of_kind(CcKindV1::Bind, ticks));
+    crate::yin::suppressed(sim, target);
 }
 
 #[derive(Clone, Copy, Default)]
@@ -685,7 +686,7 @@ impl StableEffectType for FrancoUltHunt {
             return;
         }
 
-        apply_suppression(sim, target, ULT_SUPPRESS_TICKS as u64);
+        apply_suppression(sim,caster, target, ULT_SUPPRESS_TICKS as u64);
 
         refresh_timed(sim, target, GRIP_BUFF, ULT_DURATION_TICKS);
         refresh_timed(sim, caster, ULT_CHANNEL_BUFF, ULT_DURATION_TICKS);
@@ -808,7 +809,7 @@ impl StablePassive for FrancoWastelandForce {
                 self.regen_clock = 0;
                 let heal = percent(max_hp, WASTELAND_REGEN_PCT);
                 if heal > 0 {
-                    sim.heal(entity, entity, heal);
+                    sim.checked_heal(entity, entity, heal);
                 }
             }
         } else {
@@ -841,7 +842,7 @@ impl StablePassive for FrancoWastelandForce {
                         if self.stacks > 0 {
                             amount = percent(amount, 100 + wasteland_bonus_pct(self.stacks));
                         }
-                        let _ = sim.deal_damage_typed(
+                        let _ = sim.checked_deal_damage_typed(
                             entity,
                             victim,
                             amount,
@@ -852,7 +853,7 @@ impl StablePassive for FrancoWastelandForce {
                         // "hold until reached", the correct primitive for a
                         // channelled suppression. It also outlives the stun, so
                         // the victim cannot walk out mid-flurry.
-                        let _ = sim.entity_grab(entity, victim, ULT_GRIP_SPEED, 0);
+                        let _ = sim.checked_entity_grab(entity, victim, ULT_GRIP_SPEED, 0);
                         refresh_timed(sim, victim, HIT_BUFF, ULT_STRIKE_STEP);
                         self.ult_strikes += 1;
                     }
@@ -944,9 +945,9 @@ pub fn register(module: &mut StableMod) {
         "mlbb_heroes:franco_wasteland_force",
         FrancoWastelandForce::default(),
     );
-    module.add_native_effect("mlbb_heroes:franco_hook", FrancoHook);
-    module.add_native_effect("mlbb_heroes:franco_fury_shock", FrancoFuryShock);
-    module.add_native_effect("mlbb_heroes:franco_ult_hunt", FrancoUltHunt);
+    module.scoped().add_native_effect("mlbb_heroes:franco_hook", FrancoHook);
+    module.scoped().add_native_effect("mlbb_heroes:franco_fury_shock", FrancoFuryShock);
+    module.scoped().add_native_effect("mlbb_heroes:franco_ult_hunt", FrancoUltHunt);
 }
 
 #[cfg(test)]
@@ -1719,3 +1720,7 @@ mod tests {
         }
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

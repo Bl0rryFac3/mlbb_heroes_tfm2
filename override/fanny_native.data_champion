@@ -141,10 +141,6 @@
         {
           "type": "Native",
           "effect_ref": "mlbb_heroes:cut_throat"
-        },
-        {
-          "type": "ViewEffect",
-          "name": "mlbb_fanny_cut_throat"
         }
       ]
     }
@@ -445,6 +441,20 @@
       "anim": "asset/mlbb_heroes/effects/fanny_hook",
       "tag": "wire_11",
       "z": -1
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_fanny_takeoff",
+      "anim": "asset/mlbb_heroes/effects/fanny_takeoff",
+      "tag": "leave",
+      "z": 2
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_fanny_shared_hit",
+      "anim": "asset/mlbb_heroes/effects/fanny_shared_hit",
+      "tag": "spark",
+      "z": 2
     }
   ],
   "passive": {

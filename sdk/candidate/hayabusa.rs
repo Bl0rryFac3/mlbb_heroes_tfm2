@@ -366,7 +366,7 @@ impl Receipt {
         if !matches!(self.hit, Hit::Basic) {
             let heal = loss * 3 / 100;
             if heal > 0 && sim.get_entity(owner).is_some_and(|a| a.is_alive()) {
-                sim.heal(owner, owner, heal);
+                sim.checked_heal(owner, owner, heal);
             }
         }
         if self.target.kind == EntityKindV1::Champion || matches!(self.hit, Hit::Ultimate) {
@@ -393,7 +393,7 @@ fn strike(
         AttackTypeV1::Skill
     };
     if !organic(target.kind) {
-        sim.deal_damage_typed(owner, target.id, amount, DamageTypeV1::Ad, ty);
+        sim.checked_deal_damage_typed(owner, target.id, amount, DamageTypeV1::Ad, ty);
         return 0;
     }
     let key = entity_key_ro(sim, target.id);
@@ -409,7 +409,7 @@ fn strike(
             ceiling: Arc::clone(&ceiling),
         });
     }
-    if !sim.deal_damage_typed(owner, target.id, amount, DamageTypeV1::Ad, ty) {
+    if !sim.checked_deal_damage_typed(owner, target.id, amount, DamageTypeV1::Ad, ty) {
         let mut all = packets();
         if let Some(list) = all.get_mut(&owner_key) {
             list.retain(|p| !Arc::ptr_eq(&p.ceiling, &ceiling));
@@ -501,7 +501,7 @@ fn ult_step(sim: &mut StableSim<'_>, owner: usize, team: usize, s: &mut State) {
         if u.hits == 0 && now + 1 == u.next && !u.opening_guard
             && targets(sim, team).any(|e| distance(e.at, u.center) <= RADIUS && scorable(sim, team, e))
         {
-            u.opening_guard = sim.entity_banish(owner, owner, 2, "", "");
+            u.opening_guard = sim.checked_entity_banish(owner, owner, 2, "", "");
             trace(sim, owner, format_args!("r_open_guard armed={}", u.opening_guard));
         }
         s.ult = Some(u);
@@ -512,14 +512,14 @@ fn ult_step(sim: &mut StableSim<'_>, owner: usize, team: usize, s: &mut State) {
             .filter(|e| distance(e.at, u.center) <= RADIUS && scorable(sim, team, *e))
             .collect();
         if let Some(target) = ult_target(s, &u, now, eligible) {
-            if u.hits == 0 && !u.opening_guard && sim.entity_banish(owner, owner, 2, "", "") {
+            if u.hits == 0 && !u.opening_guard && sim.checked_entity_banish(owner, owner, 2, "", "") {
                 u.opening_guard = true;
                 u.next = now + 1;
                 s.ult = Some(u);
                 return;
             }
             let span = if u.hits == 5 { R_FINAL_HOLD } else { R_CADENCE };
-            if sim.entity_banish(owner, owner, span, "", "") {
+            if sim.checked_entity_banish(owner, owner, span, "", "") {
                 let grid = granger::ground(sim);
                 let side = if u.hits % 2 == 0 { 1. } else { -1. };
                 for dir in [(side, 0.), (-side, 0.), (0., 1.), (0., -1.)] {
@@ -573,7 +573,7 @@ fn ult_step(sim: &mut StableSim<'_>, owner: usize, team: usize, s: &mut State) {
                     trace(sim, owner, format_args!("r_reacquire hits={} until={}", u.hits, now + R_REACQUIRE));
                     now + R_REACQUIRE
                 });
-                if now < stop && sim.entity_banish(owner, owner, 1, "", "") {
+                if now < stop && sim.checked_entity_banish(owner, owner, 1, "", "") {
                     u.next = now + 1;
                     s.ult = Some(u);
                     return;
@@ -829,8 +829,12 @@ pub(crate) fn register(module: &mut StableMod) {
         ("skill2", Cast::Shadow),
         ("ult", Cast::Kill),
     ] {
-        module.add_native_effect(format!("mlbb_heroes:{ID}_{slot}"), cast);
+        module.scoped().add_native_effect(format!("mlbb_heroes:{ID}_{slot}"), cast);
     }
     module.add_native_passive(format!("mlbb_heroes:{ID}_passive"), Passive::default());
     module.add_player_input_ai(shadows::HayabusaAi);
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

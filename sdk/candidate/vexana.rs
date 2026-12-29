@@ -151,6 +151,7 @@ fn aoe(sim: &StableSim<'_>, owner: usize, p: Point, reach: f64) -> Vec<usize> {
             let e = sim.entity_at(i)?;
             let at = e.pos();
             (kind(sim, owner, e.id()).is_some_and(spell_target)
+                && crate::domain::allow(sim,owner,e.id(),"vexana_area")
                 && distance((at.0 as f64, at.1 as f64), p) <= reach + e.radius() as f64)
                 .then_some(e.id())
         })
@@ -202,7 +203,7 @@ fn magic(
     } else {
         (DamageTypeV1::Ap, AttackTypeV1::Skill)
     };
-    sim.deal_damage_typed(key.entity_id, target, damage, damage_type, attack_type);
+    sim.checked_deal_damage_typed(key.entity_id, target, damage, damage_type, attack_type);
 }
 
 fn curse_tick(sim: &mut StableSim<'_>, key: EntityKey, state: &mut State) {
@@ -243,7 +244,7 @@ fn curse_tick(sim: &mut StableSim<'_>, key: EntityKey, state: &mut State) {
     for (p, power) in bursts {
         fx(sim, key.entity_id, "vexana_curse_burst", point(p));
         for victim in aoe(sim, key.entity_id, p, 17_000.0) {
-            sim.deal_damage_typed(
+            sim.checked_deal_damage_typed(
                 key.entity_id,
                 victim,
                 35 + power * 30 / 100,
@@ -316,7 +317,7 @@ fn claw_tick(sim: &mut StableSim<'_>, key: EntityKey, state: &mut State, mut cla
             push.dx = (claw.heading.0 * 7_200.0).round() as i64;
             push.dy = (claw.heading.1 * 7_200.0).round() as i64;
             push.speed = 900;
-            sim.apply_cc(id, &push);
+            sim.checked_apply_cc(key.entity_id, id, &push);
             state.bloom = Some(Bloom {
                 center: at,
                 at: sim.tick() + 12,
@@ -368,7 +369,7 @@ fn bloom(sim: &mut StableSim<'_>, key: EntityKey, state: &mut State, event: Bloo
                 fear.dx = (x - event.center.0).round() as i64;
                 fear.dy = (y - event.center.1).round() as i64;
             }
-            sim.apply_cc(id, &fear);
+            sim.checked_apply_cc(key.entity_id, id, &fear);
         }
     }
 }
@@ -399,6 +400,7 @@ fn spawn_guard(
     to: Point,
     power: usize,
 ) {
+    if !crate::domain::can_summon(sim,key.entity_id){return;}
     let owner = key.entity_id;
     let Some(origin) = pos(sim, owner) else {
         return;
@@ -422,6 +424,8 @@ fn spawn_guard(
         attack: 0,
         range: 0,
         cooltime: 360_000,
+        duration: 360_000,
+        start_timing: 359_999,
         ..UnitAttackV1::default()
     };
     let at = point(to);
@@ -465,7 +469,7 @@ fn spawn_guard(
                 .get_entity(victim)
                 .is_some_and(|entity| entity.is_alive())
         {
-            sim.apply_cc(victim, &CcV1::of_kind(CcKindV1::Airborne, 36));
+            sim.checked_apply_cc(key.entity_id, victim, &CcV1::of_kind(CcKindV1::Airborne, 36));
         }
     }
 }
@@ -530,6 +534,7 @@ fn guard_targets(
     let mut targets: Vec<_> = (0..sim.entity_count())
         .filter_map(|i| GuardTarget::visible(sim, team, sim.entity_at(i)?))
         .filter(|target| {
+            if !crate::domain::allow(sim,guard.id,target.id,"guard_aim"){return false;}
             let en_route = guard.detour.as_ref().is_some_and(|detour| {
                 detour.target == Some(target.id)
                     && distance(detour.destination, target.at) <= GUARD_ROUTE_STEP
@@ -722,6 +727,12 @@ fn update_guard(sim: &mut StableSim<'_>, key: EntityKey, state: &mut State, mut 
     let Some(body) = sim.get_entity(guard.id).filter(|e| e.is_alive()) else {
         return;
     };
+    if !crate::domain::allow(sim,owner,guard.id,"guard_owner") {
+        guard.detour=None;
+        guard.impact=None;
+        state.guard=Some(guard);
+        return;
+    }
     let team = body.team();
     let owner_pos = pos(sim, owner).unwrap_or(guard.at);
     guard.at = pos(sim, guard.id).unwrap_or(guard.at);
@@ -737,7 +748,7 @@ fn update_guard(sim: &mut StableSim<'_>, key: EntityKey, state: &mut State, mut 
             if let Some(target) = sim
                 .get_entity(id)
                 .and_then(|e| GuardTarget::visible(sim, team, e))
-                .filter(|t| t.within_leash(owner_pos) && t.can_hit(&terrain, guard.at))
+                .filter(|t| crate::domain::summon(sim,owner,guard.id,t.id) && t.within_leash(owner_pos) && t.can_hit(&terrain, guard.at))
             {
                 if distance(owner_pos, guard.at) <= GUARD_LEASH
                     && !sun::blocked(sim, guard.id, false)
@@ -1027,7 +1038,7 @@ pub(super) fn register(module: &mut StableMod) {
         ("vexana_blast", Move::Blast),
         ("vexana_summon", Move::Summon),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:{name}"), effect);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:{name}"), effect);
     }
 }
 
@@ -1094,3 +1105,7 @@ mod tests {
 #[cfg(test)]
 #[path = "vexana/guard_tests.rs"]
 mod guard_tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

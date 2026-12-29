@@ -467,7 +467,7 @@ impl StableEffectType for CecilionBasicHit {
             return;
         }
         let amount = BASIC_DAMAGE_BASE + percent(attack, BASIC_ATTACK_RATIO);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -527,9 +527,9 @@ pub fn register(module: &mut StableMod) {
     // Spelled out literally, not through a constant: verify_effects.py greps
     // the source for `add_native_effect("mlbb_heroes:...")` and a constant
     // here would make the gate blind to it. (Same rule as gord.rs/alpha.rs.)
-    module.add_native_effect("mlbb_heroes:cecilion_overflowing_hit", CecilionOverflowingHit);
-    module.add_native_effect("mlbb_heroes:cecilion_basic_attack", CecilionBasicAttack);
-    module.add_native_effect("mlbb_heroes:cecilion_basic_hit", CecilionBasicHit);
+    module.scoped().add_native_effect("mlbb_heroes:cecilion_overflowing_hit", CecilionOverflowingHit);
+    module.scoped().add_native_effect("mlbb_heroes:cecilion_basic_attack", CecilionBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:cecilion_basic_hit", CecilionBasicHit);
 }
 
 // ---------------------------------------------------------------------------
@@ -671,3 +671,7 @@ mod tests {
         assert!(pull >= 10_000.0, "a {pull} unit pull reads as nothing");
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

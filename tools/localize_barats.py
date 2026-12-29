@@ -62,7 +62,8 @@ TABLE={
 def paint(s):
  def col(m):
   v=m[0];color='ff9028ff' if 'AD' in v else '76df9cff' if re.search(r'HP|PV|生命|체력|体力|ОЗ|Máu|máu',v) else 'ffb900ff'
-  return f'<#{color}>{v}<>'
+  prefix='<i#asset/base/ui/banpick/champion_stat_icon:ad_0>' if 'AD' in v else ''
+  return prefix+f'<#{color}>{v}<>'
  return re.sub(r'\d+(?:[.,]\d+)?%? *(?:AD|(?:of Barats’s )?(?:max )?HP(?: tối đa)?|(?:des )?PV max|生命值上限|最大生命值|최대 체력|最大体力|макс\. ОЗ|máu tối đa|s\b|초|秒|giây|с\b)|\d+(?:[.,]\d+)?%?',col,s)
 def main():
  p=Path(__file__).resolve().parents[1]/"text/champion.i18n";db=json.loads(p.read_text())

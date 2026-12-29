@@ -705,6 +705,7 @@ fn enforce_tether(sim: &mut StableSim<'_>, caster: usize) {
     let Some(target) = tether_target(sim, caster) else {
         return;
     };
+    if !crate::domain::allow(sim,caster,target,"obsidia_tether"){return;}
     let alive = sim
         .get_entity(target)
         .is_some_and(|e| e.is_alive() && e.is_targetable());
@@ -898,7 +899,7 @@ impl StableEffectType for ObsidiaBasicHit {
         let amount = BASIC_DAMAGE_BASE
             + percent(attack, BASIC_ATTACK_RATIO)
             + shard_damage(attack, shard_count(sim, caster));
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -954,7 +955,7 @@ impl StableEffectType for ObsidiaNeedleHit {
         }
         let amount = level_linear(NEEDLE_DAMAGE_LOW, NEEDLE_DAMAGE_HIGH, level)
             + percent(attack, NEEDLE_ATTACK_RATIO);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -1042,6 +1043,7 @@ impl StableEffectType for ObsidiaHuntHit {
             return;
         }
         let target = input.target_id;
+        if !crate::domain::allow(sim,caster,target,"obsidia_attach"){return;}
         // Already hunting someone: the tether is single-target, and the lock is
         // only cleared by a fresh cast.
         if tether_target(sim, caster).is_some() {
@@ -1063,7 +1065,7 @@ impl StableEffectType for ObsidiaHuntHit {
         speak(sim, caster, VOICE_ULT);
 
         let amount = ULT_DAMAGE_BASE + percent(attack, ULT_ATTACK_RATIO);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -1073,7 +1075,7 @@ impl StableEffectType for ObsidiaHuntHit {
 
         // Stun, then haul herself along the chain. Canon is explicit that she
         // is the one who travels, not the enemy.
-        sim.apply_cc(target, &CcV1::stun(ULT_STUN_TICKS as u64));
+        sim.checked_apply_cc(caster, target, &CcV1::stun(ULT_STUN_TICKS as u64));
 
         // Shield is priced on the shards she held at cast time, before the
         // temporary ones land — the conservative reading of the official text.
@@ -1108,7 +1110,7 @@ impl StableEffectType for ObsidiaHuntHit {
         // (OBSIDIA_SPEC.md §10). Walking is left alone: canon says the enemy's
         // movement drags Obsidia along, so they must be able to move.
         let _ = sim.add_buff(target, &BuffV1::timed(TETHERED_BUFF, ULT_TETHER_TICKS));
-        sim.apply_cc(
+        sim.checked_apply_cc(caster, 
             target,
             &CcV1::of_kind(CcKindV1::BlockMoveSkill, ULT_TETHER_TICKS as u64),
         );
@@ -1157,13 +1159,13 @@ pub fn register(module: &mut StableMod) {
         "mlbb_heroes:obsidia_return_to_bone",
         ObsidiaReturnToBone::default(),
     );
-    module.add_native_effect("mlbb_heroes:obsidia_basic_attack", ObsidiaBasicAttack);
-    module.add_native_effect("mlbb_heroes:obsidia_basic_hit", ObsidiaBasicHit);
-    module.add_native_effect("mlbb_heroes:obsidia_shard_visual", ObsidiaShardVisual);
-    module.add_native_effect("mlbb_heroes:obsidia_needle_hit", ObsidiaNeedleHit);
-    module.add_native_effect("mlbb_heroes:obsidia_shadowmeld", ObsidiaShadowmeld);
-    module.add_native_effect("mlbb_heroes:obsidia_hunt", ObsidiaHunt);
-    module.add_native_effect("mlbb_heroes:obsidia_hunt_hit", ObsidiaHuntHit);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_basic_attack", ObsidiaBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_basic_hit", ObsidiaBasicHit);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_shard_visual", ObsidiaShardVisual);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_needle_hit", ObsidiaNeedleHit);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_shadowmeld", ObsidiaShadowmeld);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_hunt", ObsidiaHunt);
+    module.scoped().add_native_effect("mlbb_heroes:obsidia_hunt_hit", ObsidiaHuntHit);
 }
 
 // ---------------------------------------------------------------------------
@@ -1626,3 +1628,7 @@ mod tests {
         }
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

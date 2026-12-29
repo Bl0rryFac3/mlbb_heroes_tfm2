@@ -1,0 +1,48 @@
+en|Fredrinn|bonus AD|Basic Attack|Crystalline Armor|Piercing Strike|Brave Assault|Appraiser’s Wrath
+Deals $a physical damage. Both next-attack bonuses can apply together.
+Stores HP lost to enemy units as Crystal Energy. It decays after {5s}. Damage to enemy HP converts energy to health at [20%], [10%] against minions. Hitting champions or monsters grants {1} Combo Point per skill, up to {4} for {5s}. ~Energy Eruption~ unlocks with Wrath. Spends {1} point to taunt nearby enemies for {1s} and deal {70} + $d. Hitting a champion or monster cuts both basic skill cooldowns by {75%} of time left and grants {12} Armor and Magic Resistance for {3s}. Cooldown {8s}.
+Thrusts for {44} + [5% max HP] + $b and slows by {30%} for {2s}. Deals {170%} damage to ordinary jungle monsters. For {3s}, the next basic against a unit has extra reach and deals {28} more damage. Cooldown {6s}.
+Dashes to the first champion or monster for {65} + $c. For {3s}, the next basic against a unit knocks it airborne for {0.3s}. Cooldown {7s}.
+Spends {3} points. After {0.7s}, slams a fan for {145} + [32% Crystal Energy]. The center deals {175%} damage. Capped at {460–614} against champions and {300} against epic monsters. Champion hits convert [40%] to health. Cooldown {26s}.
+zh-hans|弗雷德林|额外攻击力|普通攻击|晶化铠甲|穿刺打击|英勇突袭|鉴宝师之怒
+造成$a物理伤害。两种强化可在同一次普攻中生效。
+将敌方单位造成的生命损失储存为晶能，{5秒}后开始衰减。扣除敌人生命时，消耗晶能回复伤害量的[20%]，对小兵为[10%]。每次技能命中英雄或野怪获得{1}点连击点，最多{4}点，持续{5秒}。大招解锁~能量爆发~，消耗{1}点，嘲讽周围敌人{1秒}，造成{70} + $d伤害。命中英雄或野怪时，一、二技能剩余冷却缩短{75%}，双防提高{12}，持续{3秒}。冷却{8秒}。
+向前突刺，造成{44} + [5%最大生命值] + $b伤害，减速{30%}，持续{2秒}。对普通野怪造成{170%}伤害。{3秒}内下次对单位普攻距离增加，额外造成{28}伤害。冷却{6秒}。
+突进并对首个英雄或野怪造成{65} + $c伤害。{3秒}内下次对单位普攻击飞目标{0.3秒}。冷却{7秒}。
+消耗{3}点，{0.7秒}后重击前方扇形区域，造成{145} + [32%晶能]伤害，中心伤害为{175%}。对英雄伤害上限为{460–614}，对史诗野怪为{300}。命中英雄时回复比例为[40%]。冷却{26秒}。
+zh-hant|弗雷德林|額外攻擊力|普通攻擊|晶化鎧甲|穿刺打擊|英勇突襲|鑑寶師之怒
+造成$a物理傷害。兩種強化可在同一次普攻中生效。
+將敵方單位造成的生命損失儲存為晶能，{5秒}後開始衰減。扣除敵人生命時，消耗晶能回復傷害量的[20%]，對小兵為[10%]。每次技能命中英雄或野怪獲得{1}點連擊點，最多{4}點，持續{5秒}。大招解鎖~能量爆發~，消耗{1}點，嘲諷周圍敵人{1秒}，造成{70} + $d傷害。命中英雄或野怪時，一、二技能剩餘冷卻縮短{75%}，雙防提高{12}，持續{3秒}。冷卻{8秒}。
+向前突刺，造成{44} + [5%最大生命值] + $b傷害，緩速{30%}，持續{2秒}。對普通野怪造成{170%}傷害。{3秒}內下次對單位普攻距離增加，額外造成{28}傷害。冷卻{6秒}。
+突進並對首個英雄或野怪造成{65} + $c傷害。{3秒}內下次對單位普攻將目標擊飛{0.3秒}。冷卻{7秒}。
+消耗{3}點，{0.7秒}後重擊前方扇形區域，造成{145} + [32%晶能]傷害，中心傷害為{175%}。對英雄傷害上限為{460–614}，對史詩野怪為{300}。命中英雄時回復比例為[40%]。冷卻{26秒}。
+ko|프레드린|추가 공격력|기본 공격|수정 갑옷|관통 공격|용맹한 돌진|감정사의 분노
+$a의 물리 피해를 줍니다. 두 가지 강화 효과는 동시에 적용됩니다.
+적 유닛에게 잃은 체력을 수정 에너지로 저장합니다. {5초} 후부터 감소합니다. 적 체력에 준 피해의 [20%]만큼 에너지를 소모해 회복합니다. 미니언 대상은 [10%]입니다. 영웅이나 몬스터에게 스킬을 적중시키면 시전당 연계 점수 {1}점을 얻습니다. 최대 {4}점, {5초} 지속. 궁극기 습득 시 ~에너지 분출~이 열립니다. {1}점을 써서 주변 적을 {1초}간 도발하고 {70} + $d의 피해를 줍니다. 영웅이나 몬스터 적중 시 두 일반 스킬의 남은 대기시간이 {75%} 줄고 {3초}간 방어력과 마법 저항력이 {12} 증가합니다. 대기시간 {8초}.
+전방을 찔러 {44} + [최대 체력의 5%] + $b의 피해를 주고 {2초}간 {30%} 둔화시킵니다. 일반 몬스터에게는 {170%}의 피해를 줍니다. {3초} 안에 유닛을 기본 공격하면 사거리가 늘고 추가 피해 {28}을 줍니다. 대기시간 {6초}.
+돌진해 처음 만난 영웅이나 몬스터에게 {65} + $c의 피해를 줍니다. {3초} 안에 유닛을 기본 공격하면 {0.3초}간 띄웁니다. 대기시간 {7초}.
+{3}점을 써서 {0.7초} 후 전방 부채꼴 범위에 {145} + [수정 에너지의 32%] 피해를 줍니다. 중앙 피해는 {175%}입니다. 영웅에게 최대 {460–614}, 에픽 몬스터에게 최대 {300}입니다. 영웅 대상 회복률은 [40%]입니다. 대기시간 {26초}.
+ja|フレッドリン|追加攻撃力|通常攻撃|クリスタルアーマー|貫通突き|勇猛なる突進|鑑定士の怒り
+$aの物理ダメージを与える。2つの強化効果は同時に発動できる。
+敵ユニットから受けたHPダメージを結晶エネルギーとして蓄える。{5秒}後から減少。敵のHPを削ると、その[20%]分のエネルギーを消費して回復する。ミニオンには[10%]。ヒーローかモンスターにスキルを当てると、1回の発動でコンボポイントを{1}獲得。上限{4}、持続{5秒}。必殺技の習得で~エネルギー噴出~を解放。{1}消費し、周囲の敵を{1秒}挑発して{70} + $dのダメージ。ヒーローかモンスターに当たると通常スキル2種の残りCDが{75%}短縮し、{3秒}間、防御力と魔法耐性が{12}上昇。CD {8秒}。
+前方を突いて{44} + [最大HPの5%] + $bのダメージ。{2秒}間、{30%}減速。通常モンスターには{170%}のダメージ。{3秒}以内の次の対ユニット通常攻撃は射程が延び、追加で{28}ダメージ。CD {6秒}。
+突進し、最初のヒーローかモンスターに{65} + $cのダメージ。{3秒}以内の次の対ユニット通常攻撃で{0.3秒}間打ち上げる。CD {7秒}。
+{3}消費し、{0.7秒}後に前方扇形に{145} + [結晶エネルギーの32%]のダメージ。中央は{175%}。ヒーローには最大{460–614}、エピックモンスターには最大{300}。ヒーローへの命中時は[40%]分を回復。CD {26秒}。
+fr|Fredrinn|AD bonus|Attaque de base|Armure cristalline|Frappe perforante|Assaut vaillant|Colère de l’expert
+Inflige $a de dégâts physiques. Les deux améliorations peuvent se cumuler.
+Les PV perdus face aux unités ennemies deviennent de l’énergie qui diminue après {5 s}. Fredrinn en consomme pour récupérer [20 %] des PV retirés, [10 %] contre les sbires. Toucher un héros ou un monstre rapporte {1} point par compétence, jusqu’à {4} pendant {5 s}. L’ultime débloque ~Éruption d’énergie~. Pour {1} point, provoque les ennemis proches pendant {1 s} et inflige {70} + $d. Toucher un héros ou un monstre réduit de {75 %} les délais restants des deux compétences de base et donne {12} d’armure et de résistance magique pendant {3 s}. Recharge {8 s}.
+Transperce les ennemis pour {44} + [5 % des PV max] + $b et les ralentit de {30 %} pendant {2 s}. Dégâts portés à {170 %} contre les monstres ordinaires. Pendant {3 s}, la prochaine attaque contre une unité gagne en portée et inflige {28} dégâts de plus. Recharge {6 s}.
+Charge et inflige {65} + $c au premier héros ou monstre rencontré. Pendant {3 s}, la prochaine attaque contre une unité la projette en l’air pendant {0,3 s}. Recharge {7 s}.
+Dépense {3} points. Après {0,7 s}, frappe en cône pour {145} + [32 % de l’énergie]. Dégâts au centre portés à {175 %}. Maximum de {460–614} contre les héros et de {300} contre les monstres épiques. Les héros touchés rendent [40 %] des dégâts en PV. Recharge {26 s}.
+ru|Фредринн|доп. силы атаки|Базовая атака|Кристальная броня|Пронзающий удар|Отважный рывок|Гнев оценщика
+Наносит $a физического урона. Оба усиления могут сработать за одну атаку.
+Потерянное от атак врагов здоровье превращается в энергию, которая убывает через {5 с}. Тратит её, чтобы восстановить [20%] урона по здоровью врага, [10%] по миньонам. Попадание по герою или монстру даёт {1} очко комбо за навык, до {4} на {5 с}. С ультой открывается ~Выброс энергии~. За {1} очко провоцирует врагов рядом на {1 с} и наносит {70} + $d урона. Попадание по герою или монстру сокращает оставшуюся перезарядку первых двух навыков на {75%} и даёт {12} брони и сопротивления магии на {3 с}. Перезарядка {8 с}.
+Выпад наносит {44} + [5% макс. здоровья] + $b урона и замедляет на {30%} на {2 с}. Обычные монстры получают {170%} урона. В течение {3 с} следующая атака по бойцу бьёт дальше и наносит ещё {28} урона. Перезарядка {6 с}.
+Рывок наносит {65} + $c урона первому герою или монстру. В течение {3 с} следующая атака по бойцу подбрасывает его на {0,3 с}. Перезарядка {7 с}.
+Тратит {3} очка. Через {0,7 с} бьёт по сектору на {145} + [32% энергии]. В центре урон равен {175%}. Предел по героям — {460–614}, по эпическим монстрам — {300}. По героям восстанавливает [40%] урона. Перезарядка {26 с}.
+vi|Fredrinn|công vật lý cộng thêm|Đánh thường|Giáp Pha Lê|Đâm Xuyên|Dũng Mãnh Xung Phong|Cơn Thịnh Nộ Của Giám Định Viên
+Gây $a sát thương vật lý. Một đòn đánh có thể nhận cả hai hiệu ứng cường hóa.
+Máu mất do kẻ địch trở thành năng lượng pha lê, giảm dần sau {5 giây}. Tiêu năng lượng để hồi [20%] lượng máu đã lấy đi, [10%] với lính. Mỗi lần dùng kỹ năng trúng tướng hoặc quái nhận {1} điểm liên chiêu, tối đa {4} trong {5 giây}. Học chiêu cuối mở ~Bùng Nổ Năng Lượng~. Tiêu {1} điểm để khiêu khích địch xung quanh {1 giây} và gây {70} + $d sát thương. Trúng tướng hoặc quái giảm {75%} thời gian hồi còn lại của hai chiêu đầu và tăng {12} giáp và kháng phép trong {3 giây}. Hồi {8 giây}.
+Đâm tới gây {44} + [5% máu tối đa] + $b sát thương và làm chậm {30%} trong {2 giây}. Gây {170%} sát thương lên quái thường. Trong {3 giây}, đòn đánh kế tiếp lên đơn vị được tăng tầm và gây thêm {28} sát thương. Hồi {6 giây}.
+Lướt tới gây {65} + $c sát thương cho tướng hoặc quái đầu tiên. Trong {3 giây}, đòn đánh kế tiếp lên đơn vị hất tung mục tiêu {0,3 giây}. Hồi {7 giây}.
+Tiêu {3} điểm. Sau {0,7 giây}, bổ kiếm theo hình quạt gây {145} + [32% năng lượng pha lê] sát thương. Vùng giữa gây {175%} sát thương. Tối đa {460–614} lên tướng và {300} lên quái sử thi. Trúng tướng hồi [40%] sát thương. Hồi {26 giây}.

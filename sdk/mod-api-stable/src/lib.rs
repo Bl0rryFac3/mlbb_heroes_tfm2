@@ -61,6 +61,8 @@ mod json_help;
 mod mod_shim;
 mod server;
 mod server_ctx;
+#[cfg(feature = "yin-neutral-guard")]
+mod yin_neutral;
 mod sim;
 mod traits;
 mod values;

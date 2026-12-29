@@ -356,7 +356,7 @@ fn record_beta_hit(sim: &mut StableSim<'_>, owner: usize, target: usize) {
         );
     }
     let amount = laser_damage(attack, level);
-    let _ = sim.deal_damage_typed(
+    let _ = sim.checked_deal_damage_typed(
         owner,
         target,
         amount,
@@ -406,7 +406,7 @@ fn strafe_target_with(
         return;
     }
     let amount = price(attack, level);
-    let _ = sim.deal_damage_typed(
+    let _ = sim.checked_deal_damage_typed(
         caster,
         target,
         amount,
@@ -599,11 +599,11 @@ pub fn register(module: &mut StableMod) {
         "mlbb_heroes:alpha_beta_advance",
         AlphaBetaAdvance::default(),
     );
-    module.add_native_effect("mlbb_heroes:alpha_beta_strafe", AlphaBetaStrafe);
-    module.add_native_effect("mlbb_heroes:alpha_beta_strafe_ult", AlphaBetaStrafeUlt);
-    module.add_native_effect(ULT_STRAFE_ONCE, AlphaBetaStrafeUltOnce);
-    module.add_native_effect(BETA_STRIKE_ONCE, AlphaBetaStrikeOnce);
-    module.add_native_effect("mlbb_heroes:alpha_s2_fan_bin", AlphaS2Fan);
+    module.scoped().add_native_effect("mlbb_heroes:alpha_beta_strafe", AlphaBetaStrafe);
+    module.scoped().add_native_effect("mlbb_heroes:alpha_beta_strafe_ult", AlphaBetaStrafeUlt);
+    module.scoped().add_native_effect(ULT_STRAFE_ONCE, AlphaBetaStrafeUltOnce);
+    module.scoped().add_native_effect(BETA_STRIKE_ONCE, AlphaBetaStrikeOnce);
+    module.scoped().add_native_effect("mlbb_heroes:alpha_s2_fan_bin", AlphaS2Fan);
 }
 
 #[cfg(test)]
@@ -850,3 +850,7 @@ mod tests {
         assert_eq!(super::MARK_STACK_TARGET, "mlbb_alpha_beta_stack");
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

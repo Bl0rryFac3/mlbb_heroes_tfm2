@@ -57,10 +57,8 @@
      "name": "mlbb_lancelot_basic_attack_fx"
     },
     {
-     "type": "Attack",
-     "damage": 0,
-     "attack_ratio": 100,
-     "attack_effect_type": "Target"
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
     }
    ]
   }

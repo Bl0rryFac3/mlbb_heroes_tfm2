@@ -59,10 +59,8 @@
      "applied_effects": []
     },
     {
-     "type": "Attack",
-     "damage": 0,
-     "attack_ratio": 100,
-     "attack_effect_type": "Target"
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
     }
    ]
   }
@@ -87,24 +85,12 @@
      "effect_ref": "mlbb_heroes:audio_voice_estes_skill"
     },
     {
-     "type": "Heal",
-     "amount": 115,
-     "attack_ratio": 0,
-     "ap_ratio": 85,
-     "heal_type": "Ally"
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_heal_115_85"
     },
     {
-     "type": "AddBuff",
-     "buff_state": {
-      "name": "mlbb_heroes_estes_link_target",
-      "duration": {
-       "Time": {
-        "tick": 150
-       }
-      },
-      "defence": 7,
-      "magic_resistance": 7
-     }
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_mlbb_heroes_estes_link_target_150"
     },
     {
      "type": "AddCasterBuff",
@@ -126,11 +112,8 @@
      "casted_type": "Heal",
      "effects": [
       {
-       "type": "Heal",
-       "amount": 24,
-       "attack_ratio": 0,
-       "ap_ratio": 18,
-       "heal_type": "Ally"
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_heal_24_18"
       }
      ]
     }
@@ -171,26 +154,15 @@
      "applied_effects": [
       {
        "effect": {
-        "type": "ApAttack",
-        "damage": 15,
-        "attack_ratio": 45,
-        "hp_ratio": 0,
-        "attack_effect_type": "Target"
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_ap_skill_15_45"
        },
        "casting_type": "Targeting"
       },
       {
        "effect": {
-        "type": "AddBuff",
-        "buff_state": {
-         "name": "mlbb_heroes_estes_domain_slow",
-         "duration": {
-          "Time": {
-           "tick": 23
-          }
-         },
-         "move_speed_mult": -35
-        }
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_mlbb_heroes_estes_domain_slow_23"
        },
        "casting_type": "Targeting"
       }
@@ -256,11 +228,8 @@
      "target": "AllyNotSelf",
      "effects": [
       {
-       "type": "Heal",
-       "amount": 150,
-       "attack_ratio": 0,
-       "ap_ratio": 65,
-       "heal_type": "Ally"
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_heal_150_65"
       },
       {
        "type": "AddCasted",
@@ -269,26 +238,14 @@
        "casted_type": "Heal",
        "effects": [
         {
-         "type": "Heal",
-         "amount": 20,
-         "attack_ratio": 0,
-         "ap_ratio": 12,
-         "heal_type": "Ally"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_heal_20_12"
         }
        ]
       },
       {
-       "type": "AddBuff",
-       "buff_state": {
-        "name": "mlbb_heroes_estes_ult_team_blessing",
-        "duration": {
-         "Time": {
-          "tick": 240
-         }
-        },
-        "defence": 8,
-        "magic_resistance": 8
-       }
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_mlbb_heroes_estes_ult_team_blessing_240"
       }
      ]
     },

@@ -53,9 +53,8 @@
      "effect_ref": "mlbb_heroes:audio_sfx_fighter_attack"
     },
     {
-     "type": "Attack",
-     "damage": 0,
-     "attack_ratio": 100
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
     }
    ]
   }
@@ -93,9 +92,8 @@
      "apply_type": "AroundCaster",
      "effects": [
       {
-       "type": "Attack",
-       "damage": 48,
-       "attack_ratio": 85
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_ad_skill_48_85"
       },
       {
        "type": "TargetSfx",
@@ -145,10 +143,6 @@
     {
      "type": "Native",
      "effect_ref": "mlbb_heroes:cut_throat"
-    },
-    {
-     "type": "ViewEffect",
-     "name": "mlbb_fanny_cut_throat"
     }
    ]
   }
@@ -449,6 +443,20 @@
    "anim": "asset/mlbb_heroes/effects/fanny_hook",
    "tag": "wire_11",
    "z": -1
+  },
+  {
+   "type": "Animation",
+   "name": "mlbb_fanny_takeoff",
+   "anim": "asset/mlbb_heroes/effects/fanny_takeoff",
+   "tag": "leave",
+   "z": 2
+  },
+  {
+   "type": "Animation",
+   "name": "mlbb_fanny_shared_hit",
+   "anim": "asset/mlbb_heroes/effects/fanny_shared_hit",
+   "tag": "spark",
+   "z": 2
   }
  ],
  "passive": {

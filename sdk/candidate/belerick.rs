@@ -448,7 +448,7 @@ impl StableEffectType for BelerickThornHit {
         // calls Deadly Thorns magic damage, so it is `Ap` here, which is what
         // magic resistance reduces. (`Fixed` would be true damage; Gord's
         // Mystic Favor proc uses that, and this is not it.)
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster_id,
             input.target_id,
             amount,
@@ -504,7 +504,7 @@ impl StableEffectType for BelerickNatureHeal {
         };
         let amount = strike_heal(max_hp, current_hp);
         if amount > 0 {
-            sim.heal(caster_id, caster_id, amount);
+            sim.checked_heal(caster_id, caster_id, amount);
         }
     }
 }
@@ -522,8 +522,8 @@ pub fn register(module: &mut StableMod) {
     // the source for `add_native_effect("mlbb_heroes:...")` and a constant
     // here would make the gate blind to it. (Same rule as alpha.rs and
     // gord.rs.)
-    module.add_native_effect("mlbb_heroes:belerick_thorn_hit", BelerickThornHit);
-    module.add_native_effect("mlbb_heroes:belerick_nature_heal", BelerickNatureHeal);
+    module.scoped().add_native_effect("mlbb_heroes:belerick_thorn_hit", BelerickThornHit);
+    module.scoped().add_native_effect("mlbb_heroes:belerick_nature_heal", BelerickNatureHeal);
 }
 
 // ---------------------------------------------------------------------------
@@ -544,7 +544,7 @@ fn apply_native_taunt(sim: &mut StableSim<'_>, caster: usize, target: usize, tic
     }
     let mut cc = CcV1::of_kind(CcKindV1::Taunt, ticks);
     cc.target = caster;
-    sim.apply_cc(target, &cc);
+    sim.checked_apply_cc(caster, target, &cc);
     sim.add_buff(target, &BuffV1::timed(DRYAD_TAUNT, ticks as usize));
 }
 
@@ -964,3 +964,7 @@ mod tests {
         );
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

@@ -1,0 +1,487 @@
+{
+  "source_facing": "right",
+  "foot": [
+    36,
+    56
+  ],
+  "chest": [
+    36,
+    34
+  ],
+  "body": {
+    "clint-idle": {
+      "sha256": "8f565e50996167eab22dca71411d470adcc37cc21b0ba6bc4bf6393c1dd98a13",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "idle",
+      "ticks": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "clint-walk": {
+      "sha256": "682f0ee711543144bf1709f4c09f11396ab4f0238b2b369277b01c124c936d59",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "walk",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "clint-runoptional": {
+      "sha256": "bdfc29ca359c29fde1b0a1a10b73378f07153300912bef1914dceb74a4799eb8",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "run",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "clint-hit": {
+      "sha256": "954748e74c8103583e586d5b26660e6a5d74ebc20d64e7d50e5f1f7c1e3c4537",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hit",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "clint-death": {
+      "sha256": "83e65cbcf9bde9e9980a926cf242f19dfb3cf772c9d13be956b7f98d8c712420",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dead",
+      "ticks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        60
+      ]
+    },
+    "clint-basicattack": {
+      "sha256": "bbb33d90d39d106384cedf81a66df1203e68ac80ce168b4a6f428e226fcdae83",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "basic",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "clint-passivedoubleshot": {
+      "sha256": "6692e0cbb2ba4cca23f9042bc53895c96af12c3274a88585781031a529e631a1",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "rifle",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    "clint-skill1": {
+      "sha256": "2b6df5011e115a9aa111698eda7efc7126e7cd13dbd022bb92dc222ef320b20d",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "volley",
+      "ticks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    "clint-skill2": {
+      "sha256": "5a504d2867fd5b91729322b6cdb13061bb9285a47db9469bb784783be58b58ed",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "net",
+      "ticks": [
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    "clint-ult": {
+      "sha256": "783ca6d4f30a093724a235d838c9130ffafc8762c3b958c7c0f2dd18fbfc5374",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "grenade",
+      "ticks": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  "fx": {
+    "01_pistol_flash": {
+      "sha256": "2398a8396981dbc8d60db3dc61e7f8487b66d65cd2736a28d3b40fb62f8794c2",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 8,
+      "blank": 1
+    },
+    "02_pistol_round": {
+      "sha256": "74d239fe99ee256d8f88dd1844d9c352066939e510f96ce4b62424ab19eacb9d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "03_bullet_hit": {
+      "sha256": "a1062e239c86301d1311e34aba07799769253638ea5836ecc39b0a586da43135",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 5,
+      "blank": 4
+    },
+    "04_rifle_ready": {
+      "sha256": "4eed9d3bba2dae942f7d841497b87fc154bd853fab1b6611e63a5764f8c77d40",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "05_rifle_flash": {
+      "sha256": "edb4d437bf82828ead1cb83c261358732360d9ca91edca0706021ec6c0be1cb3",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "note": "flash already drawn in weapon frame"
+    },
+    "06_rifle_tracer": {
+      "sha256": "1062cbb51734f4222b2311ca827a940f647f40b3728cef11fde0be2db9f1daf1",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 6,
+      "blank": 3
+    },
+    "07_rifle_end": {
+      "sha256": "3eb071c3988d9edcaa5765125c0e41642c6f233fff5b35413ae4711fdd0775e3",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 7,
+      "blank": 2
+    },
+    "08_s1_round": {
+      "sha256": "dcd1df88044b882b0acb38ace6c4a3fd3d8323b69e202c423dba8e0feec709c9",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "09_s2_flight": {
+      "sha256": "f3ab52f661763ccda9b6428ad5701a650773e2687a4dde9e10e29d3cd734b2ab",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "10_s2_bind": {
+      "sha256": "5ee22bb2da0283957a096cdbfe7f80c7f5f9ddf2e62217f283b03254ef4cded1",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "11_s2_break": {
+      "sha256": "36be034b512bb12854fdf754baad9048de49ed0dcc86ba2d3c1ba37e78ae78d7",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "12_s2_dust": {
+      "sha256": "4edd7be4b14f1b01eef090908cb1f6e1d9887056e1d1357272e3e00fe96012cb",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "13_ult_flash": {
+      "sha256": "f1cb29aa431accae54114da50f5d5409e6e8258c1e626fa409045ad8eafff5e4",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "note": "flash already drawn in weapon frame"
+    },
+    "14_ult_shell": {
+      "sha256": "26707dd1b422b0245d8265c7873ab6dec42a2c660579909be8d0769ef6f00a6f",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "15_ult_burst": {
+      "sha256": "6091c5d3860d242af174d82fa0f4d0f00c76797bef55957bc78c22477750a9d0",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "16_ult_slow": {
+      "sha256": "266f1bdcb2f8cf851f67e3490abe6816ab1bd5971a0e6eb81f0d9f44840da5f9",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0
+    }
+  }
+}

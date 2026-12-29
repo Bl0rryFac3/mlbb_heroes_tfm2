@@ -8,7 +8,10 @@ const MAX_FLIGHT_TICKS: usize = 120;
 const MIN_ANCHOR_SPACING: f64 = 14_000.0;
 pub(super) const TOWER_ATTACK_RANGE: f64 = 75_000.0;
 const BODY_CLEARANCE: f64 = 4_000.0;
-const DRAW_EVERY: usize = 4;
+// A directional wire is a world-space sample, not a beam attached to an
+// actor. Its animation must expire when the next movement sample arrives.
+#[cfg(test)]
+const DRAW_EVERY: usize = 1;
 const ROUTE_CAST_GAP: usize = 7;
 const ROUTE_DEPTH: usize = 3;
 const ROUTE_BRANCHES: usize = 4;
@@ -42,8 +45,11 @@ pub(super) struct Flight {
     remaining: f64,
     target: Option<usize>,
     travel_goal: Option<Point>,
-    escaping: bool,
+    pursuer: Option<usize>,
     last_pull_position: Option<Point>,
+    previous_step_full: bool,
+    resume_landing: Option<Point>,
+    last_update: Option<usize>,
 }
 
 static FLIGHTS: LazyLock<Mutex<HashMap<EntityKey, Flight>>> =
@@ -83,7 +89,7 @@ fn hook_travel(from: Point, anchor: Anchor) -> usize {
         .max(2.0) as usize
 }
 
-fn clear_step(grid: &Grid, here: Point, there: Point) -> bool {
+pub(super) fn clear_step(grid: &Grid, here: Point, there: Point) -> bool {
     // Probe the body on both sides of a segment as well as its center.
     let Some(dir) = unit_vector(here, there) else {
         return false;
@@ -108,18 +114,47 @@ impl Flight {
     }
 
     pub(super) fn escape_goal(&self) -> Option<Point> {
-        self.travel_goal.filter(|_| self.escaping)
+        self.travel_goal.filter(|_| self.pursuer.is_some())
+    }
+
+    // A travel redirect to the same waypoint can carry us outside the threat
+    // search radius. Keep the actual pursuer for the rest of that exit only.
+    fn follow_exit(&mut self, goal: Point, pursuer: Option<usize>) {
+        if pursuer.is_some() || self.travel_goal != Some(goal) {
+            self.pursuer = pursuer;
+        }
+        self.travel_goal = Some(goal);
+    }
+
+    pub(super) fn doubles_back(&self, here: Point, hp: usize, max: usize, enemy: &UnitSnap) -> bool {
+        let Some(exit) = self.escape_goal() else { return false };
+        if self.pursuer != Some(enemy.id) || hp.saturating_mul(100) > max.saturating_mul(40)
+            || enemy.hp.saturating_mul(100) <= enemy.max_hp.saturating_mul(40)
+        {
+            return false;
+        }
+        let a = (exit.0 - here.0, exit.1 - here.1);
+        let b = (enemy.pos.0 - here.0, enemy.pos.1 - here.1);
+        a.0 * b.0 + a.1 * b.1 < -0.75 * distance(exit, here) * distance(enemy.pos, here)
     }
 
     fn pull_origin(&self, observed: Point, walk_speed: f64) -> Option<Point> {
-        // The host runs normal walking between updates. A correction beyond
-        // one walk step means the last pull did not stick (e.g. a wall).
-        // End this trajectory at the authoritative body, never push it again.
-        match self.last_pull_position {
-            Some(last) if distance(last, observed) > walk_speed + 2.0 => None,
-            Some(last) => Some(last),
-            None => Some(observed),
+        let Some(last) = self.last_pull_position else { return Some(observed); };
+        let delta = distance(last, observed);
+        // Ignore ordinary walk integration between the mod's updates.
+        if delta <= walk_speed + 2.0 {
+            return Some(last);
         }
+        // A small collision correction can arrive with another hook already
+        // travelling. Keep the queued turn, but start the next checked step
+        // at the actual body. Never resume a shortened or rejected step.
+        if self.previous_step_full && !self.pending.is_empty()
+            && delta <= (walk_speed * 2.0).min(CABLE_SPEED * 0.45)
+            && clear_step(&self.grid, last, observed)
+        {
+            return Some(observed);
+        }
+        None
     }
 
     pub(super) fn travel_goal(&self) -> Option<Point> {
@@ -137,8 +172,11 @@ impl Flight {
             remaining: 0.0,
             target: None,
             travel_goal: None,
-            escaping: false,
+            pursuer: None,
             last_pull_position: None,
+            previous_step_full: false,
+            resume_landing: None,
+            last_update: None,
         }
     }
 
@@ -198,6 +236,7 @@ impl Flight {
             .chain(fallback)
             .find(|&dir| clear_step(&self.grid, here, point_on_ray(here, dir, CABLE_SPEED)))
         {
+            self.resume_landing = None;
             self.anchors = [self.anchors[1], Some(anchor)];
             self.velocity = (dir.0 * CABLE_SPEED, dir.1 * CABLE_SPEED);
             self.remaining = distance(here, anchor.hit.pos()).max(CABLE_SPEED);
@@ -205,6 +244,60 @@ impl Flight {
         } else {
             false
         }
+    }
+
+    // Walking while the hook travels can leave one shoulder against a
+    // corner on arrival, even after a legal launch. Try a small change
+    // to the first stride only. The next stride must have room to turn
+    // back toward the approved landing without skipping collision tests.
+    fn arrive(&mut self, here: Point, shot: Shot) -> bool {
+        if self.latch(here, shot.anchor) {
+            return true;
+        }
+        if self.velocity != (0., 0.)
+            || self.last_pull_position.is_some()
+            || !(1.0..=12_000.0).contains(&distance(shot.start, here))
+        {
+            return false;
+        }
+        let end = shot.anchor.hit.pos();
+        let Some((dx, dy)) = unit_vector(here, end) else {
+            return false;
+        };
+        if distance(here, end) < 2. * CABLE_SPEED || self.grid.solid(here.0, here.1) {
+            return false;
+        }
+        let axis = if dx.abs() < dy.abs() {
+            dx / dy
+        } else {
+            -dy / dx
+        };
+        for side in [
+            -0.04, 0.04, -0.08, 0.08, -0.16, 0.16, -0.24, 0.24, -0.34, 0.34, axis,
+        ] {
+            if side.abs() > 0.34 {
+                continue;
+            }
+            let Some(dir) = unit_vector((0., 0.), (dx - side * dy, dy + side * dx)) else {
+                continue;
+            };
+            let first = point_on_ray(here, dir, CABLE_SPEED);
+            if !clear_step(&self.grid, here, first) {
+                continue;
+            }
+            let Some(back) = unit_vector(first, end) else {
+                continue;
+            };
+            if !clear_step(&self.grid, first, point_on_ray(first, back, CABLE_SPEED)) {
+                continue;
+            }
+            self.anchors = [self.anchors[1], Some(shot.anchor)];
+            self.velocity = (dir.0 * CABLE_SPEED, dir.1 * CABLE_SPEED);
+            self.remaining = CABLE_SPEED;
+            self.resume_landing = Some(end);
+            return true;
+        }
+        false
     }
 
     fn step(&mut self, here: Point) -> Option<Point> {
@@ -218,6 +311,12 @@ impl Flight {
             return None;
         }
         self.remaining = (self.remaining - CABLE_SPEED).max(0.0);
+        if let Some(end) = self.resume_landing.take() {
+            if let Some(dir) = unit_vector(there, end) {
+                self.velocity = (dir.0 * CABLE_SPEED, dir.1 * CABLE_SPEED);
+                self.remaining = distance(there, end);
+            }
+        }
         Some(there)
     }
 
@@ -230,7 +329,7 @@ impl Flight {
                 .is_some_and(|shot| shot.latch <= tick)
             {
                 let shot = flight.pending.pop_front().unwrap();
-                flight.latch(here, shot.anchor);
+                flight.arrive(here, shot);
             }
             if let Some(there) = flight.step(here) {
                 here = there;
@@ -425,7 +524,7 @@ impl Route<'_> {
                 .is_some_and(|shot| shot.latch <= state.tick)
             {
                 let shot = state.flight.pending.pop_front().unwrap();
-                if !state.flight.latch(state.pos, shot.anchor) {
+                if !state.flight.arrive(state.pos, shot) {
                     return None;
                 }
                 latched |= new_latch == Some(shot.latch);
@@ -679,7 +778,7 @@ pub(super) fn launch(
     here: Point,
     anchor: Anchor,
     aim: CableAim<'_>,
-    escaping: bool,
+    pursuer: Option<usize>,
 ) -> bool {
     let now = sim.tick();
     let mut flight = existing.unwrap_or_else(|| Flight::new(grid, now));
@@ -698,13 +797,13 @@ pub(super) fn launch(
     if !forecast.latch(turn_at, anchor) {
         return false;
     }
-    flight.escaping = escaping;
     match aim {
         CableAim::Travel(goal) => {
-            flight.travel_goal = Some(goal);
+            flight.follow_exit(goal, pursuer);
             flight.target = None;
         }
         CableAim::Engage(target) => {
+            flight.pursuer = None;
             flight.travel_goal = None;
             flight.target = Some(target.id);
         }
@@ -776,6 +875,16 @@ pub(super) fn advance(
         clear(sim, id, key);
         return None;
     }
+    // Each update may spend at most one step of momentum. In particular, a
+    // second callback in the same tick must not advance the same pull again.
+    if flight.last_update == Some(now) {
+        return Some(here);
+    }
+    if flight.last_update.is_some_and(|t| t > now) {
+        clear(sim, id, key);
+        return None;
+    }
+    flight.last_update = Some(now);
     let speed = sim.get_entity(id).map_or(0, |u| u.stat().move_speed);
     let Some(here) = flight.pull_origin(here, speed as f64) else {
         clear(sim, id, key);
@@ -798,7 +907,7 @@ pub(super) fn advance(
         {
             continue;
         }
-        if !flight.latch(here, shot.anchor) {
+        if !flight.arrive(here, shot) {
             continue;
         }
         let at = shot.anchor.hit.anchor();
@@ -825,18 +934,34 @@ pub(super) fn advance(
     if let Some(there) = flight.step(here) {
         let x = world_u64(there.0);
         let y = world_u64(there.1);
+        // Don't assume a successful API call put the body at the requested
+        // point. The wire and Tornado must never run ahead of a rejected move.
+        // The next tick's pull_origin check also covers delayed corrections.
         if !sim.entity_set_pos(id, x, y) {
             clear(sim, id, key);
             return None;
         }
-        position = (x as f64, y as f64);
+        let Some(actual) = sim.get_entity(id).map(|actor| actor.pos()) else {
+            clear(sim, id, key);
+            return None;
+        };
+        if actual != (x, y) {
+            clear(sim, id, key);
+            return None;
+        }
+        position = (actual.0 as f64, actual.1 as f64);
+        flight.previous_step_full = distance(here, position) >= CABLE_SPEED - 2.0;
         flight.last_pull_position = Some(position);
     } else if flight.pending.is_empty() || flight.velocity != (0.0, 0.0) {
         clear(sim, id, key);
         return None;
     }
-    if (now - flight.start) % DRAW_EVERY == 0 {
-        // Pending heads and latched anchors share the same two visible slots.
+    if SimOriginKindV1::from_code(sim.sim_origin().unwrap_or_default().kind)
+        != Some(SimOriginKindV1::ServerPresim)
+    {
+        // Both in-flight heads and the latest latched anchors start at this
+        // tick's confirmed body. The projectile tip alone starts at release.
+        // Do not carry a stale tether across a redirect or the next landing.
         for anchor in flight
             .anchors
             .iter()
@@ -854,7 +979,9 @@ pub(super) fn advance(
                 (end.0 - shot.start.0, end.1 - shot.start.1),
                 fraction,
             );
-            draw_cable_frame(sim, id, position, hook, true);
+            if distance(position, hook) > 1.0 {
+                draw_cable_frame(sim, id, position, hook, true);
+            }
         }
     }
     save(key, flight);
@@ -894,6 +1021,115 @@ mod tests {
     }
 
     #[test]
+    fn fanny_same_escape_continuation_ignores_a_stale_retarget_without_blocking_redirects() {
+        let mut f = Flight::new(open_grid(), 17051);
+        let here = (350_000., 450_000.);
+        let exit = (0., 716_524.);
+        let mut enemy = UnitSnap {
+            id: 23, pos: (404_025., 336_620.), team: 2, alive: true,
+            targetable: true, champion: true, tower: false, monster: false,
+            radius: 8_000., hp: 1646, max_hp: 2110, stack: 0,
+        };
+        assert!(!f.doubles_back(here, 287, 1338, &enemy));
+        f.follow_exit(exit, Some(23));
+        f.follow_exit(exit, None);
+        assert!(f.doubles_back(here, 287, 1338, &enemy));
+        assert!(!f.doubles_back(here, 800, 1338, &enemy));
+        enemy.id = 25;
+        assert!(!f.doubles_back(here, 287, 1338, &enemy));
+        enemy.id = 23;
+        enemy.hp = 80;
+        assert!(!f.doubles_back(here, 287, 1338, &enemy));
+        enemy.hp = 1646;
+        enemy.pos = (200_000., 400_000.);
+        assert!(!f.doubles_back(here, 287, 1338, &enemy));
+        f.follow_exit((720_000., 450_000.), None);
+        assert_eq!(f.escape_goal(), None);
+    }
+
+    #[test]
+    fn fanny_walk_between_fire_and_latch_at_the_jungle_corner() {
+        let from = (381106., 322514.);
+        let at = (380454., 321592.);
+        let end = (426321.29225215485, 410329.71956034086);
+        let anchor = hook((422397.18268561026, 351426.3973780585), end);
+        let mut f = Flight::new(Grid::builtin(GameModeKindV1::Moba), 16887);
+        assert!(f.clone().latch(from, anchor));
+        assert!(!f.clone().latch(at, anchor));
+        f.fire(from, anchor, 16887);
+        let shot = f.pending.pop_front().unwrap();
+        assert_eq!(shot.latch, 16891);
+        assert!(f.arrive(at, shot));
+        let first = f.step(at).unwrap();
+        let second = f.step(first).unwrap();
+        assert!(clear_step(&f.grid, at, first) && clear_step(&f.grid, first, second));
+        assert!((distance(at, first) - CABLE_SPEED).abs() < 1.);
+        assert!((distance(first, second) - CABLE_SPEED).abs() < 1.);
+        assert!(distance(second, end) < distance(at, end) - 1.9 * CABLE_SPEED);
+        assert!(f.resume_landing.is_none());
+        let mut still = Flight::new((*f.grid).clone(), 16887);
+        assert!(!still.arrive(at, Shot { start: at, ..shot }));
+        assert!(!still.arrive((390000., 318000.), shot));
+        assert!(!still.arrive((410000., 314000.), shot));
+        let mut blocked = Flight::new(Grid::from_rows(&["...", ".#.", "..."]), 0);
+        let wall = Shot {
+            start: (27950., 47900.),
+            anchor: hook((32000., 48000.), (72000., 48000.)),
+            ..shot
+        };
+        assert!(!blocked.arrive((28000., 48000.), wall));
+        assert!(blocked.step((28000., 48000.)).is_none());
+    }
+    #[test]
+    fn fanny_turns_out_of_the_other_observed_wall_margins() {
+        for (start, here, point, end) in [
+            (
+                (410897., 321145.),
+                (410745., 320050.),
+                (431928., 351181.),
+                (415470., 407874.),
+            ),
+            (
+                (828660., 515207.),
+                (824766., 514381.),
+                (959060., 562669.),
+                (955543., 610341.),
+            ),
+            (
+                (324973., 576673.),
+                (323739., 573909.),
+                (369002., 671094.),
+                (342949., 724068.),
+            ),
+            (
+                (324711., 574754.),
+                (323145., 573393.),
+                (320174., 549021.),
+                (359050., 504596.),
+            ),
+        ] {
+            let mut f = Flight::new(Grid::builtin(GameModeKindV1::Moba), 1);
+            let anchor = hook(point, end);
+            assert!(!f.clone().latch(here, anchor));
+            assert!(
+                f.arrive(
+                    here,
+                    Shot {
+                        start,
+                        anchor,
+                        fired: 1,
+                        latch: 11
+                    }
+                ),
+                "{here:?}"
+            );
+            let first = f.step(here).unwrap();
+            let second = f.step(first).unwrap();
+            assert!(distance(second, end) < distance(here, end) - 1.9 * CABLE_SPEED);
+        }
+    }
+
+    #[test]
     fn walking_between_latched_updates_does_not_restart_the_pull() {
         let mut flight = Flight::new(open_grid(), 0);
         let last = (100_000.0, 120_000.0);
@@ -906,6 +1142,51 @@ mod tests {
         flight.last_pull_position = Some((644_710.0, 432_863.0));
         assert_eq!(flight.pull_origin((639_950.0, 433_442.0), 1140.0), None);
     }
+
+    #[test]
+    fn fanny_pending_redirect_rebases_on_a_small_correction_only() {
+        let mut flight = Flight::new(open_grid(), 0);
+        let p = (100_000., 120_000.);
+        let correction = (100_864., 118_064.);
+        flight.last_pull_position = Some(p);
+        flight.previous_step_full = true;
+        assert_eq!(flight.pull_origin(correction, 1162.), None);
+        flight.fire(p, hook((180_000., 120_000.),(170_000.,120_000.)), 3);
+        assert_eq!(flight.pull_origin(correction, 1162.), Some(correction));
+        assert_eq!(flight.pull_origin((100_000., 114_800.), 1162.), None);
+        assert_eq!(flight.pull_origin((103_000., 120_000.), 6000.), Some(p));
+        flight.previous_step_full = false;
+        assert_eq!(flight.pull_origin(correction,1162.), None);
+        flight.previous_step_full = true;
+        flight.grid = Arc::new(Grid::from_rows(&["##########";10]));
+        assert_eq!(flight.pull_origin(correction,1162.), None);
+    }
+
+    #[test]
+    fn fanny_pending_hooks_survive_the_small_open_corrections() {
+        // Seven pending launches, six separate corrections in 1.1.265.
+        // Last pulls reconstructed from whole-unit velocity logs.
+        let grid = grid_for_mode(Some(GameModeKindV1::Moba), &[]);
+        for (last, body, speed) in [
+            ((239354.,310955.),(240603.,311709.),1136.),
+            ((287736.,306296.),(285998.,305326.),1136.),
+            ((588531.,22097.),(587007.,22131.),1161.),
+            ((320804.,298214.),(321925.,298558.),1146.),
+            ((331938.,314815.),(333128.,315722.),1146.),
+            ((442015.,445328.),(442051.,447153.),1146.),
+            ((39461.,924442.),(40325.,922506.),1162.),
+            ((817235.,191520.),(818739.,191192.),1162.),
+            ((635384.,662632.),(635190.,661455.),1152.),
+            ((145742.,462724.),(147810.,462163.),1282.),
+        ] {
+            let mut state = Flight::new(grid.clone(), 10);
+            state.last_pull_position = Some(last);
+            state.previous_step_full = true;
+            state.fire(last,hook((last.0+60000.,last.1),(last.0+55000.,last.1)),11);
+            assert_eq!(state.pull_origin(body,speed),Some(body),"correction from {last:?}");
+        }
+    }
+
 
     #[test]
     fn directional_wire_and_head_expire_at_the_next_sample() {

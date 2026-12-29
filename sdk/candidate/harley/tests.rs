@@ -327,7 +327,11 @@ fn audio_gate_separates_cast_wave_impact_and_mark_effects() {
         };
         assert_eq!(count("mlbb_harley_voice_skill") + count("mlbb_gusion_sfx_s2_throw"), 1);
         assert_eq!(count("mlbb_harley_sfx_card_wave"), 2);
-        assert_eq!(count("mlbb_harley_sfx_card_contact"), 1);
+        // Contacts are 11 ticks apart. The 15-tick live cooldown blocks the
+        // second wave and permits the third. The legacy spectator/replay
+        // paths use this test host's buffs, which never age on their own.
+        let contacts = if matches!(origin, SimOriginKindV1::ClientMatchView) { 2 } else { 1 };
+        assert_eq!(count("mlbb_harley_sfx_card_contact"), contacts);
         assert_eq!(count("mlbb_harley_voice_ult"), 1);
         assert_eq!(count("mlbb_harley_sfx_ring_pulse"), 1);
     }

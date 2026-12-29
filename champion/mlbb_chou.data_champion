@@ -105,8 +105,8 @@
           "apply_type": "AroundCaster",
           "effects": [
            {
-            "type": "Airborne",
-            "duration": 30
+            "type": "Native",
+            "effect_ref": "mlbb_heroes:yin_airborne_30"
            }
           ]
          }

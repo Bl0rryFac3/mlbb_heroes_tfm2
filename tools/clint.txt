@@ -1,0 +1,48 @@
+en|Clint|Basic Attack|Double Shot|Quick Draw|Trapping Recoil|Grenade Bombardment
+Fires a pistol round for [100AD] physical damage.
+Casting a skill readies one rifle shot for {4s}. The next basic against a unit gains {17} range and pierces enemies for {40} + [100AD] physical damage. Only the AD portion can crit. Structures take normal basics.
+Fires {5} rounds at enemies in a fan. The first hit on each deals {45} + [55AD] physical damage. The second deals {40%} of that, then {5%} each.
+Jumps back and nets the first enemy hit, rooting them for {1.2s} and dealing {45} + [30AD] + [150AP] physical damage. A hit cuts the cooldown by {40%}.
+The grenade bursts on the first enemy hit for {70} + [75AD] physical damage and slows them by {50%} for {0.5s}. Holds {3} grenades. Restores one every {8s}. Shots are at least {1s} apart.
+zh-hans|克林特|普通攻击|双重射击|快速拔枪|后撤陷阱|榴弹轰炸
+手枪射击，造成[100AD]物理伤害。
+施放技能后{4秒}内，下次攻击非建筑目标时改用步枪，射程增加{17}，穿透沿途敌人并造成{40} + [100AD]物理伤害。仅攻击力部分可暴击。最多储备一发。
+向前方扇形区域内的敌人连射{5}发子弹。对每个目标首次造成{45} + [55AD]物理伤害，第二次造成首发伤害的{40%}，其后每发造成{5%}。
+向后跳跃并射出捕网，对首个命中的敌人造成{45} + [30AD] + [150AP]物理伤害并禁锢{1.2秒}。命中后冷却时间缩短{40%}。
+榴弹击中首个敌人时爆炸，造成{70} + [75AD]物理伤害，使其减速{50%}，持续{0.5秒}。最多储存{3}发，每{8秒}补充一发，发射间隔至少{1秒}。
+zh-hant|克林特|普通攻擊|雙重射擊|快速拔槍|後撤陷阱|榴彈轟炸
+以手槍射擊，造成[100AD]物理傷害。
+施放技能後{4秒}內，下次攻擊非建築目標時改用步槍，射程增加{17}，貫穿沿途敵人並造成{40} + [100AD]物理傷害。僅攻擊力部分可暴擊。最多儲備一發。
+朝前方扇形範圍內的敵人連射{5}發子彈。每名敵人首次受到{45} + [55AD]物理傷害，第二次受到首發傷害的{40%}，之後每發造成{5%}。
+向後跳躍並射出捕網，對第一名命中的敵人造成{45} + [30AD] + [150AP]物理傷害並定身{1.2秒}。命中後冷卻時間縮短{40%}。
+榴彈擊中第一名敵人時爆炸，造成{70} + [75AD]物理傷害，使其減速{50%}，持續{0.5秒}。最多儲存{3}發，每{8秒}補充一發，發射間隔至少{1秒}。
+ko|클린트|기본 공격|더블 샷|속사|반동의 덫|유탄 폭격
+권총으로 [100AD]의 물리 피해를 줍니다.
+스킬 사용 후 {4초} 안에 구조물이 아닌 적을 기본 공격하면 소총을 한 발 발사합니다. 사거리가 {17} 늘어나고 적을 관통해 {40} + [100AD]의 물리 피해를 줍니다. 공격력에 비례하는 부분에만 치명타가 적용됩니다.
+전방 부채꼴 범위에 총알 {5발}을 발사합니다. 대상마다 첫 명중 시 {45} + [55AD]의 물리 피해를 주며 두 번째는 첫 피해의 {40%}, 이후에는 각각 {5%}를 줍니다.
+뒤로 뛰며 그물을 발사합니다. 처음 맞은 적에게 {45} + [30AD] + [150AP]의 물리 피해를 주고 {1.2초} 동안 속박합니다. 명중 시 재사용 대기시간이 {40%} 감소합니다.
+유탄이 처음 맞은 적에게 {70} + [75AD]의 물리 피해를 주고 {0.5초} 동안 {50%} 둔화시킵니다. {8초}마다 한 발씩 최대 {3발}까지 충전됩니다. 발사 간격은 최소 {1초}입니다.
+ja|クリント|通常攻撃|ダブルショット|クイックドロー|トラッピングリコイル|グレネードボム
+拳銃で[100AD]の物理ダメージを与える。
+スキル使用後{4秒}以内に建物以外の敵に通常攻撃を行うと、一度だけ射程が{17}伸びる。ライフル弾が敵を貫通し、{40} + [100AD]の物理ダメージを与える。攻撃力に応じた部分のみクリティカルが発生する。
+前方扇状の範囲に弾を{5発}放つ。敵ごとに初弾は{45} + [55AD]の物理ダメージを与える。2発目は初弾の{40%}、以降は1発につき{5%}のダメージを与える。
+後方へ跳びながら網を放つ。最初に命中した敵に{45} + [30AD] + [150AP]の物理ダメージを与え、{1.2秒}間移動不能にする。命中するとクールタイムが{40%}短縮される。
+榴弾は最初に命中した敵に{70} + [75AD]の物理ダメージを与え、{0.5秒}間{50%}減速させる。{8秒}ごとに1発、最大{3発}まで補充。発射間隔は最短{1秒}。
+fr|Clint|Attaque de base|Double tir|Tir rapide|Filet de recul|Barrage de grenades
+Tire au pistolet et inflige [100AD] de dégâts physiques.
+Utiliser une compétence prépare un tir de fusil pour {4 s}. La prochaine attaque de base hors bâtiments gagne {17} de portée et transperce les ennemis pour {40} + [100AD] de dégâts physiques. Seule la part liée à l’AD peut être critique.
+Tire {5} balles en éventail. Chaque cible subit {45} + [55AD] de dégâts physiques au premier impact, puis {40 %} de ce montant au deuxième et {5 %} par impact suivant.
+Bondit en arrière et lance un filet. Le premier ennemi touché subit {45} + [30AD] + [150AP] de dégâts physiques et reste immobilisé {1,2 s}. Toucher un ennemi réduit le délai de récupération de {40 %}.
+La grenade explose sur le premier ennemi touché, lui inflige {70} + [75AD] de dégâts physiques et le ralentit de {50 %} pendant {0,5 s}. Réserve de {3} grenades. Une recharge toutes les {8 s}. Intervalle minimal de {1 s}.
+ru|Клинт|Базовая атака|Двойной выстрел|Быстрая стрельба|Сеть с отскоком|Гранатомёт
+Выстрел из револьвера наносит [100AD] физического урона.
+После навыка у Клинта есть {4 с} на один выстрел из винтовки. Дальность следующей базовой атаки по цели, кроме построек, увеличивается на {17}. Пуля пробивает врагов и наносит {40} + [100AD] физического урона. Критический удар влияет только на часть урона от силы атаки.
+Выпускает веером {5} пуль. Первая пуля наносит каждой цели {45} + [55AD] физического урона, вторая — {40%} этого урона, а каждая следующая — {5%}.
+Отпрыгивает назад и выпускает сеть. Первый задетый враг получает {45} + [30AD] + [150AP] физического урона и обездвиживается на {1,2 с}. Попадание сокращает перезарядку на {40%}.
+Граната взрывается при первом попадании, наносит цели {70} + [75AD] физического урона и замедляет её на {50%} на {0,5 с}. Запас — {3} гранаты. Восстанавливает одну за {8 с}. Интервал между выстрелами — от {1 с}.
+vi|Clint|Đánh thường|Bắn Đúp|Rút Súng Nhanh|Lưới Giật Lùi|Pháo Kích
+Bắn súng lục, gây [100AD] sát thương vật lý.
+Sau khi dùng kỹ năng, Clint có {4 giây} để bắn một phát súng trường. Đòn đánh thường kế tiếp lên mục tiêu không phải công trình tăng {17} tầm đánh, xuyên qua kẻ địch và gây {40} + [100AD] sát thương vật lý. Chỉ phần sát thương theo công vật lý có thể chí mạng.
+Bắn {5} viên đạn theo hình quạt. Viên đầu trúng mỗi mục tiêu gây {45} + [55AD] sát thương vật lý. Viên thứ hai gây {40%} sát thương viên đầu, các viên tiếp theo gây {5%} mỗi viên.
+Nhảy lùi và bắn lưới, gây {45} + [30AD] + [150AP] sát thương vật lý và trói chân kẻ địch đầu tiên trúng chiêu trong {1,2 giây}. Trúng địch giảm {40%} thời gian hồi chiêu.
+Lựu đạn phát nổ khi trúng kẻ địch đầu tiên, gây {70} + [75AD] sát thương vật lý và làm chậm {50%} trong {0,5 giây}. Tích tối đa {3} quả, mỗi {8 giây} hồi một quả. Hai lần bắn cách nhau ít nhất {1 giây}.

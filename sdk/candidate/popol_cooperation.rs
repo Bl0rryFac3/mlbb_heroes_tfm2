@@ -127,7 +127,7 @@ impl Cooperation {
             if let Some(e) = sim.get_entity(pet) {
                 let (hp, max) = e.hp();
                 if hp < max {
-                    sim.heal(owner, pet, max * 8 / 100);
+                    sim.checked_heal(owner, pet, max * 8 / 100);
                 }
             }
         }
@@ -152,3 +152,5 @@ pub(super) fn interval(sim: &StableSim<'_>, owner: usize) -> usize {
     let speed = sim.get_entity(owner).map_or(100, |e| e.attack_speed_mult());
     (INTERVAL * 100 / speed.max(1)).clamp(20, INTERVAL * 4)
 }
+
+use crate::domain::DomainOps as _;

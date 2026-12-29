@@ -542,9 +542,9 @@ fn end_fusion(
                 attack_ratio: 0,
                 attack: 0,
                 range: 0,
-                cooltime: 65,
-                duration: 20,
-                start_timing: 10,
+                cooltime: 360_000,
+                duration: 360_000,
+                start_timing: 359_999,
                 cancelable: false,
                 attack_type: AttackTypeV1::BaseAttack.code(),
             };
@@ -582,7 +582,7 @@ fn end_fusion(
 
     let cc_removed = sim.entity_clear_cc(caster);
     let exit_banish = if cfg.ult_banish {
-        sim.entity_banish(caster, caster, 1, "", "")
+        sim.checked_entity_banish(caster, caster, 1, "", "")
     } else {
         false
     };
@@ -680,6 +680,7 @@ fn nearest_enemy_in_range(
     team: usize,
     range: u64,
     zhask_id: usize,
+    body: usize,
 ) -> Option<usize> {
     let mut best: Option<(u128, usize)> = None;
     let ec = sim.entity_count();
@@ -710,6 +711,7 @@ fn nearest_enemy_in_range(
         if d2 > r2 {
             continue;
         }
+        if !crate::domain::summon(sim,zhask_id,body,e.id()){continue;}
         let score = d2;
         if best.map(|(d, _)| score < d).unwrap_or(true) {
             best = Some((score, e.id()));
@@ -735,7 +737,7 @@ fn tick_frenzy_attack(
         return;
     }
     let fpos = frenzy.pos();
-    let target = nearest_enemy_in_range(sim, fpos, team, cfg.ray_range, owner);
+    let target = nearest_enemy_in_range(sim, fpos, team, cfg.ray_range, owner,fid);
     let Some(target) = target else {
         st.frenzy_beam_target = None;
         st.frenzy_next_ray = tick + 1;
@@ -766,7 +768,7 @@ fn tick_frenzy_attack(
     if tick >= st.frenzy_next_ray {
         let damage = ray_damage(owner_mp, cfg, false, true);
         // The passive Spawn owns its separate attack path and remains the source after Zhask dies.
-        sim.deal_damage(fid, target, 0, damage, AttackTypeV1::BaseAttack);
+        sim.checked_deal_damage(fid, target, 0, damage, AttackTypeV1::BaseAttack);
         log_event(
             sim,
             "Passive",
@@ -809,6 +811,7 @@ fn attempt_decimation_spawn(
     tick: usize,
     st: &mut ZhaskState,
 ) -> bool {
+    if !crate::domain::can_summon(sim,zhask_id){return false;}
     let Some(dpos) = st.death_pos else {
         return false;
     };
@@ -820,9 +823,9 @@ fn attempt_decimation_spawn(
         attack_ratio: 0,
         attack: 0,
         range: 0,
-        cooltime: 65,
-        duration: 20,
-        start_timing: 10,
+        cooltime: 360_000,
+        duration: 360_000,
+        start_timing: 359_999,
         cancelable: false,
         attack_type: AttackTypeV1::BaseAttack.code(),
     };
@@ -958,7 +961,7 @@ fn tick_zhask(sim: &mut StableSim<'_>, zhask_id: usize) {
     // fused check from buff or state
     let is_fused = tick < st.fused_until || has_fused_buff;
     if is_fused && cfg.ult_banish && tick >= st.banish_refresh_at {
-        let applied = sim.entity_banish(zhask_id, zhask_id, FUSION_BANISH_STEP, "", "");
+        let applied = sim.checked_entity_banish(zhask_id, zhask_id, FUSION_BANISH_STEP, "", "");
         st.banish_refresh_at = tick + FUSION_BANISH_REFRESH;
         log_event(
             sim,
@@ -1064,6 +1067,17 @@ fn tick_zhask(sim: &mut StableSim<'_>, zhask_id: usize) {
     }
     st.death_pos = None;
 
+    if crate::domain::inside(sim,zhask_id) {
+        // Discard paid, pending beam hits instead of saving them for exit.
+        st.pending.clear();
+        st.beam_target=None;
+        st.lerp_left=0;
+        if let Some(id)=st.spawn {
+            if let Some(p)=sim.get_entity(id).map(|v|v.pos()){st.anchor=p;}
+        }
+        put_state(sim,zhask_id,st);
+        return;
+    }
     // Phase 1: pin / lerp
     if let Some(sid) = st.spawn {
         if let Some(se) = sim.get_entity(sid) {
@@ -1135,7 +1149,7 @@ fn tick_zhask(sim: &mut StableSim<'_>, zhask_id: usize) {
         if let Some(sid) = st.spawn {
             if let Some(se) = sim.get_entity(sid) {
                 let spos = se.pos();
-                let target = nearest_enemy_in_range(sim, spos, zhask_team, cfg.ray_range, zhask_id);
+                let target = nearest_enemy_in_range(sim, spos, zhask_team, cfg.ray_range, zhask_id,sid);
                 if let Some(tgt) = target {
                     if st.beam_target != Some(tgt) {
                         let event = if st.beam_target.is_some() {
@@ -1159,7 +1173,7 @@ fn tick_zhask(sim: &mut StableSim<'_>, zhask_id: usize) {
                             st.channel_until = tick + cfg.ray_channel_ticks as usize;
                         }
                         let dmg = ray_damage(zhask_mp, &cfg, is_fused, false);
-                        sim.deal_damage(sid, tgt, 0, dmg, AttackTypeV1::BaseAttack);
+                        sim.checked_deal_damage(sid, tgt, 0, dmg, AttackTypeV1::BaseAttack);
                         log_event(
                             sim,
                             "SpawnBeam",
@@ -1239,6 +1253,7 @@ fn tick_zhask(sim: &mut StableSim<'_>, zhask_id: usize) {
                 continue;
             };
             let spawn_ok = sim.get_entity(sid).is_some_and(|e| e.is_alive());
+            if !crate::domain::summon(sim,zhask_id,sid,pending.target){continue;}
             let target_info = sim.get_entity(pending.target).and_then(|e| {
                 let team = sim
                     .get_entity(zhask_id)
@@ -1262,7 +1277,7 @@ fn tick_zhask(sim: &mut StableSim<'_>, zhask_id: usize) {
             let target_pos = target_info.unwrap();
             let spawn_pos = sim.get_entity(sid).map(|e| e.pos()).unwrap_or(target_pos);
             let dmg = mind_eater_spawn_damage(zhask_mp);
-            sim.deal_damage(sid, pending.target, 0, dmg, AttackTypeV1::Skill);
+            sim.checked_deal_damage(sid, pending.target, 0, dmg, AttackTypeV1::Skill);
             let beam_segments =
                 draw_spawn_beam(sim, zhask_id, sid, pending.target, spawn_pos, target_pos);
             log_event(
@@ -1560,8 +1575,16 @@ impl StablePassive for ZhaskSwarmPassive {
 // ---------------- match hook (covers cases where passive not ticking, and multiple Zhasks) ----------------
 struct ZhaskMatchHook;
 impl StableMatchHook for ZhaskMatchHook {
+    // The host runs its end check after the mods' world callbacks.
+    // A position correction here never chooses the winner.
+    fn check_match_end(&self, sim: &mut StableSim<'_>) -> Option<bool> {
+        crate::yin::after_producers(sim);
+        None
+    }
     fn on_match_tick(&self, sim: &mut StableSim<'_>, _rng: u64) {
+        crate::yin::tick(sim);
         crate::audio::observe_voice_tick(sim);
+        crate::audio::live_voice::tick(sim);
         for zid in find_zhasks(sim) {
             tick_zhask(sim, zid);
         }
@@ -1634,8 +1657,8 @@ impl StableEffectType for ZhaskAttackHit {
             (e.stat().attack, e.team())
         };
         if let Some(te) = sim.get_entity(target) {
-            if te.is_alive() && te.team() != team && te.is_targetable() {
-                sim.deal_damage(caster, target, ad, 0, AttackTypeV1::BaseAttack);
+            if te.is_alive() && te.team() != team && te.is_targetable() && crate::domain::allow(sim,caster,target,"Zhask_bolt") {
+                sim.checked_deal_damage(caster, target, ad, 0, AttackTypeV1::BaseAttack);
             }
         }
     }
@@ -1648,6 +1671,7 @@ impl StableEffectType for ZhaskAttackHit {
 struct ZhaskSkill1;
 impl StableEffectType for ZhaskSkill1 {
     fn apply(&self, sim: &mut StableSim<'_>, _rng: u64, caster: usize, input: InputTargetV1) {
+        if !crate::domain::can_summon(sim,caster){return;}
         let tick = sim.tick();
         let cfg = CONFIG.lock().unwrap().clone();
         let (team, cpos, caster_stat) = {
@@ -1754,9 +1778,9 @@ impl StableEffectType for ZhaskSkill1 {
             attack_ratio: 0,
             attack: 0,
             range: 0,
-            cooltime: 65,
-            duration: 20,
-            start_timing: 10,
+            cooltime: 360_000,
+            duration: 360_000,
+            start_timing: 359_999,
             cancelable: false,
             attack_type: AttackTypeV1::BaseAttack.code(),
         };
@@ -1819,7 +1843,7 @@ impl StableEffectType for ZhaskSkill2Hit {
         else {
             return;
         };
-        if !caster_alive || !target_alive || !targetable || target_team == team {
+        if !caster_alive || !target_alive || !targetable || target_team == team || !crate::domain::allow(sim,caster,target,"mind_eater") {
             return;
         }
 
@@ -1834,7 +1858,7 @@ impl StableEffectType for ZhaskSkill2Hit {
         let level = read_player_level(sim, caster);
         let fused = tick < get_state(sim, caster).fused_until;
         let damage = mind_eater_zhask_damage(level, mp, fused);
-        sim.deal_damage(caster, target, 0, damage, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster, target, 0, damage, AttackTypeV1::Skill);
 
         // The line collision and Stun are authored in .data_champion. This
         // native sub-effect keeps Zhask's level/fusion damage and capped Spawn
@@ -1880,6 +1904,7 @@ impl StableEffectType for ZhaskSkill2Hit {
 struct ZhaskUlt;
 impl StableEffectType for ZhaskUlt {
     fn apply(&self, sim: &mut StableSim<'_>, _rng: u64, caster: usize, input: InputTargetV1) {
+        if !crate::domain::can_summon(sim,caster){return;}
         let tick = sim.tick();
         let cfg = CONFIG.lock().unwrap().clone();
         let (team, cpos, caster_stat, caster_hp_max, level) = {
@@ -1957,9 +1982,9 @@ impl StableEffectType for ZhaskUlt {
             attack_ratio: 0,
             attack: 0,
             range: 0,
-            cooltime: 65,
-            duration: 20,
-            start_timing: 10,
+            cooltime: 360_000,
+            duration: 360_000,
+            start_timing: 359_999,
             cancelable: false,
             attack_type: AttackTypeV1::BaseAttack.code(),
         };
@@ -2062,7 +2087,7 @@ impl StableEffectType for ZhaskUlt {
         );
 
         let banish_applied = if cfg.ult_banish {
-            sim.entity_banish(caster, caster, FUSION_BANISH_STEP, "", "")
+            sim.checked_entity_banish(caster, caster, FUSION_BANISH_STEP, "", "")
         } else {
             false
         };
@@ -2099,6 +2124,7 @@ impl StableEffectType for ZhaskUlt {
 struct ZhaskUltRecast;
 impl StableEffectType for ZhaskUltRecast {
     fn apply(&self, sim: &mut StableSim<'_>, _rng: u64, caster: usize, _input: InputTargetV1) {
+        if !crate::domain::can_summon(sim,caster){return;}
         let tick = sim.tick();
         let mut st = get_state(sim, caster);
         if st.fused_until <= tick {
@@ -2119,12 +2145,12 @@ pub(crate) fn register(module: &mut StableMod) {
         format!("{MOD_ID}:zhask_swarm"),
         ZhaskSwarmPassive::default(),
     );
-    module.add_native_effect(format!("{MOD_ID}:zhask_attack"), ZhaskAttack);
-    module.add_native_effect(format!("{MOD_ID}:zhask_attack_hit"), ZhaskAttackHit);
-    module.add_native_effect(format!("{MOD_ID}:zhask_skill1"), ZhaskSkill1);
-    module.add_native_effect(format!("{MOD_ID}:zhask_skill2_hit"), ZhaskSkill2Hit);
-    module.add_native_effect(format!("{MOD_ID}:zhask_ult"), ZhaskUlt);
-    module.add_native_effect(format!("{MOD_ID}:zhask_ult_recast"), ZhaskUltRecast);
+    module.scoped().add_native_effect(format!("{MOD_ID}:zhask_attack"), ZhaskAttack);
+    module.scoped().add_native_effect(format!("{MOD_ID}:zhask_attack_hit"), ZhaskAttackHit);
+    module.scoped().add_native_effect(format!("{MOD_ID}:zhask_skill1"), ZhaskSkill1);
+    module.scoped().add_native_effect(format!("{MOD_ID}:zhask_skill2_hit"), ZhaskSkill2Hit);
+    module.scoped().add_native_effect(format!("{MOD_ID}:zhask_ult"), ZhaskUlt);
+    module.scoped().add_native_effect(format!("{MOD_ID}:zhask_ult_recast"), ZhaskUltRecast);
 }
 
 #[cfg(test)]
@@ -2288,3 +2314,7 @@ mod tests {
         assert_eq!(map.get(&key_with(1)).copied(), Some(2));
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

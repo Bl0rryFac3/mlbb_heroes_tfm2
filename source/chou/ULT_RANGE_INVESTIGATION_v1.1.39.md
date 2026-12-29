@@ -1,7 +1,7 @@
 # Chou Ultimate range investigation — v1.1.39
 
 **Date:** 2026-10-26  
-**Input:** `/home/user/uploads/mlbb_heroes.log` (22,335 lines; 3,027,404 bytes)  
+**Input:** `mlbb_heroes.log` (22,335 lines; 3,027,404 bytes)  
 **Scope:** Explain the far first-phase Ultimate / no-knockback report, preserve the long recast chase, and test the user-requested 100,000-unit first-phase knockback.
 
 ## Finding

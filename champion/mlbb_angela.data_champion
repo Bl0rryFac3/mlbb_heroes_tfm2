@@ -50,10 +50,8 @@
    "applied_effects": [
     {
      "effect": {
-      "type": "Attack",
-      "damage": 0,
-      "attack_ratio": 100,
-      "attack_effect_type": "Target"
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
      },
      "casting_type": "Targeting"
     }

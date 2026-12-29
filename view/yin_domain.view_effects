@@ -1,0 +1,222 @@
+{
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_0",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_0",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_1",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_1",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_2",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_2",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_3",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_3",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_4",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_4",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_5",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_5",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_6",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_6",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_7",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_7",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_8",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_8",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_9",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_9",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_10",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_10",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_11",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_11",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_12",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_12",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_13",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_13",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_14",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_14",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_15",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_15",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_16",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_16",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_embers_17",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_embers",
+      "tag": "stage_17",
+      "z": -2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_0",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_0",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_1",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_1",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_2",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_2",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_3",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_3",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_4",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_4",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_5",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_5",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_6",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_6",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_7",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_7",
+      "z": -1,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "mlbb_yin_rim_8",
+      "anim": "asset/mlbb_heroes/effects/yin_duel_rim",
+      "tag": "stage_8",
+      "z": -1,
+      "is_follow": false
+    }
+  ],
+  "view_projectiles": [],
+  "view_buffs": []
+}

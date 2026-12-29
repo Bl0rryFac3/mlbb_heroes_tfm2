@@ -58,8 +58,8 @@
     },
     "mlbb_gusion": {
       "face": {
-        "x": 3,
-        "y": -39
+        "x": 2,
+        "y": -29
       },
       "center": {
         "x": 0,
@@ -460,6 +460,20 @@
       "banpick_center": {
         "x": 0,
         "y": -11
+      }
+    },
+    "mlbb_yin": {
+      "face": {
+        "x": 0,
+        "y": -38
+      },
+      "center": {
+        "x": 0,
+        "y": -20
+      },
+      "banpick_center": {
+        "x": 0,
+        "y": -12
       }
     }
   }

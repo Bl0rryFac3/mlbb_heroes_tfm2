@@ -254,6 +254,7 @@ fn route_is_safe(sim: &StableSim<'_>, caster: usize, destination: (u64, u64)) ->
 }
 
 fn is_enemy_nonstructure(sim: &StableSim<'_>, caster_id: usize, target_id: usize) -> bool {
+    if !crate::domain::allow(sim,caster_id,target_id,"chou_enemy"){return false;}
     let Some((caster_team, target_team, alive, targetable, kind)) = sim
         .get_entity(caster_id)
         .zip(sim.get_entity(target_id))
@@ -303,6 +304,7 @@ fn push_direction(
 }
 
 fn add_passive_shred(sim: &mut StableSim<'_>, caster_id: usize, target_id: usize, level: usize) {
+    if !crate::domain::allow(sim,caster_id,target_id,"chou_slow"){return;}
     let _ = sim.entity_remove_buff(target_id, "mlbb_chou_only_fast_slow");
     let mut slow = BuffV1::timed("mlbb_chou_only_fast_slow", 60);
     slow.move_speed_mult = -80;
@@ -477,7 +479,7 @@ fn basic_attack(sim: &mut StableSim<'_>, caster_id: usize, input: InputTargetV1)
     } else {
         attack
     };
-    sim.deal_damage(
+    sim.checked_deal_damage(
         caster_id,
         target_id,
         raw_damage,
@@ -570,7 +572,7 @@ fn skill1(sim: &mut StableSim<'_>, caster_id: usize, input: InputTargetV1, stage
         {
             continue;
         }
-        sim.deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
     }
 
     push_direction(sim, caster_id, direction, S1_DASH_DISTANCE, S1_DASH_SPEED);
@@ -627,7 +629,7 @@ fn skill1_third_impact(sim: &mut StableSim<'_>, caster_id: usize) {
         {
             continue;
         }
-        sim.deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
+        sim.checked_deal_damage(caster_id, target_id, damage, 0, AttackTypeV1::Skill);
         hit_count += 1;
         if is_champion {
             hit_champion = true;
@@ -748,11 +750,11 @@ fn ultimate_kick(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1) {
     else {
         return;
     };
-    sim.deal_damage(caster, target, amount, 0, AttackTypeV1::Skill);
+    sim.checked_deal_damage(caster, target, amount, 0, AttackTypeV1::Skill);
     if !live_champion_target(sim, caster, target) {
         return;
     }
-    let kicked = sim.entity_knockback(caster, target, ULT_KNOCKBACK_SPEED, ULT_KNOCKBACK_TICKS);
+    let kicked = sim.checked_entity_knockback(caster, target, ULT_KNOCKBACK_SPEED, ULT_KNOCKBACK_TICKS);
     log_chou_event(
         sim,
         caster,
@@ -778,7 +780,7 @@ fn ultimate_kick(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1) {
 
 fn ultimate_airborne(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1) {
     if let Some((target, _, _)) = ultimate_target(sim, caster, input) {
-        sim.apply_cc(
+        sim.checked_apply_cc(caster, 
             target,
             &CcV1::of_kind(CcKindV1::Airborne, ULT_AIRBORNE_TICKS),
         );
@@ -868,7 +870,7 @@ fn ultimate_arrive(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1)
     let mut flurry = CcV1::of_kind(CcKindV1::Animation, ULT_FLURRY_TICKS);
     flurry.set_name("ult_recast");
     sim.apply_cc(caster, &flurry);
-    sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, ULT_FLURRY_TICKS));
+    sim.checked_apply_cc(caster, target, &CcV1::of_kind(CcKindV1::Airborne, ULT_FLURRY_TICKS));
     // Target inputs are marshalled by the host. Keep the damage snapshot on
     // the caster and encode the hit index in the registered effect.
     sim.add_buff(
@@ -921,7 +923,7 @@ fn ultimate_hit(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1, hi
     }) else {
         return;
     };
-    sim.deal_damage(
+    sim.checked_deal_damage(
         caster,
         target,
         flurry_damage(total, hit),
@@ -1054,10 +1056,10 @@ pub(crate) fn register(module: &mut StableMod) {
         ("chou_ult_chase", ChouEffectKind::UltChase),
         ("chou_ult_arrive", ChouEffectKind::UltArrive),
     ] {
-        module.add_native_effect(format!("mlbb_heroes:{name}"), ChouEffect { kind });
+        module.scoped().add_native_effect(format!("mlbb_heroes:{name}"), ChouEffect { kind });
     }
     for (hit, name) in ULT_HIT_EFFECTS.iter().enumerate() {
-        module.add_native_effect(
+        module.scoped().add_native_effect(
             *name,
             ChouEffect {
                 kind: ChouEffectKind::UltHit(hit),
@@ -1263,3 +1265,7 @@ mod tests {
         assert!((d.1 - 0.8).abs() < 1e-9);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

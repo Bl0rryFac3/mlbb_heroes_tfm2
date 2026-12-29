@@ -1,6 +1,6 @@
 [package]
 name = "mlbb_heroes"
-version = "1.1.255"
+version = "1.1.282"
 edition = "2021"
 
 [lib]
@@ -8,6 +8,7 @@ path = "lib.rs"
 crate-type = ["cdylib"]
 
 [dependencies]
+yin-group = { path = "../yin-group" }
 mod-api-stable = { path = "../mod-api-stable" }
 
 [workspace]

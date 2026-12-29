@@ -1,0 +1,531 @@
+{
+  "source_facing": "right",
+  "foot": [
+    25,
+    58
+  ],
+  "chest": [
+    25,
+    34
+  ],
+  "body": {
+    "fred-idle": {
+      "sha256": "dc0f2d96a0fd307d19f555236077fd92d45474c6a00bd736cd6f3cdcc71ed283",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "idle",
+      "ticks": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "fred-walk": {
+      "sha256": "a8cee14b99841a1b6cdb6c2cb06b713b30a6f7914d0306096bf56bb6806e653b",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "walk",
+      "ticks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "fred-hit": {
+      "sha256": "a306c56ab5ba200b3f05e9229fd2a304e86580b0507b90fd582a1505b684ebee",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "hit",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "fred-death": {
+      "sha256": "4c85fb974e93a1f08b2a1d40f71d66502c692acc578cd1d9d2fbc7da4a100b3d",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dead",
+      "ticks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        60
+      ]
+    },
+    "fred-basicattack": {
+      "sha256": "21f62a7bd76fd3d29beae7de11338a21e292e7bec90edb85b03b5f7630837042",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 13,
+      "blank": 3,
+      "tag": "basic",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    "fred-extendedbasic": {
+      "sha256": "c08c0dd395c05f039267c3b6716804f9d2026e8f0c987680d845faf0a92efd1c",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "long",
+      "ticks": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    "fred-skill2liftingbasic": {
+      "sha256": "22032859ddbb4320a391289efe082cef14458b9842b34092db6db253c0b906d0",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "lift",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        7
+      ]
+    },
+    "fred-optionalextendedliftingbasic": {
+      "sha256": "9d64818456a1fc04a7e18a1a09ed77a7b09a7513199a509740d57257c2ae6f58",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "both",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        4,
+        4,
+        5
+      ]
+    },
+    "fred-skill1piercingstrike": {
+      "sha256": "346bb199c4c0ccff69e64f88edadd526ef92caf922e044980338030a9045cd53",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "thrust",
+      "ticks": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    "fred-skill2braveassault": {
+      "sha256": "5a57930b53d48afdb49076f486d810342ac65972fc158a52e858543251dd9f4a",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "dash",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "fred-energy eruption": {
+      "sha256": "25249099b98117c334fff0b20e6e94d59ccd9ff22b12faf70cc042a439df3879",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "pulse",
+      "ticks": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "fred-wrathlift": {
+      "sha256": "d9b94ef926179c9d9fed23955fdeccc3a17ea69f7602efaa5ce5a1bdfdbfda21",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "raise",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    "fred-wrathslam": {
+      "sha256": "bb0340c6f94f461d45a710291199e8450b12ed7b3c6fb3d102262779ee0494c1",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "slam",
+      "ticks": [
+        4,
+        4,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "fred-wrathrecover": {
+      "sha256": "bac002e9eada0e9357f1fc4096e17bac1c30a9c1eeb09154411f30ee989d6e40",
+      "sheet": [
+        216,
+        216
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "tag": "recover",
+      "ticks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "fx": {
+    "01_basic_edge": {
+      "sha256": "00ce1d1051fd0c5a29998c6ed9a09020c4be9232eab4246809c599c45d647811",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0,
+      "skipped": "baked into body"
+    },
+    "07_lift_arc": {
+      "sha256": "d5df63bfcf706eae652ca2ef15ecadf933306595f546ffc9311140fc335f35e8",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 8,
+      "blank": 1,
+      "skipped": "baked into body"
+    },
+    "02_armor_store": {
+      "sha256": "7b91f4068828f3a9586ea4c2d3c643bf380740638527a63a9cdb38d005d5b41c",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 8,
+      "blank": 1
+    },
+    "03_armor_return": {
+      "sha256": "52e68b7ffa26af7abf6febbfdd412759e331c9d3f693b9f54e91cca7dd5caea6",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "08_eruption_ring": {
+      "sha256": "845490f8eba7995f129c82221c80747312118650ccaadc65be6be1a8a1d830c5",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "09_taunt": {
+      "sha256": "020ebc039cd44da659d1449c65310a94d15e1a909d25be72fe2687b8db6304ac",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "04_s1_streak": {
+      "sha256": "2285169cd6f6bd8c7bc0bb403d108db5ba6461899dd80b76fcb79741ff7ca992",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 8,
+      "blank": 1
+    },
+    "05_long_arc": {
+      "sha256": "b2d2597d85b545acd6de909b5b3d1d4c98ba6fdfbce6b0d707f2da3e5ff3203f",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "06_dash_trail": {
+      "sha256": "563ba76e23c6014d52cb10639256e25f7090f6cabca341176edb7241b55a679d",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "10_s4_fan": {
+      "sha256": "7b73a792802c49df386251977c0d14fa16db2f78517286445d0ab5b915f799aa",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "11_s4_center": {
+      "sha256": "ccba1cc090b8c169a2ab136615585eb8b404740c97cdfd73cdcdabe87c6df97e",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    },
+    "12_s4_cracks": {
+      "sha256": "d2f5ec59e0c8c409befc00067c56f4ccfdb58031c4c8326f900d95909a3509e4",
+      "sheet": [
+        288,
+        288
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "occupied": 9,
+      "blank": 0
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Lesley Windows candidate 1.1.172
 
-Close the game and move the previous MLBB Heroes folder out of `mods`. Extract the ZIP directly into `mods` and confirm that the Mods menu shows **1.1.172**. Chou candidate **1.1.171** is the previous private build.
+Close the game and move the previous MLBB Heroes folder out of `mods`. Extract the ZIP directly into `mods` and confirm that the Mods menu shows **1.1.172**. Chou candidate **1.1.171** is the previous build.
 
 - In draft, hover Lesley and check her native idle. In a match, watch her run, attack and die. Draft and combat share the native sprite. Watch the death countdown for any character, name, shadow or lock marker left at the death position.
 - Compare a normal attack and Lethal Shot. Wait five seconds after taking damage, or cast a skill, then check the stronger shot and longer reach. Repeat against a jungle unit and a tower. A shot should deal damage once.

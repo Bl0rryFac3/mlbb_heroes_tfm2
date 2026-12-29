@@ -308,7 +308,7 @@ fn damage(sim: &mut StableSim<'_>, caster: usize, target: usize, shot: Shot) {
     } else {
         DamageTypeV1::Ad
     };
-    sim.deal_damage_typed(caster, target, amount, flavor, shot.attack_type());
+    sim.checked_deal_damage_typed(caster, target, amount, flavor, shot.attack_type());
     ground_fx(
         sim,
         caster,
@@ -394,7 +394,7 @@ fn grenade(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1) {
     }
     ground_fx(sim, caster, from, name);
     for (id, point, champion) in targets {
-        sim.deal_damage_typed(
+        sim.checked_deal_damage_typed(
             caster,
             id,
             115 + attack * 65 / 100,
@@ -402,7 +402,7 @@ fn grenade(sim: &mut StableSim<'_>, caster: usize, input: InputTargetV1) {
             AttackTypeV1::Skill,
         );
         if champion && sim.get_entity(id).is_some_and(|e| e.is_alive()) {
-            sim.entity_knockback(caster, id, 1100, 8);
+            sim.checked_entity_knockback(caster, id, 1100, 8);
         }
         ground_fx(sim, caster, point, "mlbb_lesley_grenade_impact");
     }
@@ -676,7 +676,7 @@ pub fn register(module: &mut StableMod) {
         (Shot::Lethal.receipt(), Op::Hit(Shot::Lethal)),
         (Shot::Ultimate.receipt(), Op::Hit(Shot::Ultimate)),
     ] {
-        module.add_native_effect(name, effect);
+        module.scoped().add_native_effect(name, effect);
     }
     module.add_native_passive("mlbb_heroes:lesley", Passive::default());
 }
@@ -733,3 +733,7 @@ mod tests {
         assert_eq!(durations, [2, 1, 2]);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

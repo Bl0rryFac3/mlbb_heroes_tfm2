@@ -47,10 +47,8 @@
   "casting_target": "Enemy",
   "attack_type": "BaseAttack",
   "effect": {
-   "type": "Attack",
-   "damage": 0,
-   "attack_ratio": 100,
-   "attack_effect_type": "Target"
+   "type": "Native",
+   "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
   }
  },
  "skill": {
@@ -84,10 +82,8 @@
      "applied_effects": [
       {
        "effect": {
-        "type": "Attack",
-        "damage": 110,
-        "attack_ratio": 55,
-        "attack_effect_type": "Target"
+        "type": "Native",
+        "effect_ref": "mlbb_heroes:yin_ad_skill_110_55"
        },
        "casting_type": "Targeting"
       },
@@ -147,10 +143,8 @@
        "target": "Enemy",
        "effects": [
         {
-         "type": "Attack",
-         "damage": 100,
-         "attack_ratio": 55,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ad_skill_100_55"
         },
         {
          "type": "Native",
@@ -197,10 +191,8 @@
      "target": "Enemy",
      "effects": [
       {
-       "type": "Attack",
-       "damage": 160,
-       "attack_ratio": 75,
-       "attack_effect_type": "Target"
+       "type": "Native",
+       "effect_ref": "mlbb_heroes:yin_ad_skill_160_75"
       },
       {
        "type": "Native",

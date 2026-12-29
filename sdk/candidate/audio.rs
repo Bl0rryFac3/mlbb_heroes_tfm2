@@ -5,6 +5,8 @@ use mod_api_stable::*;
 
 #[path = "voice_clips.rs"]
 mod voice_clips;
+#[path = "live_voice.rs"]
+pub(crate) mod live_voice;
 
 const RUN_REPEAT_TICKS: usize = 480; // 8 s
 const IDLE_REPEAT_TICKS: usize = 1_200; // 20 s
@@ -12,7 +14,7 @@ const IDLE_AFTER_TICKS: usize = 720; // 12 s stationary
 const MOVE_THRESHOLD_SQ: u128 = 250_000; // ignore sub-500-unit position jitter
 const VOICE_ACTOR_LOCK: &str = "mlbb_heroes_voice_actor_lock";
 const VOICE_GLOBAL_LOCK: &str = "mlbb_heroes_voice_global_lock";
-const VOICE_ACTOR_COOLDOWN_TICKS: usize = 300; // 5 s per champion
+pub(crate) const VOICE_ACTOR_COOLDOWN_TICKS: usize = 300; // 5 s per champion
 const SFX_DUPLICATE_WINDOW_TICKS: usize = 15; // 0.25 s per clip and champion
 
 // Julian's assets currently need the client path API. Unlike named simulation sounds,
@@ -214,6 +216,7 @@ pub(crate) fn voice_sim_is_audible(sim: &StableSim<'_>) -> bool {
 }
 
 fn arm_voice_locks(sim: &mut StableSim<'_>, entity_id: usize, line: &str) {
+    if live_voice::active(sim) { return live_voice::arm(sim, entity_id, line); }
     let _ = sim.entity_remove_buff(entity_id, VOICE_ACTOR_LOCK);
     sim.add_buff(
         entity_id,
@@ -329,6 +332,23 @@ pub(crate) const VOICE_CUES: &[(&str, &str, bool, bool)] = &[
     ("harley_skill", "mlbb_harley_voice_skill", false, false),
     ("harley_skill2", "mlbb_harley_voice_skill2", false, false),
     ("harley_ult", "mlbb_harley_voice_ult", true, true),
+    ("clint_basic", "mlbb_clint_voice_basic", false, false),
+    ("clint_skill", "mlbb_clint_voice_skill", false, false),
+    ("clint_skill2", "mlbb_clint_voice_skill2", false, false),
+    ("clint_ult", "mlbb_clint_voice_ult", false, false),
+    ("fredrinn_basic", "mlbb_fredrinn_voice_basic", false, false),
+    ("fredrinn_skill", "mlbb_fredrinn_voice_skill", false, false),
+    ("fredrinn_skill2", "mlbb_fredrinn_voice_skill2", false, false),
+    ("fredrinn_pulse", "mlbb_fredrinn_voice_pulse", false, false),
+    ("fredrinn_ult", "mlbb_fredrinn_voice_ult", true, true),
+    ("benedetta_basic", "mlbb_benedetta_voice_basic", false, false),
+    ("faramis_basic", "mlbb_faramis_voice_basic", false, false),
+    ("benedetta_skill", "mlbb_benedetta_voice_skill", false, false),
+    ("faramis_skill", "mlbb_faramis_voice_skill", false, false),
+    ("benedetta_skill2", "mlbb_benedetta_voice_skill2", false, false),
+    ("faramis_skill2", "mlbb_faramis_voice_skill2", false, false),
+    ("benedetta_ult", "mlbb_benedetta_voice_ult", true, true),
+    ("faramis_ult", "mlbb_faramis_voice_ult", true, true),
     ("nolan_basic", "mlbb_nolan_voice_basic", false, false),
     ("roger_basic", "mlbb_roger_voice_basic", false, false),
     ("roger_skill", "mlbb_roger_voice_skill", false, false),
@@ -1208,7 +1228,8 @@ fn has_named_buff(sim: &StableSim<'_>, entity_id: usize, name: &str) -> bool {
     })
 }
 
-fn global_voice_remaining(sim: &StableSim<'_>) -> Option<usize> {
+pub(crate) fn global_voice_remaining(sim: &StableSim<'_>) -> Option<usize> {
+    if live_voice::active(sim) { return live_voice::remaining(sim); }
     for index in 0..sim.entity_count() {
         let Some(entity) = sim.entity_at(index) else {
             continue;
@@ -1228,14 +1249,38 @@ fn global_voice_remaining(sim: &StableSim<'_>) -> Option<usize> {
 /// plus any sequential delays in their .sound_info files.
 pub(crate) fn voice_lock_ticks(line: &str) -> usize {
     match line {
-        "mlbb_thamuz_voice_basic" => 18,
-        "mlbb_thamuz_voice_skill" => 52,
-        "mlbb_thamuz_voice_skill2" => 53,
-        "mlbb_thamuz_voice_ult" => 71,
-        "mlbb_alice_voice_basic" => 36,
-        "mlbb_alice_voice_skill" => 73,
-        "mlbb_alice_voice_skill2" => 60,
-        "mlbb_alice_voice_ult" => 105,
+        "mlbb_yin_voice_basic" => 47,
+        "mlbb_clint_voice_basic" if crate::clint::media::VOICE => crate::clint::media::LOCK_TICKS[0],
+        "mlbb_clint_voice_skill" if crate::clint::media::VOICE => crate::clint::media::LOCK_TICKS[1],
+        "mlbb_clint_voice_skill2" if crate::clint::media::VOICE => crate::clint::media::LOCK_TICKS[2],
+        "mlbb_clint_voice_ult" if crate::clint::media::VOICE => crate::clint::media::LOCK_TICKS[3],
+        "mlbb_fredrinn_voice_basic" => 52,
+        "mlbb_fredrinn_voice_skill" => 76,
+        "mlbb_fredrinn_voice_skill2" => 48,
+        "mlbb_fredrinn_voice_pulse" => 68,
+        "mlbb_fredrinn_voice_ult" => 147,
+        "mlbb_benedetta_voice_basic" => 40,
+        "mlbb_faramis_voice_basic" => 42,
+        "mlbb_benedetta_voice_skill" => 44,
+        "mlbb_faramis_voice_skill" => 93,
+        "mlbb_benedetta_voice_skill2" => 41,
+        "mlbb_faramis_voice_skill2" => 91,
+        "mlbb_benedetta_voice_ult" => 109,
+        "mlbb_faramis_voice_ult" => 59,
+        "mlbb_yin_voice_skill" => 84,
+        "mlbb_yin_voice_skill2" => 70,
+        "mlbb_yin_voice_ult" => 111,
+        "mlbb_lieh_voice_basic" => 46,
+        "mlbb_lieh_voice_skill" => 105,
+        "mlbb_lieh_voice_skill2" => 84,
+        "mlbb_thamuz_voice_basic" => 57,
+        "mlbb_thamuz_voice_skill" => 149,
+        "mlbb_thamuz_voice_skill2" => 102,
+        "mlbb_thamuz_voice_ult" => 122,
+        "mlbb_alice_voice_basic" => 67,
+        "mlbb_alice_voice_skill" => 105,
+        "mlbb_alice_voice_skill2" => 115,
+        "mlbb_alice_voice_ult" => 152,
         "mlbb_novaria_voice_basic" => 104,
         "mlbb_novaria_voice_skill" => 171,
         "mlbb_novaria_voice_skill2" => 137,
@@ -1605,7 +1650,7 @@ fn play_voice_with_actor_gate(
     // Diagnostic: a dropped line used to be completely silent in the log, which made a
     // "cannot hear him" report impossible to diagnose. Every request now records its
     // outcome so `mlbb_heroes.log` can distinguish gate-drop from asset failure.
-    let actor_locked = has_named_buff(sim, entity_id, VOICE_ACTOR_LOCK);
+    let actor_locked = if live_voice::active(sim) { live_voice::locked(sim, entity_id) } else { has_named_buff(sim, entity_id, VOICE_ACTOR_LOCK) };
     if check_actor_gate && actor_locked {
         crate::wlog(&format!(
             "[VOICE drop] {line} entity={entity_id} reason=actor_lock"
@@ -1637,8 +1682,12 @@ fn play_voice_with_actor_gate(
         // never happen. Releasing them lets the next request take the channel immediately
         // instead of waiting out a phantom duration (1.1.127 playtest: 582 refusals match-wide,
         // 66 of them Julian's = 25% of his engine-level attempts).
-        let _ = sim.entity_remove_buff(entity_id, VOICE_ACTOR_LOCK);
-        let _ = sim.entity_remove_buff(entity_id, VOICE_GLOBAL_LOCK);
+        if live_voice::active(sim) {
+            live_voice::release(sim, entity_id);
+        } else {
+            let _ = sim.entity_remove_buff(entity_id, VOICE_ACTOR_LOCK);
+            let _ = sim.entity_remove_buff(entity_id, VOICE_GLOBAL_LOCK);
+        }
         crate::wlog(&format!(
             "[VOICE refuse] {line} entity={entity_id} reason=engine_refused locks_released"
         ));
@@ -1662,9 +1711,10 @@ fn voice_effect_suffix(line: &str) -> Option<&'static str> {
 fn queue_voice_suffix(
     sim: &mut StableSim<'_>,
     entity_id: usize,
-    suffix: &str,
+    suffix: &'static str,
     delay: usize,
 ) -> bool {
+    if live_voice::active(sim) { return live_voice::defer(sim, entity_id, suffix, delay); }
     let effect_ref = format!("mlbb_heroes:audio_voice_{suffix}");
     sim.queue_effect(
         &effect_ref,
@@ -1703,6 +1753,13 @@ pub(crate) fn play_throttled_sfx(
     cue_id: usize,
     target: &InputTargetV1,
 ) -> bool {
+    // No gameplay buff for live-only SFX. Headless matches need no audio gate.
+    if sim.sim_origin().is_some_and(|o| o.kind == SimOriginKindV1::ServerPresim.code()) {
+        return false;
+    }
+    if live_voice::active(sim) {
+        return live_voice::sound(sim, entity_id, cue_id) && sim.play_sfx(line, entity_id, target);
+    }
     let lock_name = format!("mlbb_heroes_sfx_gate_{cue_id}");
     if has_named_buff(sim, entity_id, &lock_name) {
         return false;
@@ -1722,10 +1779,10 @@ struct VoiceCue {
     bypass_actor_gate: bool,
 }
 
-/// Take the one allowed retry for this (champion, cue), or refuse if it is already spent. A buff is
-/// the only durable per-entity state a cue can reach, so the marker lives there; the name embeds the
-/// suffix so two heroes can never share a slot.
-fn voice_retry_slot(sim: &mut StableSim<'_>, entity_id: usize, suffix: &str) -> bool {
+/// Take the one allowed retry for this (champion, cue), or refuse if it is already spent. The live viewer
+/// stores this outside the simulation. Other origins retain their previous markers.
+fn voice_retry_slot(sim: &mut StableSim<'_>, entity_id: usize, suffix: &'static str) -> bool {
+    if live_voice::active(sim) { return live_voice::slot(sim, entity_id, suffix); }
     let name = format!("mlbb_heroes_voice_retry_{suffix}");
     if has_named_buff(sim, entity_id, &name) {
         return false;
@@ -1832,8 +1889,11 @@ impl StableEffectType for SoundCue {
 /// the shared gates instead of firing directly on every trigger.
 pub(crate) fn register_native_cues(module: &mut StableMod) {
     for (suffix, line, priority, bypass_actor_gate) in VOICE_CUES {
+        if !crate::clint::media::VOICE && line.starts_with("mlbb_clint_voice_") {
+            continue;
+        }
         let effect_ref = format!("mlbb_heroes:audio_voice_{suffix}");
-        module.add_native_effect(
+        module.scoped().add_native_effect(
             &effect_ref,
             VoiceCue {
                 suffix: *suffix,
@@ -1844,28 +1904,28 @@ pub(crate) fn register_native_cues(module: &mut StableMod) {
         );
     }
 
-    module.add_native_effect(
+    module.scoped().add_native_effect(
         "mlbb_heroes:audio_voice_angela_skill",
         RandomVoiceCue {
             lines: ANGELA_SKILL_LINES,
         },
     );
 
-    module.add_native_effect(
+    module.scoped().add_native_effect(
         "mlbb_heroes:audio_voice_zhask_ult",
         RandomVoiceCue {
             lines: ZHASK_ULT_LINES,
         },
     );
 
-    module.add_native_effect(
+    module.scoped().add_native_effect(
         "mlbb_heroes:audio_voice_balmond_ult",
         RandomVoiceCue {
             lines: BALMOND_ULT_LINES,
         },
     );
 
-    module.add_native_effect(
+    module.scoped().add_native_effect(
         "mlbb_heroes:audio_voice_johnson_ult",
         RandomVoiceCue {
             lines: JOHNSON_ULT_LINES,
@@ -1889,7 +1949,7 @@ pub(crate) fn register_native_cues(module: &mut StableMod) {
     ];
     for (suffix, line, cue_id) in SOUNDS {
         let effect_ref = format!("mlbb_heroes:audio_sfx_{suffix}");
-        module.add_native_effect(
+        module.scoped().add_native_effect(
             &effect_ref,
             SoundCue {
                 line: *line,
@@ -2455,5 +2515,29 @@ mod granger_path_audio_tests {
         assert!(!p.offer(request(2,1,"mlbb_granger_voice_ult01")));assert!(p.finish_frame().is_none());
         p.begin_frame(true,6_000_000);p.observe(scope(),3);
         assert!(p.offer(request(3,2,"mlbb_julian_voice_skill01")));assert!(p.finish_frame().is_some());
+    }
+}
+
+use crate::duel_contacts::Scoped as _;
+
+#[cfg(test)]
+mod clint_audio_tests {
+    use super::*;
+
+    #[test]
+    fn clint_clips_never_request_priority_or_bypass_the_actor_gate() {
+        let rows: Vec<_> = VOICE_CUES.iter().filter(|r| r.1.starts_with("mlbb_clint_voice_")).collect();
+        assert_eq!(rows.len(), 4);
+        for (i, slot) in ["basic", "skill", "skill2", "ult"].iter().enumerate() {
+            let row = rows[i];
+            assert_eq!(row.0, format!("clint_{slot}"));
+            assert_eq!(row.1, format!("mlbb_clint_voice_{slot}"));
+            assert!(!row.2 && !row.3);
+            let ticks = crate::clint::media::LOCK_TICKS[i];
+            assert_eq!(ticks > 0, crate::clint::media::VOICE);
+            if crate::clint::media::VOICE {
+                assert_eq!(voice_lock_ticks(row.1), ticks);
+            }
+        }
     }
 }

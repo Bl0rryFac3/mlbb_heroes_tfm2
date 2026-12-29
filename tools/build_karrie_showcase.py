@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTS = [Path('/home/user/Karrie_Showcase.gif'), ROOT / 'previews/karrie/karrie_showcase.gif']
+OUTS = [(ROOT / 'previews/Karrie_Showcase.gif'), ROOT / 'previews/karrie/karrie_showcase.gif']
 W, H = 640, 360
 BASELINE = 282
 HERO_HOME = 210

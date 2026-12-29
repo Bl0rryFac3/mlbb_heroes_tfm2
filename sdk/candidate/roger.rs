@@ -255,7 +255,7 @@ fn damage(
     } else {
         AttackTypeV1::Skill
     };
-    sim.deal_damage_typed(owner, target, base + added, DamageTypeV1::Ad, attack);
+    sim.checked_deal_damage_typed(owner, target, base + added, DamageTypeV1::Ad, attack);
     trace(sim, owner, format_args!("damage form={form:?} target={target} basic={is_basic} base={base} curse={added} hp_before={before}"));
 }
 
@@ -1098,9 +1098,13 @@ pub(crate) fn register(module: &mut StableMod) {
         ("net_impact", Cast::NetImpact),
         ("bullet_impact", Cast::BulletImpact),
     ] {
-        module.add_native_effect(format!("mlbb_heroes:{ID}_{name}"), cast);
+        module.scoped().add_native_effect(format!("mlbb_heroes:{ID}_{name}"), cast);
     }
 }
 
 #[cfg(test)]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

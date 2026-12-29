@@ -58,7 +58,7 @@ pub(super) fn spell(s: &mut Sim, o: usize, v: usize, n: usize, phase: Packet) {
         };
         queue().entry(k).or_default().push(r)
     }
-    s.deal_damage(o, v, 0, n, AttackTypeV1::Skill);
+    s.checked_deal_damage(o, v, 0, n, AttackTypeV1::Skill);
 }
 fn paid(net: Option<usize>, before: usize, after: usize) -> bool {
     net.is_some_and(|n| n > 0) && before > after
@@ -103,7 +103,7 @@ pub(super) fn settle(s: &mut Sim, o: usize, a: &mut State) {
                 let scorch = phase == Packet::Scorch;
                 let amount = power(s, o).recovery(champ, if scorch { 3 } else { 1 });
                 let hp = s.get_entity(o).unwrap().hp().0;
-                s.heal(o, o, amount);
+                s.checked_heal(o, o, amount);
                 if scorch {
                     fx(s, o, "scorch", here(s, o));
                     sfx(s, o, 5)
@@ -141,3 +141,5 @@ mod tests {
         assert!(paid(Some(1), 1, 0));
     }
 }
+
+use crate::domain::DomainOps as _;

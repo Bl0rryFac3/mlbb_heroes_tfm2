@@ -1,0 +1,30 @@
+{
+  "basic": {
+    "filename": "vo_1721_026.wav",
+    "mp3_path": "mp3/voice/thamuz/vo_1721_026.mp3",
+    "skin_name": "Default",
+    "duration_ms": 907,
+    "transcription": "RAH!"
+  },
+  "skill": {
+    "filename": "vo_1721_002.wav",
+    "mp3_path": "mp3/voice/thamuz/vo_1721_002.mp3",
+    "skin_name": "Default",
+    "duration_ms": 2387,
+    "transcription": "SEE THE FLAME"
+  },
+  "skill2": {
+    "filename": "vo_1721_030.wav",
+    "mp3_path": "mp3/voice/thamuz/vo_1721_030.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1530,
+    "transcription": "CRUSH THEM!"
+  },
+  "ult": {
+    "filename": "vo_1721_032.wav",
+    "mp3_path": "mp3/voice/thamuz/vo_1721_032.mp3",
+    "skin_name": "Default",
+    "duration_ms": 1954,
+    "transcription": "Vulcan Fury!"
+  }
+}

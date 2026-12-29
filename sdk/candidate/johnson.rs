@@ -8,7 +8,7 @@
 //! expression for `+110% defence`. Every damaging node in
 //! `mlbb_johnson.data_champion` is therefore a `Native` that computes
 //! `base + percent(defence)` and pays it out through
-//! `sim.deal_damage_typed(..., DamageTypeV1::Ap, ...)` — Ap because his damage
+//! `sim.checked_deal_damage_typed(..., DamageTypeV1::Ap, ...)` — Ap because his damage
 //! is magic.
 //!
 //! `defence` is real and readable: `entity.stat().defence` (`StatV1.defence`),
@@ -371,7 +371,7 @@ fn drop_passenger(sim: &mut StableSim<'_>, driver: usize, passenger: usize) {
     // `HOPIN_REFRESH_TICKS` ticks — already at the crash site, because every
     // refresh tick also pinned them to the car.
     if !moved {
-        let _ = sim.entity_grab(driver, passenger, DROP_GRAB_SPEED, 0);
+        let _ = sim.checked_entity_grab(driver, passenger, DROP_GRAB_SPEED, 0);
     }
     let _ = sim.entity_set_pos(passenger, x, y);
 }
@@ -487,7 +487,7 @@ impl StableEffectType for JohnsonBasicAttack {
         let Some(attack) = sim.get_entity(caster).map(|e| e.stat().attack) else {
             return;
         };
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             attack,
@@ -515,7 +515,7 @@ impl StableEffectType for JohnsonS1Hit {
             return;
         }
         let amount = johnson_damage(sim, caster, S1_BASE, S1_DEF_PCT);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -545,7 +545,7 @@ impl StableEffectType for JohnsonS2Tick {
             return;
         }
         let amount = johnson_damage(sim, caster, S2_BASE, S2_DEF_PCT);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -640,11 +640,11 @@ impl StableEffectType for JohnsonFullThrottle {
 
         // Banish passenger first (Hop In art plays while Johnson is still visible).
         if let Some(p) = passenger {
-            let _ = sim.entity_banish(caster, p, HOPIN_REFRESH_TICKS, "johnson_hopin", "johnson_hopin");
+            let _ = sim.checked_entity_banish(caster, p, HOPIN_REFRESH_TICKS, "johnson_hopin", "johnson_hopin");
         }
 
         // Banish Johnson (self-banish, Zhask-style). Hides from ALL views.
-        let _ = sim.entity_banish(caster, caster, HOPIN_REFRESH_TICKS, "", "");
+        let _ = sim.checked_entity_banish(caster, caster, HOPIN_REFRESH_TICKS, "", "");
 
         drives().insert(
             drive_key(sim, caster),
@@ -842,7 +842,7 @@ fn step_drive(sim: &mut StableSim<'_>, id: usize) -> bool {
 
     // Refresh Johnson's self-banish (Zhask-style). Stopping this refresh
     // releases him when the drive ends.
-    let _ = sim.entity_banish(id, id, HOPIN_REFRESH_TICKS, "", "");
+    let _ = sim.checked_entity_banish(id, id, HOPIN_REFRESH_TICKS, "", "");
 
     // entity_set_pos and entity_grab are BOTH ignored for banished units
     // (champion-data.md:4081: "A banished unit no longer moves or acts and
@@ -862,7 +862,7 @@ fn step_drive(sim: &mut StableSim<'_>, id: usize) -> bool {
         let _ = sim.entity_set_pos(p, nx as u64, ny as u64);
         // Refresh the banish window. EMPTY effect names, so the hop-in art
         // plays once at pickup instead of on every tick of the ride.
-        let _ = sim.entity_banish(car_id, p, HOPIN_REFRESH_TICKS, "", "");
+        let _ = sim.checked_entity_banish(car_id, p, HOPIN_REFRESH_TICKS, "", "");
     }
 
     // Nitrous art past the acceleration threshold.
@@ -948,10 +948,10 @@ fn crash(sim: &mut StableSim<'_>, id: usize, victim: usize, driven: usize, car_i
     let _ = sim.play_view_effect("johnson_crash", id, &input, 0, 0, 60);
     let pct = ULT_DEF_PCT_MIN + ((ULT_DEF_PCT_MAX - ULT_DEF_PCT_MIN) as f64 * ramp) as usize;
     let amount = johnson_damage(sim, id, ULT_BASE, pct);
-    let _ = sim.deal_damage_typed(id, victim, amount, DamageTypeV1::Ap, AttackTypeV1::Skill);
+    let _ = sim.checked_deal_damage_typed(id, victim, amount, DamageTypeV1::Ap, AttackTypeV1::Skill);
 
     let stun_ticks = ULT_STUN_MIN + ((ULT_STUN_MAX - ULT_STUN_MIN) as f64 * ramp) as usize;
-    sim.apply_cc(victim, &CcV1::stun(stun_ticks as u64));
+    sim.checked_apply_cc(id, victim, &CcV1::stun(stun_ticks as u64));
 
     // The electrified ground: everyone caught in the blast takes the zone
     // damage and is stunned, scaling the same way the primary target did.
@@ -981,8 +981,8 @@ fn crash(sim: &mut StableSim<'_>, id: usize, victim: usize, driven: usize, car_i
         }
     }
     for v in victims {
-        let _ = sim.deal_damage_typed(id, v, zone, DamageTypeV1::Ap, AttackTypeV1::Skill);
-        sim.apply_cc(v, &CcV1::stun(stun_ticks as u64));
+        let _ = sim.checked_deal_damage_typed(id, v, zone, DamageTypeV1::Ap, AttackTypeV1::Skill);
+        sim.checked_apply_cc(id, v, &CcV1::stun(stun_ticks as u64));
     }
 
     end_drive(sim, id);
@@ -1134,11 +1134,11 @@ pub fn register(module: &mut StableMod) {
     // Spelled literally, not through constants: verify_effects.py greps the
     // source for `add_native_effect("mlbb_heroes:...")` and a constant would
     // make that gate blind to it (same rule as gord.rs / cecilion.rs).
-    module.add_native_effect("mlbb_heroes:johnson_basic_attack", JohnsonBasicAttack);
-    module.add_native_effect("mlbb_heroes:johnson_s1_hit", JohnsonS1Hit);
-    module.add_native_effect("mlbb_heroes:johnson_s2_tick", JohnsonS2Tick);
-    module.add_native_effect("mlbb_heroes:johnson_full_throttle", JohnsonFullThrottle);
-    module.add_native_effect("mlbb_heroes:johnson_electro_airbag", JohnsonElectroAirbag);
+    module.scoped().add_native_effect("mlbb_heroes:johnson_basic_attack", JohnsonBasicAttack);
+    module.scoped().add_native_effect("mlbb_heroes:johnson_s1_hit", JohnsonS1Hit);
+    module.scoped().add_native_effect("mlbb_heroes:johnson_s2_tick", JohnsonS2Tick);
+    module.scoped().add_native_effect("mlbb_heroes:johnson_full_throttle", JohnsonFullThrottle);
+    module.scoped().add_native_effect("mlbb_heroes:johnson_electro_airbag", JohnsonElectroAirbag);
     module.add_native_passive("mlbb_heroes:johnson_drive", JohnsonDrive::default());
     module.add_player_input_ai(JohnsonDriveAi);
 }
@@ -1440,7 +1440,7 @@ mod tests {
             "end_drive must drop the rider at the crash site, not release them in place"
         );
         assert!(
-            !code.contains("sim.entity_banish(id, p, 1"),
+            !code.contains("sim.checked_entity_banish(id, p, 1"),
             "end_drive must not release the rider directly"
         );
         // All three mechanisms, so that whichever one the host honours lands.
@@ -1785,3 +1785,7 @@ mod tests {
         );
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

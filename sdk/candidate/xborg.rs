@@ -623,11 +623,13 @@ impl StableChampion for Xborg {
 pub(crate) fn register(module: &mut StableMod) {
     module.add_champion(Xborg);
     for cast in [Cast::Basic, Cast::Fire, Cast::Stakes, Cast::Spin] {
-        module.add_native_effect(&format!("mlbb_heroes:xborg_{}", cast.slot()), cast);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:xborg_{}", cast.slot()), cast);
     }
-    module.add_native_effect("mlbb_heroes:xborg_basic_hit", Cast::BasicHit);
+    module.scoped().add_native_effect("mlbb_heroes:xborg_basic_hit", Cast::BasicHit);
     module.add_native_passive("mlbb_heroes:xborg_passive", Passive::default());
 }
 
 #[cfg(test)]
 mod tests;
+
+use crate::duel_contacts::Scoped as _;

@@ -422,7 +422,7 @@ impl StableAction for Cast {
 pub(crate) fn register(m: &mut StableMod) {
     m.add_champion(Alice);
     for cast in [Cast::Basic, Cast::Gleam, Cast::Waltz, Cast::Throne] {
-        m.add_native_effect(&format!("mlbb_heroes:alice_{}", cast.name()), cast);
+        m.scoped().add_native_effect(&format!("mlbb_heroes:alice_{}", cast.name()), cast);
     }
     m.add_native_passive("mlbb_heroes:alice_passive", Passive::default());
     m.add_player_input_ai(Ai);
@@ -705,7 +705,7 @@ impl State {
             count += 1;
             if land {
                 if !immune(s, v) && !matches!(k, Some(Kind::Epic | Kind::Serpen)) {
-                    s.apply_cc(v, &CcV1::of_kind(CcKindV1::Bind, 60));
+                    s.checked_apply_cc(o, v, &CcV1::of_kind(CcKindV1::Bind, 60));
                     if rooted(s, v) {
                         self.binds.insert(v, t + 60);
                         trace!(s, o, "bind victim={v}");
@@ -893,7 +893,7 @@ impl StableEffectType for Cast {
                         let ad = me.stat().attack;
                         let id = v.id();
                         a.body.pose("strike", d, t + 12);
-                        s.deal_damage(o, id, ad, 0, AttackTypeV1::BaseAttack);
+                        s.checked_deal_damage(o, id, ad, 0, AttackTypeV1::BaseAttack);
                         fx(s, o, "contact", q);
                         line(s, o, 0);
                         sfx(s, o, 0);
@@ -939,3 +939,7 @@ impl StableEffectType for Cast {
         commit(s, k, a);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

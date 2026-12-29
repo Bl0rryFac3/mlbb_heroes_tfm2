@@ -2018,3 +2018,21 @@ fn polish156_base_attack_buff_does_not_count_as_bonus_attack() {
     h.units.get_mut(&1).unwrap().base.attack = 150;
     assert_eq!(h.sim(|sim| bonus(sim, 1)), 26);
 }
+
+ // Dedicated additive layer mock. Preserve the original Host for every other test.
+ unsafe extern "C" fn realm_grant(s:*mut c_void,e:EntityHandleV1,n:usize,t:usize)->bool {
+ if t==0{return false} h(s).units.get_mut(&id(e)).unwrap().shield+=n;true
+ }
+ impl Host {
+    pub(crate) fn realm_sim<T>(&mut self, f: impl FnOnce(&mut StableSim<'_>) -> T) -> T {
+        let mut t = Self::table();t.entity_add_shield=Some(realm_grant);
+        let mut c = SimCtxV1 {
+            size: size_of::<SimCtxV1>(),
+            state: self as *mut _ as *mut c_void,
+            sim: &t,
+            frame: std::ptr::null(),
+        };
+        let mut s = unsafe { StableSim::from_raw(&mut c) }.unwrap();
+        f(&mut s)
+    }
+}

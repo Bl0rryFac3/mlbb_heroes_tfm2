@@ -274,7 +274,7 @@ impl StableEffectType for ArlottS1Stun {
             return;
         };
         let ticks = ArlottS1Stun::ticks_for(distance(cpos, tpos));
-        sim.apply_cc(target, &CcV1::stun(ticks));
+        sim.checked_apply_cc(caster, target, &CcV1::stun(ticks));
         speak(sim, caster, VOICE_SKILL1);
         // Control landed -> the eye opens. Same tick, so the mark can never be
         // applied to a target that resisted the stun.
@@ -333,7 +333,7 @@ impl StableEffectType for ArlottS2Vengeance {
         //    supplied about once per 7 s, so this hit carries most of Arlott's
         //    damage and it was the cheapest place to add some.
         let amount = percent(attack, 35).saturating_add(70);
-        let _ = sim.deal_damage_typed(
+        let _ = sim.checked_deal_damage_typed(
             caster,
             target,
             amount,
@@ -350,7 +350,7 @@ impl StableEffectType for ArlottS2Vengeance {
             heal = percent(heal, VENGEANCE_MINION_HEAL_PCT);
         }
         if heal > 0 {
-            sim.heal(caster, caster, heal);
+            sim.checked_heal(caster, caster, heal);
         }
         // The mark has done its job; clear it so the next S2 needs fresh setup.
         let _ = sim.entity_remove_buff(target, MARK_BUFF);
@@ -430,7 +430,7 @@ impl StableEffectType for ArlottUltPush {
             return;
         };
         let (nx, ny) = ult_landing(cpos, tpos, ult_aim(input, cpos, tpos));
-        let _ = sim.entity_set_pos(target, nx, ny);
+        let _ = crate::yin::move_victim(sim, target, (nx, ny));
         // The ult's sweep is control in canon's own words ("displacing"), so it
         // marks too — that is what makes ult -> S2 a legal, rewarding line.
         apply_mark(sim, target);
@@ -463,10 +463,10 @@ impl StableEffectType for ArlottS2CcImmune {
 
 pub fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:arlott_demon_gaze", ArlottDemonGaze::default());
-    module.add_native_effect("mlbb_heroes:arlott_s1_stun", ArlottS1Stun);
-    module.add_native_effect("mlbb_heroes:arlott_s2_cc_immune", ArlottS2CcImmune);
-    module.add_native_effect("mlbb_heroes:arlott_s2_vengeance", ArlottS2Vengeance);
-    module.add_native_effect("mlbb_heroes:arlott_ult_push", ArlottUltPush);
+    module.scoped().add_native_effect("mlbb_heroes:arlott_s1_stun", ArlottS1Stun);
+    module.scoped().add_native_effect("mlbb_heroes:arlott_s2_cc_immune", ArlottS2CcImmune);
+    module.scoped().add_native_effect("mlbb_heroes:arlott_s2_vengeance", ArlottS2Vengeance);
+    module.scoped().add_native_effect("mlbb_heroes:arlott_ult_push", ArlottUltPush);
 }
 
 #[cfg(test)]
@@ -1165,3 +1165,7 @@ mod tests {
         assert_eq!(s1 + s2 + ult, 741);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

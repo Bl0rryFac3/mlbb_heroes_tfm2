@@ -186,7 +186,7 @@ impl StableEffectType for SpearHit {
             AttackTypeV1::Skill
         };
         let before = cooperation::health(sim, input.target_id);
-        sim.deal_damage_typed(
+        sim.checked_deal_damage_typed(
             owner,
             input.target_id,
             flight.amount,
@@ -218,7 +218,7 @@ impl StableEffectType for SpearHit {
 }
 pub(super) fn register(module: &mut StableMod) {
     for slot in 0..SHOT_SLOTS {
-        module.add_native_effect(&effect(slot), SpearHit(slot));
+        module.scoped().add_native_effect(&effect(slot), SpearHit(slot));
     }
 }
 
@@ -238,12 +238,12 @@ pub(super) fn alpha_bite(
     let mut damaged = Vec::new();
     for &target in &victims {
         let before = cooperation::health(sim, target);
-        sim.deal_damage_typed(owner, target, amount, DamageTypeV1::Ad, AttackTypeV1::Skill);
+        sim.checked_deal_damage_typed(owner, target, amount, DamageTypeV1::Ad, AttackTypeV1::Skill);
         if cooperation::health(sim, target) < before {
             damaged.push(target);
         }
         if sim.get_entity(target).is_some_and(|e| e.is_alive()) {
-            sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, 36));
+            sim.checked_apply_cc(owner, target, &CcV1::of_kind(CcKindV1::Airborne, 36));
         }
     }
     if viewer_trace(sim) {
@@ -261,3 +261,7 @@ pub(super) fn impact(sim: &mut StableSim<'_>, effect_name: &str, owner: usize, t
         .unwrap();
     SpearHit(slot).apply(sim, 0, owner, InputTargetV1::target(target));
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

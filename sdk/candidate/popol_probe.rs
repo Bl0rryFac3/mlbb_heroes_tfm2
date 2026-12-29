@@ -102,6 +102,7 @@ fn alive(sim: &StableSim<'_>, key: EntityKey) -> bool {
     owned(sim, key) && sim.get_entity(key.entity_id).is_some_and(|e| e.is_alive())
 }
 fn foe(sim: &StableSim<'_>, owner: usize, target: usize, structures: bool) -> bool {
+    if !crate::domain::allow(sim,owner,target,"kupa_target"){return false;}
     let (Some(a), Some(b)) = (sim.get_entity(owner), sim.get_entity(target)) else {
         return false;
     };
@@ -266,6 +267,7 @@ fn move_toward(
     moved
 }
 fn spawn(sim: &mut StableSim<'_>, owner: usize, state: &mut State) {
+    if !crate::domain::can_summon(sim,owner){return;}
     if let Some((id, requested)) = state.pending_spawn {
         if sim.get_entity(id).is_some_and(|e| e.is_alive()) {
             state.kupa = Some(crate::entity_key(sim, id));
@@ -296,8 +298,8 @@ fn spawn(sim: &mut StableSim<'_>, owner: usize, state: &mut State) {
         attack: 0,
         range: 0,
         cooltime: 360_000,
-        duration: 0,
-        start_timing: 0,
+        duration: 360_000,
+        start_timing: 359_999,
         ..Default::default()
     };
     if let Some(id) = sim.spawn_unit(UNIT, owner, team, p.0, p.1, 180_000, &stat, &attack) {
@@ -444,6 +446,13 @@ fn update(sim: &mut StableSim<'_>, key: EntityKey, mut state: State) {
         put(key, state);
         return;
     };
+    if !crate::domain::allow(sim,owner,k.entity_id,"kupa_owner") {
+        state.bite_at=None;
+        state.target=None;
+        state.observed_kupa=None;
+        put(key,state);
+        return;
+    }
     let kupa_pos_now = pos(sim, k.entity_id).unwrap();
     if let Some((previous, tick)) = state.observed_kupa {
         if now == tick + 1 && dist(previous, kupa_pos_now) > 12_000. && state.jump_logs < 8 {
@@ -495,7 +504,7 @@ fn update(sim: &mut StableSim<'_>, key: EntityKey, mut state: State) {
                 sim.entity_set_pos(k.entity_id, p.0, p.1);
             }
             if now % 6 == 0 && state.alpha_until <= now {
-                sim.heal(
+                sim.checked_heal(
                     owner,
                     k.entity_id,
                     (sim.get_entity(k.entity_id).unwrap().hp().1 / 60).max(1),
@@ -526,7 +535,7 @@ fn update(sim: &mut StableSim<'_>, key: EntityKey, mut state: State) {
             state.bite_at = None;
             if state.alpha_until > now {
                 let max = sim.get_entity(k.entity_id).unwrap().hp().1;
-                sim.heal(owner, k.entity_id, max);
+                sim.checked_heal(owner, k.entity_id, max);
             }
             sim.add_buff(
                 owner,
@@ -591,7 +600,7 @@ fn update(sim: &mut StableSim<'_>, key: EntityKey, mut state: State) {
                     }
                 } else {
                     let before = cooperation::health(sim, target.entity_id);
-                    sim.deal_damage_typed(
+                    sim.checked_deal_damage_typed(
                         owner,
                         target.entity_id,
                         amount,
@@ -833,7 +842,7 @@ impl StableEffectType for Op {
                             },
                         );
                         let max = sim.get_entity(k.entity_id).unwrap().hp().1;
-                        sim.heal(owner, k.entity_id, max);
+                        sim.checked_heal(owner, k.entity_id, max);
                         show_bodies(sim, owner, &mut state);
                         crate::wlog(format!("[POPOL probe] alpha owner={owner} companion={} tick={now}; same entity preserved",k.entity_id));
                     }
@@ -1097,7 +1106,7 @@ pub fn register(module: &mut StableMod) {
         ("ride", Op::Ride),
         ("alpha", Op::Alpha),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:popol_probe_{name}"), op);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:popol_probe_{name}"), op);
     }
     module.add_native_passive("mlbb_heroes:popol_probe", Passive::default());
     module.add_player_input_ai(ProbeAi);
@@ -1106,3 +1115,7 @@ pub fn register(module: &mut StableMod) {
 #[cfg(test)]
 #[path = "popol_probe_tests.rs"]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

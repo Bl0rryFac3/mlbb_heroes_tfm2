@@ -824,10 +824,10 @@ impl StableEffectType for Hit {
                 let mut b = BuffV1::named(CRIT_BUFF);
                 b.crit_chance = 100usize.saturating_sub(chance) as i32;
                 sim.add_buff(owner, &b);
-                sim.deal_damage(owner, target, shot.damage, 0, AttackTypeV1::Skill);
+                sim.checked_deal_damage(owner, target, shot.damage, 0, AttackTypeV1::Skill);
                 sim.entity_remove_buff(owner, CRIT_BUFF);
             } else {
-                sim.deal_damage(
+                sim.checked_deal_damage(
                     owner,
                     target,
                     shot.damage,
@@ -1227,10 +1227,10 @@ pub fn register(module: &mut StableMod) {
         ("rondo", Op::Rondo),
         ("cannon", Op::Cannon),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:granger_{name}"), op);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:granger_{name}"), op);
     }
     for i in 0..SLOTS {
-        module.add_native_effect(&effect(i), Hit(i));
+        module.scoped().add_native_effect(&effect(i), Hit(i));
     }
     module.add_native_passive("mlbb_heroes:granger", Passive::default());
     module.add_player_input_ai(Ai);
@@ -1239,3 +1239,7 @@ pub fn register(module: &mut StableMod) {
 #[cfg(test)]
 #[path = "granger_tests.rs"]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

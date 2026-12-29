@@ -73,7 +73,7 @@ fn apply_mark(sim:&mut StableSim<'_>,k:EntityKey,t:usize) {
         let n=marker(k);sim.entity_remove_buff(t,&n);sim.add_buff(t,&BuffV1::timed(&n,MARK_TICKS));
     }
 }
-fn magic(sim:&mut StableSim<'_>,c:usize,t:usize,n:usize) {sim.deal_damage_typed(c,t,n,DamageTypeV1::Ap,AttackTypeV1::Skill);}
+fn magic(sim:&mut StableSim<'_>,c:usize,t:usize,n:usize) {sim.checked_deal_damage_typed(c,t,n,DamageTypeV1::Ap,AttackTypeV1::Skill);}
 fn offset(from: Pos, to: Pos) -> (f64, f64) {
     (to.0 as f64 - from.0 as f64, to.1 as f64 - from.1 as f64)
 }
@@ -223,7 +223,7 @@ fn ball_hit(sim:&mut StableSim<'_>,c:usize,t:usize) {
     for id in targets {
         let name=format!("{MR}_{c}");sim.entity_remove_buff(id,&name);
         sim.add_buff(id,&BuffV1{magic_resistance:-8,..BuffV1::timed(&name,108)});
-        magic(sim,c,id,spell(BALL_HIT,ap));sim.apply_cc(id,&CcV1::stun(48));apply_mark(sim,k,id);
+        magic(sim,c,id,spell(BALL_HIT,ap));sim.checked_apply_cc(c, id,&CcV1::stun(48));apply_mark(sim,k,id);
     }
     fx(sim,if enhanced{"eudora_ball_burst"}else{"eudora_impact"},c,center,20);
     put(k,s);
@@ -307,7 +307,7 @@ impl StableEffectType for Op {
         match self {
             Self::Basic=>{if i.kind==InputTargetKindV1::Target.code(){projectile(sim,c,i.target_id,true)}},
             Self::BasicHit=>{if i.kind==InputTargetKindV1::Target.code()&&basic_target(sim,c,i.target_id){
-                let a=sim.get_entity(c).map_or(0,|e|e.stat().attack);sim.deal_damage_typed(c,i.target_id,a,DamageTypeV1::Ad,AttackTypeV1::BaseAttack);
+                let a=sim.get_entity(c).map_or(0,|e|e.stat().attack);sim.checked_deal_damage_typed(c,i.target_id,a,DamageTypeV1::Ad,AttackTypeV1::BaseAttack);
             }},
             Self::Fork=>fork(sim,c,i),
             Self::Ball=>{if i.kind==InputTargetKindV1::Target.code(){projectile(sim,c,i.target_id,false)}},
@@ -367,10 +367,14 @@ impl StablePlayerAi for EudoraAi {
     }
 }
 pub fn register(m:&mut StableMod){
-    for (n,op) in [("basic",Op::Basic),("basic_hit",Op::BasicHit),("fork",Op::Fork),("ball",Op::Ball),("ball_hit",Op::BallHit),("ult",Op::Ult)] {m.add_native_effect(&format!("mlbb_heroes:eudora_{n}"),op);}
+    for (n,op) in [("basic",Op::Basic),("basic_hit",Op::BasicHit),("fork",Op::Fork),("ball",Op::Ball),("ball_hit",Op::BallHit),("ult",Op::Ult)] {m.scoped().add_native_effect(&format!("mlbb_heroes:eudora_{n}"),op);}
     m.add_native_passive("mlbb_heroes:eudora_superconductor",Passive::default());m.add_player_input_ai(EudoraAi);
 }
 
 #[cfg(test)]
 #[path="eudora_tests.rs"]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

@@ -162,7 +162,7 @@ fn damage(sim: &mut StableSim<'_>, owner: usize, target: usize, base: usize, sca
         .get_entity(target)
         .is_some_and(|e| e.is_alive() && e.is_targetable())
     {
-        sim.deal_damage_typed(
+        sim.checked_deal_damage_typed(
             owner,
             target,
             base + ap * scale / 100,
@@ -233,7 +233,7 @@ fn frost(sim: &mut StableSim<'_>, owner: EntityKey, state: &mut State, p: Pos, t
         if let Some((pos, cc_immune)) = sim.get_entity(id).map(|e| (e.pos(), immune(&e))) {
             if age >= 120 && now >= record.freeze_at && !cc_immune {
                 record.freeze_at = now + 240;
-                sim.apply_cc(id, &CcV1::stun(30));
+                sim.checked_apply_cc(owner.entity_id, id, &CcV1::stun(30));
                 visual::fx(sim, owner.entity_id, pos, "freeze_impact");
             } else if age >= 36 && now % 24 == 0 {
                 visual::fx(sim, owner.entity_id, pos, "frost_exposure");
@@ -324,7 +324,7 @@ fn rejoin(
                 .get_entity(target)
                 .is_some_and(|e| e.is_alive() && !immune(&e))
             {
-                sim.apply_cc(target, &CcV1::stun(36));
+                sim.checked_apply_cc(owner.entity_id, target, &CcV1::stun(36));
             }
         }
         visual::fx(sim, id, p, "reunion_stun");
@@ -380,7 +380,7 @@ fn ultimate_tick(sim: &mut StableSim<'_>, owner: EntityKey, s: &mut State, p: Po
                 }
                 s.ultimate = Some(Ultimate::Windup { due, links });
             } else {
-                links.retain(|t| sim.entity_pull(id, t.entity_id, 3_000, PULL_TICKS));
+                links.retain(|t| sim.checked_entity_pull(id, t.entity_id, 3_000, PULL_TICKS));
                 if !links.is_empty() {
                     s.ultimate = Some(Ultimate::Pulling {
                         due: now + PULL_TICKS,
@@ -406,7 +406,7 @@ fn ultimate_tick(sim: &mut StableSim<'_>, owner: EntityKey, s: &mut State, p: Po
                 if sim.get_entity(t.entity_id).is_some_and(|e| !immune(&e)) {
                     damage(sim, id, t.entity_id, 105, 25);
                     if sim.get_entity(t.entity_id).is_some_and(|e| e.is_alive()) {
-                        sim.apply_cc(t.entity_id, &CcV1::of_kind(CcKindV1::Airborne, 21));
+                        sim.checked_apply_cc(owner.entity_id, t.entity_id, &CcV1::of_kind(CcKindV1::Airborne, 21));
                     }
                 }
             }
@@ -742,10 +742,10 @@ impl StablePlayerAi for Ai {
 }
 
 pub(crate) fn register(module: &mut StableMod) {
-    module.add_native_effect("mlbb_heroes:atlas_basic", Cast::Basic);
-    module.add_native_effect("mlbb_heroes:atlas_annihilate", Cast::Annihilate);
-    module.add_native_effect("mlbb_heroes:atlas_perfect_match", Cast::PerfectMatch);
-    module.add_native_effect("mlbb_heroes:atlas_fatal_links", Cast::FatalLinks);
+    module.scoped().add_native_effect("mlbb_heroes:atlas_basic", Cast::Basic);
+    module.scoped().add_native_effect("mlbb_heroes:atlas_annihilate", Cast::Annihilate);
+    module.scoped().add_native_effect("mlbb_heroes:atlas_perfect_match", Cast::PerfectMatch);
+    module.scoped().add_native_effect("mlbb_heroes:atlas_fatal_links", Cast::FatalLinks);
     module.add_native_passive("mlbb_heroes:atlas", Passive::default());
     module.add_player_input_ai(Ai);
 }
@@ -851,3 +851,7 @@ mod tests {
         assert_eq!(host.cc.iter().filter(|(_, cc)| cc.tick == 30).count(), 2);
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

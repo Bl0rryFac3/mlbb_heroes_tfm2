@@ -4,11 +4,19 @@ version = 4
 
 [[package]]
 name = "mlbb_heroes"
-version = "1.1.255"
+version = "1.1.282"
 dependencies = [
  "mod-api-stable",
+ "yin-group",
 ]
 
 [[package]]
 name = "mod-api-stable"
 version = "0.1.0"
+
+[[package]]
+name = "yin-group"
+version = "0.1.0"
+dependencies = [
+ "mod-api-stable",
+]

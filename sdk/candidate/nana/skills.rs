@@ -151,7 +151,7 @@ fn enemies(sim: &StableSim<'_>, team: usize) -> Vec<Enemy> {
 }
 
 fn magic(sim: &mut StableSim<'_>, owner: usize, target: usize, raw: usize) {
-    sim.deal_damage_typed(owner, target, raw, DamageTypeV1::Ap, AttackTypeV1::Skill);
+    sim.checked_deal_damage_typed(owner, target, raw, DamageTypeV1::Ap, AttackTypeV1::Skill);
 }
 
 fn spell(base: usize, ratio: usize, ap: usize) -> usize {
@@ -266,7 +266,7 @@ fn morph(
         return;
     }
     for kind in [CcKindV1::BlockAttack, CcKindV1::BlockSkill] {
-        sim.apply_cc(target.id, &CcV1::of_kind(kind, MORPH_TICKS as u64));
+        sim.checked_apply_cc(owner, target.id, &CcV1::of_kind(kind, MORPH_TICKS as u64));
     }
     sim.entity_remove_buff(target.id, MORPH);
     sim.add_buff(
@@ -427,7 +427,7 @@ impl Blitz {
                 },
             );
             if self.stun_after_hit(target.id) {
-                sim.apply_cc(target.id, &CcV1::stun(42));
+                sim.checked_apply_cc(owner, target.id, &CcV1::stun(42));
                 trace(
                     sim,
                     format_args!("blitz stun owner={owner} target={}", target.id),
@@ -559,7 +559,7 @@ impl StableEffectType for Action {
                 .filter(|e| e.team() != team && e.is_alive() && e.is_targetable())
             {
                 let pos = victim.pos();
-                sim.deal_damage_typed(
+                sim.checked_deal_damage_typed(
                     owner,
                     target,
                     attack,
@@ -743,7 +743,7 @@ pub(super) fn register(module: &mut StableMod) {
         ("skill2", Action::Smooch),
         ("ult", Action::Blitz),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:mlbb_nana_{slot}"), action);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:mlbb_nana_{slot}"), action);
     }
     module.add_player_input_ai(NanaAi);
 }
@@ -782,3 +782,7 @@ mod tests {
         );
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

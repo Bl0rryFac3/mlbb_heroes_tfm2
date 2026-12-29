@@ -156,7 +156,11 @@ impl State {
     fn disarm(&mut self, s: &mut Sim, o: usize) {
         self.arm = 0;
         s.entity_remove_buff(o, READY);
-        s.entity_remove_buff(o, SPRINT);
+        // Removing a speed modifier alone leaves the engine's derived stat cached.
+        if s.entity_remove_buff(o, SPRINT) != 0 && s.sim_origin().is_some_and(|origin|
+            matches!(SimOriginKindV1::from_code(origin.kind), Some(SimOriginKindV1::ServerPresim | SimOriginKindV1::ClientMatchView))) {
+            s.add_buff(o, &BuffV1::timed("mlbb_hylos_sprint_refresh", 1));
+        }
     }
     fn arm(&mut self, s: &mut Sim, o: usize) {
         self.arm = s.tick() + 180;
@@ -182,18 +186,18 @@ impl State {
         if self.arm > s.tick() && eligible(kind) && has(s, o, READY) {
             self.disarm(s, o);
             let raw = staff(l, ap);
-            s.deal_damage(o, v, 0, raw, AttackTypeV1::BaseAttack);
+            s.checked_deal_damage(o, v, 0, raw, AttackTypeV1::BaseAttack);
             fx(s, o, "impact", q);
             sfx(s, o, 1);
             let cc = mobile(kind) && !immune(s, v);
             if cc {
-                s.entity_knockback(o, v, 1200, 5);
-                s.apply_cc(v, &CcV1::stun(48));
+                s.checked_entity_knockback(o, v, 1200, 5);
+                s.checked_apply_cc(o, v, &CcV1::stun(48));
                 fx(s, o, "stun", q);
             }
             trace!(s, o, "empowered target={v} raw={raw} cc={cc}");
         } else {
-            s.deal_damage(o, v, ad, 0, AttackTypeV1::BaseAttack);
+            s.checked_deal_damage(o, v, ad, 0, AttackTypeV1::BaseAttack);
             line(s, o, 0);
             fx(s, o, "contact", q);
             sfx(s, o, 0);
@@ -274,7 +278,7 @@ impl State {
                 trace!(s, o, "pulse v={i} stacks={n} raw={raw}");
                 raw
             };
-            s.deal_damage(o, i, 0, raw, AttackTypeV1::Skill);
+            s.checked_deal_damage(o, i, 0, raw, AttackTypeV1::Skill);
         }
     }
     fn toggle(&mut self, s: &mut Sim, o: usize) {
@@ -376,7 +380,7 @@ impl State {
         if f.heal(t) && f.contains(loc) {
             let (hp, m) = me.hp();
             let n = m * 3 / 100;
-            s.heal(o, o, n);
+            s.checked_heal(o, o, n);
             fx(s, o, "heal", loc);
             trace!(
                 s,
@@ -774,7 +778,7 @@ impl StablePlayerAi for Ai {
 pub(crate) fn register(m: &mut StableMod) {
     m.add_champion(Hylos);
     for cast in [Cast::Basic, Cast::Order, Cast::Ring, Cast::Path] {
-        m.add_native_effect(&format!("mlbb_heroes:hylos_{}", cast.name()), cast);
+        m.scoped().add_native_effect(&format!("mlbb_heroes:hylos_{}", cast.name()), cast);
     }
     m.add_native_passive("mlbb_heroes:hylos_passive", Passive::default());
     m.add_player_input_ai(Ai);
@@ -959,3 +963,7 @@ mod integration {
         assert!(state.clock.begin(640));
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

@@ -1,0 +1,19 @@
+{
+  "anchor_x": 0.5,
+  "anchor_y": 0.5,
+  "anims": {
+    "stock_0": {
+      "frames": [
+        {
+          "duration": 1.0,
+          "data": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 96
+          }
+        }
+      ]
+    }
+  }
+}

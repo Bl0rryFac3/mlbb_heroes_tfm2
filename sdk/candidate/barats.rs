@@ -160,7 +160,7 @@ fn hit(s: &mut Sim, o: usize, i: usize, n: usize, basic: bool) -> bool {
     if before == 0 {
         return false;
     }
-    s.deal_damage(
+    s.checked_deal_damage(
         o,
         i,
         n,
@@ -187,9 +187,9 @@ fn shelter(s: &mut Sim, v: usize, t: usize) {
     s.entity_remove_buff(v, b.name());
     s.add_buff(v, &b)
 }
-fn lock(s: &mut Sim, i: usize, t: u64) {
+fn lock(s: &mut Sim, o:usize,i: usize, t: u64) {
     for k in [CcKindV1::BlockAttack, CcKindV1::BlockSkill, CcKindV1::Bind] {
-        s.apply_cc(i, &CcV1::of_kind(k, t))
+        s.checked_apply_cc(o, i, &CcV1::of_kind(k, t))
     }
 }
 fn refund_ticks(cycle: usize, remaining: usize) -> usize {
@@ -312,7 +312,7 @@ fn welcome(s: &mut Sim, o: usize, u: Ult, state: &mut State) -> Option<Ult> {
                 }
                 let at = s.get_entity(v)?.pos();
                 state.anchor = q;
-                if !s.entity_banish(o, v, 2, "", "") {
+                if !s.checked_entity_banish(o, v, 2, "", "") {
                     log(s, o, "banish rejected");
                     s.entity_remove_buff(o, GUARD);
                     return None;
@@ -361,7 +361,7 @@ fn welcome(s: &mut Sim, o: usize, u: Ult, state: &mut State) -> Option<Ult> {
             }
             if n < HOLD {
                 shelter(s, v, 2.min(HOLD - n));
-                if !s.entity_banish(o, v, 2.min(HOLD - n), "", "") {
+                if !s.checked_entity_banish(o, v, 2.min(HOLD - n), "", "") {
                     log(s, o, "renewal rejected");
                     s.entity_remove_buff(o, GUARD);
                     return None;
@@ -398,7 +398,7 @@ fn welcome(s: &mut Sim, o: usize, u: Ult, state: &mut State) -> Option<Ult> {
             }
             fx(s, o, 18, at, d);
             sound(s, o, 10);
-            lock(s, o, 8);
+            lock(s,o, o, 8);
             Some(Ult::Spit { t: now, v, d })
         }
         Ult::Spit { t, v, d } => {
@@ -417,7 +417,7 @@ fn welcome(s: &mut Sim, o: usize, u: Ult, state: &mut State) -> Option<Ult> {
             let fs = foes(s, team);
             let (q, stop) = sweep(&g, from, d, 6000., &fs, Some(v));
             if q != from {
-                s.entity_set_pos(v, q.0, q.1);
+                if !crate::yin::move_victim(s, v, q) { return None; }
             }
             if matches!(stop, Stop::Wall | Stop::Body(_)) {
                 fx(s, o, 19, q, d);
@@ -438,7 +438,7 @@ fn welcome(s: &mut Sim, o: usize, u: Ult, state: &mut State) -> Option<Ult> {
                     if !immune(s, f.id)
                         && matches!(f.kind, Kind::Champion | Kind::Minion | Kind::Summon)
                     {
-                        s.apply_cc(f.id, &CcV1::of_kind(CcKindV1::Stun, 60));
+                        s.checked_apply_cc(o, f.id, &CcV1::of_kind(CcKindV1::Stun, 60));
                         fx(s, f.id, 20, f.p, d)
                     }
                 }
@@ -448,7 +448,7 @@ fn welcome(s: &mut Sim, o: usize, u: Ult, state: &mut State) -> Option<Ult> {
                 log(s, o, format_args!("open v={v} at={q:?}"));
                 return None;
             }
-            lock(s, v, 1);
+            lock(s,o, v, 1);
             Some(u)
         }
     }
@@ -1211,7 +1211,7 @@ pub(crate) fn register(m: &mut StableMod) {
     m.add_player_input_ai(HoldAi);
     m.add_native_passive("mlbb_heroes:barats_stance", Passive::default());
     for (i, name) in ["basic", "skill", "skill2", "ult"].iter().enumerate() {
-        m.add_native_effect(&format!("mlbb_heroes:barats_{name}"), Cast(i as u8));
+        m.scoped().add_native_effect(&format!("mlbb_heroes:barats_{name}"), Cast(i as u8));
     }
 }
 #[cfg(test)]
@@ -1389,7 +1389,7 @@ impl State {
                 cc.dx = (d.0 * 1000000.) as i64;
                 cc.dy = (d.1 * 1000000.) as i64;
                 cc.speed = speed;
-                s.apply_cc(f.id, &cc);
+                s.checked_apply_cc(o, f.id, &cc);
             }
         }
         log(s, o, format_args!("missiles stage={t}"))
@@ -1672,3 +1672,7 @@ fn guard_order(s: &Sim, o: usize, order: InputV1, stacks: u8) -> Option<InputV1>
     }
     None
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

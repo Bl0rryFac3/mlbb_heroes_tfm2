@@ -518,20 +518,20 @@ impl StableEffectType for BasicCue {
         {
             return;
         }
-        sim.deal_damage(owner, aim.target_id, attack, 0, AttackTypeV1::BaseAttack);
+        sim.checked_deal_damage(owner, aim.target_id, attack, 0, AttackTypeV1::BaseAttack);
         combat::cue(sim, owner, "mlbb_paquito_voice_attack");
     }
 }
 
 pub(crate) fn register(module: &mut StableMod) {
     module.add_native_passive("mlbb_heroes:paquito_stance", Passive::default());
-    module.add_native_effect("mlbb_heroes:paquito_basic", BasicCue);
+    module.scoped().add_native_effect("mlbb_heroes:paquito_basic", BasicCue);
     for skill in [Skill::Punch, Skill::Jab, Skill::Knockout] {
-        module.add_native_effect(
+        module.scoped().add_native_effect(
             &format!("mlbb_heroes:paquito_{}", skill.name()),
             Start(skill, false),
         );
-        module.add_native_effect(
+        module.scoped().add_native_effect(
             &format!("mlbb_heroes:paquito_enhanced_{}", skill.name()),
             Start(skill, true),
         );
@@ -561,3 +561,7 @@ mod tests {
 #[cfg(test)]
 #[path = "paquito_host_tests.rs"]
 mod host_tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

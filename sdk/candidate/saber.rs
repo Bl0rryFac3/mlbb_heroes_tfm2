@@ -310,7 +310,7 @@ fn submit_strikes(sim: &mut StableSim<'_>, key: EntityKey, mut state: State) {
             }
             state.pending_hits.push(PendingHit { strike, submitted });
         }
-        sim.deal_damage(key.entity_id, id, strike.raw, 0, strike.attack_type());
+        sim.checked_deal_damage(key.entity_id, id, strike.raw, 0, strike.attack_type());
     }
 }
 
@@ -829,7 +829,7 @@ fn confirm_strike(sim: &mut StableSim<'_>, state: &mut State, owner: usize, stri
         }
         HitKind::Sweep { first } => {
             if first {
-                sim.apply_cc(target, &CcV1::of_kind(CcKindV1::Airborne, SWEEP_HOLD));
+                sim.checked_apply_cc(owner, target, &CcV1::of_kind(CcKindV1::Airborne, SWEEP_HOLD));
                 trace(sim, owner, format_args!("sweep_airborne target={target}"));
             }
             launch(sim, state, owner, target, at);
@@ -1101,10 +1101,14 @@ pub(super) fn register(module: &mut StableMod) {
         ("dash_land", Move::DashLand),
         ("ultimate", Move::Ultimate),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:saber_{suffix}"), effect);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:saber_{suffix}"), effect);
     }
 }
 
 #[cfg(test)]
 #[path = "saber_tests.rs"]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

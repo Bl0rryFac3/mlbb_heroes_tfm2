@@ -669,7 +669,21 @@ fn shared_audio_gate_drops_basic_overlap_and_never_queues_headless_priority() {
             assert!(audio::play_priority_voice(sim, 0, "mlbb_vexana_voice_ult"));
         });
         assert_eq!(h.sounds, ["mlbb_saber_voice_basic"]);
-        assert_eq!(h.queued, ["mlbb_heroes:audio_voice_vexana_ult"]);
+        let live = context.code() == SimOriginKindV1::ClientMatchView.code();
+        if live {
+            assert!(h.queued.is_empty(), "audio must not consume a combat effect seed");
+            assert!(h.units[0].buffs.is_empty(), "sound must not change the stat cache");
+            h.now = 1;
+            h.sim(audio::live_voice::tick);
+            assert_eq!(h.sounds.len(), 1);
+            h.now = 1000;
+            h.sim(audio::live_voice::tick);
+            h.sim(audio::live_voice::tick);
+            assert_eq!(h.sounds, ["mlbb_saber_voice_basic","mlbb_vexana_voice_ult"]);
+            assert!(h.queued.is_empty());
+        } else {
+            assert_eq!(h.queued, ["mlbb_heroes:audio_voice_vexana_ult"]);
+        }
         for muted in [SimOriginKindV1::ServerPresim, SimOriginKindV1::Tool] {
             h.origin = muted;
             h.sim(|sim| {
@@ -678,8 +692,8 @@ fn shared_audio_gate_drops_basic_overlap_and_never_queues_headless_priority() {
                 assert!(!audio::play_priority_voice(sim, 0, "mlbb_saber_voice_ult"));
             });
         }
-        assert_eq!(h.sounds.len(), 1);
-        assert_eq!(h.queued.len(), 1);
+        assert_eq!(h.sounds.len(), if live { 2 } else { 1 });
+        assert_eq!(h.queued.len(), if live { 0 } else { 1 });
     }
 }
 
@@ -811,4 +825,45 @@ fn jungle_basic_rechecks_range_and_visibility_when_the_hit_is_due() {
         }
         assert_eq!(host.units[1].health, 2000);
     }
+}
+
+#[test]
+fn live_and_server_sfx_gates_do_not_mutate_the_unit_or_queue_effects() {
+    for origin in [SimOriginKindV1::ServerPresim, SimOriginKindV1::ClientMatchView] {
+        let mut h = Host::new();
+        let live = origin == SimOriginKindV1::ClientMatchView;
+        h.origin = origin;
+        for (tick, eligible) in [(10, true), (10, false), (24, false), (25, true)] {
+            h.now = tick;
+            h.sim(|s| {
+                let target = InputTargetV1::target(0);
+                assert_eq!(audio::play_throttled_sfx(s, 0, "sound", 42, &target), live && eligible);
+            });
+        }
+        assert_eq!(h.sounds.len(), if live { 2 } else { 0 });
+        assert!(h.queued.is_empty());
+        assert!(h.units[0].buffs.is_empty());
+    }
+}
+
+#[test]
+fn yin_and_lieh_share_live_voice_time_without_touching_combat() {
+    let mut h = Host::new();
+    h.origin = SimOriginKindV1::ClientMatchView;
+    h.now = 100;
+    h.sim(|s| {
+        assert!(audio::play_priority_voice(s, 0, "mlbb_yin_voice_ult"));
+        assert_eq!(audio::global_voice_remaining(s), Some(111));
+    });
+    h.now = 210;
+    h.sim(|s| assert_eq!(audio::global_voice_remaining(s), Some(1)));
+    h.now = 211;
+    h.sim(|s| {
+        assert_eq!(audio::global_voice_remaining(s), None);
+        assert!(audio::play_priority_voice(s, 0, "mlbb_lieh_voice_skill"));
+        assert_eq!(audio::global_voice_remaining(s), Some(105));
+    });
+    assert!(h.units[0].buffs.is_empty());
+    assert!(h.queued.is_empty());
+    assert_eq!(h.sounds, ["mlbb_yin_voice_ult", "mlbb_lieh_voice_skill"]);
 }

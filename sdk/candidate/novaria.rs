@@ -370,7 +370,7 @@ impl State {
         }
         if t > b.t && dist(b.at, q) <= 6000. {
             let before = u.hp().0;
-            s.deal_damage(o, b.v, b.ad, 0, AttackTypeV1::BaseAttack);
+            s.checked_deal_damage(o, b.v, b.ad, 0, AttackTypeV1::BaseAttack);
             fx(s, o, "hit", q);
             sfx(s, o, 1);
             trace!(s, o, "bolt hit={} hp_before={before}", b.v);
@@ -425,7 +425,7 @@ impl State {
                 20 + 6 * n.min(5) as i32,
                 if age == 120 { 45 } else { 21 },
             );
-            s.deal_damage(o, v, 0, raw, AttackTypeV1::Skill);
+            s.checked_deal_damage(o, v, 0, raw, AttackTypeV1::Skill);
         }
     }
     fn rings(&mut self, s: &mut Sim, o: usize) {
@@ -652,7 +652,7 @@ impl State {
                 }
                 let raw = shatter(l, ap, u.hp().1, path);
                 trace!(s, o, "shatter v={v} raw={raw}");
-                s.deal_damage(o, v, 0, raw, AttackTypeV1::Skill);
+                s.checked_deal_damage(o, v, 0, raw, AttackTypeV1::Skill);
             }
         } else if age >= 22 {
             self.shot = None;
@@ -1208,7 +1208,7 @@ impl StablePlayerAi for Ai {
 pub(crate) fn register(m: &mut StableMod) {
     m.add_champion(Novaria);
     for cast in [Cast::Basic, Cast::Meteor, Cast::Recall, Cast::Echo] {
-        m.add_native_effect(&format!("mlbb_heroes:novaria_{}", cast.name()), cast);
+        m.scoped().add_native_effect(&format!("mlbb_heroes:novaria_{}", cast.name()), cast);
     }
     m.add_native_passive("mlbb_heroes:novaria_passive", Passive::default());
     m.add_player_input_ai(Ai);
@@ -1377,3 +1377,7 @@ mod tests {
         assert_eq!(Cast::Echo.expected_damage(&STATS), (0, 0));
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

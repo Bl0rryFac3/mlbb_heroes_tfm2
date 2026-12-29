@@ -1,0 +1,2393 @@
+{
+  "id": "mlbb_faramis",
+  "category": "Util",
+  "tags": [
+    "AP",
+    "Range",
+    "Shield",
+    "CC"
+  ],
+  "sprite": "asset/mlbb_heroes/sprite/faramis_carrier",
+  "anim_prefix": "",
+  "stat": {
+    "hp": 840,
+    "attack": 76,
+    "magic_power": 48,
+    "defence": 22,
+    "magic_resistance": 24,
+    "move_speed": 1030,
+    "hp_regen": 6,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "growth": {
+    "hp": 94,
+    "attack": 4,
+    "magic_power": 9,
+    "defence": 4,
+    "magic_resistance": 3,
+    "move_speed": 4,
+    "hp_regen": 0,
+    "stack": 0,
+    "crit_chance": 0
+  },
+  "skill_icons": [
+    "asset/mlbb_heroes/icons/mlbb_faramis_skill",
+    "asset/mlbb_heroes/icons/mlbb_faramis_skill2",
+    "asset/mlbb_heroes/icons/mlbb_faramis_ult"
+  ],
+  "passive": {
+    "passive_ref": "mlbb_heroes:faramis_passive"
+  },
+  "view_buffs": [
+    {
+      "type": "Animated",
+      "name": "far_body_idler",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "idler",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_idlel",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "idlel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_runr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "runr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_runl",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "runl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_hitr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "hitr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_hitl",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "hitl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_deadr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "deadr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_deadl",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "deadl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_attackr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "attackr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_releaser",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "releaser",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_attackl",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "attackl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_releasel",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "releasel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_skillr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "skillr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_skilll",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "skilll",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_glider",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "glider",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_glidel",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "glidel",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_pullr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "pullr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_pulll",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "pulll",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_skill2r",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "skill2r",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_fanendr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "fanendr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_skill2l",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "skill2l",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_fanendl",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "fanendl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_ultr",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "ultr",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_body_ultl",
+      "anim": "asset/mlbb_heroes/effects/far_body",
+      "tag": "ultl",
+      "z": 1
+    },
+    {
+      "type": "Animated",
+      "name": "far_count1",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count1",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count2",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count2",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count3",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count3",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count4",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count4",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count5",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count5",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count6",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count6",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count7",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count7",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count8",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count8",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count9",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count9",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count10",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count10",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count11",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count11",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count12",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count12",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count13",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count13",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count14",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count14",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count15",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count15",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count16",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count16",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count17",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count17",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count18",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count18",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count19",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count19",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count20",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count20",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count21",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count21",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count22",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count22",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count23",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count23",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count24",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count24",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count25",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count25",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count26",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count26",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count27",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count27",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count28",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count28",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count29",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count29",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count30",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count30",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count31",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count31",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count32",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count32",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count33",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count33",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count34",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count34",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count35",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count35",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count36",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count36",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count37",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count37",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count38",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count38",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count39",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count39",
+      "z": 7
+    },
+    {
+      "type": "Animated",
+      "name": "far_count40",
+      "anim": "asset/mlbb_heroes/effects/far_count",
+      "tag": "count40",
+      "z": 7
+    }
+  ],
+  "view_effects": [
+    {
+      "type": "Animation",
+      "name": "far_soul0",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul1",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul2",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul3",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul4",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul5",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul6",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul7",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_soul8",
+      "anim": "asset/mlbb_heroes/effects/far_soul",
+      "tag": "soul8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb0",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb1",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb2",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb3",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb4",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb5",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb6",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_absorb7",
+      "anim": "asset/mlbb_heroes/effects/far_absorb",
+      "tag": "absorb7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark0",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark0",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark1",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark1",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark2",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark2",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark3",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark3",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark4",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark4",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark5",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark5",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark6",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark6",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark7",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark7",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_mark8",
+      "anim": "asset/mlbb_heroes/effects/far_mark",
+      "tag": "mark8",
+      "z": 5,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge0",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge0",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge1",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge1",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge2",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge2",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge3",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge3",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge4",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge4",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge5",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge5",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge6",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge6",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge7",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge7",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_edge8",
+      "anim": "asset/mlbb_heroes/effects/far_edge",
+      "tag": "edge8",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard0",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard0",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard1",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard1",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard2",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard2",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard3",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard3",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard4",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard4",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard5",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard5",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard6",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard6",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard7",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard7",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_guard8",
+      "anim": "asset/mlbb_heroes/effects/far_guard",
+      "tag": "guard8",
+      "z": 2,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_shift",
+      "anim": "asset/mlbb_heroes/effects/far_shift",
+      "tag": "shift",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_impact",
+      "anim": "asset/mlbb_heroes/effects/far_impact",
+      "tag": "impact",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_break",
+      "anim": "asset/mlbb_heroes/effects/far_break",
+      "tag": "break",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_waker",
+      "anim": "asset/mlbb_heroes/effects/far_wake",
+      "tag": "waker",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_wakel",
+      "anim": "asset/mlbb_heroes/effects/far_wake",
+      "tag": "wakel",
+      "z": 0,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan0",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan1",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan2",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan3",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan4",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan5",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan6",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan6",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan7",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan7",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan8",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan8",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan9",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan9",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan10",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan10",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan11",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan11",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan12",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan12",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan13",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan13",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan14",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan14",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan15",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan15",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan16",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan16",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan17",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan17",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan18",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan18",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan19",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan19",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan20",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan20",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan21",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan21",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan22",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan22",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan23",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan23",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan24",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan24",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan25",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan25",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan26",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan26",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan27",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan27",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan28",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan28",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan29",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan29",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan30",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan30",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_fan31",
+      "anim": "asset/mlbb_heroes/effects/far_fan",
+      "tag": "fan31",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread0_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread0_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread0_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread0_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread0_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread0_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread1_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread1_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread1_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread1_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread1_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread1_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread2_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread2_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread2_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread2_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread2_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread2_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread3_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread3_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread3_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread3_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread3_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread3_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread4_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread4_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread4_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread4_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread4_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread4_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread5_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread5_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread5_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread5_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread5_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread5_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread6_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread6_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread6_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread6_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread6_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread6_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread7_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread7_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread7_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread7_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread7_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread7_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread8_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread8_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread8_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread8_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread8_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread8_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread9_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread9_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread9_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread9_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread9_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread9_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread10_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread10_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread10_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread10_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread10_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread10_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread11_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread11_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread11_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread11_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread11_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread11_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread12_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread12_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread12_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread12_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread12_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread12_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread13_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread13_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread13_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread13_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread13_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread13_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread14_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread14_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread14_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread14_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread14_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread14_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread15_0",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread15_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread15_1",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread15_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_thread15_2",
+      "anim": "asset/mlbb_heroes/effects/far_thread",
+      "tag": "thread15_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo0_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo0_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo0_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo0_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo0_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo0_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo0_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo0_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo0_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo0_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo0_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo0_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo1_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo1_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo1_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo1_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo1_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo1_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo1_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo1_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo1_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo1_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo1_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo1_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo2_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo2_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo2_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo2_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo2_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo2_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo2_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo2_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo2_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo2_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo2_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo2_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo3_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo3_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo3_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo3_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo3_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo3_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo3_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo3_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo3_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo3_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo3_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo3_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo4_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo4_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo4_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo4_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo4_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo4_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo4_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo4_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo4_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo4_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo4_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo4_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo5_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo5_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo5_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo5_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo5_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo5_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo5_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo5_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo5_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo5_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo5_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo5_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo6_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo6_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo6_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo6_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo6_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo6_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo6_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo6_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo6_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo6_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo6_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo6_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo7_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo7_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo7_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo7_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo7_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo7_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo7_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo7_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo7_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo7_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo7_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo7_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo8_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo8_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo8_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo8_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo8_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo8_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo8_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo8_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo8_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo8_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo8_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo8_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo9_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo9_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo9_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo9_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo9_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo9_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo9_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo9_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo9_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo9_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo9_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo9_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo10_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo10_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo10_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo10_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo10_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo10_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo10_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo10_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo10_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo10_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo10_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo10_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo11_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo11_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo11_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo11_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo11_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo11_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo11_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo11_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo11_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo11_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo11_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo11_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo12_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo12_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo12_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo12_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo12_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo12_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo12_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo12_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo12_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo12_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo12_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo12_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo13_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo13_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo13_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo13_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo13_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo13_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo13_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo13_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo13_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo13_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo13_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo13_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo14_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo14_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo14_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo14_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo14_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo14_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo14_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo14_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo14_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo14_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo14_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo14_5",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo15_0",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo15_0",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo15_1",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo15_1",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo15_2",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo15_2",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo15_3",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo15_3",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo15_4",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo15_4",
+      "z": 3,
+      "is_follow": false
+    },
+    {
+      "type": "Animation",
+      "name": "far_echo15_5",
+      "anim": "asset/mlbb_heroes/effects/far_echo",
+      "tag": "echo15_5",
+      "z": 3,
+      "is_follow": false
+    }
+  ],
+  "attack": {
+    "action_name": "attack",
+    "description": "#asset/base/text/champion?description.mlbb_faramis.attack",
+    "duration": 20,
+    "start_timing": 8,
+    "cooltime": 90,
+    "cancelable": true,
+    "range": 60000,
+    "casting_type": "Targeting",
+    "casting_target": "Enemy",
+    "can_use_with_move": false,
+    "attack_type": "BaseAttack",
+    "effect": {
+      "type": "Combine",
+      "effects": [
+        {
+          "type": "Native",
+          "effect_ref": "mlbb_heroes:faramis_attack"
+        },
+        {
+          "type": "TargetProjectile",
+          "speed": 7400,
+          "name": "far_bolt",
+          "y_offset": 0,
+          "applied_target": "Enemy",
+          "applied_effects": [
+            {
+              "effect": {
+                "type": "Native",
+                "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
+              },
+              "casting_type": "Targeting"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "skill": {
+    "action_name": "skill",
+    "description": "#asset/base/text/champion?description.mlbb_faramis.skill",
+    "duration": 12,
+    "start_timing": 0,
+    "cooltime": 720,
+    "cancelable": false,
+    "range": 56000,
+    "casting_type": "None",
+    "casting_target": "EnemyChampion",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:faramis_skill"
+    }
+  },
+  "skill2": {
+    "action_name": "skill2",
+    "description": "#asset/base/text/champion?description.mlbb_faramis.skill2",
+    "duration": 22,
+    "start_timing": 10,
+    "cooltime": 360,
+    "cancelable": false,
+    "range": 65000,
+    "casting_type": "Position",
+    "casting_target": "EnemyWithoutTower",
+    "can_use_with_move": false,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:faramis_skill2"
+    }
+  },
+  "ult": {
+    "action_name": "ult",
+    "description": "#asset/base/text/champion?description.mlbb_faramis.ult",
+    "duration": 12,
+    "start_timing": 0,
+    "cooltime": 2880,
+    "cancelable": false,
+    "range": 65000,
+    "casting_type": "None",
+    "casting_target": "AllyChampion",
+    "can_use_with_move": true,
+    "attack_type": "Skill",
+    "effect": {
+      "type": "Native",
+      "effect_ref": "mlbb_heroes:faramis_ult"
+    }
+  },
+  "view_projectiles": [
+    {
+      "type": "Animated",
+      "name": "far_bolt",
+      "anim": "asset/mlbb_heroes/effects/far_bolt",
+      "tag": "bolt",
+      "z": 2,
+      "repeat": true
+    }
+  ]
+}

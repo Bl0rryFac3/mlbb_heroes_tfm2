@@ -259,7 +259,7 @@ fn targets(sim: &StableSim<'_>, id: usize, select: impl Fn(Pos) -> bool) -> Vec<
         .collect()
 }
 fn damage(sim: &mut StableSim<'_>, id: usize, target: usize, amount: usize) {
-    sim.deal_damage_typed(id, target, amount, DamageTypeV1::Ap, AttackTypeV1::Skill);
+    sim.checked_deal_damage_typed(id, target, amount, DamageTypeV1::Ap, AttackTypeV1::Skill);
 }
 fn slow(sim: &mut StableSim<'_>, target: usize, name: &str, amount: i32, ticks: usize) {
     sim.entity_remove_buff(target, name);
@@ -411,7 +411,7 @@ fn mark(sim: &mut StableSim<'_>, id: usize, target: usize, power: usize, s: &mut
             if champion { percent } else { percent.min(100) } + power / 4,
         );
         if !boss && now >= m.stun_at {
-            sim.apply_cc(target, &CcV1::stun(39));
+            sim.checked_apply_cc(id, target, &CcV1::stun(39));
             m.stun_at = now + 480;
         }
         fx(sim, id, point, "ablaze_detonation", 0);
@@ -447,7 +447,7 @@ impl StableEffectType for Op {
         let target = i.target_id;
         if matches!(self, Self::BasicHit) {
             if enemy(sim, id, target, true) {
-                sim.deal_damage_typed(
+                sim.checked_deal_damage_typed(
                     id,
                     target,
                     stat.attack,
@@ -573,7 +573,7 @@ impl StableEffectType for Op {
                     for (target, _) in targets(sim, id, |p| in_torrent(from, p, d)) {
                         damage(sim, id, target, torrent_damage(stat.magic_power));
                         if sim.get_entity(target).as_ref().is_some_and(torrent_pushes) {
-                            sim.entity_knockback(
+                            sim.checked_entity_knockback(
                                 id,
                                 target,
                                 TORRENT_PUSH_SPEED,
@@ -795,7 +795,7 @@ pub fn register(module: &mut StableMod) {
         ("skill2", Op::Torrent),
         ("ult", Op::Ult),
     ] {
-        module.add_native_effect(&format!("mlbb_heroes:valir_{name}"), op);
+        module.scoped().add_native_effect(&format!("mlbb_heroes:valir_{name}"), op);
     }
     module.add_native_passive("mlbb_heroes:valir", Passive::default());
 }
@@ -1129,3 +1129,7 @@ mod tests {
         assert!(!s.empower(640));
     }
 }
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

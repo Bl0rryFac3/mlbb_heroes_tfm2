@@ -114,6 +114,8 @@ impl<'a> StableSim<'a> {
         ap: usize,
         attack_type: AttackTypeV1,
     ) {
+        #[cfg(feature = "yin-neutral-guard")]
+        if !self.yin_allows_damage(attacker, target) { return; }
         if let Some(f) = slot!(self.sim(), SimVtableV1, deal_damage) {
             unsafe { f(self.state(), attacker, target, ad, ap, attack_type.code()) }
         }
@@ -129,6 +131,8 @@ impl<'a> StableSim<'a> {
         ap: usize,
         attack_type: AttackTypeV1,
     ) {
+        #[cfg(feature = "yin-neutral-guard")]
+        if !self.yin_allows_damage(attacker, target) { return; }
         if let Some(f) = slot!(self.sim(), SimVtableV1, deal_damage_raw) {
             unsafe { f(self.state(), attacker, target, ad, ap, attack_type.code()) }
         }
@@ -163,6 +167,8 @@ impl<'a> StableSim<'a> {
 
     /// Teleports the entity.
     pub fn entity_set_pos(&mut self, entity_id: usize, x: u64, y: u64) -> bool {
+        #[cfg(feature = "yin-neutral-guard")]
+        if !self.yin_allows_neutral_move(entity_id, x, y) { return false; }
         slot!(self.sim(), SimVtableV1, entity_set_pos)
             .map_or(false, |f| unsafe { f(self.state(), EntityHandleV1::from_id(entity_id), x, y) })
     }
@@ -331,6 +337,8 @@ impl<'a> StableSim<'a> {
         damage_type: crate::DamageTypeV1,
         attack_type: AttackTypeV1,
     ) -> bool {
+        #[cfg(feature = "yin-neutral-guard")]
+        if !self.yin_allows_damage(attacker, target) { return false; }
         slot!(self.sim(), SimVtableV1, deal_damage_typed).map_or(false, |f| unsafe {
             f(self.state(), attacker, target, amount, damage_type.code(), attack_type.code())
         })

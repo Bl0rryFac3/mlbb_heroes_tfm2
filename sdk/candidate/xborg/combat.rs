@@ -369,7 +369,7 @@ fn skill_hit(
     } else {
         DamageTypeV1::Ad
     };
-    if !sim.deal_damage_typed(id, target.id, damage, kind, AttackTypeV1::Skill) {
+    if !sim.checked_deal_damage_typed(id, target.id, damage, kind, AttackTypeV1::Skill) {
         return None;
     }
     let remaining = sim.get_entity(target.id).map(|e| e.hp().0);
@@ -441,7 +441,7 @@ pub(super) fn cast(
                 if t.structure() {
                     // The host selected this structure using its own attack range.
                     // Resolve once through the ordinary attack path, including defenses.
-                    sim.deal_damage(id, t.id, stat.attack, 0, AttackTypeV1::BaseAttack);
+                    sim.checked_deal_damage(id, t.id, stat.attack, 0, AttackTypeV1::BaseAttack);
                     visuals::effect(sim, id, "projectile_impact", t.pos, 15);
                     trace(sim, id, &format!("basic against structure target={}", t.id));
                     return;
@@ -468,7 +468,7 @@ pub(super) fn cast(
                     return;
                 }
             }
-            let landed = sim.deal_damage_typed(
+            let landed = sim.checked_deal_damage_typed(
                 id,
                 t.id,
                 stat.attack,
@@ -613,7 +613,7 @@ fn fire_tick(
             if let Some(caster) = sim.get_entity(id).filter(|e| e.is_alive()) {
                 let (hp, max) = caster.hp();
                 if hp > 0 && hp < max {
-                    sim.heal(id, id, heal.min(max - hp));
+                    sim.checked_heal(id, id, heal.min(max - hp));
                 }
             }
         }
@@ -676,7 +676,7 @@ fn stakes_tick(
         {
             if skill_hit(sim, id, s, t, stake_damage(stat)).is_some() {
                 if alive(sim, t.id) {
-                    sim.entity_pull(id, t.id, if stakes.armored { 1500 } else { 1000 }, 12);
+                    sim.checked_entity_pull(id, t.id, if stakes.armored { 1500 } else { 1000 }, 12);
                 }
                 visuals::effect(sim, id, "projectile_impact", t.pos, 15);
             }
@@ -802,7 +802,7 @@ fn detonate(
             break;
         }
         let hot = s.combat.overheated(t.id, now);
-        let landed = sim.deal_damage_typed(
+        let landed = sim.checked_deal_damage_typed(
             id,
             t.id,
             blast_damage(t, hot, forced),
@@ -872,3 +872,5 @@ pub(super) fn update(sim: &mut StableSim<'_>, id: usize, s: &mut State) {
         collect(s, now, position(sim, id).unwrap_or(at), SUPPLY_RADIUS, true);
     }
 }
+
+use crate::domain::DomainOps as _;

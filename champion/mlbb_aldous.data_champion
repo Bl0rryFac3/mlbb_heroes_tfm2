@@ -56,10 +56,8 @@
      "effect_ref": "mlbb_heroes:audio_sfx_aldous_attack"
     },
     {
-     "type": "Attack",
-     "damage": 0,
-     "attack_ratio": 100,
-     "attack_effect_type": "Target"
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_ad_basic_0_100"
     }
    ]
   }
@@ -188,14 +186,12 @@
        "target": "EnemyWithoutTower",
        "effects": [
         {
-         "type": "Attack",
-         "damage": 50,
-         "attack_ratio": 80,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ad_skill_50_80"
         },
         {
-         "type": "Stun",
-         "duration": 45
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_stun_45"
         }
        ]
       }
@@ -228,16 +224,8 @@
      "effect_ref": "mlbb_heroes:audio_sfx_aldous_ult"
     },
     {
-     "type": "AddBuff",
-     "buff_state": {
-      "name": "mlbb_aldous_eye_mark",
-      "duration": {
-       "Time": {
-        "tick": 150
-       }
-      },
-      "defence": -10
-     }
+     "type": "Native",
+     "effect_ref": "mlbb_heroes:yin_mlbb_aldous_eye_mark_150"
     },
     {
      "type": "CasterViewEffect",
@@ -281,14 +269,12 @@
        "target": "EnemyWithoutTower",
        "effects": [
         {
-         "type": "Attack",
-         "damage": 110,
-         "attack_ratio": 115,
-         "attack_effect_type": "Target"
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_ad_skill_110_115"
         },
         {
-         "type": "Stun",
-         "duration": 60
+         "type": "Native",
+         "effect_ref": "mlbb_heroes:yin_stun_60"
         }
        ]
       },

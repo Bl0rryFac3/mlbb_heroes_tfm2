@@ -175,7 +175,7 @@ fn damage(
     } else {
         None
     };
-    sim.deal_damage(owner, victim, ad, ap, kind);
+    sim.checked_deal_damage(owner, victim, ad, ap, kind);
     let witness = if organic {
         let mut guard = packets();
         let witness = guard.remove(&owner_key).and_then(|receipt| receipt.ceiling);
@@ -437,10 +437,10 @@ pub(crate) fn register(module: &mut StableMod) {
         ("skill2", Cast::Escape),
         ("ult", Cast::Ring),
     ] {
-        module.add_native_effect(format!("mlbb_heroes:{ID}_{slot}"), cast);
+        module.scoped().add_native_effect(format!("mlbb_heroes:{ID}_{slot}"), cast);
     }
     for shot in [shots::Shot::Basic, shots::Shot::Ring] {
-        module.add_native_effect(shot.contact(), shot);
+        module.scoped().add_native_effect(shot.contact(), shot);
     }
     module.add_native_passive(format!("mlbb_heroes:{ID}_passive"), Passive::default());
     module.add_player_input_ai(cards::HarleyAi);
@@ -448,3 +448,7 @@ pub(crate) fn register(module: &mut StableMod) {
 
 #[cfg(test)]
 mod tests;
+
+use crate::domain::DomainOps as _;
+
+use crate::duel_contacts::Scoped as _;

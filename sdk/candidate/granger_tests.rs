@@ -53,6 +53,7 @@ struct Host {
     kills: usize,
     assists: usize,
     rondo_cycle: usize,
+    gusion_cycles: bool,
     ended: bool,
 }
 impl Host {
@@ -84,6 +85,7 @@ impl Host {
             kills: 0,
             assists: 0,
             rondo_cycle: 720,
+            gusion_cycles: false,
             ended: false,
         };
         h.add(1, 0, (200_000, 200_000));
@@ -135,6 +137,7 @@ impl Host {
         t.entity_is_champion = Some(champion);
         t.entity_kind = Some(kind);
         t.entity_buff_count = Some(buff_count);
+        t.entity_stack_buff = Some(gusion_integration::stack);
         t.entity_buff_at = Some(buff_at);
         t.add_buff = Some(add_buff);
         t.entity_remove_buff = Some(remove_buff);
@@ -588,7 +591,9 @@ unsafe extern "C" fn cooldown(
 ) -> bool {
     *out = CooldownV1 {
         unlocked: true,
-        cooltime: if slot == SkillSlotV1::Skill2.code() {
+        cooltime: if h(p).gusion_cycles {
+            if slot == SkillSlotV1::Ult.code() {1440} else if slot == SkillSlotV1::Skill2.code() {600} else {450}
+        } else if slot == SkillSlotV1::Skill2.code() {
             h(p).rondo_cycle
         } else {
             36
@@ -1222,4 +1227,297 @@ fn presentation_updates_never_apply_self_animation_crowd_control() {
     assert!(h.entities[&1].cc.is_empty());
     assert_eq!(h.projectiles.len(), 6);
     assert!(h.entities[&1].targetable);
+}
+
+#[cfg(test)]
+mod gusion_integration {
+    use super::*;
+    use crate::gusion::{GusionBasicAttack as Basic, GusionPassive as GP, Skill::*};
+    const R: &str = "mlbb_heroes_gusion_rune";
+    const A: &str = "mlbb_heroes_gusion_s1_recast";
+    const B: &str = "mlbb_heroes_gusion_s2_recast";
+    const U: &str = "mlbb_heroes_gusion_ult_recast";
+    pub(super) unsafe extern "C" fn stack(
+        st: *mut c_void,
+        e: EntityHandleV1,
+        b: *const BuffV1,
+        cap: usize,
+        refresh: u32,
+    ) -> usize {
+        let bs = &mut m(st).entities.get_mut(&e.id().unwrap()).unwrap().buffs;
+        let mut n = 0;
+        for v in bs.iter_mut().filter(|v| v.name() == (*b).name()) {
+            if refresh != 0 {
+                v.duration_tick = (*b).duration_tick;
+            }
+            n += 1;
+        }
+        if n < cap {
+            n += 1;
+            bs.push(*b);
+        }
+        n
+    }
+    fn init() -> (Host, GP) {
+        let mut h = Host::new();
+        h.gusion_cycles = true;
+        let mut p = GP::default();
+        h.sim(|s| p.on_spawn(s, 1, 1));
+        (h, p)
+    }
+    fn step(h: &mut Host, p: &mut GP, n: usize) {
+        for _ in 0..n {
+            h.now += 1;
+            for e in h.entities.values_mut() {
+                e.buffs.retain_mut(|b| {
+                    if b.duration_kind == BuffDurationV1::Time.code() {
+                        b.duration_tick = b.duration_tick.saturating_sub(1);
+                        b.duration_tick > 0
+                    } else {
+                        true
+                    }
+                });
+            }
+            h.sim(|s| p.on_update(s, 0, 1, 1));
+        }
+    }
+    fn cast(h: &mut Host, op: impl StableEffectType, t: usize) {
+        h.sim(|s| op.apply(s, 0, 1, InputTargetV1::target(t)));
+    }
+    #[test]
+    fn gusion_declined_recast_cannot_grant_a_free_reset() {
+        let (mut h, mut p) = init();
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(230000, 200000)));
+        step(&mut h, &mut p, 368);
+        assert!(!h.has(1, U));
+        assert!(h.has(1, "gus_incandescence_deadline"));
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(200000, 200000)));
+        assert!(!h.has(1, U));
+        step(&mut h, &mut p, 1440 - 368);
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(200000, 200000)));
+        assert!(h.has(1, U));
+    }
+    #[test]
+    fn gusion_expired_fan_is_not_a_new_cast_but_ult_can_reset_it() {
+        let (mut h, mut p) = init();
+        cast(&mut h, S2Throw, 2);
+        step(&mut h, &mut p, 245);
+        cast(&mut h, S2Throw, 2);
+        assert!(!h.has(1, B));
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(230000, 200000)));
+        cast(&mut h, S2Throw, 2);
+        assert!(h.has(1, B));
+    }
+    #[test]
+    fn runes_1_to_4_one_contact_heal_and_consume() {
+        for k in [
+            EntityKindV1::Champion,
+            EntityKindV1::Jungle,
+            EntityKindV1::Epic,
+            EntityKindV1::Summon,
+            EntityKindV1::Minion,
+            EntityKindV1::Tower,
+            EntityKindV1::Nexus,
+        ] {
+            for n in 1..=4 {
+                let (mut h, _p) = init();
+                h.entities.get_mut(&2).unwrap().kind = k;
+                h.entities.get_mut(&1).unwrap().hp = 100;
+                for _ in 0..n {
+                    cast(&mut h, S1Throw, 2);
+                }
+                let v = if matches!(k, EntityKindV1::Tower | EntityKindV1::Nexus) {
+                    0
+                } else {
+                    n
+                };
+                cast(&mut h, Basic, 2);
+                assert_eq!(h.damage.len(), 1);
+                assert_eq!(h.damage[0].2, 58 + 660 * 3 * v / 100);
+                assert_eq!(h.entities[&1].hp, 100 + 69 * v);
+                assert_eq!(h.has(1, R), v == 0);
+                assert_eq!(h.crit_samples.len(), 1);
+            }
+        }
+    }
+    #[test]
+    fn shield_one_native_basic_expiry_cleans_count() {
+        let (mut h, mut p) = init();
+        h.entities.get_mut(&2).unwrap().shield = 500;
+        cast(&mut h, S2Throw, 2);
+        cast(&mut h, Basic, 2);
+        assert_eq!(h.entities[&2].hp, 660);
+        assert_eq!(h.damage.len(), 1);
+        step(&mut h, &mut p, 1201);
+        assert!(!h.has(1, B));
+        assert_eq!(h.entities[&1].stat.stack, 0);
+        cast(&mut h, S1Throw, 2);
+        step(&mut h, &mut p, 1202);
+        assert!(!h.has(1, R));
+        assert_eq!(h.entities[&1].stat.stack, 0);
+    }
+    #[test]
+    fn mark_binds_original_only_and_travels() {
+        let (mut h, mut p) = init();
+        h.add(3, 1, (252000, 260000));
+        cast(&mut h, S1Throw, 2);
+        step(&mut h, &mut p, 11);
+        assert!(h.has(1, A));
+        cast(&mut h, S1Recast, 3);
+        assert!(!h.has(1, A));
+        assert_eq!(h.damage.len(), 1);
+        step(&mut h, &mut p, 10);
+        assert_eq!(h.damage, vec![(1, 2, 239), (1, 2, 278)]);
+        assert!(h.moves.len() >= 2);
+        assert_eq!(h.entities[&1].p, (268000, 200000));
+        assert_eq!(h.entities[&3].hp, 660);
+    }
+    #[test]
+    fn mark_expires_dies_or_loses_targetability() {
+        for i in 0..3 {
+            let (mut h, mut p) = init();
+            cast(&mut h, S1Throw, 2);
+            step(&mut h, &mut p, 11);
+            assert!(h.has(1, A));
+            match i {
+                0 => step(&mut h, &mut p, 303),
+                1 => h.entities.get_mut(&2).unwrap().hp = 0,
+                _ => h.entities.get_mut(&2).unwrap().targetable = false,
+            }
+            cast(&mut h, S1Recast, 2);
+            step(&mut h, &mut p, 8);
+            assert!(!h.has(1, A));
+            assert!(h.moves.is_empty());
+            assert!(!h.has(1, "gus_dash_confirm"));
+        }
+    }
+    #[test]
+    fn cooldown_and_ten_real_daggers_after_reset() {
+        let (mut h, mut p) = init();
+        h.entities.get_mut(&2).unwrap().p = (360000, 200000);
+        cast(&mut h, S2Throw, 2);
+        step(&mut h, &mut p, 12);
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(230000, 200000)));
+        assert!(h.has(1, U));
+        step(&mut h, &mut p, 14);
+        cast(&mut h, S2Throw, 2);
+        let r = h.refunds.len();
+        assert_eq!(r, 3);
+        step(&mut h, &mut p, 10);
+        assert_eq!(h.refunds.len(), r);
+        step(&mut h, &mut p, 24);
+        assert_eq!(h.refunds.len(), r + 1);
+        cast(&mut h, S2Recall, 2);
+        assert!(!h.has(1, B));
+        let count = h.entities[&1].stat.stack;
+        assert_eq!(count, 4);
+        cast(&mut h, Basic, 2);
+        cast(&mut h, S2Recall, 2);
+        assert_eq!(h.entities[&1].stat.stack, 0);
+        h.sim(|s| UltSecond.apply(s, 0, 1, InputTargetV1::pos(190000, 200000)));
+        step(&mut h, &mut p, 30);
+        assert_eq!(h.entities[&1].p, (190000, 200000));
+        assert!(!h.has(1, U));
+    }
+    #[test]
+    fn two_simulations_death_and_reset() {
+        let (mut a, mut p) = init();
+        let (mut b, mut q) = init();
+        cast(&mut a, S1Throw, 2);
+        cast(&mut a, S2Throw, 2);
+        step(&mut b, &mut q, 40);
+        assert!(b.damage.is_empty());
+        a.sim(|s| p.on_dead(s, 1));
+        a.sim(|s| p.on_spawn(s, 1, 1));
+        step(&mut a, &mut p, 40);
+        assert!(a.damage.is_empty());
+        assert!(!a.has(1, A));
+        assert!(!a.has(1, B));
+    }
+
+    #[test]
+    fn gusion_recast_redirects_before_first_rush_ends() {
+        let (mut h, mut p) = init();
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(270000, 200000)));
+        step(&mut h, &mut p, 4);
+        let turn = h.entities[&1].p;
+        assert!(turn.0 > 200000 && turn.0 < 270000);
+        h.sim(|s| UltSecond.apply(s, 0, 1, InputTargetV1::pos(198000, 200000)));
+        step(&mut h, &mut p, 12);
+        assert_eq!(h.entities[&1].p, (198000, 200000));
+        assert_eq!(h.entities[&1].stat.stack, 2);
+    }
+    #[test]
+    fn gusion_return_crosses_two_targets_once_each() {
+        let (mut h, mut p) = init();
+        h.entities.get_mut(&2).unwrap().p = (400000, 200000);
+        cast(&mut h, S2Throw, 2);
+        step(&mut h, &mut p, 36);
+        h.entities.get_mut(&2).unwrap().p = (266000, 200000);
+        h.add(3, 1, (245000, 200000));
+        cast(&mut h, S2Recall, 2);
+        step(&mut h, &mut p, 20);
+        for v in [2, 3] {
+            let n = h.damage.iter().filter(|a| a.1 == v).count();
+            assert!((1..=5).contains(&n));
+        }
+        let n = h.damage.len();
+        cast(&mut h, S2Recall, 2);
+        step(&mut h, &mut p, 20);
+        assert_eq!(n, h.damage.len());
+    }
+    #[test]
+    fn gusion_mirror_ownership_and_reset() {
+        let (mut h, mut p) = init();
+        h.add(3, 0, (200000, 200000));
+        let mut q = GP::default();
+        h.sim(|s| q.on_spawn(s, 3, 3));
+        cast(&mut h, S1Throw, 2);
+        h.sim(|s| S1Throw.apply(s, 0, 3, InputTargetV1::target(2)));
+        for _ in 0..9 {
+            step(&mut h, &mut p, 1);
+            h.sim(|s| q.on_update(s, 0, 3, 3));
+        }
+        assert!(h.has(1, A) && h.has(3, A));
+        h.sim(|s| UltStart.apply(s, 0, 1, InputTargetV1::pos(230000, 200000)));
+        assert!(!h.has(1, A) && h.has(3, A) && h.has(2, "gus_owner_3"));
+        h.sim(|s| S1Recast.apply(s, 0, 3, InputTargetV1::target(2)));
+        assert!(h.has(3, "gus_dash_confirm"));
+        assert!(!h.has(2, "mlbb_heroes_gusion_s1_mark"));
+    }
+    #[test]
+    fn gusion_stun_cuts_off_movement() {
+        let (mut h, mut p) = init();
+        cast(&mut h, S1Throw, 2);
+        step(&mut h, &mut p, 11);
+        cast(&mut h, S1Recast, 2);
+        step(&mut h, &mut p, 1);
+        let at = h.entities[&1].p;
+        h.entities.get_mut(&1).unwrap().cc.push(CcV1 {
+            kind: CcKindV1::Stun.code(),
+            tick: 8,
+            ..Default::default()
+        });
+        step(&mut h, &mut p, 14);
+        assert_eq!(h.entities[&1].p, at);
+        assert_eq!(h.damage.len(), 1);
+    }
+    #[test]
+    fn gusion_fan_slow_and_rune_refresh() {
+        let (mut h, mut p) = init();
+        h.entities.get_mut(&2).unwrap().p = (205000, 200000);
+        h.entities.get_mut(&2).unwrap().shield = 5000;
+        cast(&mut h, S2Throw, 2);
+        step(&mut h, &mut p, 14);
+        let b = &h.entities[&2].buffs;
+        assert_eq!(b.iter().map(|b| b.move_speed_mult).sum::<i32>(), -30);
+        assert_eq!(h.damage.len(), 5);
+        cast(&mut h, S2Recall, 2);
+        step(&mut h, &mut p, 2);
+        assert_eq!(h.damage.len(), 10);
+        assert!(h.has(1, "gus_pips2"));
+        assert!(!h.has(1, "gus_pips1"));
+        cast(&mut h, Basic, 2);
+        assert!(!h.has(1, "gus_pips2"));
+    }
 }
